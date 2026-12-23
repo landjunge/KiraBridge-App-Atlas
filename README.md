@@ -17,3 +17,6 @@ ThreadDesk: KiraBridge App-Landkarten – Apple-Apps zuerst, #1–24. Siehe docs
  
 ## Zweistufige Abnahme
 App Atlas weist den realen Bedienweg nativ am Zielgerät nach. Die vollständige Freigabe erfordert zusätzlich den Import in die tatsächlich installierte KiraBridge und den erfolgreichen Aufruf derselben Funktion über deren für Kira verfügbaren Werkzeuge mit unabhängiger Ergebnisprüfung. Der Bot bleibt eigenständig; die Import- und Ausführungsschnittstelle gehört zu KiraBridge. Die historischen KiraBridge-Katalog- und View-Quellbelege des Referenzcommits liegen als eingefrorene Testreferenzen im Pilotordner, nicht als Laufzeitabhängigkeit.
+
+## Recherche vor Bedienkartierung
+Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herstellerdokumentation, Handbücher, Funktions-/Befehlsreferenzen, integrierte Hilfe sowie öffentlich dokumentierte Schnittstellen auswerten. Ein möglichst vollständiges, versioniertes Funktionsinventar mit Quellen und Abdeckung erstellen. Für jede Funktion anschließend automatisch geeignete Bedienwege entdecken, vergleichen und unabhängig am realen Ergebnis prüfen; nicht nur zufällig entdeckte Buttons kartieren. Fehlende, nicht erreichbare und noch nicht bestätigte Funktionen explizit kennzeichnen, Änderungen bei App-Updates gezielt nachprüfen.
