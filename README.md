@@ -25,6 +25,15 @@ Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herst
 
 Python ab 3.11, keine Zusatzpakete; `ssh-keygen` für Katalogsignaturen.
 
+Selbstständiger Lauf für alle unterstützten Apps (macOS, derzeit Finder und Notizen). Er legt eigene Testordner und Testnotizen an und entfernt sie wieder:
+
+```sh
+python3 -m appatlas auto --out build/cards
+python3 -m appatlas run macos.com.apple.finder get.file.comment --param object=/Pfad/zur/Datei
+```
+
+Der Prozess braucht die macOS-Freigabe „Automation“ für die jeweilige App. Einzelschritte:
+
 ```sh
 python3 -m appatlas inventory /System/Applications/Notes.app
 python3 -m appatlas verify cards/macos/textutil/card.json cards/macos/textutil/plan.json --version 15.7.4 --build 24G517 --out out/receipts

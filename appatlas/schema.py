@@ -10,7 +10,7 @@ ARCHS = ("x86_64", "arm64")
 # Route kinds and the only fields each may carry. No script, shell or path-to-program field.
 ROUTES = {
     "cli": {"tool", "args"},
-    "apple_event": {"command", "target"},
+    "apple_event": {"command", "class"},
     "shortcut": {"name"},
     "hotkey": {"keys"},
     "menu": {"path"},
@@ -18,7 +18,12 @@ ROUTES = {
     "midi": {"message", "channel", "number"},
     "visual": {"anchor", "action"},
 }
-PARAM_TYPES = ("input_file", "output_file", "text", "integer", "choice")
+# Optional fields per kind. Apple events are limited to these verbs; no script text anywhere.
+OPTIONAL = {"apple_event": {"property"}}
+APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write",
+                 "duplicate": "write", "move": "write", "delete": "destructive"}
+TERM = re.compile(r"[a-zA-Z][a-zA-Z ]{0,60}")
+PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")
 ID = re.compile(r"[a-z0-9](?:[a-z0-9_-]|\.(?!\.)){0,126}[a-z0-9]|[a-z0-9]", re.I)
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
 
@@ -135,8 +140,8 @@ def validate_action(action, layers):
     for route in action["routes"]:
         kind = route.get("kind")
         need(isinstance(kind, str) and kind in ROUTES, f"{where}: unknown route kind {kind!r}")
-        keys(route, {"id", "kind"} | ROUTES[kind], where=f"{where}.{route['id']}")
-        for field in ROUTES[kind]:
+        keys(route, {"id", "kind"} | ROUTES[kind], OPTIONAL.get(kind, ()), f"{where}.{route['id']}")
+        for field in set(route) - {"id", "kind"}:
             value = route[field]
             for item in value if isinstance(value, list) else [value]:
                 if type(item) is int:
@@ -144,6 +149,18 @@ def validate_action(action, layers):
                 text(item, f"{where}.{field}")
                 for name in PLACEHOLDER.findall(item):
                     need(name in action["params"], f"{where}: unknown placeholder {name}")
+        if kind == "apple_event":
+            command = route["command"]
+            need(command in APPLE_EFFECTS, f"{where}: command")
+            for field in ("class", "property"):
+                value = route.get(field)
+                need(value is None or (isinstance(value, str) and TERM.fullmatch(value)),
+                     f"{where}: {field}")
+            # Neither the declared effect nor the name may hide what the verb does.
+            need(action.get("effect") == APPLE_EFFECTS[command], f"{where}: effect for {command}")
+            verb = action["id"].split(".")[0]
+            need(verb == "script" and action["id"].split(".")[1:2] == [command]
+                 or verb == command, f"{where}: id must name the command {command}")
         if kind == "cli":
             ident(route["tool"], f"{where}.tool")
             strings(route["args"], f"{where}.args")

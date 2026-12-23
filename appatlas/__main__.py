@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import catalog, discover, inventory, package, schema
+from . import catalog, discover, inventory, package, robot, runners, schema, status
 from .library import Library
 from .verify import verify
 
@@ -22,6 +22,20 @@ def parser():
     s = sub.add_parser("inventory", help="functions of an installed app (static, read-only)")
     s.add_argument("app")
     s.add_argument("--handbook", help="JSON with documented functions and sources")
+    s = sub.add_parser("build", help="read documentation, try every candidate, build the card")
+    s.add_argument("app", nargs="+", help="installed .app bundles")
+    s.add_argument("--out", required=True)
+    s.add_argument("--runs", type=int, default=5)
+    s.add_argument("--offline", action="store_true", help="do not fetch the user guide")
+    s.add_argument("--only", action="append", help="limit to these action ids")
+    s = sub.add_parser("auto", help="build cards for every supported app that lacks a current one")
+    s.add_argument("--out", required=True)
+    s.add_argument("--runs", type=int, default=5)
+    s.add_argument("--offline", action="store_true")
+    s = sub.add_parser("run", help="execute one action of an installed card")
+    s.add_argument("card_id")
+    s.add_argument("action")
+    s.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
     s = sub.add_parser("verify", help="native trial on generated test files")
     s.add_argument("card")
     s.add_argument("plan")
@@ -56,6 +70,36 @@ def parser():
     return p
 
 
+def run_action(library, host, args):
+    """Refuses cards that are revoked, outdated or without evidence on this host."""
+    found = next((i for i in library.cards(host["platform"])
+                  if "card" in i and i["card"]["id"] == args.card_id), None)
+    if not found:
+        raise schema.CardError("card not installed")
+    card = found["card"]
+    bundle = runners.bundle_of(card["app"]["id"])
+    app = discover.macos_app(bundle)[0]
+    host.update(app_id=app["id"], version=app["version"], build=app["build"])
+    action = next((a for a in card["actions"] if a["id"] == args.action), None)
+    if not action:
+        raise schema.CardError("card has no such action")
+    given = dict(p.split("=", 1) for p in args.param)
+    if set(given) != set(action["params"]):
+        raise schema.CardError(f"parameters required: {sorted(action['params'])}")
+    for name, spec in action["params"].items():
+        if spec["type"] == "integer":
+            given[name] = int(given[name])
+        elif spec["type"] == "boolean":
+            given[name] = {"true": True, "false": False}[given[name]]
+    trust = {"revoked": found["revoked"], "trusted": found["trusted"]}
+    best = status.rank(card, action, found["receipts"], host, **trust)[0]
+    if best["status"] not in ("reported", "native_verified", "approved"):
+        raise schema.CardError(f"not executable here: {best['status']}")
+    route = next(r for r in action["routes"] if r["id"] == best["route"])
+    result = runners.run(card, route, given, Path.cwd(), bundle)
+    return {"status": best["status"], **result}, result["accepted"]
+
+
 def execute(args):
     library = Library(args.library)
     host = discover.host()
@@ -64,6 +108,17 @@ def execute(args):
         handbook = load_json(args.handbook) if args.handbook else None
         result = inventory.merge(app, parts, handbook)
         return {**result, "gaps": gaps, "coverage": inventory.coverage(result)}, True
+    if args.command in ("build", "auto"):
+        reports = []
+        apps = args.app if args.command == "build" else robot.stale_apps(library)
+        for app in apps:
+            out = Path(args.out) / Path(app).stem.replace(" ", "-")
+            reports.append(robot.build(app, out, library, args.runs, not args.offline,
+                                       log=lambda t: print(t, file=sys.stderr, flush=True),
+                                       only=getattr(args, "only", None)))
+        return reports, all(r["verified"] and not r["cleanup_error"] for r in reports)
+    if args.command == "run":
+        return run_action(library, host, args)
     if args.command == "verify":
         card, plans = schema.validate(load_json(args.card)), load_json(args.plan)
         host.update(version=args.version, build=args.build)
@@ -116,7 +171,7 @@ def main(argv=None):
     try:
         result, ok = execute(args)
     except (ValueError, OSError, KeyError, TypeError, StopIteration,
-            subprocess.CalledProcessError) as exc:
+            subprocess.SubprocessError, runners.Blocked, runners.Uncertain, RuntimeError) as exc:
         print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))

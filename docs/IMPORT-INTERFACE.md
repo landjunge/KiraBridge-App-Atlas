@@ -10,7 +10,7 @@ Zip mit ausschließlich:
 - `receipts/<sha256>.json`: Prüfbelege `kb-receipt/1`, Dateiname = Prüfsumme des Inhalts
 - `icon.png`: optional
 
-Grenzen: 1 MB je Datei, 8 MB gesamt, höchstens 200 Einträge. Andere Einträge oder unbekannte Felder führen zur Ablehnung.
+Grenzen: 1 MB je Datei, 8 MB gesamt, höchstens 1000 Einträge. Andere Einträge oder unbekannte Felder führen zur Ablehnung.
 
 ## Katalog (`kb-catalog/1`)
 
@@ -24,6 +24,12 @@ Je Plattform getrennt: `<plattform>/index.json`, `index.json.sig` (OpenSSH, Name
 4. Eine Route nur über die eigenen, vorhandenen Werkzeuge und Berechtigungen ausführen. `tool` ist ein Name, den KiraBridge selbst einem geprüften Programm zuordnet. Unbekannter Name oder unbekannte Art: nicht ausführen.
 5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade an den freigegebenen Bereich binden.
 6. Bei `ack_reliable: false` das Ergebnis selbst prüfen. Bei unklarem Ausgang weder wiederholen noch einen zweiten Weg nehmen.
+
+## Route `apple_event`
+
+Felder: `command` (`get`, `set`, `exists`, `make`, `delete`, `duplicate`, `move`), `class`, bei `get`/`set` zusätzlich `property`, jeweils Begriffe aus dem Skriptwörterbuch der App. Parameter: `object` und `container` (Finder: absoluter Pfad; Notizen: Objekt-ID), `value`, weitere Namen sind Eigenschaften des neu anzulegenden Objekts. Ausgeführt wird mit dem festen Treiber `appatlas/driver.js`; `class` und `property` werden vorher gegen das Wörterbuch der installierten App geprüft (`appatlas/jxa.py`). `effect` und Aktions-ID müssen zum Befehl passen.
+
+KiraBridge kann `appatlas run <karte> <aktion> --param name=wert` aufrufen oder diese drei Dateien übernehmen.
 
 ## Status
 

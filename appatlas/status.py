@@ -5,6 +5,8 @@ from . import schema
 MIN_REPEATS = 5
 REQUIRED = ("positive", "negative", "control_unchanged")
 GUI_REQUIRED = ("wrong_window", "restart", "layout_change")
+# Routes that act on a window. CLI and Apple events address files and objects directly.
+GUI_KINDS = ("hotkey", "menu", "accessibility", "visual")
 ORDER = ("blocked", "incompatible", "recheck", "unverified", "reported", "native_verified",
          "approved")
 
@@ -23,7 +25,7 @@ def compatibility(card, host):
 
 def passes(receipt, card, action, route, host, mode):
     try:
-        required = REQUIRED + (GUI_REQUIRED if route["kind"] != "cli" else ())
+        required = REQUIRED + (GUI_REQUIRED if route["kind"] in GUI_KINDS else ())
         return (
             receipt["format"] == "kb-receipt/1"
             and receipt["mode"] == mode

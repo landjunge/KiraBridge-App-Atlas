@@ -9,7 +9,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from appatlas import catalog, discover, inventory, package, schema, status
+from appatlas import catalog, discover, handbook, inventory, jxa, package, robot, schema, status
 from appatlas.library import Library
 from appatlas.runners import Uncertain
 from appatlas.verify import verify
@@ -195,6 +195,75 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(schema.CardError, "signature"):
             self.update()
         self.assertEqual([], list(self.library.cards("macos")))
+
+
+class FakeProvider:
+    def __init__(self):
+        self.control = "unchanged"
+
+    def snapshot(self):
+        return self.control
+
+    def missing(self, cls):
+        return "gone"
+
+
+ROUTE = {"command": "get", "class": "note", "property": "name"}
+READ = robot.action_for("get.note.name", ROUTE, {"object": {"type": "app_object"}}, "read")
+
+
+def prepare(number):
+    return {"object": "here"}, lambda reply: reply["value"] == "Nordlicht"
+
+
+class RobotTests(unittest.TestCase):
+    def trial(self, answer):
+        provider, calls = FakeProvider(), []
+
+        def execute(bundle, route, values):
+            calls.append(values["object"])
+            return answer(provider, values["object"]), 1.0
+
+        return *robot.trial(provider, "x.app", READ, prepare, 3, execute), calls
+
+    def test_passes_only_with_right_value_and_refused_missing_object(self):
+        def good(provider, ref):
+            return {"ok": ref == "here", "value": "Nordlicht", "error": "no such object"}
+
+        result, reason, calls = self.trial(good)
+        self.assertEqual((None, 3, 4), (reason, result["passed"], len(calls)))
+
+    def test_control_change_wrong_value_and_accepted_missing_object_fail(self):
+        def damage(provider, ref):
+            provider.control = "changed"
+            return {"ok": True, "value": "Nordlicht"}
+
+        for answer in (damage, lambda p, r: {"ok": True, "value": "Suedlicht"},
+                       lambda p, r: {"ok": True, "value": "Nordlicht"}):
+            self.assertIsNotNone(self.trial(answer)[1])
+
+    def test_uncertain_is_not_repeated(self):
+        def hang(provider, ref):
+            raise jxa.Uncertain("timeout")
+
+        _, reason, calls = self.trial(hang)
+        self.assertEqual(("timeout", 1), (reason, len(calls)))
+
+    def test_card_cannot_disguise_a_destructive_verb(self):
+        card = {**CARD, "actions": [copy.deepcopy(READ)]}
+        schema.validate(card)
+        card["actions"][0]["routes"][0] = {"id": "jxa", "kind": "apple_event",
+                                           "command": "delete", "class": "note"}
+        with self.assertRaises(schema.CardError):
+            schema.validate(card)
+
+    def test_guide_topics_and_version(self):
+        page = ("<a data-ss-analytics-link-text='Ordner' "
+                "href='https://support.apple.com/de-de/guide/notes/apd1234567/4.12/mac/15.0'>x</a>"
+                '<a href="https://support.apple.com/guide/other/apd7654321/mac">other</a>')
+        self.assertEqual(["apd1234567"], list(handbook.topics(page, "notes")))
+        self.assertEqual("4.12/mac/15.0", handbook.guide_version("notes", "4.12.7", "15.7.4"))
+        self.assertEqual("15.0/mac/15.0", handbook.guide_version("mac-help", "15.5", "15.7.4"))
 
 
 class InventoryTests(unittest.TestCase):

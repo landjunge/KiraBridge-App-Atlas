@@ -6,21 +6,31 @@ import sys
 import tempfile
 import time
 
+from . import jxa
+from .jxa import Blocked, Uncertain
 from .schema import PLACEHOLDER
+
+__all__ = ["TOOLS", "Blocked", "Uncertain", "run"]
 
 TOOLS = {"macos": {"textutil": "/usr/bin/textutil"}, "linux": {}, "windows": {}}
 TIMEOUT = 15
 
 
-class Blocked(Exception):
-    """Nothing was executed."""
+def bundle_of(app_id):
+    """Installed app for a bundle id, asked from Spotlight."""
+    done = subprocess.run(["/usr/bin/mdfind", f'kMDItemCFBundleIdentifier == "{app_id}"'],
+                          capture_output=True, text=True, timeout=TIMEOUT)
+    found = sorted(done.stdout.splitlines(), key=lambda p: (not p.startswith("/System/"), p))
+    if not found:
+        raise Blocked(f"app not found: {app_id}")
+    return found[0]
 
 
-class Uncertain(Exception):
-    """Execution started and its outcome is unknown."""
-
-
-def run(card, route, values, cwd):
+def run(card, route, values, cwd, bundle=None):
+    if route["kind"] == "apple_event" and card["platform"] == "macos" and sys.platform == "darwin":
+        reply, ms = jxa.execute(bundle or bundle_of(card["app"]["id"]), route, values)
+        return {"accepted": reply["ok"], "value": reply.get("value"), "error": reply.get("error"),
+                "metrics": {"ms": ms}}
     if route["kind"] != "cli":
         raise Blocked(f"no reviewed runner for route kind {route['kind']}")
     program = TOOLS[card["platform"]].get(route["tool"])

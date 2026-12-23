@@ -99,18 +99,12 @@ def attempt(card, action, route, case, runner):
         return ("pass" if ok else "fail"), result["metrics"], ack_ok
 
 
-def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
-    """plan: {"positive": case, "negative": case}. A replaced runner is always a simulation."""
-    schema.validate(card)
-    action = next(a for a in card["actions"] if a["id"] == action_id)
-    route = next(r for r in action["routes"] if r["id"] == route_id)
-    if card["platform"] != host["platform"]:
-        raise schema.CardError("card platform differs from this host")
-    if runs < 1 or not plan["negative"].get("refused"):
-        raise schema.CardError("need at least one run and a negative case marked refused")
+def series(once, negative, runs):
+    """once(number) and negative() return (outcome, metrics, ack_ok). Stops at the first
+    attempt that does not pass."""
     cases, timings, cpu, rss, passed, done, ack = {}, [], [], [], 0, 0, True
     while done < runs:
-        outcome, metrics, _ = attempt(card, action, route, plan["positive"], runner)
+        outcome, metrics, _ = once(done)
         done += 1
         if metrics:
             timings.append(metrics["ms"])
@@ -121,8 +115,8 @@ def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
         if outcome != "pass":
             break
     if cases["positive"] == "pass":
-        cases["negative"], _, ack = attempt(card, action, route, plan["negative"], runner)
-        # Each positive attempt also proved that all other files stayed unchanged.
+        cases["negative"], _, ack = negative()
+        # Each positive attempt also proved that the control objects stayed unchanged.
         cases["control_unchanged"] = "pass"
     metrics = {}
     if timings:
@@ -132,20 +126,37 @@ def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
         for key, values in (("cpu_ms", cpu), ("max_rss_kb", rss)):
             if all(v is not None for v in values):
                 metrics[key] = max(values)
+    # ack False: callers must check the result themselves; the route reports success anyway.
+    return {"runs": done, "passed": passed, "cases": cases, "metrics": metrics,
+            "ack_reliable": ack}
+
+
+def receipt(card, action, route, host, result, mode, plan, oracle):
     return {
         "format": "kb-receipt/1",
-        "mode": "native" if runner is run else "simulated",
-        "action": action_id,
-        "route": route_id,
+        "mode": mode,
+        "action": action["id"],
+        "route": route["id"],
         "digest": schema.action_digest(card, action, route),
         "plan_sha256": schema.digest(plan),
+        "oracle": oracle,
         "host": {k: host[k] for k in ("platform", "os", "arch", "locale", "version", "build")},
         "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "python": platform.python_version(),
-        "runs": done,
-        "passed": passed,
-        "cases": cases,
-        "metrics": metrics,
-        # False: callers must check the result themselves; the route reports success anyway.
-        "ack_reliable": ack,
+        **result,
     }
+
+
+def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
+    """plan: {"positive": case, "negative": case}. A replaced runner is always a simulation."""
+    schema.validate(card)
+    action = next(a for a in card["actions"] if a["id"] == action_id)
+    route = next(r for r in action["routes"] if r["id"] == route_id)
+    if card["platform"] != host["platform"]:
+        raise schema.CardError("card platform differs from this host")
+    if runs < 1 or not plan["negative"].get("refused"):
+        raise schema.CardError("need at least one run and a negative case marked refused")
+    result = series(lambda _: attempt(card, action, route, plan["positive"], runner),
+                    lambda: attempt(card, action, route, plan["negative"], runner), runs)
+    return receipt(card, action, route, host, result,
+                   "native" if runner is run else "simulated", plan, "filesystem")

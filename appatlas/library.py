@@ -28,6 +28,11 @@ class Library:
         tmp.write_text(json.dumps(state), encoding="utf-8")
         os.replace(tmp, folder / "state.json")
 
+    def next_version(self, platform, card_id):
+        folder = self._dir(platform, card_id)
+        used = [int(p.stem) for p in folder.glob("*.kbcard") if p.stem.isdigit()]
+        return max(used, default=0) + 1
+
     def add(self, data, trusted=False):
         item = package.load(data)
         card = item["card"]

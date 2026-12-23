@@ -42,7 +42,7 @@ def load(data):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             infos = archive.infolist()
             names = [i.filename for i in infos]
-            if len(names) != len(set(names)) or len(names) > 200:
+            if len(names) != len(set(names)) or len(names) > 1000:
                 raise schema.CardError("duplicate or too many members")
             if not all(MEMBER.fullmatch(n) for n in names):
                 raise schema.CardError("unexpected member")
