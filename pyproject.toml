@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kirabridge-app-atlas"
+version = "0.1.0"
+description = "Checked, declarative app control cards for KiraBridge"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+appatlas = "appatlas.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["appatlas"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["prototypes", "scripts/apple_pilot"]

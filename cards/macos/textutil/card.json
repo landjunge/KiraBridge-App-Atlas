@@ -1,0 +1,26 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.textutil",
+  "version": 1,
+  "platform": "macos",
+  "app": {"id": "com.apple.textutil", "name": "textutil (Systemwerkzeug)"},
+  "compat": {
+    "builds": [{"version": "15.7.4", "build": "24G517"}],
+    "archs": ["x86_64"],
+    "locales": ["de"]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "convert-text-to-html",
+      "title": "Textdatei als HTML speichern",
+      "effect": "write",
+      "params": {"source": {"type": "input_file"}, "target": {"type": "output_file"}},
+      "routes": [
+        {"id": "cli", "kind": "cli", "tool": "textutil",
+         "args": ["-convert", "html", "-inputencoding", "UTF-8", "-output", "{target}", "{source}"]}
+      ]
+    }
+  ],
+  "origin": {"author": "KiraBridge App Atlas", "sources": ["man textutil(1)"]}
+}

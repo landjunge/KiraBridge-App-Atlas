@@ -20,3 +20,18 @@ App Atlas weist den realen Bedienweg nativ am Zielgerät nach. Die vollständige
 
 ## Recherche vor Bedienkartierung
 Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herstellerdokumentation, Handbücher, Funktions-/Befehlsreferenzen, integrierte Hilfe sowie öffentlich dokumentierte Schnittstellen auswerten. Ein möglichst vollständiges, versioniertes Funktionsinventar mit Quellen und Abdeckung erstellen. Für jede Funktion anschließend automatisch geeignete Bedienwege entdecken, vergleichen und unabhängig am realen Ergebnis prüfen; nicht nur zufällig entdeckte Buttons kartieren. Fehlende, nicht erreichbare und noch nicht bestätigte Funktionen explizit kennzeichnen, Änderungen bei App-Updates gezielt nachprüfen.
+
+## Benutzung
+
+Python ab 3.11, keine Zusatzpakete; `ssh-keygen` für Katalogsignaturen.
+
+```sh
+python3 -m appatlas inventory /System/Applications/Notes.app
+python3 -m appatlas verify cards/macos/textutil/card.json cards/macos/textutil/plan.json --version 15.7.4 --build 24G517 --out out/receipts
+python3 -m appatlas pack cards/macos/textutil/card.json --receipts out/receipts --out out/textutil.kbcard
+python3 -m appatlas import out/textutil.kbcard
+python3 -m appatlas select --app-id com.apple.textutil --version 15.7.4 --build 24G517
+python3 -m unittest discover -s tests
+```
+
+`publish` und `update` verwalten signierte Kataloge (`--help`). Format und Importvertrag: [docs/IMPORT-INTERFACE.md](docs/IMPORT-INTERFACE.md). Was belegt und was offen ist: [docs/STAND.md](docs/STAND.md).

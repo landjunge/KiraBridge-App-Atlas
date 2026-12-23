@@ -1,0 +1,42 @@
+# Paketformat und Importschnittstelle für KiraBridge
+
+Stand: Vertrag von App Atlas. In KiraBridge ist noch kein Importer umgesetzt.
+
+## Paket `.kbcard` (`kb-appcard/1`)
+
+Zip mit ausschließlich:
+
+- `manifest.json`: Karte (Felder siehe `appatlas/schema.py`, Beispiel `cards/macos/textutil/card.json`)
+- `receipts/<sha256>.json`: Prüfbelege `kb-receipt/1`, Dateiname = Prüfsumme des Inhalts
+- `icon.png`: optional
+
+Grenzen: 1 MB je Datei, 8 MB gesamt, höchstens 200 Einträge. Andere Einträge oder unbekannte Felder führen zur Ablehnung.
+
+## Katalog (`kb-catalog/1`)
+
+Je Plattform getrennt: `<plattform>/index.json`, `index.json.sig` (OpenSSH, Namespace `kb-appatlas`), `cards/<sha256>.kbcard`. Der Index trägt eine fortlaufende Nummer, ein Ablaufdatum, die Paketprüfsummen und die Sperrliste. Veröffentlichte Versionen sind unveränderlich. Ein Client lädt nur den Index und die Karten der gewählten Apps. Veröffentlicht wird nur, wenn jede Aktion einen nativen Beleg hat.
+
+## Pflichten des Importers
+
+1. Paket nur im Speicher lesen und wie `appatlas.package.load` prüfen.
+2. Vertrauen nur aus einem gültig signierten Katalog ableiten, mit vom Nutzer hinterlegtem Prüferschlüssel. Ein Direktimport ist nie vertrauenswürdig.
+3. Status berechnen, nie aus dem Paket übernehmen (`appatlas/status.py`).
+4. Eine Route nur über die eigenen, vorhandenen Werkzeuge und Berechtigungen ausführen. `tool` ist ein Name, den KiraBridge selbst einem geprüften Programm zuordnet. Unbekannter Name oder unbekannte Art: nicht ausführen.
+5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade an den freigegebenen Bereich binden.
+6. Bei `ack_reliable: false` das Ergebnis selbst prüfen. Bei unklarem Ausgang weder wiederholen noch einen zweiten Weg nehmen.
+
+## Status
+
+| Status | Bedeutung |
+|---|---|
+| `blocked` | vom Katalog gesperrt |
+| `incompatible` | Plattform, App, Architektur oder Sprache passt nicht |
+| `recheck` | anderer App-Build |
+| `unverified` | kein passender nativer Beleg |
+| `reported` | Belege vorhanden, aber von niemandem signiert |
+| `native_verified` | signiert, nativ belegt |
+| `approved` | zusätzlich über die installierte KiraBridge belegt |
+
+## Zweite Abnahmestufe
+
+KiraBridge ruft dieselbe Funktion über die für Kira verfügbaren Werkzeuge auf, prüft das Ergebnis unabhängig und schreibt einen Beleg `kb-receipt/1` mit `mode: "kirabridge"` und denselben Feldern wie der native Beleg (`digest` = `appatlas.schema.action_digest`). Erst damit und mit signiertem Katalogeintrag wird `approved` erreicht.
