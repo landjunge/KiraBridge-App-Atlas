@@ -19,6 +19,6 @@ Inventar, nur statisch gelesen, ohne Handbuch und ohne Prüfung: Finder 15.5 41 
 1. Runner für `apple_event`, `shortcut`, `menu`, `hotkey`, `accessibility`, `midi`, `visual`. Das Format kennt sie, ausgeführt wird nur `cli`.
 2. Fensterbindung und Prüfer für GUI-Apps (falsches Fenster, Neustart, Layoutwechsel). Braucht das isolierte Testprofil aus den L06-Befunden.
 3. Automatisches Entdecken und Erproben von Bedienwegen; heute werden Karten und Prüfpläne von Hand geschrieben. „Vormachen und lernen“ fehlt.
-4. Windows: keine Entdeckung, keine Werkzeuge. Linux: keine Werkzeuge, kein D-Bus/AT-SPI. CI-Matrix liegt bereit, ist noch nicht gelaufen.
+4. Windows: keine Entdeckung, keine Werkzeuge. Linux: keine Werkzeuge, kein D-Bus/AT-SPI. Der gemeinsame Kern besteht die Tests in CI auf macOS, Ubuntu und Windows (der native `textutil`-Test nur auf macOS); native Bedienwege sind dort nicht belegt.
 5. Importer und Menü „Werkzeuge → App-Karten“ in KiraBridge.
 6. Dauerbetrieb und Mehr-App-Vergleich.
