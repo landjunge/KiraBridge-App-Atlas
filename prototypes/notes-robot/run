@@ -1,0 +1,5 @@
+set -eu
+cd "$(dirname "$0")"
+sh offline discover.py >tmp/observed.json
+cmp card.json tmp/observed.json || { echo 'STOP: discovery changed'; exit 1; }
+sh offline test.py

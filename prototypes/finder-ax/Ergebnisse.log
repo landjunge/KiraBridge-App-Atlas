@@ -1,0 +1,13 @@
+tmp/A/Probe-47.txt: OK
+tmp/B/Probe-47.txt: OK
+pid stopped dispatch 0 receipt 0
+window stopped dispatch 0 receipt 0
+folder stopped dispatch 0 receipt 0
+tab stopped dispatch 0 receipt 0
+focus stopped dispatch 0 receipt 0
+ABA stopped dispatch 0 receipt 0
+lost stopped dispatch 0 receipt 0
+post open dispatch 1 receipt 0
+badReceipt open dispatch 1 receipt 1
+ok confirmed dispatch 1 receipt 1
+exclusive marker: second reservation stopped

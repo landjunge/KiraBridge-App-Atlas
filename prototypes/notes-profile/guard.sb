@@ -1,0 +1,1 @@
+(version 1)(allow default)(deny network*)(deny appleevent-send)(deny file-read* (subpath "/Users"))(allow file-read* (subpath "/Users/landjunge/Family-Builds/L06-Notes-Profil.ztGD9uot"))(deny file-write*)(allow file-write* (subpath "/Users/landjunge/Family-Builds/L06-Notes-Profil.ztGD9uot/tmp") (literal "/dev/null"))

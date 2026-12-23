@@ -1,0 +1,3 @@
+set -eu
+D=$PWD
+exec env -i HOME="$D/tmp" TMPDIR="$D/tmp" PATH=/usr/local/bin:/usr/bin:/bin sandbox-exec -f guard.sb python3.11 -BIS "$@"

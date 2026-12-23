@@ -1,0 +1,1 @@
+exec env -i HOME="$D/tmp" TMPDIR="$D/tmp" PATH=/usr/bin:/bin CLANG_MODULE_CACHE_PATH="$D/tmp/modules" SWIFT_MODULECACHE_PATH="$D/tmp/modules" sandbox-exec -f guard.sb "$@"

@@ -1,0 +1,2 @@
+set -eu
+exec env -i HOME="$PWD/tmp" TMPDIR="$PWD/tmp" PATH=/usr/bin:/bin /usr/bin/sandbox-exec -f guard.sb "$@"

@@ -1,0 +1,62 @@
+{
+  "applescript": {
+    "access_verified": false,
+    "compiler": true,
+    "component": true
+  },
+  "ax": {
+    "api": true,
+    "window_verified": false
+  },
+  "build": "2998.63.0.1",
+  "bundle": "com.apple.Notes",
+  "digests": [
+    "2485c3e87dbfa0baf09fcfa6d2f6b2c16e4eccc1371db01a2ab8c3d35ef4e65d",
+    "6810e771713875503ac0bc0b6bcdcc5cdb006e7ecc5ff88084dc93a9c69cae80",
+    "e2c763d8607bd06041e4aaca83a075efb3c5b5e0aa64706a5ce2e1cc456c9b8e"
+  ],
+  "mode": "OFFLINE_MODEL_ONLY",
+  "os": "15.7.4",
+  "osbuild": "24G517",
+  "sdef": {
+    "account": [
+      "default folder",
+      "id",
+      "name",
+      "upgraded"
+    ],
+    "folder": [
+      "container",
+      "id",
+      "name",
+      "shared"
+    ],
+    "note": [
+      "body",
+      "container",
+      "creation date",
+      "id",
+      "modification date",
+      "name",
+      "password protected",
+      "plaintext",
+      "shared"
+    ]
+  },
+  "shortcuts": {
+    "account_filter": false,
+    "cli": true,
+    "filters": [
+      "contents",
+      "creationDate",
+      "folder",
+      "modificationDate",
+      "tags",
+      "title"
+    ],
+    "opens": true,
+    "scope_verified": false
+  },
+  "terms": true,
+  "version": "4.12.7"
+}

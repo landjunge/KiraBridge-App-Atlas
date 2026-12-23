@@ -1,2 +1,19 @@
-# KiraBridge-App-Atlas
-Independent application discovery, testing and versioned control maps for KiraBridge
+# KiraBridge App Atlas – Architekturentscheidung 23.12.2026
+
+Eigenständiges Werkzeug und eigenes privates Repository, unabhängig von KiraBridge. Der alte Bot-Entwicklungszweig wird nicht in KiraBridge gemergt. KiraBridge konsumiert nur die geprüften, importierbaren Kartenpakete und eine stabile Importschnittstelle.
+
+- Gemeinsamer plattformneutraler Kern; native Runner/Adapter für macOS, Windows und Linux. Drei logisch getrennte Online-Kataloge mit je passenden App-Paketen, kein riesiger Komplettdownload. Die installierte Plattform bestimmt den verfügbaren Katalog; Karten zusätzlich nach App-Version, Architektur, Sprache, Fenstertyp/Layout kompatibel auswählen.
+- App-Paket: Name, Icon, Version/Kompatibilität, deklarative Aktionen und alternative Bedienwege, mehrere dynamische Layer für Hauptfenster, Dialoge, Editor/Plugin/Mixer, Ergebnisbelege, Herkunft, Prüfstatus. Nach Import lokal/offline nutzbar. Neue Karten unabhängig von KiraBridge-Releases. Werkzeuge → App-Karten: Meine Karten, Community, Prüfstatus/Updates.
+- Atlas entdeckt, entwickelt und testet automatisch möglichst viele geeignete Bedienwege, vergleicht Zuverlässigkeit, Tempo, Einfachheit und Ressourcenverbrauch in mehreren Apps und im Dauerbetrieb; keine starre Rangfolge. Direkte APIs/CLI/App Intents, AppleScript/JXA, Kurzbefehle und selbst angelegte Hotkeys, AX/UIA/AT-SPI, MIDI/Control Surface bei Logic; visuelle dynamische transparente Fenster-Layer zunächst letzter Rückfallweg, bevorzugt wenn Tests ihn als besten Weg belegen. „Vormachen und lernen“ ergänzend. Keine weitere KI als Voraussetzung im regulären Betrieb.
+- Unabhängige Ergebnisprüfung: exakte Objekt-/Fensteridentität, Testdaten, erwarteter realer Sollzustand, Negativproben, Wiederanlauf/Versionen/Layoutwechsel, Latenz und Ressourcen. Karten nur mit belegter Abnahme freigeben, offene/simulierte Fälle klar ausweisen.
+- Nutzer können lokale/private Karten und eigene Bibliotheken bereitstellen; gemeinsamer Katalog mit unabhängiger Prüfung, Versionierung, Herkunft, Integrität, Sperrung/Entzug und Rückweg. Deklarative Karten; Import gewährt keine zusätzlichen Rechte.
+- Erst vorhandene Arbeiten weiterverwenden. Ziel ist automatische Entdeckung/Prüfung und verlässlicher Kartenaustausch, nicht ein zweites KiraBridge. Reale Testdaten in eigens dafür angelegten Testordnern, Notizen und Projekten; persönliche Inhalte nicht verändern. Logic ist ein weiterer Pilot neben Finder, Notizen, Kalender und später Explorer/Notepad.
+
+## Übernommener Stand
+Die ursprünglichen, unveränderten Bot-Dateien aus KiraBridge-Zweig local/apple-cards-2c58 (50dd6891f1c9105589cb60ff6e5439f9a6f60abd, 12b7948c86947f57341821923f89f26eef660a77) liegen unter scripts/apple_pilot. Die gesonderten L06-Quellprototypen und Prüfberichte liegen unter prototypes/. Historische Pfade in Berichten bleiben bewusst unverändert; dies ist eine Migration, keine erneute native Abnahme. 3/3 synthetische Apple-Fälle, 14/14 Modell-Stopptests, Finder 9 Modellfälle, Notizen 22 Modellfälle, JXA appfreie Probe und AX-Wächter kompiliert; keine vollständige native Abnahme bislang. Windows-VMs nicht gestartet. Originale bleiben unangetastet.
+
+ThreadDesk: KiraBridge App-Landkarten – Apple-Apps zuerst, #1–24. Siehe docs/RESEARCH.md für die zuletzt abgestimmten Ansätze. 
+
+ 
+## Zweistufige Abnahme
+App Atlas weist den realen Bedienweg nativ am Zielgerät nach. Die vollständige Freigabe erfordert zusätzlich den Import in die tatsächlich installierte KiraBridge und den erfolgreichen Aufruf derselben Funktion über deren für Kira verfügbaren Werkzeuge mit unabhängiger Ergebnisprüfung. Der Bot bleibt eigenständig; die Import- und Ausführungsschnittstelle gehört zu KiraBridge. Die historischen KiraBridge-Katalog- und View-Quellbelege des Referenzcommits liegen als eingefrorene Testreferenzen im Pilotordner, nicht als Laufzeitabhängigkeit.

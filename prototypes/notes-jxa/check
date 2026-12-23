@@ -1,0 +1,8 @@
+set -eu
+umask 077
+cd "$(dirname "$0")"
+sh isolated osalang -L
+sh isolated osacompile -l JavaScript -o "$PWD/tmp/scope.scpt" "$PWD/scope.js"
+echo 'scope compiled only'
+sh isolated osacompile -l JavaScript -o "$PWD/tmp/runtime.scpt" "$PWD/probe.js"
+sh isolated osascript -l JavaScript "$PWD/tmp/runtime.scpt"

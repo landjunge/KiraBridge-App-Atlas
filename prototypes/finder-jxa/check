@@ -1,0 +1,24 @@
+set -eu
+umask 077
+cd "$(dirname "$0")"
+export D="$PWD"
+A="$D/tmp/A/Probe-47.txt"
+B="$D/tmp/B/Probe-47.txt"
+for path in "$D/tmp" "$D/tmp/A" "$D/tmp/B" "$A" "$B"; do test ! -L "$path"; done
+for path in "$A" "$B"; do test -f "$path"; test "$(stat -f %l "$path")" = 1; done
+shasum -a 256 -c fixtures.sha256
+dev=$(stat -f %d "$A"); ino=$(stat -f %i "$A")
+devB=$(stat -f %d "$B"); inoB=$(stat -f %i "$B")
+test "$dev" = "$devB"; test "$ino" != "$inoB"
+sh offline /usr/bin/osacompile -l JavaScript -o "$D/tmp/receipt.scpt" "$D/Receipt.js"
+folder="file://$D/tmp/A/"
+verify_receipt() {
+    got=$(sh offline /usr/bin/osascript -l JavaScript "$D/tmp/receipt.scpt" 101 102 "$2" "$folder" "$3" "file://$A" "$4" "$dev" "$5" "$devB" "$inoB")
+    printf '%s %s\n' "$1" "$got"
+    test "$got" = "$6"
+}
+verify_receipt A 101 "$folder" "file://$A" "$ino" "match|101|$dev|$ino"
+verify_receipt B-window 102 "$folder" "file://$A" "$ino" stop
+verify_receipt B-folder 101 "file://$D/tmp/B/" "file://$A" "$ino" stop
+verify_receipt B-row 101 "$folder" "file://$B" "$ino" stop
+verify_receipt stale-ID 101 "$folder" "file://$A" 1 stop

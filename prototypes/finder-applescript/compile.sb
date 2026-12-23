@@ -1,0 +1,1 @@
+(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(deny network-bind (local ip "*:*"))(deny appleevent-send)(deny file-write*)(allow file-write* (subpath "/Users/landjunge/Family-Builds/L06-Finder.xn46XZGw/tmp") (literal "/dev/null"))

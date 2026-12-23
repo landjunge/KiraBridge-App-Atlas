@@ -1,0 +1,10 @@
+set -eu
+compiler=$(xcrun --find swiftc)
+sdk=$(xcrun --show-sdk-path)
+sh offline "$compiler" -sdk "$sdk" -typecheck Finder47.swift
+sh offline "$compiler" -sdk "$sdk" -D MODEL Finder47.swift Model.swift -o tmp/model
+sh offline "$D/tmp/model" >model.log
+cat model.log
+sh offline "$compiler" -sdk "$sdk" CompileOnly.swift -o tmp/compileOnly
+sandbox-exec -f compile.sb "$D/tmp/compileOnly" >compile.log
+cat compile.log

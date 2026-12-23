@@ -1,0 +1,10 @@
+set -eu
+umask 077
+cd "$(dirname "$0")"
+export D="$PWD"
+shasum -a 256 -c fixtures.sha256
+r=$(mktemp -d "$D/tmp/test.XXXXXXXX")
+mkdir "$r/A" "$r/B"
+for side in A B; do cp "tmp/$side/Probe-47.txt" "$r/$side/"; done
+sh offline "$(xcrun --find swiftc)" -sdk "$(xcrun --show-sdk-path)" FinderJXA.swift Watch.swift Tests.swift -o "$r/test"
+sh offline "$r/test" "$r"
