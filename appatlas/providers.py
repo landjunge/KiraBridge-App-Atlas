@@ -19,9 +19,12 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 from unicodedata import normalize
+from urllib.parse import unquote
 from xml.etree import ElementTree
 
 from . import jxa
+
+SETUP_TIMEOUT = 90
 
 
 def near(timestamp):
@@ -41,6 +44,11 @@ def nfc(value):
 
 def is_(expected):
     return lambda value: type(value) is type(expected) and nfc(value) == nfc(expected)
+
+
+def same_address(url, path):
+    """Finder escapes fewer characters than Python does; compare the decoded address."""
+    return nfc(unquote(str(url).rstrip("/"))) == nfc(f"file://{path}")
 
 
 def xattr(path, name):
@@ -123,7 +131,7 @@ class Finder:
             "comment": lambda: is_(finder_comment(path)),
             "label index": lambda: is_(finder_label(path)),
             "locked": lambda: is_(bool(info.st_flags & stat.UF_IMMUTABLE)),
-            "URL": lambda: (lambda v: str(v).rstrip("/") == path.as_uri()),
+            "URL": lambda: (lambda v: same_address(v, path)),
             "creation date": lambda: near(info.st_birthtime),
             "modification date": lambda: near(info.st_mtime),
             "size": lambda: is_(info.st_size) if path.is_file() else None,
@@ -214,7 +222,8 @@ class Notes:
         route = {"command": command, "class": cls}
         if prop:
             route["property"] = prop
-        reply, _ = jxa.execute(self.bundle, route, values)
+        # Preparing and checking may be slow; only the route under test has the usual limit.
+        reply, _ = jxa.execute(self.bundle, route, values, timeout=SETUP_TIMEOUT)
         if not reply["ok"]:
             raise RuntimeError(f"Notes {command} {cls}: {reply['error']}")
         return reply["value"]
@@ -225,7 +234,8 @@ class Notes:
     def new_folder(self, suffix=""):
         name = f"AppAtlas-Test-{uuid.uuid4().hex[:6]}{suffix}"
         # No container: Notes creates it in the default account.
-        reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}})
+        reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}},
+                         timeout=SETUP_TIMEOUT)
         if not reply["ok"]:
             raise RuntimeError(f"Notes make folder: {reply['error']}")
         ref = reply["value"]
@@ -540,7 +550,7 @@ class SystemEvents:
             "name extension": lambda: is_(path.suffix[1:]),
             "POSIX path": lambda: is_(str(path)),
             "path": lambda: is_(hfs_path(path)),
-            "URL": lambda: (lambda v: str(v).rstrip("/") == path.as_uri()),
+            "URL": lambda: (lambda v: same_address(v, path)),
             "volume": lambda: is_(volume_name()),
             "id": lambda: is_(f"{path.name},-100,{info.st_ino}"),
             "container": lambda: is_(f"{parent.name},-100,{parent.stat().st_ino}"),
