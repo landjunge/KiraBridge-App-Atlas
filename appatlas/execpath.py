@@ -10,7 +10,8 @@ from .schema import digest
 
 ROOT = Path(__file__).parent
 FILES = {"cli": ("runners.py", "flags.py", "tools/*.py"),
-         "apple_event": ("runners.py", "jxa.py")}
+         "apple_event": ("runners.py", "jxa.py"),
+         "adapter": ("runners.py", "photokit.py")}
 
 
 def app_files(app_id):

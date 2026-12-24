@@ -13,6 +13,7 @@ ARCHS = ("x86_64", "arm64")
 ROUTES = {
     "cli": {"tool", "args"},
     "apple_event": {"command", "class"},
+    "adapter": {"adapter", "operation", "params"},
     "shortcut": {"name"},
     "hotkey": {"keys"},
     "menu": {"path"},
@@ -28,6 +29,13 @@ APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write
                  # Group membership, and files into or out of an app's library.
                  "add": "write", "remove": "write", "import": "write", "export": "write"}
 TERM = re.compile(r"[a-zA-Z][a-zA-Z0-9 ]{0,60}")  # "band 1"
+# Operations of shared library adapters a card may name, with their effect. Asking for a
+# permission is never a card action.
+ADAPTER_OPS = {"macos.photos": {
+    "status": "read", "album_assets": "read", "asset": "read",
+    "export": "write", "album_create": "write", "album_add": "write", "import": "write",
+    "set_favorite": "write", "edit": "write",
+    "revert": "destructive", "delete_assets": "destructive", "delete_album": "destructive"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")
 ID = re.compile(r"[a-z0-9](?:[a-z0-9_-]|\.(?!\.)){0,126}[a-z0-9]|[a-z0-9]", re.I)
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
@@ -151,6 +159,21 @@ def validate_param(spec, where, second):
         text(spec["unit"], f"{where}.unit", 20)
 
 
+def validate_adapter_route(action, route, where):
+    operations = ADAPTER_OPS.get(route["adapter"])
+    need(operations is not None and route["operation"] in operations,
+         f"{where}: adapter operation is not allowed")
+    need(action.get("effect") == operations[route["operation"]],
+         f"{where}: effect for {route['operation']}")
+    need(isinstance(route["params"], dict), f"{where}: params must be an object")
+    # Every value comes from a parameter: a card names no file, asset or album of its own.
+    for name, value in route["params"].items():
+        for item in value if isinstance(value, list) else [value]:
+            found = PLACEHOLDER.fullmatch(item) if isinstance(item, str) else None
+            need(found and found[1] in action["params"],
+                 f"{where}: {name} must be a parameter placeholder")
+
+
 def validate_action(action, layers, second=False):
     where = f"action {action.get('id')}"
     required = ("id", "title", "params", "routes") + (("capability", "effect") if second else ())
@@ -179,6 +202,9 @@ def validate_action(action, layers, second=False):
         kind = route.get("kind")
         need(isinstance(kind, str) and kind in ROUTES, f"{where}: unknown route kind {kind!r}")
         keys(route, {"id", "kind"} | ROUTES[kind], OPTIONAL.get(kind, ()), f"{where}.{route['id']}")
+        if kind == "adapter":
+            validate_adapter_route(action, route, where)
+            continue
         for field in set(route) - {"id", "kind"}:
             value = route[field]
             for item in value if isinstance(value, list) else [value]:
