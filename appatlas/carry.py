@@ -7,7 +7,7 @@ new, failed or functionally changed routes instead. The reason is part of the pa
 
 from datetime import datetime, timezone
 
-from . import execpath, jxa, package, status
+from . import execpath, fingerprints, jxa, package, runners, schema, status
 
 
 def carry(data, extra, reason):
@@ -22,17 +22,23 @@ def carry(data, extra, reason):
         actions.update({a["id"]: a for a in item["card"]["actions"]})
         receipts.update({(r["action"], r["route"]): r for r in item["receipts"]})
     card = {**card, "actions": [actions[k] for k in sorted(actions)]}
+    adapter = fingerprints.of_card(card, runners.bundle_of(card["app"]["id"]))
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     result = []
     for (action_id, route_id), receipt in sorted(receipts.items()):
         route = next(r for r in actions[action_id]["routes"] if r["id"] == route_id)
         current = execpath.fingerprint(route["kind"], *status.apple_app(card, route))
-        proven = receipt.get("carried") or receipt
+        used = receipt.get("adapter") or {}
+        if (card["format"] == schema.FORMAT_2 and route["kind"] == "apple_event"
+                and used.get("sha256") == jxa.fingerprint()):
+            # Run with exactly the installed library, recorded as its file digest: add the
+            # value format 2 readers compare. Nothing about the run changes.
+            receipt = {**receipt, "adapter": {**used, "files": used["sha256"], "sha256": adapter}}
         if route["kind"] == "apple_event" and (
-                proven.get("path") != current
-                or (proven.get("adapter") or {}).get("sha256", proven.get("adapter"))
-                != jxa.fingerprint()):
-            receipt = {**receipt, "carried": {"path": current, "adapter": jxa.fingerprint(),
+                current not in (receipt.get("path"), (receipt.get("carried") or {}).get("path"))
+                or adapter not in status.adapter_values(receipt)):
+            receipt = {**receipt, "carried": {"path": current, "adapter": adapter,
+                                              "files": jxa.fingerprint(),
                                               "reason": reason, "utc": now}}
         result.append(receipt)
     return package.build(card, result)

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import execpath, discover, frameworks, handbook, inventory, jxa, package, schema, status
+from . import execpath, discover, fingerprints, frameworks, handbook, inventory, jxa, package, schema, status
 from .apps import PROVIDERS
 from .verify import NAMES, receipt, series
 
@@ -232,6 +232,7 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
     receipts, failed = [], {}
     jxa.launch(provider.bundle)
     used = jxa.adapter_info(provider.bundle)
+    used = {**used, "files": used["sha256"], "sha256": fingerprints.execution(provider.bundle)}
     provider.setup()
     cleanup_error = None
     try:
