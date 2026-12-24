@@ -12,6 +12,13 @@ Terminal und der Vertrag in App Adapters (PR #11, `docs/terminal_routes.json`).
   zweite Steuerung.
 - **Ausgeschlossen:** `do script` (führt beliebigen Code aus), `close`, `quit`, `delete`, `print`.
 
+## Erster Zuschnitt (mit App Adapters abgestimmt)
+
+Nur `get.window.name`, `get.tab.tty`, `get.tab.busy`, `get.tab.processes`, `get.tab.custom_title`;
+`contents` und `history` vorerst nicht. Kein Auflisten: das Ziel wird immer übergeben. Tabs haben
+keine Kennung; sie sind nur als Objektverweis `[{"class":"window","id":N},{"class":"tab",
+"index":0}]` ansprechbar, eine bloße Zeichenkette ginge ins Leere.
+
 ## Sicherer Testplan
 
 1. Ein eigenes, neues Fenster mit fester Testausgabe öffnet ein Mensch oder die vorhandene
