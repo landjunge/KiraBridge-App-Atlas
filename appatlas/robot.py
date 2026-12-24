@@ -35,9 +35,12 @@ def document(app_bundle, locale, cache, fetch):
 def action_for(identifier, route, params, effect):
     title = " ".join(filter(None, (route["command"], route["class"], route.get("property"))))
     capability = ".".join(filter(None, (route["class"], route["command"], route.get("property"))))
-    return {"id": identifier, "title": title, "effect": effect, "params": params,
+    action = {"id": identifier, "title": title, "effect": effect, "params": params,
             "capability": capability.replace(" ", "-"),
             "routes": [{"id": "jxa", "kind": "apple_event", **route}]}
+    if any(spec["type"] == "output_file" for spec in params.values()):
+        action["on_existing"] = "fail"
+    return action
 
 
 def as_values(ref):
