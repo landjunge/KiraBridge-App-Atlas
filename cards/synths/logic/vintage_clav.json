@@ -1,0 +1,641 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Vintage Clav",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Vintage Keys",
+  "Vintage Clav"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 57,
+ "write_verified_count": 31,
+ "parameters": [
+  {
+   "id": "voices",
+   "name": "Voices",
+   "section": "Global",
+   "type": "choice",
+   "value": "16",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "Global",
+   "type": "number",
+   "value": "0  c",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "warmth",
+   "name": "Warmth",
+   "section": "Global",
+   "type": "number",
+   "value": "0.010",
+   "raw": 13.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitch_bend_range",
+   "name": "Pitch Bend Range",
+   "section": "Global",
+   "type": "number",
+   "value": "2",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 23.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "stretch_tune",
+   "name": "Stretch Tune",
+   "section": "Global",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "aftertouch_freq",
+   "name": "Aftertouch->Freq",
+   "section": "Global",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "damper",
+   "name": "Damper",
+   "section": "Global",
+   "type": "number",
+   "value": "0.15",
+   "raw": 15.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "damper_control",
+   "name": "Damper Control",
+   "section": "Global",
+   "type": "choice",
+   "value": "1 Mod Wheel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level",
+   "name": "Level",
+   "section": "Global",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "model",
+   "name": "Model",
+   "section": "Global",
+   "type": "choice",
+   "value": "Classic I",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "velo_curve",
+   "name": "Velo Curve",
+   "section": "Global",
+   "type": "choice",
+   "value": "Linear",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "shape",
+   "name": "Shape",
+   "section": "Global",
+   "type": "number",
+   "value": "0.10",
+   "raw": 55.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "brilliance",
+   "name": "Brilliance",
+   "section": "Global",
+   "type": "number",
+   "value": "-0.06",
+   "raw": 47.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release_click_intensity",
+   "name": "Release Click Intensity",
+   "section": "Global",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release_click_velocity",
+   "name": "Release Click Velocity",
+   "section": "Global",
+   "type": "number",
+   "value": "0.50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release_click_velocity_mode",
+   "name": "Release Click Velocity Mode",
+   "section": "Global",
+   "type": "choice",
+   "value": "Key On",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "release_click_random",
+   "name": "Release Click Random",
+   "section": "Global",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_tension_mod",
+   "name": "String Tension Mod",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_damping",
+   "name": "String Damping",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_decay",
+   "name": "String Decay",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_stiffness",
+   "name": "String Stiffness",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_inharmonicity",
+   "name": "String Inharmonicity",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_release",
+   "name": "String Release",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "string_pitch_fall",
+   "name": "String Pitch Fall",
+   "section": "String",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pickup_mode",
+   "name": "Pickup Mode",
+   "section": "Pickups",
+   "type": "choice",
+   "value": "Lower",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pickup_ab",
+   "name": "Pickup AB",
+   "section": "Pickups",
+   "type": "option",
+   "choices": [
+    "A",
+    "B"
+   ],
+   "value": "A",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pickup_cd",
+   "name": "Pickup CD",
+   "section": "Pickups",
+   "type": "option",
+   "choices": [
+    "C",
+    "D"
+   ],
+   "value": "C",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pickup_stereo",
+   "name": "Pickup Stereo",
+   "section": "Pickups",
+   "type": "number",
+   "value": "0.28",
+   "raw": 28.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "key_stereo",
+   "name": "Key Stereo",
+   "section": "Pickups",
+   "type": "number",
+   "value": "0.05",
+   "raw": 5.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pickup_l_pos_low",
+   "name": "Pickup L Pos Low",
+   "section": "Pickups",
+   "type": "number",
+   "value": "73",
+   "raw": 73.0,
+   "raw_min": 0.0,
+   "raw_max": 99.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pickup_l_pos_high",
+   "name": "Pickup L Pos High",
+   "section": "Pickups",
+   "type": "number",
+   "value": "79",
+   "raw": 79.0,
+   "raw_min": 0.0,
+   "raw_max": 99.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pickup_u_pos_low",
+   "name": "Pickup U Pos Low",
+   "section": "Pickups",
+   "type": "number",
+   "value": "94",
+   "raw": 94.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pickup_u_pos_high",
+   "name": "Pickup U Pos High",
+   "section": "Pickups",
+   "type": "number",
+   "value": "94",
+   "raw": 94.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "brilliant",
+   "name": "Brilliant",
+   "section": "Color Switches",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "treble",
+   "name": "Treble",
+   "section": "Color Switches",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "section": "Color Switches",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "soft",
+   "name": "Soft",
+   "section": "Color Switches",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "fx_order",
+   "name": "FX Order",
+   "section": "Effects",
+   "type": "choice",
+   "value": "Wah-Comp-Dist-Mod",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_range",
+   "name": "Wah Range",
+   "section": "Effects",
+   "type": "number",
+   "value": "1.0",
+   "raw": 9.0,
+   "raw_min": 0.0,
+   "raw_max": 19.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "wah_ctrl_num",
+   "name": "Wah Ctrl Num",
+   "section": "Effects",
+   "type": "choice",
+   "value": "4 Foot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_pedal_pos",
+   "name": "Wah Pedal Pos",
+   "section": "Effects",
+   "type": "number",
+   "value": "0.000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "wah_env_depth",
+   "name": "Wah Env Depth",
+   "section": "Effects",
+   "type": "number",
+   "value": "Off",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "comp_ratio",
+   "name": "Comp Ratio",
+   "section": "Effects",
+   "type": "number",
+   "value": "1.0 :1",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 70.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "dist_gain",
+   "name": "Dist Gain",
+   "section": "Effects",
+   "type": "number",
+   "value": "0.000 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "dist_tone",
+   "name": "Dist Tone",
+   "section": "Effects",
+   "type": "number",
+   "value": "6000 Hz",
+   "raw": 74.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "modfx_mode",
+   "name": "ModFx Mode",
+   "section": "Effects",
+   "type": "choice",
+   "value": "Phaser",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "modfx_intensity",
+   "name": "ModFx Intensity",
+   "section": "Effects",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "modfx_rate",
+   "name": "ModFx Rate",
+   "section": "Effects",
+   "type": "number",
+   "value": "0.61 Hz",
+   "raw": 40.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "fx_bypass",
+   "name": "FX Bypass",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah",
+   "name": "Wah",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "distortion",
+   "name": "Distortion",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "compression",
+   "name": "Compression",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "modfx",
+   "name": "ModFx",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "modfx_sync",
+   "name": "ModFx Sync",
+   "section": "Effects",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_mode",
+   "name": "Wah Mode",
+   "section": "Effects",
+   "type": "choice",
+   "value": "Classic Wah",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "midi_mono_mode",
+   "name": "MIDI Mono Mode",
+   "section": "Effects",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mono_mode_bend_range",
+   "name": "Mono Mode Bend Range",
+   "section": "Effects",
+   "type": "number",
+   "value": "48 semi",
+   "raw": 48.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  }
+ ]
+}

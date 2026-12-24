@@ -1,0 +1,3907 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Ultrabeat (Drum Machine)",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Drums",
+  "Ultrabeat (Drum Machine)"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 338,
+ "write_verified_count": 173,
+ "parameters": [
+  {
+   "id": "master_level",
+   "name": "Master Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "voice_select",
+   "name": "Voice Select",
+   "section": "",
+   "type": "choice",
+   "value": "01: Heavy Kick",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "maxactivevoices",
+   "name": "MaxActiveVoices",
+   "section": "",
+   "type": "number",
+   "value": "50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 50.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "ctrl_a_assign",
+   "name": "Ctrl A Assign",
+   "section": "",
+   "type": "choice",
+   "value": "1 Mod Wheel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ctrl_b_assign",
+   "name": "Ctrl B Assign",
+   "section": "",
+   "type": "choice",
+   "value": "Pitchbend",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ctrl_c_assign",
+   "name": "Ctrl C Assign",
+   "section": "",
+   "type": "choice",
+   "value": "Aftertouch",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ctrl_d_assign",
+   "name": "Ctrl D Assign",
+   "section": "",
+   "type": "choice",
+   "value": "4 Foot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "input_mapping",
+   "name": "Input Mapping",
+   "section": "",
+   "type": "choice",
+   "value": "UB",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_01_level",
+   "name": "Mix 01 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_02_level",
+   "name": "Mix 02 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_03_level",
+   "name": "Mix 03 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_04_level",
+   "name": "Mix 04 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_05_level",
+   "name": "Mix 05 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_06_level",
+   "name": "Mix 06 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_07_level",
+   "name": "Mix 07 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_08_level",
+   "name": "Mix 08 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_09_level",
+   "name": "Mix 09 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_10_level",
+   "name": "Mix 10 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_11_level",
+   "name": "Mix 11 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_12_level",
+   "name": "Mix 12 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_13_level",
+   "name": "Mix 13 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_14_level",
+   "name": "Mix 14 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_15_level",
+   "name": "Mix 15 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_16_level",
+   "name": "Mix 16 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_17_level",
+   "name": "Mix 17 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_18_level",
+   "name": "Mix 18 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_19_level",
+   "name": "Mix 19 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_20_level",
+   "name": "Mix 20 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_21_level",
+   "name": "Mix 21 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_22_level",
+   "name": "Mix 22 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_23_level",
+   "name": "Mix 23 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_24_level",
+   "name": "Mix 24 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_25_level",
+   "name": "Mix 25 Level",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mix_01_output",
+   "name": "Mix 01 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_02_output",
+   "name": "Mix 02 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_03_output",
+   "name": "Mix 03 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_04_output",
+   "name": "Mix 04 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_05_output",
+   "name": "Mix 05 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_06_output",
+   "name": "Mix 06 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_07_output",
+   "name": "Mix 07 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_08_output",
+   "name": "Mix 08 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_09_output",
+   "name": "Mix 09 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_10_output",
+   "name": "Mix 10 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_11_output",
+   "name": "Mix 11 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_12_output",
+   "name": "Mix 12 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_13_output",
+   "name": "Mix 13 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_14_output",
+   "name": "Mix 14 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_15_output",
+   "name": "Mix 15 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_16_output",
+   "name": "Mix 16 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_17_output",
+   "name": "Mix 17 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_18_output",
+   "name": "Mix 18 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_19_output",
+   "name": "Mix 19 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_20_output",
+   "name": "Mix 20 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_21_output",
+   "name": "Mix 21 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_22_output",
+   "name": "Mix 22 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_23_output",
+   "name": "Mix 23 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_24_output",
+   "name": "Mix 24 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_25_output",
+   "name": "Mix 25 Output",
+   "section": "",
+   "type": "choice",
+   "value": "Sub Group  1  (Main)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_01_mute",
+   "name": "Mix 01 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_02_mute",
+   "name": "Mix 02 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_03_mute",
+   "name": "Mix 03 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_04_mute",
+   "name": "Mix 04 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_05_mute",
+   "name": "Mix 05 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_06_mute",
+   "name": "Mix 06 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_07_mute",
+   "name": "Mix 07 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_08_mute",
+   "name": "Mix 08 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_09_mute",
+   "name": "Mix 09 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_10_mute",
+   "name": "Mix 10 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_11_mute",
+   "name": "Mix 11 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_12_mute",
+   "name": "Mix 12 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_13_mute",
+   "name": "Mix 13 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_14_mute",
+   "name": "Mix 14 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_15_mute",
+   "name": "Mix 15 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_16_mute",
+   "name": "Mix 16 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_17_mute",
+   "name": "Mix 17 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_18_mute",
+   "name": "Mix 18 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_19_mute",
+   "name": "Mix 19 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_20_mute",
+   "name": "Mix 20 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_21_mute",
+   "name": "Mix 21 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_22_mute",
+   "name": "Mix 22 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_23_mute",
+   "name": "Mix 23 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_24_mute",
+   "name": "Mix 24 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_25_mute",
+   "name": "Mix 25 Mute",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_01_solo",
+   "name": "Mix 01 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_02_solo",
+   "name": "Mix 02 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_03_solo",
+   "name": "Mix 03 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_04_solo",
+   "name": "Mix 04 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_05_solo",
+   "name": "Mix 05 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_06_solo",
+   "name": "Mix 06 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_07_solo",
+   "name": "Mix 07 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_08_solo",
+   "name": "Mix 08 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_09_solo",
+   "name": "Mix 09 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_10_solo",
+   "name": "Mix 10 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_11_solo",
+   "name": "Mix 11 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_12_solo",
+   "name": "Mix 12 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_13_solo",
+   "name": "Mix 13 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_14_solo",
+   "name": "Mix 14 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_15_solo",
+   "name": "Mix 15 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_16_solo",
+   "name": "Mix 16 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_17_solo",
+   "name": "Mix 17 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_18_solo",
+   "name": "Mix 18 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_19_solo",
+   "name": "Mix 19 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_20_solo",
+   "name": "Mix 20 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_21_solo",
+   "name": "Mix 21 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_22_solo",
+   "name": "Mix 22 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_23_solo",
+   "name": "Mix 23 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_24_solo",
+   "name": "Mix 24 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mix_25_solo",
+   "name": "Mix 25 Solo",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "sequencer",
+   "name": "Sequencer",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "seq_edit_mode",
+   "name": "Seq Edit Mode",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Voice",
+    "Steps"
+   ],
+   "value": "Voice",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "patterntrigger",
+   "name": "PatternTrigger",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pattrigmode",
+   "name": "PatTrigMode",
+   "section": "",
+   "type": "choice",
+   "value": "One-Shot Trig",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "voicetrigmode",
+   "name": "VoiceTrigMode",
+   "section": "",
+   "type": "choice",
+   "value": "Add Notes",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "sub_group_level_1",
+   "name": "Sub Group Level  1",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_2",
+   "name": "Sub Group Level  2",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_3",
+   "name": "Sub Group Level  3",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_4",
+   "name": "Sub Group Level  4",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_5",
+   "name": "Sub Group Level  5",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_6",
+   "name": "Sub Group Level  6",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_7",
+   "name": "Sub Group Level  7",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_8",
+   "name": "Sub Group Level  8",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_9",
+   "name": "Sub Group Level  9",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_10",
+   "name": "Sub Group Level  10",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_11",
+   "name": "Sub Group Level  11",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_12",
+   "name": "Sub Group Level  12",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_13",
+   "name": "Sub Group Level  13",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_14",
+   "name": "Sub Group Level  14",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_15",
+   "name": "Sub Group Level  15",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_16",
+   "name": "Sub Group Level  16",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_17",
+   "name": "Sub Group Level  17",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_18",
+   "name": "Sub Group Level  18",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_19",
+   "name": "Sub Group Level  19",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_20",
+   "name": "Sub Group Level  20",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_21",
+   "name": "Sub Group Level  21",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_22",
+   "name": "Sub Group Level  22",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_23",
+   "name": "Sub Group Level  23",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_24",
+   "name": "Sub Group Level  24",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sub_group_level_25",
+   "name": "Sub Group Level  25",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "load_sample",
+   "name": "Load Sample",
+   "section": "",
+   "type": "choice",
+   "value": "No Sample Loaded",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "trigger_mode",
+   "name": "Trigger Mode",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Single",
+    "Multi"
+   ],
+   "value": "Single",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "group",
+   "name": "Group ",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "gate",
+   "name": "Gate",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "key_pan",
+   "name": "Key Pan",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1",
+   "name": "Osc1",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_filter_fx",
+   "name": "Osc1 Filter/FX",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_type",
+   "name": "Osc1 Type",
+   "section": "",
+   "type": "choice",
+   "value": "Shaper",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_level",
+   "name": "Osc1 Level",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lvl_mod_src",
+   "name": "Lvl Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Env2",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_lvlmodamnt",
+   "name": "Osc1 LvlModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "6 dB",
+   "raw": 66.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_lvlviaamnt",
+   "name": "Osc1 LvlViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "6 dB",
+   "raw": 66.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1_pitch",
+   "name": "Osc1 Pitch",
+   "section": "",
+   "type": "choice",
+   "value": "G 0",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_src",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Env1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_pitch_modamnt",
+   "name": "Osc1 Pitch ModAmnt",
+   "section": "",
+   "type": "choice",
+   "value": "A 4",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "via_src_2",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_pitch_viaamnt",
+   "name": "Osc1 Pitch ViaAmnt",
+   "section": "",
+   "type": "choice",
+   "value": "A 4",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_detune",
+   "name": "Osc1 Detune",
+   "section": "",
+   "type": "number",
+   "value": "0 c",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1_asymmetry",
+   "name": "Osc1 Asymmetry",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_2",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_asym_modamnt",
+   "name": "Osc1 Asym ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_3",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc1_asym_viaamnt",
+   "name": "Osc1 Asym ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1_saturation",
+   "name": "Osc1 Saturation",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1_slope",
+   "name": "Osc1 Slope",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc1_fm",
+   "name": "Osc1 FM",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2",
+   "name": "Osc2",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_filter_fx",
+   "name": "Osc2 Filter/FX",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_type",
+   "name": "Osc2 Type",
+   "section": "",
+   "type": "choice",
+   "value": "Shaper",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_level",
+   "name": "Osc2 Level",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lvl_mod_src_2",
+   "name": "Lvl Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Env3",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_lvlmodamnt",
+   "name": "Osc2 LvlModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-39 dB",
+   "raw": 21.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_4",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_lvlviaamnt",
+   "name": "Osc2 LvlViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-39 dB",
+   "raw": 21.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_pitch",
+   "name": "Osc2 Pitch",
+   "section": "",
+   "type": "choice",
+   "value": "G 4",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_src_3",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_pitch_modamnt",
+   "name": "Osc2 Pitch ModAmnt",
+   "section": "",
+   "type": "choice",
+   "value": "G 4",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "via_src_5",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_pitch_viaamnt",
+   "name": "Osc2 Pitch ViaAmnt",
+   "section": "",
+   "type": "choice",
+   "value": "G 4",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_detune",
+   "name": "Osc2 Detune",
+   "section": "",
+   "type": "number",
+   "value": "13 c",
+   "raw": 63.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_asymmetry",
+   "name": "Osc2 Asymmetry",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_saturation",
+   "name": "Osc2 Saturation",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_4",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_sat_modamnt",
+   "name": "Osc2 Sat ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_6",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_sat_viaamnt",
+   "name": "Osc2 Sat ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_slope",
+   "name": "Osc2 Slope",
+   "section": "",
+   "type": "number",
+   "value": "-0.25",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_stiffness",
+   "name": "Osc2 Stiffness",
+   "section": "",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_innerloss",
+   "name": "Osc2 InnerLoss",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_resolution",
+   "name": "Osc2 Resolution",
+   "section": "",
+   "type": "number",
+   "value": "3",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 27.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_exciter_type",
+   "name": "Osc2 Exciter Type",
+   "section": "",
+   "type": "choice",
+   "value": "Impulse",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_samplerom",
+   "name": "Osc2 SampleROM",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 3.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_samplestart_velfull",
+   "name": "Osc2 SampleStart VelFull",
+   "section": "",
+   "type": "choice",
+   "value": "0.000000",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_samplestart_velmin",
+   "name": "Osc2 SampleStart VelMin",
+   "section": "",
+   "type": "choice",
+   "value": "0.000000",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_sample_reverse",
+   "name": "Osc2 Sample Reverse",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "osc2_samplelayer_velmin",
+   "name": "Osc2 SampleLayer VelMin",
+   "section": "",
+   "type": "number",
+   "value": "0.41",
+   "raw": 41.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "osc2_samplelayer_velmax",
+   "name": "Osc2 SampleLayer VelMax",
+   "section": "",
+   "type": "number",
+   "value": "0.63",
+   "raw": 63.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "fixed_velocity",
+   "name": "Fixed Velocity",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "Vel"
+   ],
+   "value": "Vel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise",
+   "name": "Noise",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_filter_fx",
+   "name": "Noise Filter/FX",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_level",
+   "name": "Noise Level",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lvl_mod_src_3",
+   "name": "Lvl Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Env3",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_lvlmodamnt",
+   "name": "Noise LvlModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-24 dB",
+   "raw": 36.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_7",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_lvlviaamnt",
+   "name": "Noise LvlViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-24 dB",
+   "raw": 36.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "noise_dirt",
+   "name": "Noise Dirt",
+   "section": "",
+   "type": "number",
+   "value": "0.19",
+   "raw": 19.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_5",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_dirt_modamnt",
+   "name": "Noise Dirt ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.19",
+   "raw": 19.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_8",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_dirt_viaamnt",
+   "name": "Noise Dirt ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.19",
+   "raw": 19.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "noise_filter_mode",
+   "name": "Noise Filter Mode",
+   "section": "",
+   "type": "choice",
+   "value": "HP",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_cutoff",
+   "name": "Noise Cutoff",
+   "section": "",
+   "type": "number",
+   "value": "0.79",
+   "raw": 79.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_6",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_cutoff_modamnt",
+   "name": "Noise CutOff ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.79",
+   "raw": 79.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_9",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Vel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "noise_cutoff_viaamnt",
+   "name": "Noise CutOff ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "noise_reso",
+   "name": "Noise Reso",
+   "section": "",
+   "type": "number",
+   "value": "0.69",
+   "raw": 69.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "timevar_seed",
+   "name": "TimeVar Seed",
+   "section": "",
+   "type": "number",
+   "value": "1",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 99.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "ringmod12",
+   "name": "RingMod12",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ringmod12_filter_fx",
+   "name": "RingMod12 Filter/FX",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ringmod12_level",
+   "name": "RingMod12 Level",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lvl_mod_src_4",
+   "name": "Lvl Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ringmod12_lvlmodamnt",
+   "name": "RingMod12 LvlModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_10",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ringmod12_lvlviaamnt",
+   "name": "RingMod12 LvlViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-60 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo_select",
+   "name": "Lfo Select",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "1",
+    "2"
+   ],
+   "value": "1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo1",
+   "name": "Lfo1",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mode",
+   "name": "Mode",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Free",
+    "Sync"
+   ],
+   "value": "Free",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo1_rate",
+   "name": "Lfo1 Rate",
+   "section": "",
+   "type": "number",
+   "value": "10.00 Hz",
+   "raw": 57.0,
+   "raw_min": 0.0,
+   "raw_max": 102.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo1_cycles",
+   "name": "Lfo1 Cycles",
+   "section": "",
+   "type": "number",
+   "value": "inf",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo1_waveform",
+   "name": "Lfo1 Waveform",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 250.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo1_ramp",
+   "name": "Lfo1 Ramp",
+   "section": "",
+   "type": "number",
+   "value": "Off",
+   "raw": 63.0,
+   "raw_min": 0.0,
+   "raw_max": 126.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo2",
+   "name": "Lfo2",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mode_2",
+   "name": "Mode",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Free",
+    "Sync"
+   ],
+   "value": "Free",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo2_rate",
+   "name": "Lfo2 Rate",
+   "section": "",
+   "type": "number",
+   "value": "10.00 Hz",
+   "raw": 57.0,
+   "raw_min": 0.0,
+   "raw_max": 102.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo2_cycles",
+   "name": "Lfo2 Cycles",
+   "section": "",
+   "type": "number",
+   "value": "inf",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo2_wave",
+   "name": "Lfo2 Wave",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 250.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo2_ramp",
+   "name": "Lfo2 Ramp",
+   "section": "",
+   "type": "number",
+   "value": "Off",
+   "raw": 63.0,
+   "raw_min": 0.0,
+   "raw_max": 126.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env1_attack",
+   "name": "Env1 Attack",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env1_decay",
+   "name": "Env1 Decay",
+   "section": "",
+   "type": "number",
+   "value": "0.0110",
+   "raw": 1049.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env1_sustain",
+   "name": "Env1 Sustain",
+   "section": "",
+   "type": "number",
+   "value": "0.0040",
+   "raw": 632.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x1",
+   "name": "Attack X1",
+   "section": "",
+   "type": "number",
+   "value": "0.7306 x1",
+   "raw": 7306.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y1",
+   "name": "Attack Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.596000 y1",
+   "raw": 596.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x2",
+   "name": "Attack X2",
+   "section": "",
+   "type": "number",
+   "value": "0.4742 x2",
+   "raw": 4742.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y2",
+   "name": "Attack Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.371000 y2",
+   "raw": 371.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x1",
+   "name": "Decay X1",
+   "section": "",
+   "type": "number",
+   "value": "0.0309 x1",
+   "raw": 309.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y1",
+   "name": "Decay Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.170000 y1",
+   "raw": 170.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x2",
+   "name": "Decay X2",
+   "section": "",
+   "type": "number",
+   "value": "0.1320 x2",
+   "raw": 1320.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y2",
+   "name": "Decay Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.152000 y2",
+   "raw": 152.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1shot_sust",
+   "name": "1Shot/Sust",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "OneShot",
+    "Sustain"
+   ],
+   "value": "OneShot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "envmoddest",
+   "name": "EnvModDest",
+   "section": "",
+   "type": "choice",
+   "value": "A Time",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_amnt",
+   "name": "Mod Amnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 300.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env2_attack",
+   "name": "Env2 Attack",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env2_decay",
+   "name": "Env2 Decay",
+   "section": "",
+   "type": "number",
+   "value": "0.1700",
+   "raw": 4123.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env2_sustain",
+   "name": "Env2 Sustain",
+   "section": "",
+   "type": "number",
+   "value": "0.0100",
+   "raw": 1000.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x1_2",
+   "name": "Attack X1",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x1",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y1_2",
+   "name": "Attack Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.049000 y1",
+   "raw": 49.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x2_2",
+   "name": "Attack X2",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x2",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y2_2",
+   "name": "Attack Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.970000 y2",
+   "raw": 970.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x1_2",
+   "name": "Decay X1",
+   "section": "",
+   "type": "number",
+   "value": "0.2637 x1",
+   "raw": 2637.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y1_2",
+   "name": "Decay Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.695000 y1",
+   "raw": 695.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x2_2",
+   "name": "Decay X2",
+   "section": "",
+   "type": "number",
+   "value": "0.1243 x2",
+   "raw": 1243.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y2_2",
+   "name": "Decay Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.342000 y2",
+   "raw": 342.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1shot_sust_2",
+   "name": "1Shot/Sust",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "OneShot",
+    "Sustain"
+   ],
+   "value": "OneShot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "envmoddest_2",
+   "name": "EnvModDest",
+   "section": "",
+   "type": "choice",
+   "value": "A Time",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_amnt_2",
+   "name": "Mod Amnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 300.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env3_attack",
+   "name": "Env3 Attack",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env3_decay",
+   "name": "Env3 Decay",
+   "section": "",
+   "type": "number",
+   "value": "0.0024",
+   "raw": 490.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env3_sustain",
+   "name": "Env3 Sustain",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x1_3",
+   "name": "Attack X1",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x1",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y1_3",
+   "name": "Attack Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.500000 y1",
+   "raw": 500.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x2_3",
+   "name": "Attack X2",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x2",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y2_3",
+   "name": "Attack Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.500000 y2",
+   "raw": 500.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x1_3",
+   "name": "Decay X1",
+   "section": "",
+   "type": "number",
+   "value": "0.0489 x1",
+   "raw": 489.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y1_3",
+   "name": "Decay Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.161000 y1",
+   "raw": 161.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x2_3",
+   "name": "Decay X2",
+   "section": "",
+   "type": "number",
+   "value": "0.0468 x2",
+   "raw": 468.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y2_3",
+   "name": "Decay Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.127000 y2",
+   "raw": 127.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1shot_sust_3",
+   "name": "1Shot/Sust",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "OneShot",
+    "Sustain"
+   ],
+   "value": "OneShot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "envmoddest_3",
+   "name": "EnvModDest",
+   "section": "",
+   "type": "choice",
+   "value": "A Time",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_amnt_3",
+   "name": "Mod Amnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 300.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env4_attack",
+   "name": "Env4 Attack",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env4_decay",
+   "name": "Env4 Decay",
+   "section": "",
+   "type": "number",
+   "value": "0.8000",
+   "raw": 8944.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "env4_sustain",
+   "name": "Env4 Sustain",
+   "section": "",
+   "type": "number",
+   "value": "0.0000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x1_4",
+   "name": "Attack X1",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x1",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y1_4",
+   "name": "Attack Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.037000 y1",
+   "raw": 37.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_x2_4",
+   "name": "Attack X2",
+   "section": "",
+   "type": "number",
+   "value": "0.0000 x2",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack_y2_4",
+   "name": "Attack Y2",
+   "section": "",
+   "type": "number",
+   "value": "1.000000 y2",
+   "raw": 1000.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x1_4",
+   "name": "Decay X1",
+   "section": "",
+   "type": "number",
+   "value": "0.2447 x1",
+   "raw": 2447.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y1_4",
+   "name": "Decay Y1",
+   "section": "",
+   "type": "number",
+   "value": "0.828000 y1",
+   "raw": 828.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_x2_4",
+   "name": "Decay X2",
+   "section": "",
+   "type": "number",
+   "value": "0.2351 x2",
+   "raw": 2351.0,
+   "raw_min": 0.0,
+   "raw_max": 10000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay_y2_4",
+   "name": "Decay Y2",
+   "section": "",
+   "type": "number",
+   "value": "0.842000 y2",
+   "raw": 842.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1shot_sust_4",
+   "name": "1Shot/Sust",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "OneShot",
+    "Sustain"
+   ],
+   "value": "OneShot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "envmoddest_4",
+   "name": "EnvModDest",
+   "section": "",
+   "type": "choice",
+   "value": "A Time",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_amnt_4",
+   "name": "Mod Amnt",
+   "section": "",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 300.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_fx_order",
+   "name": "Filter/FX Order",
+   "section": "",
+   "type": "choice",
+   "value": "FX->Filter",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "fx_select",
+   "name": "FX Select",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "crush_drive",
+   "name": "Crush Drive",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "crush_downsampl",
+   "name": "Crush Downsampl",
+   "section": "",
+   "type": "number",
+   "value": "1 x",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 39.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "crush_clip_lvl",
+   "name": "Crush Clip Lvl",
+   "section": "",
+   "type": "number",
+   "value": "-3.8 dB",
+   "raw": 31.0,
+   "raw_min": 0.0,
+   "raw_max": 50.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "distort_drive",
+   "name": "Distort Drive",
+   "section": "",
+   "type": "number",
+   "value": "+0.56",
+   "raw": 106.0,
+   "raw_min": 0.0,
+   "raw_max": 150.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "distort_tone",
+   "name": "Distort Tone",
+   "section": "",
+   "type": "number",
+   "value": "10000 Hz..",
+   "raw": 98.0,
+   "raw_min": 0.0,
+   "raw_max": 98.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "distort_dry_wet",
+   "name": "Distort Dry/Wet",
+   "section": "",
+   "type": "number",
+   "value": "0.18",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 90.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter",
+   "name": "Filter",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_mode",
+   "name": "Filter Mode",
+   "section": "",
+   "type": "choice",
+   "value": "LP",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_slope",
+   "name": "Filter Slope",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "12",
+    "24"
+   ],
+   "value": "12",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_cutoff",
+   "name": "Filter Cutoff",
+   "section": "",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_7",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_cutoff_modamnt",
+   "name": "Filter Cutoff ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_11",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_cutoff_viaamnt",
+   "name": "Filter Cutoff ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_reso",
+   "name": "Filter Reso",
+   "section": "",
+   "type": "number",
+   "value": "0.08",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_8",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_reso_modamnt",
+   "name": "Filter Reso ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.08",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_12",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_reso_viaamnt",
+   "name": "Filter Reso ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.08",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq1",
+   "name": "EQ1",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "On ",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "eq_type",
+   "name": "EQ Type",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Param",
+    "Shelv"
+   ],
+   "value": "Param",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "eq1_gain",
+   "name": "EQ1 Gain",
+   "section": "",
+   "type": "number",
+   "value": "+6.0 dB",
+   "raw": 48.0,
+   "raw_min": 0.0,
+   "raw_max": 72.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq1_freq",
+   "name": "EQ1 Freq",
+   "section": "",
+   "type": "number",
+   "value": "45",
+   "raw": 14.0,
+   "raw_min": 0.0,
+   "raw_max": 119.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq1_q",
+   "name": "EQ1 Q",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 9.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq2",
+   "name": "EQ2",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "eq_type_2",
+   "name": "EQ Type",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Param",
+    "Shelv"
+   ],
+   "value": "Shelv",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "eq2_gain",
+   "name": "EQ2 Gain",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 36.0,
+   "raw_min": 0.0,
+   "raw_max": 72.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq2_freq",
+   "name": "EQ2 Freq",
+   "section": "",
+   "type": "number",
+   "value": "1200",
+   "raw": 70.0,
+   "raw_min": 0.0,
+   "raw_max": 119.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq2_q",
+   "name": "EQ2 Q",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 9.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "level",
+   "name": "Level",
+   "section": "",
+   "type": "number",
+   "value": "-6 dB",
+   "raw": 54.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lvl_mod_src_5",
+   "name": "Lvl Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Env1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level_2",
+   "name": "Level",
+   "section": "",
+   "type": "number",
+   "value": "-33 dB",
+   "raw": 27.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_13",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Vel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level_via",
+   "name": "Level Via",
+   "section": "",
+   "type": "number",
+   "value": "-8 dB",
+   "raw": 52.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_src_9",
+   "name": "Mod Src",
+   "section": "",
+   "type": "choice",
+   "value": "Lfo1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level_pan_modamnt",
+   "name": "Level Pan ModAmnt",
+   "section": "",
+   "type": "number",
+   "value": "0.67",
+   "raw": 167.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "via_src_14",
+   "name": "Via Src",
+   "section": "",
+   "type": "choice",
+   "value": "Vel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level_pan_viaamnt",
+   "name": "Level Pan ViaAmnt",
+   "section": "",
+   "type": "number",
+   "value": "-0.47",
+   "raw": 53.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "level_panmod_spread",
+   "name": "Level PanMod / Spread",
+   "section": "",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "level_spread_low",
+   "name": "Level Spread Low",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "level_spread_high",
+   "name": "Level Spread High",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "global_switch_on_midi",
+   "name": "Global Switch on Midi",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Off",
+    "On "
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "seq_stop_play",
+   "name": "Seq Stop/Play",
+   "section": "",
+   "type": "option",
+   "choices": [
+    "Stop",
+    "Play"
+   ],
+   "value": "Stop",
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}
