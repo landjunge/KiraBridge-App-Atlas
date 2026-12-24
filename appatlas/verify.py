@@ -12,7 +12,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import schema
+from . import execpath, schema
 from .oracles import ORACLES
 from .runners import Blocked, Uncertain, run
 
@@ -41,6 +41,8 @@ def bind(action, values, root):
         elif spec["type"] == "integer":
             if type(value) is not int:
                 raise schema.CardError(f"{name}: integer expected")
+            if not spec.get("min", value) <= value <= spec.get("max", value):
+                raise schema.CardError(f"{name}: outside the allowed range")
         elif spec["type"] == "choice":
             if value not in spec["choices"]:
                 raise schema.CardError(f"{name}: not an allowed choice")
@@ -101,6 +103,35 @@ def attempt(card, action, route, case, runner):
         return ("pass" if ok else "fail"), result["metrics"], ack_ok
 
 
+# File names real users have. Five equal runs never find what these find.
+NAMES = ("", " mit Leerzeichen", " Ümlaut é ß", " (Kopie) 'x' & y", " " + "lang" * 20)
+
+
+def renamed(action, case, number):
+    """The same case under other file names: only paths passed as parameters are renamed."""
+    suffix = NAMES[number % len(NAMES)]
+    if not suffix or case.get("names") == "fixed":
+        return case
+    paths = {case["values"][n] for n, s in action["params"].items()
+             if s["type"] in ("input_file", "output_file")}
+    table = {}
+    for path in paths:
+        head, slash, tail = path.rpartition("/")
+        stem, dot, ext = tail.partition(".")
+        table[path] = f"{head}{slash}{stem}{suffix}{dot}{ext}"
+
+    def move(path):
+        for old in sorted(table, key=len, reverse=True):
+            if path == old or path.startswith(old + "/"):
+                return table[old] + path[len(old):]
+        return path
+
+    return {**case, "files": {move(k): v for k, v in case["files"].items()},
+            "expect": [{**e, "file": move(e["file"])} for e in case["expect"]],
+            "values": {k: table.get(v, v) if isinstance(v, str) else v
+                       for k, v in case["values"].items()}}
+
+
 def series(once, negative, runs):
     """once(number) and negative() return (outcome, metrics, ack_ok). Stops at the first
     attempt that does not pass."""
@@ -122,9 +153,12 @@ def series(once, negative, runs):
         cases["control_unchanged"] = "pass"
     metrics = {}
     if timings:
-        ordered = sorted(timings)
+        # The first call pays for starting up; report it apart from the repeated ones.
+        cold = round(timings[0], 1)
+        ordered = sorted(timings[1:] or timings)
         metrics = {"p50_ms": round(statistics.median(ordered), 1),
-                   "p95_ms": round(ordered[math.ceil(0.95 * len(ordered)) - 1], 1)}
+                   "p95_ms": round(ordered[math.ceil(0.95 * len(ordered)) - 1], 1),
+                   "cold_ms": cold}
         for key, values in (("cpu_ms", cpu), ("max_rss_kb", rss)):
             if all(v is not None for v in values):
                 metrics[key] = max(values)
@@ -158,7 +192,14 @@ def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
         raise schema.CardError("card platform differs from this host")
     if runs < 1 or not plan["negative"].get("refused"):
         raise schema.CardError("need at least one run and a negative case marked refused")
-    result = series(lambda _: attempt(card, action, route, plan["positive"], runner),
+    positive = plan["positive"] if isinstance(plan["positive"], list) else [plan["positive"]]
+    cases = [positive[n % len(positive)] for n in range(runs)]
+    if card["format"] == schema.FORMAT_2:
+        cases = [renamed(action, case, n) for n, case in enumerate(cases)]
+    result = series(lambda n: attempt(card, action, route, cases[n], runner),
                     lambda: attempt(card, action, route, plan["negative"], runner), runs)
+    if card["format"] == schema.FORMAT_2:
+        result["variants"] = len({schema.digest(c) for c in cases[:result["passed"]]})
+        result["path"] = execpath.fingerprint(route["kind"])
     return receipt(card, action, route, host, result,
                    "native" if runner is run else "simulated", plan, "filesystem")

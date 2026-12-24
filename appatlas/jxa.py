@@ -158,10 +158,10 @@ def launch(bundle):
 
 def execute(bundle, route, values):
     """Run one apple_event route. Returns (reply, milliseconds)."""
+    start = time.perf_counter()  # the caller waits for translation and launch too
     bundle_id = adapter(str(bundle)).bundle_id
     operation = translate(bundle_id, route, values)
     if bundle_id == SYSTEM_EVENTS:
         launch(bundle)  # it quits by itself when idle
-    start = time.perf_counter()
     reply = call(bundle, *operation)
     return reply, (time.perf_counter() - start) * 1000

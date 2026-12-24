@@ -1,8 +1,9 @@
 """Status is computed from receipts and host facts. A package cannot declare it."""
 
-from . import schema
+from . import execpath, schema
 
 MIN_REPEATS = 5
+MIN_VARIANTS = 3
 REQUIRED = ("positive", "negative", "control_unchanged")
 GUI_REQUIRED = ("wrong_window", "restart", "layout_change")
 # Routes that act on a window. CLI and Apple events address files and objects directly.
@@ -37,6 +38,10 @@ def passes(receipt, card, action, route, host, mode):
             and (route["kind"] != "apple_event"
                  or receipt.get("adapter", {}).get("sha256") == host.get("adapter"))
             and all(receipt["cases"].get(name) == "pass" for name in required)
+            # Version 2 also binds Atlas' own translation and asks for differing situations.
+            and (card.get("format") != schema.FORMAT_2
+                 or (receipt["path"] == execpath.fingerprint(route["kind"])
+                     and receipt["variants"] >= MIN_VARIANTS))
             and receipt["runs"] >= MIN_REPEATS
             and receipt["passed"] == receipt["runs"]
         )
@@ -92,6 +97,7 @@ def rank(card, action, receipts, host, **trust):
                      "ack_reliable": bool(best and best[-1].get("ack_reliable") is True),
                      **numbers})
     big = float("inf")
-    rows.sort(key=lambda r: (-ORDER.index(r["status"]), -r["runs"], r.get("p95_ms", big),
+    # Beyond the required repeats, more runs say nothing about which route is better.
+    rows.sort(key=lambda r: (-ORDER.index(r["status"]), r.get("p95_ms", big),
                              r.get("cpu_ms", big), r.get("max_rss_kb", big)))
     return rows
