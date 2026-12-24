@@ -7,10 +7,10 @@ Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion 
 | Welle | Inhalt | Wer |
 |---|---|---|
 | 0 (fertig) | Finder, Notizen, `textutil` | Atlas |
-| 1 | Systemwerkzeuge Bild, Audio, Dokument | Agent A |
-| 1 | Systemwerkzeuge Dateien und Daten | Agent B |
-| 1 | System Events (eigene Testdateien), Safari (eigene Testseite) | Agent C |
-| 2 | Apps mit Skriptwörterbuch nach Freigabe „Automation“ durch den Nutzer | offen |
+| 1 (fertig) | Systemwerkzeuge Bild, Audio, Dokument | Agent A |
+| 1 (fertig) | Systemwerkzeuge Dateien und Daten | Agent B |
+| 1 (fertig) | System Events; Safari offen, nicht sicher ansprechbar | Agent C |
+| 2 | Apps mit Skriptwörterbuch; „Automation“ ist erteilt | offen |
 | 3 | Apps ohne Skriptwörterbuch: Bedienungshilfen, Menüs, Tastatur; Runner fehlen | offen |
 
 ## Apps
@@ -31,13 +31,13 @@ Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion 
 | Books | 7.6 | – | Welle 3: braucht Oberflächen-Runner |
 | Boot Camp Assistant | 6.1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Calculator | 11.0 | – | Welle 3: braucht Oberflächen-Runner |
-| Calendar | 15.0 | 10/16 | Welle 2: wartet auf Freigabe (consent_required) |
+| Calendar | 15.0 | 10/16 | Welle 2: offen, Automation erlaubt |
 | Certificate Assistant | 5.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Chess | 3.18 | – | Welle 3: braucht Oberflächen-Runner |
 | Clock | 1.1 | – | Welle 3: braucht Oberflächen-Runner |
 | ColorSync Utility | 12.1.0 | – | Welle 3: braucht Oberflächen-Runner |
-| Console | 1.1 | 0/1 | Welle 2: wartet auf Freigabe (not_running) |
-| Contacts | 14.0 | 18/8 | Welle 2: wartet auf Freigabe (consent_required) |
+| Console | 1.1 | 0/1 | Welle 2: offen, Automation erlaubt |
+| Contacts | 14.0 | 18/8 | Welle 2: offen, Automation erlaubt |
 | Desk View | 2.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Dictionary | 2.3.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Digital Color Meter | 5.26 | – | Welle 3: braucht Oberflächen-Runner |
@@ -58,7 +58,7 @@ Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion 
 | Grapher | 2.7 | – | Welle 3: braucht Oberflächen-Runner |
 | Home | 9.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Image Capture | 8.0 | – | Welle 3: braucht Oberflächen-Runner |
-| Image Events | 1.1.6 | 17/13 | Welle 2: wartet auf Freigabe (consent_required) |
+| Image Events | 1.1.6 | 17/13 | Welle 2: offen, Automation erlaubt |
 | Image Playground | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | iMovie | 10.4.4 | – | Welle 3: braucht Oberflächen-Runner |
 | Installer | 6.2.0 | – | Welle 3: braucht Oberflächen-Runner |
@@ -72,7 +72,7 @@ Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion 
 | MediaMLPluginApp | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Messages | 14.0 | 7/14 | ausgeschlossen: Versand an echte Personen |
 | Migration Assistant | 15.7 | – | Welle 3: braucht Oberflächen-Runner |
-| Music | 1.5.6 | 26/31 | Welle 2: wartet auf Freigabe (consent_required) |
+| Music | 1.5.6 | 26/31 | Welle 2: offen, Automation erlaubt |
 | MusicRecognitionMac | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | News | 10.5 | – | Welle 3: braucht Oberflächen-Runner |
 | Notes | 4.12.7 | 5/2 | fertig: 20 Aktionen |
@@ -80,35 +80,35 @@ Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion 
 | Passwords | 1.6 | – | ausgeschlossen: Zugangsdaten |
 | PeopleMessageService | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Photo Booth | 13.1 | – | Welle 3: braucht Oberflächen-Runner |
-| Photos | 10.0 | 6/18 | Welle 2: wartet auf Freigabe (consent_required) |
+| Photos | 10.0 | 6/18 | Welle 2: offen, Automation erlaubt |
 | Podcasts | 1.1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Preview | 11.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Print Center | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Pro Display Calibrator | None | – | Welle 3: braucht Oberflächen-Runner |
-| QuickTime Player | 10.5 | 8/25 | Welle 2: wartet auf Freigabe (consent_required) |
+| QuickTime Player | 10.5 | 8/25 | Welle 2: offen, Automation erlaubt |
 | rcd | 362 | – | Welle 3: braucht Oberflächen-Runner |
-| Reminders | 7.0 | 4/1 | Welle 2: wartet auf Freigabe (consent_required) |
+| Reminders | 7.0 | 4/1 | Welle 2: offen, Automation erlaubt |
 | Remote Desktop | 3.10 | – | Welle 3: braucht Oberflächen-Runner |
 | Rosetta 2 Updater | 1.0 | – | Welle 3: braucht Oberflächen-Runner |
-| Safari | 26.3 | 6/16 | Welle 1, Agent C |
+| Safari | 26.3 | 6/16 | Welle 2: wartet auf Freigabe (granted) |
 | Screen Sharing | 5.3 | 0/1 | Welle 2: wartet auf Freigabe (not_running) |
 | Screen Time | 3.0 | – | Welle 3: braucht Oberflächen-Runner |
 | Script Editor | 2.11 | – | ausgeschlossen: führt beliebigen Code aus |
 | Setup Assistant | 10.10 | – | Welle 3: braucht Oberflächen-Runner |
-| Shortcuts | 7.0 | 5/12 | Welle 2: wartet auf Freigabe (not_running) |
-| Shortcuts Events | 1.0 | 5/12 | Welle 2: wartet auf Freigabe (consent_required) |
+| Shortcuts | 7.0 | 5/12 | Welle 2: offen, Automation erlaubt |
+| Shortcuts Events | 1.0 | 5/12 | Welle 2: offen, Automation erlaubt |
 | ShortcutsActions | None | – | Welle 3: braucht Oberflächen-Runner |
 | Stickies | 10.3 | – | Welle 3: braucht Oberflächen-Runner |
 | Stocks | 7.4 | – | Welle 3: braucht Oberflächen-Runner |
 | Swift Playground | 4.7 | – | Welle 3: braucht Oberflächen-Runner |
-| System Events | 1.3.6 | 93/27 | Welle 1, Agent C |
-| System Settings | 15.0 | 5/13 | Welle 2: wartet auf Freigabe (consent_required) |
+| System Events | 1.3.6 | 93/27 | fertig: 177 Aktionen (Dateien, Property-Listen, XML) |
+| System Settings | 15.0 | 5/13 | Welle 2: offen, Automation erlaubt |
 | Terminal | 2.14 | 4/12 | ausgeschlossen: jeder Befehl führt Code aus |
 | TestFlight | 3.8.0 | – | Welle 3: braucht Oberflächen-Runner |
 | TextEdit | 1.20 | – | Welle 3: braucht Oberflächen-Runner |
 | Ticket Viewer | 4.1 | – | Welle 3: braucht Oberflächen-Runner |
 | Tips | 15.7 | – | Welle 3: braucht Oberflächen-Runner |
-| TV | 1.5.6 | 16/29 | Welle 2: wartet auf Freigabe (consent_required) |
+| TV | 1.5.6 | 16/29 | Welle 2: offen, Automation erlaubt |
 | UserNotificationCenter | 82 | – | Welle 3: braucht Oberflächen-Runner |
 | VoiceMemos | 3.1 | – | Welle 3: braucht Oberflächen-Runner |
 | VoiceOver | 10 | 8/14 | Welle 2: wartet auf Freigabe (not_running) |

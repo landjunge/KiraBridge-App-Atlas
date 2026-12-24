@@ -6,6 +6,14 @@ Apple Events und SDEF kommen aus KiraBridge App Adapters v0.1.0 (`712f44c`, gepi
 
 Noch offen: Die Bibliothek ist privat, deshalb installiert die CI sie nicht (Übersetzungstest wird dort übersprungen; die Pakete selbst werden geprüft). `cli`-Routen laufen weiter über Atlas, die übrigen Adapter der Bibliothek nutzt der Roboter noch nicht.
 
+## Welle 1 (parallel, 24.12.)
+
+`dist/macos/` enthält 25 Pakete mit 502 Aktionen: Finder 33, Notizen 20 (je 10 von 10 Läufen), System Events 177 und 22 Systemwerkzeug-Karten mit 272 Aktionen (je 5 von 5). Alle unsigniert.
+
+Nicht freigegeben und offen: 17 System-Events-Funktionen (`set visible`/`stationery`, XML-Werte, Löschen von Property-Listen-Einträgen u. a.), 9 `sips`-Profil- und PackBits-Funktionen, `tiffutil -info`, FLAC aus `afconvert`, `say --bit-rate`, `textutil -textsizemultiplier`, `iconv -c`, `base64 -d -o`. Safari ist nicht enthalten: Das eigene Fenster war nicht eindeutig ansprechbar.
+
+Der Adapter-Fingerabdruck deckt die Übersetzung in `appatlas/jxa.py` nicht ab; eine Änderung dort macht System-Events-Belege nicht veraltet.
+
 ## Selbstständiger Ablauf (macOS)
 
 `appatlas auto --out build/cards` baut für jede unterstützte App ohne aktuelle Karte:

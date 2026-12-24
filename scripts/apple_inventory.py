@@ -9,8 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Who works on what. Anything not listed is "waiting" (apps) or "not assigned" (tools).
-TEAM_APPS = {"com.apple.systemevents": "C", "com.apple.Safari": "C"}
-DONE_APPS = {"com.apple.finder": "33 Aktionen", "com.apple.Notes": "20 Aktionen"}
+TEAM_APPS = {}
+DONE_APPS = {"com.apple.finder": "33 Aktionen", "com.apple.Notes": "20 Aktionen",
+             "com.apple.systemevents": "177 Aktionen (Dateien, Property-Listen, XML)"}
 TOOL_GROUPS = {
     "A · Bild, Audio, Dokument": "sips tiffutil iconutil afconvert afinfo say textutil",
     "B · Dateien und Daten": "plutil ditto zip unzip tar gzip bzip2 shasum md5 base64 file stat "
@@ -44,16 +45,17 @@ def cell(value):
 def main():
     apps = json.loads((ROOT / "build/apps.json").read_text())
     consent = json.loads((ROOT / "build/consent.json").read_text())
+    granted = json.loads((ROOT / "build/granted.json").read_text())
     lines = ["# Apple-Programme und Systemwerkzeuge: Bestand und Arbeitsplan", "",
              "Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion "
              "5 von 5 native Läufe mit Gegenprobe, sonst keine Karte.", "",
              "## Arbeitsplan", "",
              "| Welle | Inhalt | Wer |", "|---|---|---|",
              "| 0 (fertig) | Finder, Notizen, `textutil` | Atlas |",
-             "| 1 | Systemwerkzeuge Bild, Audio, Dokument | Agent A |",
-             "| 1 | Systemwerkzeuge Dateien und Daten | Agent B |",
-             "| 1 | System Events (eigene Testdateien), Safari (eigene Testseite) | Agent C |",
-             "| 2 | Apps mit Skriptwörterbuch nach Freigabe „Automation“ durch den Nutzer | offen |",
+             "| 1 (fertig) | Systemwerkzeuge Bild, Audio, Dokument | Agent A |",
+             "| 1 (fertig) | Systemwerkzeuge Dateien und Daten | Agent B |",
+             "| 1 (fertig) | System Events; Safari offen, nicht sicher ansprechbar | Agent C |",
+             "| 2 | Apps mit Skriptwörterbuch; „Automation“ ist erteilt | offen |",
              "| 3 | Apps ohne Skriptwörterbuch: Bedienungshilfen, Menüs, Tastatur; Runner fehlen "
              "| offen |", "",
              "## Apps", "", "| App | Version | Skriptwörterbuch (Klassen/Befehle) | Stand |",
@@ -71,7 +73,8 @@ def main():
             state = f"Welle 1, Agent {TEAM_APPS[ident]}"
         elif scriptable:
             found = consent.get(ident) or app["consent"]
-            state = f"Welle 2: wartet auf Freigabe ({found})"
+            state = ("Welle 2: offen, Automation erlaubt" if granted.get(ident) == "erlaubt"
+                     else f"Welle 2: wartet auf Freigabe ({found})")
         else:
             state = "Welle 3: braucht Oberflächen-Runner"
         shape = f"{dictionary[0]}/{dictionary[2]}" if scriptable else "–"
