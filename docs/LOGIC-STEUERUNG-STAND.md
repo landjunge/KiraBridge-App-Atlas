@@ -116,3 +116,13 @@ Synchronisieren von Audio und MIDI. Abtastrate 17.425 erkannt.“ Das ist eine E
 Audio-Setups, kein nachgewiesener Logic-, Karten- oder Exportfehler (Bewertung Daniel, 24.12.2026).
 Ein dadurch nicht durchführbarer Wiedergabetest (`set_playback`) gilt als **nicht belegt**, nicht als
 Fehlschlag der übrigen Aktionen. Audioeinstellungen werden nicht geändert.
+
+## Abnahme 25.12.2026: 43 von 51 belegt (Adapter b647e6db1e2e)
+
+Offen: clear_automation, add_send, set_send_mode, set_input, dialogs, export_track, bounce_project,
+bounce_track. Während des Laufs wurde in Logic ein anderes Projekt geöffnet; alles nach dem Spurexport
+brach deshalb ab.
+
+Bekannter Fehler in `export_track` (noch nicht behoben, weil jede Änderung am Adapter alle Belege
+ungültig macht): Es merkt sich die erste neue WAV-Datei. Verschwindet diese wieder, wartet der Aufruf
+30 Minuten und endet mit „No such file“, obwohl der Export unter seinem Endnamen fertig vorliegt.

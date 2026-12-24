@@ -74,7 +74,12 @@ def save_as(project, name, apply=False):
     _true(app, "AXFrontmost")
     time.sleep(0.8)
     _menu(app, ("Ablage", "Sichern unter …"))
-    sheets = [w for w in attr(app, "AXWindows") or [] if attr(w, "AXTitle") == "Sichern"]
+    for _ in range(30):  # the panel can take seconds to appear
+        sheets = [w for w in attr(app, "AXWindows") or [] if attr(w, "AXTitle") == "Sichern"]
+        if sheets and any(attr(e, "AXIdentifier") == "saveAsNameTextField"
+                          for e in walk(sheets[0], limit=5)):
+            break
+        time.sleep(0.5)
     if len(sheets) != 1:
         raise NothingWritten("save_dialog_did_not_open")
     parts = {attr(e, "AXIdentifier"): e for e in walk(sheets[0], limit=5)}
