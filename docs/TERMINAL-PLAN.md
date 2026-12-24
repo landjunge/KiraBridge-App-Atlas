@@ -19,6 +19,14 @@ Nur `get.window.name`, `get.tab.tty`, `get.tab.busy`, `get.tab.processes`, `get.
 keine Kennung; sie sind nur als Objektverweis `[{"class":"window","id":N},{"class":"tab",
 "index":0}]` ansprechbar, eine bloße Zeichenkette ginge ins Leere.
 
+## Zielbindung (von KiraBridge)
+
+`SessionReference {pane_id, expected_pid}`, `pane_id = "terminal:<window_id>:<ttysNNN>"`; aus
+`session.catalog` außerdem `tty`, `tab_index`, `tab_count`, `visual_window_id` (Tab-Gruppe, nicht
+`window_id`), `identity_ambiguous`, `busy`, `processes`. Ein Ziel nur über `pane_id` und
+`expected_pid`, nie über den Titel; bei `identity_ambiguous` keines. Die Karte braucht daraus
+`window_id` und `tty`; der Tab ist über seine `tty` zu prüfen, nicht über eine feste Position.
+
 ## Sicherer Testplan
 
 1. Ein eigenes, neues Fenster mit fester Testausgabe öffnet ein Mensch oder die vorhandene
