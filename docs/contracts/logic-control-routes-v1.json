@@ -370,6 +370,37 @@
    "readback": "event_list",
    "evidence": "screen",
    "note": "checked for volume (number 7) and pan (number 10) at 5 1 1 1, value 87"
+  },
+  {
+   "id": "project_start",
+   "function": "start Logic and reach a ready empty project",
+   "via": "ax_element",
+   "readback": "window title and track headers",
+   "evidence": "screen",
+   "preconditions": [
+    "start Logic itself, not by opening a .mid file",
+    "the start dialog (Startvorgang) appears after about 10 s: choose the new empty project, or open a known .logicx",
+    "the new-track dialog preselects the last used instrument (here a third-party one); choose a software instrument track and confirm",
+    "ready only when the project window exists and track header 'Spur 1' is exposed; measured 90 s including dialogs, 46 s to reopen the saved template"
+   ]
+  },
+  {
+   "id": "midi_import",
+   "function": "import a MIDI file into the loaded project",
+   "via": "ax_menu",
+   "menu": [
+    "Ablage",
+    "Importieren",
+    "MIDI-Datei …"
+   ],
+   "readback": "track headers and region names",
+   "evidence": "screen",
+   "preconditions": [
+    "a loaded project with a ready track",
+    "the open panel belongs to another process: background control cannot use it, full-screen control is needed",
+    "a track without any event is not imported"
+   ],
+   "note": "Logic 12.2 adds one track per MIDI track, names regions from the file, but names tracks after the patches it loads; rename and assign instruments afterwards"
   }
  ],
  "limits": [

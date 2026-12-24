@@ -247,7 +247,14 @@ Datei `templates/logic/atlas-multitrack-empty.mid`, erzeugt von `scripts/logic_m
 Sieben Spuren (Bass, Akkorde, Pad, Lead, Arp, Pluck, FX), keine Noten.
 
 - Ohne jedes Ereignis importiert Logic keine Spur; daher je Spur Controller 119 = 0.
-- Import durch Öffnen der Datei in laufendem Logic: 7 Spuren, Bereiche tragen die Rollennamen.
-- Offen: Logic vergibt eigene Patches als Spurnamen und lädt kein Retro Synth (eine MIDI-Datei
-  kann das nicht). Retro-Synth-Routing und eine gespeicherte `.logicx`-Vorlage fehlen; der
-  Sichern-/Öffnen-Dialog ist im Hintergrund nicht bedienbar.
+- Richtiger Weg: Logic starten, leeres Projekt mit Instrumentenspur laden, warten bis die Spur da ist,
+  dann Ablage > Importieren > MIDI-Datei. Voraussetzungen stehen in den Routen `project_start`, `midi_import`.
+- Ergebnis am 24.12.: 7 neue Spuren; umbenannt nach Rolle, Retro Synth im Mixer für alle sieben
+  markierten Kanäle geladen, leere Startspur entfernt.
+- Gespeichert als `~/Music/Logic/Atlas-Mehrspur-RetroSynth.logicx`. Frisch geöffnet: 46 s bis alle
+  Spurköpfe da sind; Dateiadapter liest 120 BPM, 4/4, 7 Spuren (Bass, Akkorde, Pad, Lead, Arp, Pluck, FX),
+  keine fehlenden Dateien.
+- Zu beachten: die Effekte der von Logic geladenen Patches bleiben auf den Kanälen.
+- Apple-Doku (ältere Fassung 9.1.6/10.2.1) nennt für den Import ins offene Projekt nur Bereiche;
+  Logic 12.2 legte hier Spuren an.
+- Tastenfolgen nie tippen, bevor das Namensfeld sichtbar ist: die Buchstaben laufen sonst als Befehle.
