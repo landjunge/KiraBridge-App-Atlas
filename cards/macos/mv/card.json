@@ -1,0 +1,133 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.mv",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.mv",
+    "name": "mv (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "rename-file",
+      "title": "Datei umbenennen oder verschieben",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "mv",
+          "args": [
+            "-n",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-overwrite",
+      "title": "Datei verschieben und Ziel ersetzen",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "mv",
+          "args": [
+            "-f",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-into-directory",
+      "title": "Datei in einen Ordner verschieben",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "folder": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "mv",
+          "args": [
+            "-n",
+            "{source}",
+            "{folder}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move-directory",
+      "title": "Ordner verschieben",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "mv",
+          "args": [
+            "-n",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man mv(1)"
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.stat",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.stat",
+    "name": "stat (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "size",
+      "title": "Dateigroesse lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%z",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "modification-time",
+      "title": "Aenderungszeit lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%m",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "birth-time",
+      "title": "Erstellungszeit lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%B",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "inode",
+      "title": "Inode-Nummer lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%i",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "Zugriffsrechte lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%Lp",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "size-and-times",
+      "title": "Groesse und Zeiten lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%z %m %c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "title": "Dateiart lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-f",
+            "%HT",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "shell-format",
+      "title": "Alle Werte im Shell-Format lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-s",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "verbose",
+      "title": "Ausfuehrliche Dateiinformation lesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "stat",
+          "args": [
+            "-x",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man stat(1)"
+    ]
+  }
+}

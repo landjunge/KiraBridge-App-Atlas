@@ -1,0 +1,167 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.file",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.file",
+    "name": "file (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "describe",
+      "title": "Dateityp beschreiben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "file",
+          "args": [
+            "-b",
+            "-E",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "mime-type",
+      "title": "MIME-Typ bestimmen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "file",
+          "args": [
+            "-b",
+            "-E",
+            "--mime-type",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "mime-encoding",
+      "title": "Zeichensatz bestimmen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "file",
+          "args": [
+            "-b",
+            "-E",
+            "--mime-encoding",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "mime",
+      "title": "MIME-Typ samt Zeichensatz bestimmen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "file",
+          "args": [
+            "-b",
+            "-E",
+            "--mime",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "inside-compressed",
+      "title": "Inhalt einer komprimierten Datei bestimmen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "file",
+          "args": [
+            "-b",
+            "-E",
+            "-z",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man file(1)"
+    ]
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.gzip",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.gzip",
+    "name": "gzip (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "compress",
+      "title": "Datei mit gzip komprimieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "compress-best",
+      "title": "Datei mit gzip maximal komprimieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-9",
+            "-c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "compress-fast",
+      "title": "Datei mit gzip schnell komprimieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-1",
+            "-c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "decompress",
+      "title": "gzip-Datei in neue Datei entpacken",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-d",
+            "-c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "compress-in-place",
+      "title": "Datei durch gzip-Archiv ersetzen",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compress-keep",
+      "title": "gzip-Archiv neben der Datei anlegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-k",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decompress-in-place",
+      "title": "gzip-Archiv durch Datei ersetzen",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-d",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decompress-keep",
+      "title": "gzip-Archiv entpacken und behalten",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-d",
+            "-k",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compress-anonymous",
+      "title": "Ohne Namen und Zeitstempel komprimieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-n",
+            "-c",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "list-sizes",
+      "title": "Groessen eines gzip-Archivs anzeigen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-l",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "compress-with-suffix",
+      "title": "Mit eigener Endung komprimieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "suffix": {
+          "type": "choice",
+          "choices": [
+            "gzip",
+            "paket"
+          ]
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "gzip",
+          "args": [
+            "-k",
+            "-S",
+            ".{suffix}",
+            "{source}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man gzip(1)"
+    ]
+  }
+}
