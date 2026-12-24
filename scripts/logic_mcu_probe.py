@@ -28,6 +28,8 @@ cm.MIDIPacketListAdd.restype = c_void_p
 cm.MIDIPacketListAdd.argtypes = [c_void_p, c_size_t, c_void_p, c_uint64, c_size_t, c_char_p]
 cm.MIDIReceived.argtypes = [c_uint32, c_void_p]
 cm.MIDIEndpointDispose.argtypes = [c_uint32]
+cm.MIDIObjectSetIntegerProperty.argtypes = [c_uint32, c_void_p, ctypes.c_int32]
+UNIQUE_ID = c_void_p.in_dll(cm, "kMIDIPropertyUniqueID")
 
 UNITS = [("Atlas MCU", 0x14), ("Atlas MCU XT", 0x15)][:int(sys.argv[2]) if len(sys.argv) > 2 else 1]
 
@@ -119,6 +121,10 @@ for (port, _), unit in zip(UNITS, units, strict=True):
     readers.append(reader(unit))
     assert cm.MIDISourceCreate(client, name(port), byref(unit.source)) == 0
     assert cm.MIDIDestinationCreate(client, name(port), readers[-1], None, byref(destination)) == 0
+    # A fixed identity lets Logic recognise the ports again on the next run.
+    base = 0x41744C00 + units.index(unit) * 2
+    for endpoint, unique in ((unit.source, base + 1), (destination, base + 2)):
+        cm.MIDIObjectSetIntegerProperty(endpoint, UNIQUE_ID, unique)
     destinations.append(destination)
 
 

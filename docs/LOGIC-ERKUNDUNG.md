@@ -225,3 +225,29 @@ Eigene Kopie von „05 Multi-Track Stereo Production“, nichts abgespielt, kein
 - Speichern, Beenden, Neuöffnen: Volume-Punkt unverändert. Danach Nummer auf 10 (Pan),
   erneut gespeichert und neu geöffnet: unverändert.
 - Nicht erreicht: ein zweiter Punkt, Plug-in-Parameter, Schreibmodi (bräuchten Wiedergabe).
+
+## Retro Synth: Parameter per Skript
+
+Vertrag `docs/contracts/logic-retro-synth-v1.json`, Aufruf `scripts/logic_synth.py` (`list`, `get`, `set`).
+Voraussetzungen: Retro-Synth-Fenster in der Ansicht „Regler“ offen, Bedienungshilfen-Zugriff
+für das aufrufende Programm, Projektname beginnt mit `Atlas-` (sonst `--project NAME`).
+
+- Je Modus gelesen: Sync 65, FM 66, Analog 66, Table 69 Parameter (79 verschiedene), etwa 1,5 s.
+- 47 Zahlenregler: beide Grenzwerte angefahren, alter Wert wiederhergestellt.
+- Ein geschriebener Reglerwert bewegt nur einen Rastschritt; das Skript läuft schrittweise.
+- Pulsbreiten laufen rückwärts, Zeiten wechseln in der Anzeige zwischen ms und s.
+- Auswahlmenüs (auch der Oszillator-Typ) sind lesbar, aber nicht setzbar.
+- Der virtuelle Mackie-Controller erreicht 32 Parameter; Cutoff und Resonance fehlen dort.
+- Feste CoreMIDI-Kennung: nach Logic-Neustart einmal wiedererkannt. Zwei gleichzeitig
+  laufende Controller erzeugen dagegen ein zweites Gerät.
+
+## Leere Mehrspur-Vorlage
+
+Datei `templates/logic/atlas-multitrack-empty.mid`, erzeugt von `scripts/logic_midi_template.py`.
+Sieben Spuren (Bass, Akkorde, Pad, Lead, Arp, Pluck, FX), keine Noten.
+
+- Ohne jedes Ereignis importiert Logic keine Spur; daher je Spur Controller 119 = 0.
+- Import durch Öffnen der Datei in laufendem Logic: 7 Spuren, Bereiche tragen die Rollennamen.
+- Offen: Logic vergibt eigene Patches als Spurnamen und lädt kein Retro Synth (eine MIDI-Datei
+  kann das nicht). Retro-Synth-Routing und eine gespeicherte `.logicx`-Vorlage fehlen; der
+  Sichern-/Öffnen-Dialog ist im Hintergrund nicht bedienbar.
