@@ -74,14 +74,14 @@ def properties(known, cls):
     return library()[1].inherited(known, cls, "properties")
 
 
-def call(bundle, operation, params):
+def call(bundle, operation, params, timeout=None):
     """One adapter operation, once. Returns {"ok", "value", "error"}."""
     shared, _, _ = library()
     used = adapter(str(bundle))
     wanted = used.operations.get(operation)
     if wanted is None:
         raise Blocked(f"adapter has no operation {operation}")
-    result = shared.invoke(used, operation, params, timeout=TIMEOUT,
+    result = shared.invoke(used, operation, params, timeout=timeout or TIMEOUT,
                            grants={shared.permission(used, wanted)})
     text = f"{result.error}: {result.detail}"
     if result.status == "ok":
@@ -156,12 +156,12 @@ def launch(bundle):
     call(bundle, "launch", {})
 
 
-def execute(bundle, route, values):
+def execute(bundle, route, values, timeout=None):
     """Run one apple_event route. Returns (reply, milliseconds)."""
+    start = time.perf_counter()  # the caller waits for translation and launch too
     bundle_id = adapter(str(bundle)).bundle_id
     operation = translate(bundle_id, route, values)
     if bundle_id == SYSTEM_EVENTS:
         launch(bundle)  # it quits by itself when idle
-    start = time.perf_counter()
-    reply = call(bundle, *operation)
+    reply = call(bundle, *operation, timeout=timeout)
     return reply, (time.perf_counter() - start) * 1000

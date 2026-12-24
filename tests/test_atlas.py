@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from appatlas import catalog, discover, handbook, inventory, jxa, package, robot, schema, status
+from appatlas import execpath, catalog, discover, handbook, inventory, jxa, package, robot, schema, status
 from appatlas.library import Library
 from appatlas.runners import Uncertain
 from appatlas.verify import verify
@@ -160,15 +160,15 @@ class CatalogTests(unittest.TestCase):
     def test_install_rollback_revoke_and_replay(self):
         self.publish(CARD)
         self.assertEqual(["macos.textutil"], self.update())
-        self.publish({**CARD, "version": 2})
+        self.publish({**CARD, "version": CARD["version"] + 1})
         old = (self.source / "macos/index.json").read_bytes()
         old_sig = (self.source / "macos/index.json.sig").read_bytes()
         self.update()
-        self.assertEqual(2, self.version())
-        self.assertEqual(1, self.library.rollback("macos", "macos.textutil"))
+        self.assertEqual(CARD["version"] + 1, self.version())
+        self.assertEqual(CARD["version"], self.library.rollback("macos", "macos.textutil"))
         self.update()
-        self.assertEqual(1, self.version(), "refresh must keep the rollback")
-        self.publish(revoked=[("macos.textutil", 1)])
+        self.assertEqual(CARD["version"], self.version(), "refresh must keep the rollback")
+        self.publish(revoked=[("macos.textutil", CARD["version"])])
         self.update()
         actions = self.library.select(HOST)[0]["actions"]
         self.assertEqual("blocked", actions[ACTION["id"]][0]["status"])
@@ -252,7 +252,7 @@ class RobotTests(unittest.TestCase):
         self.assertEqual(("timeout", 1), (reason, len(calls)))
 
     def test_card_cannot_disguise_a_destructive_verb(self):
-        card = {**CARD, "actions": [copy.deepcopy(READ)]}
+        card = {**CARD, "format": schema.FORMAT_2, "actions": [copy.deepcopy(READ)]}
         schema.validate(card)
         card["actions"][0]["routes"][0] = {"id": "jxa", "kind": "apple_event",
                                            "command": "delete", "class": "note"}
@@ -298,11 +298,12 @@ class SharedAdapterTests(unittest.TestCase):
 
 class AdapterEvidenceTests(unittest.TestCase):
     def test_changed_adapter_code_voids_native_evidence(self):
-        card = {**CARD, "actions": [copy.deepcopy(READ)]}
+        card = {**CARD, "format": schema.FORMAT_2, "actions": [copy.deepcopy(READ)]}
         action, route = card["actions"][0], card["actions"][0]["routes"][0]
         proof = {"format": "kb-receipt/1", "mode": "native", "runs": 5, "passed": 5,
                  "digest": schema.action_digest(card, action, route), "host": HOST,
-                 "cases": dict.fromkeys(status.REQUIRED, "pass"), "adapter": {"sha256": "a"}}
+                 "cases": dict.fromkeys(status.REQUIRED, "pass"), "adapter": {"sha256": "a"},
+                 "variants": 5, "path": execpath.fingerprint("apple_event")}
 
         def judged(code):
             return status.route_status(card, action, route, [proof], {**HOST, "adapter": code})

@@ -3,9 +3,9 @@
 import json
 from pathlib import Path
 
-from . import discover, handbook, inventory, jxa, package, schema, status
+from . import execpath, discover, handbook, inventory, jxa, package, schema, status
 from .apps import PROVIDERS
-from .verify import receipt, series
+from .verify import NAMES, receipt, series
 
 VALUE_TYPES = {"text": "text", "boolean": "boolean", "integer": "integer"}
 
@@ -34,7 +34,9 @@ def document(app_bundle, locale, cache, fetch):
 
 def action_for(identifier, route, params, effect):
     title = " ".join(filter(None, (route["command"], route["class"], route.get("property"))))
+    capability = ".".join(filter(None, (route["class"], route["command"], route.get("property"))))
     return {"id": identifier, "title": title, "effect": effect, "params": params,
+            "capability": capability.replace(" ", "-"),
             "routes": [{"id": "jxa", "kind": "apple_event", **route}]}
 
 
@@ -104,7 +106,13 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
     # Providers of powerful apps refuse every object they did not create, before the call.
     guard = getattr(provider, "guard", lambda values: None)
 
+    # Providers that name their objects get a different, realistic name in every run.
+    varies, used = hasattr(provider, "suffix"), []
+
     def once(number):
+        if varies:
+            provider.suffix = NAMES[number % len(NAMES)]
+        used.append(provider.suffix if varies else "")
         values, check = prepare(number + 1)
         guard(values)
         before = provider.snapshot()
@@ -133,6 +141,8 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
     def negative():
         """Same call on an object that does not exist must be refused and change nothing."""
         cls = route["class"]
+        if varies:
+            provider.suffix = ""
         values, _ = prepare(runs + 1)
         key = "object" if "object" in values else "container"
         values[key] = provider.missing("folder" if key == "container" else cls)
@@ -150,6 +160,10 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
         return ("pass" if unchanged and refused else "fail"), {}, refused
 
     result = series(once, negative, runs)
+    result["variants"] = len(set(used[:result["passed"]]))
+    result["path"] = execpath.fingerprint("apple_event")
+    if notes and varies and result["passed"] < runs:
+        notes[0] += f" (object name suffix {used[-1]!r})"
     passed = result["passed"] == runs and result["cases"].get("negative") == "pass"
     return result, None if passed else (notes[0] if notes else "did not pass")
 
@@ -189,7 +203,7 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
         provider = PROVIDERS[app["id"]]()
     host.update(version=app["version"], build=app["build"], app_id=app["id"])
     card = {
-        "format": schema.FORMAT, "id": "macos." + app["id"].lower(), "version": 1,
+        "format": schema.FORMAT_2, "id": "macos." + app["id"].lower(), "version": 1,
         "platform": "macos", "app": {"id": app["id"], "name": app["name"]},
         "compat": {"builds": [{"version": app["version"], "build": app["build"]}],
                    "archs": [host["arch"]], "locales": [host["locale"]]},

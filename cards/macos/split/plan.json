@@ -27,7 +27,8 @@
      "is": "equals",
      "text": "fuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -53,7 +54,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "by-bytes": {
@@ -84,7 +86,8 @@
      "is": "equals",
      "text": "fuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -110,7 +113,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "into-chunks": {
@@ -136,7 +140,8 @@
      "is": "equals",
      "text": "i\nvier\nfuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -158,7 +163,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "at-pattern": {
@@ -184,7 +190,8 @@
      "is": "equals",
      "text": "drei\nvier\nfuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -206,7 +213,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "numbered": {
@@ -231,7 +239,8 @@
      "is": "equals",
      "text": "vier\nfuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -252,7 +261,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "long-suffix": {
@@ -277,7 +287,8 @@
      "is": "equals",
      "text": "vier\nfuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -298,7 +309,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  },
  "keep-existing": {
@@ -329,7 +341,8 @@
      "is": "equals",
      "text": "vier\nfuenf\n"
     }
-   ]
+   ],
+   "derived": "append"
   },
   "negative": {
    "files": {
@@ -352,7 +365,8 @@
      "is": "absent"
     }
    ],
-   "refused": true
+   "refused": true,
+   "derived": "append"
   }
  }
 }
