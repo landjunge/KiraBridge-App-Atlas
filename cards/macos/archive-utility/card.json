@@ -1,0 +1,233 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.archiveutility",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.archiveutility",
+  "name": "Archivierungsprogramm"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.15",
+    "build": "165.1.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "xar-list",
+   "title": "Inhalt eines XAR-Archivs auflisten",
+   "effect": "write",
+   "capability": "archive-utility.xar-list",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "xar-Archiv anzeigen"
+    ],
+    "en": [
+     "list a xar archive"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xar",
+     "args": [
+      "-tf",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "aar-list",
+   "title": "Inhalt eines Apple-Archivs auflisten",
+   "effect": "write",
+   "capability": "archive-utility.aar-list",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "aar-Archiv anzeigen"
+    ],
+    "en": [
+     "list an Apple archive"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "aa",
+     "args": [
+      "list",
+      "-i",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "aar-create",
+   "title": "Ordner als Apple-Archiv sichern (unkomprimiert)",
+   "effect": "write",
+   "capability": "archive-utility.aar-create",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Ordner als aar packen"
+    ],
+    "en": [
+     "pack a folder into an Apple archive"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "aa",
+     "args": [
+      "archive",
+      "-a",
+      "raw",
+      "-d",
+      "{source}",
+      "-o",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zlib-compress",
+   "title": "Datei mit zlib komprimieren (ohne Kopf)",
+   "effect": "write",
+   "capability": "archive-utility.zlib-compress",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Datei mit zlib komprimieren"
+    ],
+    "en": [
+     "compress a file with zlib"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "compression_tool",
+     "args": [
+      "-encode",
+      "-a",
+      "zlib",
+      "-i",
+      "{source}",
+      "-o",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lzma-compress",
+   "title": "Datei mit LZMA komprimieren (xz)",
+   "effect": "write",
+   "capability": "archive-utility.lzma-compress",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Datei mit lzma komprimieren"
+    ],
+    "en": [
+     "compress a file with lzma"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "compression_tool",
+     "args": [
+      "-encode",
+      "-a",
+      "lzma",
+      "-i",
+      "{source}",
+      "-o",
+      "{target}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man xar",
+   "man aa",
+   "man compression_tool"
+  ]
+ }
+}

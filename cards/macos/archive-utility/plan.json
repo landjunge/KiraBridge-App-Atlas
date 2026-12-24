@@ -1,0 +1,189 @@
+{
+ "xar-list": {
+  "positive": {
+   "files": {
+    "A/paket.xar": {
+     "base64": "eGFyIQAcAAEAAAAAAAACPQAAAAAAAAb3AAAAAXja7VXLctsgFN3nKzTaK8AFJNmDlUVn8gXupjsEF5upLXkkOXHy9QU96mbymLSLrLrS5XI4l/s4Qt1djofkAbvet80mZbc0TbAxrfXNbpN+395nZXpX3aiL7qqbRA2tCZ9EmQ71EE5kgz9iBRTyjEEGYgt0TeVaFoq8hIyH9mh+9udj0g9PB9yk/V6zNO4kqnWux6GiiszW6O39cyRXZDQiBVk4xpXzB0y83aQw01g96NFK1AGb3bCvgCkym5N/5hfsRag5FuPXWMG3FGK5sD6dDt6MWZFLtnv2p5Qs0MvQaTOgzd7OUnBhCyZKcCsrNZYgTA5gKUjrSloYyWowDpwir5nmELoze//wbgSHhRXokLNSS4cAnBWaCloX3KDNQSPaktkQ4RXRVDzyu3rq3jcWu2+xg7id2xfcjW7aHk3b2D626s/lBBhbzVaUZpRllG6Br6Fc04BdhiCEeZNcmfcm6Udo+vX08QPY8QrTH8D0Fbbr2vOpetwjHhSZFpPf25hg/Izrc49d1bXtoMhoTs4JdF5Ax9ZiRfOY7WhOE4kP3mDTViwvigIgD2VeXCPANxG7kjkXlFKhyOQY94anE1ZxyEP9onkzNSHc/vkR/e1wGWITZnWRCHwpC/bXsgD6tbIIcyrC3HJwVJZSi1zKAgWXtawpGCOcrTmlDv9dFtziKq9zBrWjttayyCkvhAlhOF9xkzMH6Mr4w/o6WVC2ZrDm8F8Wn5QF/6Qs0Df9O7II2Ph2KTK+ZL8APrYOse3f2iSdZptuKlptR8Tp5XWPUmpweNrzyy9KyclMzihRMDHnAgAiFgQ9eNoLLk1NyclMzihRMDHnAgAiEAQ7"
+    }
+   },
+   "values": {
+    "source": "A/paket.xar",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "line_set",
+     "lines": [
+      "eins.txt",
+      "zwei.txt"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "aar-list": {
+  "positive": {
+   "files": {
+    "A/paket.aar": {
+     "base64": "cGJ6ZQAAAAAAQAAAAAAAAAAAAQsAAAAAAAAAq2J2eG4LAQAAmwAAAOAgQUEwMUcAVFlQMURQQVRQAABVSUQy9QFHSUQxFE1PRDLAAUZMRzEAQ1RNVCV7LWsAAAHlmYTIJk04EPHkmozMJghHVlVORuoIAGVpbnMudHh0OE/1boD6zlzEyfngB+QdyyZEQVRBDQBOb3JkbGljaHQgNDcKOGL35Hp3ZWn68AzOG3nM+c4Fn83zzlN1ZfXhCgYAAAAAAAAAYnZ4JA=="
+    }
+   },
+   "values": {
+    "source": "A/paket.aar",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "line_set",
+     "lines": [
+      "",
+      "eins.txt",
+      "zwei.txt"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "aar-create": {
+  "positive": {
+   "files": {
+    "A/d/eins.txt": "Nordlicht 47\n",
+    "A/d/zwei.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/d",
+    "target": "A/out.aar"
+   },
+   "expect": [
+    {
+     "file": "A/out.aar",
+     "is": "apple_archive_of",
+     "source": "A/d"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "zlib-compress": {
+  "positive": {
+   "files": {
+    "A/in.txt": "Nordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\n"
+   },
+   "values": {
+    "source": "A/in.txt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "raw_deflate_of",
+     "source": "A/in.txt"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "lzma-compress": {
+  "positive": {
+   "files": {
+    "A/in.txt": "Nordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\nNordlicht 47\n"
+   },
+   "values": {
+    "source": "A/in.txt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "xz_of",
+     "source": "A/in.txt"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

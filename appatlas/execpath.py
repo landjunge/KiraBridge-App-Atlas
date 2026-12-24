@@ -44,6 +44,10 @@ def fingerprint(kind, app_id=None):
 
         if any(app_id in table for table in later.values()):
             patterns += ("tools/inspect/__init__.py",)
+        from .tools.system import TOOLS as system
+
+        if any(app_id in table for table in system.values()):
+            patterns += ("tools/system/__init__.py",)
     files = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes().replace(b"\r\n", b"\n"))
              for pattern in patterns for p in sorted(ROOT.glob(pattern))}
     if kind == "apple_event":

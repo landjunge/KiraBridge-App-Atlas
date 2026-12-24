@@ -1,0 +1,235 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.systemprofiler",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.SystemProfiler",
+  "name": "Systeminformationen"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.0",
+    "build": "915"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "software-overview",
+   "title": "Systemversion auslesen",
+   "effect": "write",
+   "capability": "system-information.software-overview",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche macOS-Version läuft",
+     "Systemsoftware auslesen"
+    ],
+    "en": [
+     "which macOS version is running"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPSoftwareDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "hardware-overview",
+   "title": "Hardwaredaten auslesen",
+   "effect": "write",
+   "capability": "system-information.hardware-overview",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welcher Mac ist das",
+     "Arbeitsspeicher und Prozessor auslesen"
+    ],
+    "en": [
+     "read hardware overview"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPHardwareDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "storage-volumes",
+   "title": "Volumes und Speicherplatz auslesen",
+   "effect": "write",
+   "capability": "system-information.storage-volumes",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wie groß ist die Festplatte",
+     "Volumes auflisten"
+    ],
+    "en": [
+     "list volumes and capacity"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPStorageDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "displays-list",
+   "title": "Grafikkarten und Bildschirme auslesen",
+   "effect": "write",
+   "capability": "system-information.displays-list",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Bildschirme sind angeschlossen"
+    ],
+    "en": [
+     "list displays"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPDisplaysDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "network-services",
+   "title": "Netzwerkdienste auslesen",
+   "effect": "write",
+   "capability": "system-information.network-services",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Netzwerkschnittstellen anzeigen"
+    ],
+    "en": [
+     "list network services"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPNetworkDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "installs-history",
+   "title": "Installationsverlauf auslesen",
+   "effect": "write",
+   "capability": "system-information.installs-history",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "was wurde installiert",
+     "Installationsverlauf zeigen"
+    ],
+    "en": [
+     "show install history"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPInstallHistoryDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man system_profiler"
+  ]
+ }
+}

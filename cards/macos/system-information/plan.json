@@ -1,0 +1,194 @@
+{
+ "software-overview": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_software"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "hardware-overview": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_hardware"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "storage-volumes": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_storage"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "displays-list": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_displays"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "network-services": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_network"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "installs-history": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "profile_installs"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

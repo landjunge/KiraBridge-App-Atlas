@@ -1,0 +1,101 @@
+{
+ "processes-list": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "process_table"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "process-program": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "pid": 1,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "/sbin/launchd\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "pid": 1,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "memory-statistics": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "vm_statistics"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

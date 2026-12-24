@@ -1,0 +1,68 @@
+{
+ "device-types": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "simulator_entries",
+     "key": "devicetypes"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "runtimes-list": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "simulator_entries",
+     "key": "runtimes"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

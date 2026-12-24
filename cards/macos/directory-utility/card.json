@@ -1,0 +1,115 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.directoryutility",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.DirectoryUtility",
+  "name": "Verzeichnisdienste"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "6.4",
+    "build": "460.0.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "user-by-id",
+   "title": "Benutzer zu einer Nummer nachschlagen",
+   "effect": "write",
+   "capability": "directory-utility.user-by-id",
+   "on_existing": "fail",
+   "params": {
+    "uid": {
+     "type": "integer",
+     "min": 0,
+     "max": 999999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welcher Benutzer hat diese UID"
+    ],
+    "en": [
+     "look up a user by id"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "dscacheutil",
+     "args": [
+      "-q",
+      "user",
+      "-a",
+      "uid",
+      "{uid}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "group-by-id",
+   "title": "Gruppe zu einer Nummer nachschlagen",
+   "effect": "write",
+   "capability": "directory-utility.group-by-id",
+   "on_existing": "fail",
+   "params": {
+    "gid": {
+     "type": "integer",
+     "min": 0,
+     "max": 999999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Gruppe hat diese GID"
+    ],
+    "en": [
+     "look up a group by id"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "dscacheutil",
+     "args": [
+      "-q",
+      "group",
+      "-a",
+      "gid",
+      "{gid}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man dscacheutil"
+  ]
+ }
+}

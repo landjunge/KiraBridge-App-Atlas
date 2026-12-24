@@ -150,7 +150,10 @@ BACKEND = {  # adapter: (how, German and English; app words; permissions)
                      "en": "from the project files, without opening Logic"},
                     {"de": "Logic Pro", "en": "Logic Pro"}, []),
 }
-LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
+LABELS = {
+    "gid": ("Gruppennummer", "group id"), "uid": ("Benutzernummer", "user id"),
+    "pid": ("Prozessnummer", "process id"),
+    "package": ("Paketkennung", "package identifier"),  # parameter name: (German, English); property names fall back to PROPERTIES
     "address": ("E-Mail-Adresse", "email address"),
     "album": ("Album", "album"), "attribute": ("Attributname", "attribute name"),
     "bitrate": ("Bitrate", "bitrate"), "calendar": ("Kalendername", "calendar name"),

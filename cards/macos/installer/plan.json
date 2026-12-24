@@ -1,0 +1,110 @@
+{
+ "payload-files": {
+  "positive": {
+   "files": {
+    "A/paket.pkg": {
+     "base64": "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"
+    }
+   },
+   "values": {
+    "source": "A/paket.pkg",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "line_set",
+     "lines": [
+      ".",
+      "./eins.txt",
+      "./zwei.txt"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "installed-packages": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "package_list"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "package-info": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "package": "com.apple.pkg.CoreTypes.1410A35",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "package_info",
+     "package": "com.apple.pkg.CoreTypes.1410A35"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "package": "de.example.gibt.es.nicht",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

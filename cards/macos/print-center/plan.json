@@ -1,0 +1,36 @@
+{
+ "print-preview": {
+  "positive": {
+   "files": {
+    "A/in.txt": "Nordlicht 47\n"
+   },
+   "values": {
+    "source": "A/in.txt",
+    "target": "A/out.pdf"
+   },
+   "expect": [
+    {
+     "file": "A/out.pdf",
+     "is": "printable_pdf"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt.txt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

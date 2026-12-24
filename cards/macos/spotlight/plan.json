@@ -1,0 +1,72 @@
+{
+ "file-size": {
+  "positive": {
+   "files": {
+    "A/probe.txt": "Nordlicht 47\n"
+   },
+   "values": {
+    "source": "A/probe.txt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "file_size_text",
+     "source": "A/probe.txt"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "file-name": {
+  "positive": {
+   "files": {
+    "A/probe.txt": "Nordlicht 47\n"
+   },
+   "values": {
+    "source": "A/probe.txt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "file_name_text",
+     "source": "A/probe.txt"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

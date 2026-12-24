@@ -1,0 +1,71 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.colorsyncutility",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.ColorSyncUtility",
+  "name": "ColorSync-Dienstprogramm"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "0",
+    "build": "0"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "profile-space",
+   "title": "Farbraum eines ICC-Profils lesen",
+   "effect": "write",
+   "capability": "colorsync-utility.profile-space",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welchen Farbraum hat dieses Profil"
+    ],
+    "en": [
+     "read the colour space of an ICC profile"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "space",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man sips"
+  ]
+ }
+}

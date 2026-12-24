@@ -1,0 +1,39 @@
+{
+ "profile-space": {
+  "positive": {
+   "files": {
+    "A/probe.icc": {
+     "base64": "AAABSGFwcGwCQAAAbW50ckdSQVlYWVogB+oADAAYAAAAAAAAYWNzcEFQUEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEZGVzYwAAALQAAABgY3BydAAAARQAAAANd3RwdAAAASQAAAAUa1RSQwAAATgAAAAOZGVzYwAAAAAAAAAGQXRsYXMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdGV4dAAAAABmcmVpAAAAAFhZWiAAAAAAAAD21gABAAAAANMtY3VydgAAAAAAAAABAjMAAA=="
+    }
+   },
+   "values": {
+    "source": "A/probe.icc",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "icc_space",
+     "source": "A/probe.icc"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt.icc",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

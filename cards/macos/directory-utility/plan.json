@@ -1,0 +1,72 @@
+{
+ "user-by-id": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "uid": 0,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "account_user",
+     "uid": 0
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "uid": 0,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "group-by-id": {
+  "positive": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "gid": 0,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "account_group",
+     "gid": 0
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "gid": 0,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
