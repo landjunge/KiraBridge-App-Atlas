@@ -34,6 +34,9 @@ CLASSES = dict((k, (de, en or k)) for k, de, en in (
     ("XML element", "XML-Element", ""), ("XML file", "XML-Datei", ""),
     ("pane", "Einstellungsbereich", "settings pane"), ("media item", "Foto", "photo"),
     ("playlist", "Wiedergabeliste", ""), ("container", "Ablageort", ""),
+    ("outgoing message", "E-Mail-Entwurf", "mail draft"),
+    ("to recipient", "Empfänger", "recipient"), ("signature", "Mail-Signatur", "mail signature"),
+    ("mailbox", "Postfach", ""),
 ))
 PROPERTIES = dict((k, (de, en or k)) for k, de, en in (
     ("nickname", "Spitzname", ""), ("organization", "Organisation", ""),
@@ -81,6 +84,8 @@ PROPERTIES = dict((k, (de, en or k)) for k, de, en in (
     ("stationery", "Vorlagen-Status", "stationery flag"), ("type identifier", "Typkennung", ""),
     ("visible", "sichtbar-Status", "visible flag"), ("volume", "Volume", ""),
     ("creator type", "Erzeugerkennung", ""), ("kind", "Art", ""),
+    ("source", "Quelltext", ""), ("subject", "Betreff", ""), ("content", "Inhalt", ""),
+    ("unread count", "Anzahl ungelesen", ""),
     *((f"band {n}", f"Equalizer-Band {n}", "") for n in range(1, 11)),
 ))
 # command: (German verb, English verb, German synonyms, English synonyms)
@@ -120,6 +125,7 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
     "delete_album": ("Fotoalbum löschen", "Delete a photo album", ["entfernen"], ["remove"]),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
+    "address": ("E-Mail-Adresse", "email address"),
     "album": ("Album", "album"), "attribute": ("Attributname", "attribute name"),
     "bitrate": ("Bitrate", "bitrate"), "calendar": ("Kalendername", "calendar name"),
     "container": ("Zielort (übergeordnetes Objekt)", "container"),
@@ -181,6 +187,11 @@ def target(app, route, name):
         return {"by": "posix_path"}
     if app == "com.apple.iCal" and (name == "calendar" or name == "container" or cls == "calendar"):
         return {"by": "name"}
+    if app == "com.apple.Safari":
+        return {"by": "name"}
+    if app == "com.apple.mail":
+        draft = cls == "outgoing message" or route["command"] == "make"
+        return {"by": "id" if draft else "name"}
     if app in PATH_APPS:
         return {"by": "posix_path"}
     return {"by": "name" if app in BY_NAME_APPS else "id"}
@@ -195,7 +206,8 @@ def result(action, route):
         if command == "exists":
             return {"kind": "value", "value_type": "boolean"}
         if command == "make":
-            return {"kind": "value", "value_type": "object_id"}
+            made = None if route["class"] == "to recipient" else "object_id"
+            return {"kind": "value", "value_type": made}
         if command == "export":
             return {"kind": "file", "value_type": None}
     elif route["kind"] == "adapter":
