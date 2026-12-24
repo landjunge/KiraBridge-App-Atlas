@@ -20,6 +20,8 @@ from ..verify import NAMES
 MAX_IMPORTS = 7
 SUFFIX = {"album": "/L0/040", "folder": "/L0/020", "media item": "/L0/001"}
 IMAGES = Path.home() / "Claude-Arbeiten" / "Atlas-Fotos-Testbilder-20261224"
+# Imported pictures, for a later clean-up; APPATLAS_PHOTOS_ASSETS names another file.
+ASSETS = Path.home() / "KiraBridge-App-Atlas" / "build" / "photos-test-assets.json"
 
 
 def image_size(data):
@@ -38,6 +40,17 @@ def image_size(data):
     return None
 
 
+def record(path, entry):
+    """Append to the list of imported pictures; earlier entries are never dropped."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not isinstance(entries, list):
+        raise RuntimeError("asset record is not a list; nothing is imported")
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps([*entries, entry], indent=1), encoding="utf-8")
+    temporary.replace(path)
+
+
 def exported(folder):
     return [p for p in Path(folder).rglob("*") if p.is_file() and p.name != ".DS_Store"]
 
@@ -52,7 +65,8 @@ def translate(route, values):
     if command == "import":
         # Without "skip check duplicates" Photos may stop and ask on screen.
         return "command.import", {
-            "direct": [{"$path": values["file"]}],
+            # Named "object" so that the negative case is a missing file and imports nothing.
+            "direct": [{"$path": values["object"]}],
             "arguments": {"into": one("album", values["container"]),
                           "skip check duplicates": True}}
     if command == "export":
@@ -85,7 +99,8 @@ class Photos:
         "quit": "stops the user's app",
     }
 
-    def __init__(self, media=None, base=None, images=IMAGES):
+    def __init__(self, media=None, base=None, images=IMAGES, assets=None):
+        self.assets = Path(assets or os.environ.get("APPATLAS_PHOTOS_ASSETS") or ASSETS)
         self.with_media = (os.environ.get("APPATLAS_PHOTOS_MEDIA") == "1"
                            if media is None else media)
         self.root = None
@@ -97,10 +112,12 @@ class Photos:
 
     def guard(self, values):
         for key in ("object", "container"):
-            if key in values and values[key] not in self.ids | self.fakes:
+            if (key in values and values[key] not in self.ids | self.fakes
+                    and not (key == "object" and self.root
+                             and str(values[key]).startswith(f"{self.root}{os.sep}"))):
                 raise RuntimeError(f"not a test object: {key}")
-        for key in ("file", "folder"):
-            if key in values:
+        for key in ("object", "folder"):
+            if key in values and (key == "folder" or str(values[key]).startswith(str(self.base))):
                 path = Path(values[key])
                 if (self.root is None or ".." in path.parts
                         or not path.is_relative_to(self.root)):
@@ -171,22 +188,25 @@ class Photos:
             raise RuntimeError(f"test picture differs from its manifest: {entry['file']}")
         copy = self.directory() / f"{self.tag}-{self.count}{self.suffix}{source.suffix}"
         copy.write_bytes(data)
+        # Before: the unique name, in case the import answers without an id.
+        record(self.assets, {"run": self.tag, "file": copy.name, "id": None})
         return copy, entry["sha256"], image_size(data)
 
     def import_picture(self, path, album):
         self.imports += 1
         operation = translate({"command": "import", "class": "media item"},
-                              {"file": str(path), "container": album})
+                              {"object": str(path), "container": album})
         reply = self.send(*operation)
         if not reply["ok"]:
             raise RuntimeError(f"Photos import: {reply['error']}")
-        return self.media_item(reply["value"])
+        return self.media_item(reply["value"], path.name)
 
-    def media_item(self, value):
+    def media_item(self, value, filename):
         """The one id an import returns."""
         if not (isinstance(value, list) and len(value) == 1 and str(value[0].get("id", ""))):
             raise RuntimeError("Photos returned no single media item")
         self.ids.add(value[0]["id"])
+        record(self.assets, {"run": self.tag, "file": filename, "id": value[0]["id"]})
         return value[0]["id"]
 
     def media(self, prop, ref):
@@ -274,6 +294,8 @@ class Photos:
 
     def missing(self, cls):
         ref = str(uuid.uuid4()).upper() + SUFFIX.get(cls, SUFFIX["folder"])
+        if cls == "media item" and self.root:  # also stands for a file that is not there
+            ref = str(self.root / "missing" / ref.partition("/")[0])
         self.fakes.add(ref)
         return ref
 
@@ -334,7 +356,7 @@ class Photos:
 
             def check(reply):
                 self.imports += 1
-                ref = self.media_item(reply["value"])
+                ref = self.media_item(reply["value"], path.name)
                 ok = (self.contains(album, ref) and self.media("filename", ref) == path.name
                       and self.original_of(ref) == sha
                       and hashlib.sha256(path.read_bytes()).hexdigest() == sha)
@@ -342,7 +364,7 @@ class Photos:
                     self.pictures[suffix] = (ref, sha, size)
                 return ok
 
-            return {"file": str(path), "container": album}, check
+            return {"object": str(path), "container": album}, check
 
         def export(number):
             ref, sha, size = imported()
@@ -373,7 +395,7 @@ class Photos:
 
         return [
             ("script.import.media-item", route("import"),
-             {"file": {"type": "input_file", "kind": "file"}, "container": obj},
+             {"object": {"type": "input_file", "kind": "file"}, "container": obj},
              import_, "write", "filesystem"),
             ("script.export.media-item", route("export"),
              {"object": obj, "folder": {"type": "output_file", "kind": "directory"},

@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -5,7 +6,7 @@ from pathlib import Path
 from appatlas import robot, schema
 from appatlas.apps import PROVIDERS, TRANSLATORS
 from appatlas.apps.contacts import ITEM_VALUES, ITEMS, Contacts, translate
-from appatlas.apps.photos import MAX_IMPORTS, Photos, image_size
+from appatlas.apps.photos import MAX_IMPORTS, Photos, image_size, record
 from appatlas.apps.photos import translate as photos_translate
 from appatlas.verify import NAMES
 
@@ -129,7 +130,24 @@ class PhotosMedia(unittest.TestCase):
         plain.setup()
         self.assertEqual({o for o in sent}, {"make", "set"})
         with self.assertRaises(RuntimeError):
-            plain.guard({"file": "/tmp/x.png"})
+            plain.guard({"object": "/tmp/x.png"})
+
+    def test_every_import_is_recorded_and_earlier_entries_stay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = Path(tmp) / "assets.json"
+            record(assets, {"id": "earlier"})
+            provider = Photos(media=True, base=tmp, assets=assets)
+            provider.send = lambda operation, params: {
+                "ok": True, "error": None, "value": [{"id": "m/L0/001"}]}
+            provider.import_picture(Path(tmp) / "a.png", provider.register("album", "a/L0/040"))
+            self.assertEqual([e["id"] for e in json.loads(assets.read_text())],
+                             ["earlier", "m/L0/001"])
+            provider.root = Path(tmp) / "run"
+            absent = provider.missing("media item")
+            provider.guard({"object": absent})
+            provider.guard({"object": str(provider.root / "1" / "a.png")})
+            with self.assertRaises(RuntimeError):
+                provider.guard({"object": "/etc/hosts"})
 
     def test_imports_are_capped(self):
         provider = Photos(media=True, images="/nonexistent")
@@ -146,7 +164,7 @@ class PhotosMedia(unittest.TestCase):
         self.assertEqual(operation, "command.export")
         self.assertIs(params["arguments"]["using originals"], False)
         operation, params = photos_translate({"command": "import", "class": "media item"},
-                                             {"file": "/t/a.png", "container": "a"})
+                                             {"object": "/t/a.png", "container": "a"})
         self.assertEqual(params["direct"], [{"$path": "/t/a.png"}])
         png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + (960).to_bytes(4, "big") * 2
         self.assertEqual(image_size(png), (960, 960))
