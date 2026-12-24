@@ -1,0 +1,87 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.iconutil",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.iconutil",
+    "name": "iconutil (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "iconset-to-icns",
+      "title": "Iconset-Ordner in ICNS-Datei umwandeln",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "iconutil",
+          "args": [
+            "-c",
+            "icns",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icns-to-iconset",
+      "title": "ICNS-Datei in Iconset-Ordner zerlegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "iconutil",
+          "args": [
+            "-c",
+            "iconset",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man iconutil(1)"
+    ]
+  }
+}
