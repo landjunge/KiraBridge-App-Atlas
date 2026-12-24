@@ -1,0 +1,235 @@
+{
+ "format": "kb-eosroutes/1",
+ "app": {
+  "name": "ETC Eos Family",
+  "version": "3.3.11.29",
+  "platform": "macos",
+  "mode": "offline"
+ },
+ "date": "2026-12-24",
+ "transport": {
+  "protocol": "OSC 1.1 SLIP",
+  "host": "127.0.0.1",
+  "port": 3037,
+  "hold_connection": true,
+  "own_user": [
+   "/eos/user",
+   90
+  ]
+ },
+ "preconditions": [
+  "OSC TCP and Third Party OSC enabled on at least one network interface entry; with all off, port 3037 is not opened, not even on localhost.",
+  "For tests: empty show, sACN and Art-Net off on every interface, OfflineOutputEnable=0."
+ ],
+ "identity": {
+  "key": [
+   "list",
+   "cue",
+   "part",
+   "uid"
+  ],
+  "uid_survives": [
+   "set_cue_label",
+   "record_over_confirm"
+  ],
+  "uid_changes": [
+   "move_cue",
+   "delete_cue_confirm then record_cue"
+  ],
+  "untested": [
+   "save and reload of the show"
+  ],
+  "rule": "Read the cue and compare the uid before acting; afterwards require the event with the same list and cue number."
+ },
+ "routes": [
+  {
+   "id": "version",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/get/version",
+   "expect": "/eos/out/get/version <software>, <fixture library>, <n>"
+  },
+  {
+   "id": "ping",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/ping",
+   "expect": "/eos/out/ping"
+  },
+  {
+   "id": "counts",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/get/{patch|cuelist|group|sub}/count",
+   "expect": "/eos/out/get/<kind>/count <n>"
+  },
+  {
+   "id": "cue_read",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/get/cue/<list>/<cue>",
+   "expect": "/eos/out/get/cue/<list>/<cue>/<part>/list/<i>/<n> <index>, <uid>, <label>, ...",
+   "note": "No channel levels. A missing cue answers on /eos/out/get/cue/<list>/<cue> without arguments.",
+   "latency_ms": {
+    "median": 23.0,
+    "max": 29.7,
+    "n": 20
+   }
+  },
+  {
+   "id": "cue_read_by_index",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/get/cue/<list>/index/<i>",
+   "expect": "same reply as cue_read with index <i>"
+  },
+  {
+   "id": "cue_read_by_uid",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/get/cue/uid/<uid>",
+   "expect": "same reply as cue_read; an unknown uid answers on /eos/out/get/cue/0/0 with -1, <uid>"
+  },
+  {
+   "id": "subscribe",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/subscribe i:1",
+   "expect": "/eos/out/notify/cue/<list>/list/<i>/<n> <sequence>, <cue numbers>",
+   "note": "Also reports changes made by another OSC user."
+  },
+  {
+   "id": "command_feedback",
+   "kind": "read",
+   "status": "verified",
+   "send": "(any /eos/newcmd)",
+   "expect": "/eos/out/user/<user>/cmd <command line>, <error 0|1>"
+  },
+  {
+   "id": "active_cue",
+   "kind": "read",
+   "status": "verified",
+   "send": "(during a cue)",
+   "expect": "/eos/out/active/cue/<list>/<cue> <0..1>, /eos/out/event/cue/<list>/<cue>/fire <label>, pending and previous cue"
+  },
+  {
+   "id": "level_readback",
+   "kind": "read",
+   "status": "verified",
+   "send": "/eos/newcmd \"Chan <c>\"",
+   "expect": "/eos/out/active/chan \"<c>  [<percent>]\"",
+   "note": "Only for the current selection and only when it changes."
+  },
+  {
+   "id": "set_level",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Chan <c> At <percent> Enter\"",
+   "expect": "command_feedback error 0, level_readback",
+   "note": "Verified on unpatched channels.",
+   "latency_ms": {
+    "median": 74.2,
+    "max": 100.7,
+    "n": 20
+   }
+  },
+  {
+   "id": "record_cue",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Record Cue <list> / <cue> Enter\"",
+   "expect": "command_feedback, notify, cue_read returns a uid"
+  },
+  {
+   "id": "record_over_confirm",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Record Cue <list> / <cue> Enter Enter\"",
+   "expect": "command_feedback error 0, uid unchanged",
+   "note": "Only after the one-Enter form answered 'Please Confirm' for this exact command."
+  },
+  {
+   "id": "delete_cue_confirm",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Delete Cue <list> / <cue> Enter Enter\"",
+   "expect": "cue_read answers without arguments",
+   "note": "Read the target and see 'Please Confirm' first."
+  },
+  {
+   "id": "set_cue_label",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/set/cue/<list>/<cue>/label s:<text>",
+   "expect": "notify, cue_read shows the label, uid unchanged"
+  },
+  {
+   "id": "move_cue",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Cue <list> / <a> Move_To Cue <list> / <b> Enter\"",
+   "expect": "cue_read on <b>; the uid is new"
+  },
+  {
+   "id": "go_to_cue",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Go_To_Cue <list> / <cue> [Time 0] Enter\"",
+   "expect": "event/cue/<list>/<cue>/fire with the same numbers",
+   "note": "A missing cue answers error 1 'Cue Does Not Exist' and changes nothing.",
+   "latency_ms": {
+    "range": [
+     40,
+     70
+    ],
+    "n": 3
+   }
+  },
+  {
+   "id": "go_to_next",
+   "kind": "write",
+   "status": "verified",
+   "send": "/eos/newcmd \"Go_To_Cue Next Enter\"",
+   "expect": "event of the following cue",
+   "note": "At the last cue it stays there."
+  },
+  {
+   "id": "fire_cue",
+   "kind": "write",
+   "status": "broken",
+   "send": "/eos/cue/<list>/<cue>/fire, /eos/cue/<list>/<cue>/0/fire, /eos/cue/<cue>/fire, /eos/cue/fire",
+   "expect": "reports event/cue/1/0/fire",
+   "note": "Does not run the target; the tested channel went to 0 (blackout). Never use."
+  },
+  {
+   "id": "go_key",
+   "kind": "write",
+   "status": "no_effect",
+   "send": "/eos/key/go_0, /eos/key/Go_0 (with and without 1.0/0.0)",
+   "expect": "nothing"
+  },
+  {
+   "id": "go_to_previous",
+   "kind": "write",
+   "status": "unreliable",
+   "send": "/eos/newcmd \"Go_To_Cue Previous Enter\"",
+   "expect": "stayed on the current cue instead of stepping back"
+  },
+  {
+   "id": "patch",
+   "kind": "write",
+   "status": "failed",
+   "send": "/eos/key/patch, then /eos/newcmd \"1 Thru 3 Address 1 Enter\"",
+   "expect": "Syntax Error; patch count stays 0"
+  }
+ ],
+ "open": [
+  "patching",
+  "groups, presets, subs, macros",
+  "stop/back",
+  "multipart cues and further cue lists",
+  "levels on patched fixtures and DMX values",
+  "uid after save and reload",
+  "real console"
+ ]
+}
