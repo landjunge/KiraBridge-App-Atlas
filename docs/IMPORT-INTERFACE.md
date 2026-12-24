@@ -57,7 +57,8 @@ KiraBridge ruft dieselbe Funktion über die für Kira verfügbaren Werkzeuge auf
 
 `<dist>/search/<package name>.json` plus `index.json`, written by `python -m appatlas.search`.
 They add words for finding an action: title, description and keywords (de/en), parameter labels,
-how an object parameter is resolved (`posix_path`, `name`, `id`, `adapter_id`), the result kind,
+how an object parameter is resolved (`posix_path`, `name`, `id`, `adapter_id`, `reference` = a `kbref:` object path of the
+shared driver, as Terminal needs it), the result kind,
 permissions and examples. Bind an entry by `package_sha256` and the action's `digest`, ignore it
 otherwise. Everything that drives execution (route, types, effect, status) is read from the card
 only. `value_type: null` and an empty `examples` mean not proven; an example is listed only when
