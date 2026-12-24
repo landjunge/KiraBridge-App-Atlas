@@ -1,6 +1,7 @@
 # Terminal-App: Plan für die nächste Karte
 
-Stand 24.12.2026. Noch keine Karte, kein Beleg, kein Lauf. Grundlage: Skriptwörterbuch von
+Stand 24.12.2026. Die erste, nur lesende Karte mit fünf Funktionen ist einmal geprüft (zwei eigene Fenster;
+Pannen beim Aufräumen: `TERMINAL-CLEANUP.md`). Grundlage: Skriptwörterbuch von
 Terminal und der Vertrag in App Adapters (PR #11, `docs/terminal_routes.json`).
 
 ## Aufteilung
