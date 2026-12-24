@@ -34,6 +34,7 @@ CLASSES = dict((k, (de, en or k)) for k, de, en in (
     ("XML element", "XML-Element", ""), ("XML file", "XML-Datei", ""),
     ("pane", "Einstellungsbereich", "settings pane"), ("media item", "Foto", "photo"),
     ("playlist", "Wiedergabeliste", ""), ("container", "Ablageort", ""),
+    ("window", "Fenster", ""), ("tab", "Tab", ""),
     ("outgoing message", "E-Mail-Entwurf", "mail draft"),
     ("to recipient", "Empfänger", "recipient"), ("signature", "Mail-Signatur", "mail signature"),
     ("mailbox", "Postfach", ""),
@@ -86,6 +87,8 @@ PROPERTIES = dict((k, (de, en or k)) for k, de, en in (
     ("creator type", "Erzeugerkennung", ""), ("kind", "Art", ""),
     ("source", "Quelltext", ""), ("subject", "Betreff", ""), ("content", "Inhalt", ""),
     ("unread count", "Anzahl ungelesen", ""),
+    ("tty", "Terminalgerät (tty)", "tty"), ("busy", "beschäftigt-Status", "busy flag"),
+    ("processes", "laufende Prozesse", ""), ("custom title", "eigener Titel", ""),
     *((f"band {n}", f"Equalizer-Band {n}", "") for n in range(1, 11)),
 ))
 # command: (German verb, English verb, German synonyms, English synonyms)
@@ -187,6 +190,8 @@ def target(app, route, name):
         return {"by": "posix_path"}
     if app == "com.apple.iCal" and (name == "calendar" or name == "container" or cls == "calendar"):
         return {"by": "name"}
+    if app == "com.apple.Terminal":  # a tab has no identifier: the driver's object reference
+        return {"by": "reference"}
     if app == "com.apple.Safari":
         return {"by": "name"}
     if app == "com.apple.mail":
