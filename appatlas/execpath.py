@@ -33,9 +33,16 @@ def app_files(app_id):
 
 @lru_cache(maxsize=None)
 def fingerprint(kind, app_id=None):
-    """Atlas' own execution files, plus the shared adapter library for Apple events."""
+    """Atlas' own execution files, plus the shared adapter library for Apple events. For
+    ``cli`` routes ``app_id`` is the tool."""
+    patterns = FILES.get(kind, ("runners.py",))
+    if kind == "cli":
+        from .tools.inspect import TOOLS as later
+
+        if any(app_id in table for table in later.values()):
+            patterns += ("tools/inspect/__init__.py",)
     files = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes().replace(b"\r\n", b"\n"))
-             for pattern in FILES.get(kind, ("runners.py",)) for p in sorted(ROOT.glob(pattern))}
+             for pattern in patterns for p in sorted(ROOT.glob(pattern))}
     if kind == "apple_event":
         # One app's translation must not void the evidence for the others.
         files.update({p.relative_to(ROOT).as_posix():

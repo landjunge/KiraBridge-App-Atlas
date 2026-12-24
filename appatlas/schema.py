@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 
+from . import tools as _tools  # noqa: F401  (registers later switches)
 from .flags import FLAGS, REQUIRED
 
 FORMAT = "kb-appcard/1"
