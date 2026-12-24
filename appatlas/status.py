@@ -33,6 +33,9 @@ def passes(receipt, card, action, route, host, mode):
             and receipt["host"]["build"] == host["build"]
             and receipt["host"]["arch"] == host["arch"]
             and receipt["host"]["locale"] == host["locale"]
+            # Apple events run through the shared adapter library: same code, or recheck.
+            and (route["kind"] != "apple_event"
+                 or receipt.get("adapter", {}).get("sha256") == host.get("adapter"))
             and all(receipt["cases"].get(name) == "pass" for name in required)
             and receipt["runs"] >= MIN_REPEATS
             and receipt["passed"] == receipt["runs"]
@@ -62,9 +65,16 @@ def missing_evidence(card, receipts):
     """Actions without a passing native receipt for any declared build, arch and language."""
     hosts = [{**build, "arch": arch, "locale": lang} for build in card["compat"]["builds"]
              for arch in card["compat"]["archs"] for lang in card["compat"]["locales"]]
-    return [a["id"] for a in card["actions"]
-            if not any(passes(r, card, a, route, host, "native")
-                       for route in a["routes"] for r in receipts for host in hosts)]
+    def proven(action):
+        for receipt in receipts:
+            used = receipt.get("adapter") if isinstance(receipt, dict) else None
+            code = used.get("sha256") if isinstance(used, dict) else None
+            if any(passes(receipt, card, action, route, {**host, "adapter": code}, "native")
+                   for route in action["routes"] for host in hosts):
+                return True
+        return False
+
+    return [a["id"] for a in card["actions"] if not proven(a)]
 
 
 def rank(card, action, receipts, host, **trust):

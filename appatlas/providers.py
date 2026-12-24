@@ -204,29 +204,31 @@ class Notes:
                 "print": "would print", "close": "changes the user's windows",
                 "save": "no scenario with a checkable file result"}
 
-    def call(self, command, cls, **extra):
-        reply, _ = jxa.request({"app": self.bundle, "command": command, "class": cls, **extra})
+    def call(self, command, cls, prop=None, **values):
+        route = {"command": command, "class": cls}
+        if prop:
+            route["property"] = prop
+        reply, _ = jxa.execute(self.bundle, route, values)
         if not reply["ok"]:
             raise RuntimeError(f"Notes {command} {cls}: {reply['error']}")
         return reply["value"]
 
     def get(self, cls, prop, ref):
-        return self.call("get", cls, object=ref, property=prop)
+        return self.call("get", cls, prop, object=ref)
 
     def new_folder(self):
         name = f"AppAtlas-Test-{uuid.uuid4().hex[:6]}"
-        done = subprocess.run(
-            ["/usr/bin/osascript", "-l", "JavaScript", "-e",
-             'function run(a) { const n = Application("Notes"); const f = n.Folder({name: a[0]});'
-             " n.defaultAccount().folders.push(f); return f.id() }", name],
-            capture_output=True, text=True, timeout=40, check=True)
-        ref = done.stdout.strip()
+        # No container: Notes creates it in the default account.
+        reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}})
+        if not reply["ok"]:
+            raise RuntimeError(f"Notes make folder: {reply['error']}")
+        ref = reply["value"]
         self.folders.append(ref)
         return ref
 
     def new_note(self, folder, title, marker):
         ref = self.call("make", "note", container=folder,
-                        properties={"body": f"<div><h1>{title}</h1></div><div>{marker}</div>"})
+                        body=f"<div><h1>{title}</h1></div><div>{marker}</div>")
         self.notes.append(ref)
         return ref
 

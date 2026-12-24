@@ -1,4 +1,6 @@
-"""Native route execution. A card names a tool; only this reviewed table maps it to a program."""
+"""Native route execution. A card names a tool; only this reviewed table maps it to a program.
+
+Apple events go through the shared adapter library (see jxa.py)."""
 
 import os
 import subprocess
@@ -28,7 +30,9 @@ def bundle_of(app_id):
 
 def run(card, route, values, cwd, bundle=None):
     if route["kind"] == "apple_event" and card["platform"] == "macos" and sys.platform == "darwin":
-        reply, ms = jxa.execute(bundle or bundle_of(card["app"]["id"]), route, values)
+        bundle = bundle or bundle_of(card["app"]["id"])
+        jxa.launch(bundle)
+        reply, ms = jxa.execute(bundle, route, values)
         return {"accepted": reply["ok"], "value": reply.get("value"), "error": reply.get("error"),
                 "metrics": {"ms": ms}}
     if route["kind"] != "cli":

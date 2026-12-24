@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import discover, handbook, inventory, jxa, package, schema, sdef, status
+from . import discover, handbook, inventory, jxa, package, schema, status
 from .providers import PROVIDERS
 from .verify import receipt, series
 
@@ -13,18 +13,16 @@ VALUE_TYPES = {"text": "text", "boolean": "boolean", "integer": "integer"}
 def document(app_bundle, locale, cache, fetch):
     """Inventory from the scripting dictionary, App Intents and the user guide."""
     app, parts, gaps = discover.macos_app(app_bundle)
-    data = sdef.raw(app_bundle)
-    dictionary = sdef.parse(data) if data else {"classes": {}, "commands": {}}
+    dictionary = jxa.dictionary(app_bundle)
     source = "scripting dictionary"
     functions = []
     for cls in dictionary["classes"]:
-        for prop, spec in sdef.properties(dictionary, cls).items():
+        for prop, spec in jxa.properties(dictionary, cls).items():
             for verb in ("get", "set") if spec["writable"] else ("get",):
                 functions.append({"id": discover.slug(verb, cls, prop), "title":
-                                  f"{verb} {cls}.{prop}", "detail": spec["description"],
+                                  f"{verb} {cls}.{prop}", "detail": spec["type"],
                                   "sources": [source]})
-    functions += [discover.function("script", name, source, text)
-                  for name, text in dictionary["commands"].items()]
+    functions += [discover.function("script", name, source) for name in dictionary["commands"]]
     parts = [p for p in parts if p["sources"][0]["kind"] != "scripting_dictionary"]
     parts.append({"sources": [{"kind": "scripting_dictionary", "name": source}],
                   "functions": functions})
@@ -48,7 +46,7 @@ def candidates(provider, dictionary):
     for cls in provider.classes:
         if cls not in dictionary["classes"]:
             continue
-        for prop, spec in sdef.properties(dictionary, cls).items():
+        for prop, spec in jxa.properties(dictionary, cls).items():
             get_id = discover.slug("get", cls, prop)
             if provider.expected(cls, prop, provider.fresh(cls)) is None:
                 skipped[get_id] = "no independent expectation for this property"
@@ -147,10 +145,13 @@ def current(library, provider):
         return True
     app = discover.macos_app(provider.bundle)[0]
     host = discover.host()
-    host.update(version=app["version"], build=app["build"], app_id=app["id"])
-    return any("card" in item and not item["revoked"]
-               and status.compatibility(item["card"], host) == "ok"
-               for item in library.cards("macos"))
+    host.update(version=app["version"], build=app["build"], app_id=app["id"],
+                adapter=jxa.fingerprint())
+    # Outdated also means: verified with adapter code that has changed since.
+    return any(
+        status.route_status(item["card"], action, route, item["receipts"], host) == "reported"
+        for item in library.cards("macos") if "card" in item and not item["revoked"]
+        for action in item["card"]["actions"] for route in action["routes"])
 
 
 def stale_apps(library):
@@ -183,6 +184,8 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
     }
     card["version"] = library.next_version("macos", card["id"])
     receipts, failed = [], {}
+    jxa.launch(provider.bundle)
+    used = jxa.adapter_info(provider.bundle)
     provider.setup()
     cleanup_error = None
     try:
@@ -200,8 +203,9 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
                 continue
             card["actions"].append(action)
             plan = {"action": action["id"], "runs": runs, "negative": "missing object"}
-            receipts.append(receipt(card, action, action["routes"][0], host, result, "native",
-                                    plan, oracle))
+            proof = receipt(card, action, action["routes"][0], host, result, "native", plan,
+                            oracle)
+            receipts.append({**proof, "adapter": used})
     finally:
         try:
             provider.cleanup()

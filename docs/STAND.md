@@ -1,5 +1,11 @@
 # Stand 24.12.2026
 
+## Gemeinsame Adapterbibliothek
+
+Apple Events und SDEF kommen aus KiraBridge App Adapters; der eigene Treiber und Parser in Atlas sind entfernt. Der native Lauf wurde damit am 24.12. von Null wiederholt, gegen einen **noch nicht committeten** Stand der Bibliothek (Basis `e461375`). Ändern sich die verwendeten Dateien, baut `auto` die Karten neu.
+
+Noch offen: fester Versionsstand als Abhängigkeit (dann auch in der CI; der Übersetzungstest wird dort heute übersprungen), `cli`-Routen laufen weiter über Atlas, die übrigen Adapter der Bibliothek nutzt der Roboter noch nicht.
+
 ## Selbstständiger Ablauf (macOS)
 
 `appatlas auto --out build/cards` baut für jede unterstützte App ohne aktuelle Karte:

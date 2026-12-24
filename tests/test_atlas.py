@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from appatlas import catalog, discover, handbook, inventory, jxa, package, robot, schema, status
 from appatlas.library import Library
@@ -264,6 +265,49 @@ class RobotTests(unittest.TestCase):
         self.assertEqual(["apd1234567"], list(handbook.topics(page, "notes")))
         self.assertEqual("4.12/mac/15.0", handbook.guide_version("notes", "4.12.7", "15.7.4"))
         self.assertEqual("15.0/mac/15.0", handbook.guide_version("mac-help", "15.5", "15.7.4"))
+
+
+@unittest.skipUnless(jxa.fingerprint(), "KiraBridge App Adapters not installed")
+class SharedAdapterTests(unittest.TestCase):
+    def test_outcomes_keep_refusal_block_and_uncertainty_apart(self):
+        shared = jxa.library()[0]
+
+        class Stub:
+            operations = {"get": object()}
+
+        def result(status, error="", detail="", data=None):
+            return shared.Result(status, "stub", "1", "get", data, error, detail)
+
+        def outcome(answer):
+            with mock.patch.object(jxa, "adapter", return_value=Stub()), \
+                    mock.patch.object(shared, "permission", return_value="p"), \
+                    mock.patch.object(shared, "invoke", return_value=answer):
+                return jxa.call("x.app", "get", {})
+
+        self.assertEqual("n1", outcome(result("ok", data={"value": {"id": "n1"}}))["value"])
+        self.assertFalse(outcome(result("rejected", "target_missing"))["ok"])
+        for answer in (result("rejected", "invalid_parameter"),
+                       result("unavailable", "permission_missing")):
+            with self.assertRaises(jxa.Blocked):
+                outcome(answer)
+        for answer in (result("unknown", "apple_event_error"), result("failed", "timeout")):
+            with self.assertRaises(jxa.Uncertain):
+                outcome(answer)
+
+
+class AdapterEvidenceTests(unittest.TestCase):
+    def test_changed_adapter_code_voids_native_evidence(self):
+        card = {**CARD, "actions": [copy.deepcopy(READ)]}
+        action, route = card["actions"][0], card["actions"][0]["routes"][0]
+        proof = {"format": "kb-receipt/1", "mode": "native", "runs": 5, "passed": 5,
+                 "digest": schema.action_digest(card, action, route), "host": HOST,
+                 "cases": dict.fromkeys(status.REQUIRED, "pass"), "adapter": {"sha256": "a"}}
+
+        def judged(code):
+            return status.route_status(card, action, route, [proof], {**HOST, "adapter": code})
+
+        self.assertEqual(("reported", "unverified"), (judged("a"), judged("b")))
+        self.assertEqual([], status.missing_evidence(card, [proof]))
 
 
 class InventoryTests(unittest.TestCase):

@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import catalog, discover, inventory, package, robot, runners, schema, status
+from . import catalog, discover, inventory, jxa, package, robot, runners, schema, status
 from .library import Library
 from .verify import verify
 
@@ -79,7 +79,8 @@ def run_action(library, host, args):
     card = found["card"]
     bundle = runners.bundle_of(card["app"]["id"])
     app = discover.macos_app(bundle)[0]
-    host.update(app_id=app["id"], version=app["version"], build=app["build"])
+    host.update(app_id=app["id"], version=app["version"], build=app["build"],
+                adapter=jxa.fingerprint())
     action = next((a for a in card["actions"] if a["id"] == args.action), None)
     if not action:
         raise schema.CardError("card has no such action")
@@ -152,7 +153,8 @@ def execute(args):
                 for i in library.cards(host["platform"])]
         return rows, not any("error" in r for r in rows)
     if args.command == "select":
-        host.update(app_id=args.app_id, version=args.version, build=args.build)
+        host.update(app_id=args.app_id, version=args.version, build=args.build,
+                    adapter=jxa.fingerprint())
         rows = library.select(host)
         return rows, not any("error" in r for r in rows)
     if args.command == "rollback":

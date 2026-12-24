@@ -27,9 +27,14 @@ Je Plattform getrennt: `<plattform>/index.json`, `index.json.sig` (OpenSSH, Name
 
 ## Route `apple_event`
 
-Felder: `command` (`get`, `set`, `exists`, `make`, `delete`, `duplicate`, `move`), `class`, bei `get`/`set` zusätzlich `property`, jeweils Begriffe aus dem Skriptwörterbuch der App. Parameter: `object` und `container` (Finder: absoluter Pfad; Notizen: Objekt-ID), `value`, weitere Namen sind Eigenschaften des neu anzulegenden Objekts. Ausgeführt wird mit dem festen Treiber `appatlas/driver.js`; `class` und `property` werden vorher gegen das Wörterbuch der installierten App geprüft (`appatlas/jxa.py`). `effect` und Aktions-ID müssen zum Befehl passen.
+Felder: `command` (`get`, `set`, `exists`, `make`, `delete`, `duplicate`, `move`), `class`, bei `get`/`set` zusätzlich `property`, jeweils Begriffe aus dem Skriptwörterbuch der App. Parameter: `object` und `container` (Finder: absoluter Pfad; Notizen: Objekt-ID), `value`, weitere Namen sind Eigenschaften des neu anzulegenden Objekts. `effect` und Aktions-ID müssen zum Befehl passen.
 
-KiraBridge kann `appatlas run <karte> <aktion> --param name=wert` aufrufen oder diese drei Dateien übernehmen.
+Ausgeführt wird ausschließlich mit KiraBridge App Adapters: `from_atlas_route(route, values)` liefert Operation und Parameter für `AppleEventsAdapter`, `invoke` führt sie einmal mit genau der benötigten Freigabe aus. Zwei Pflichten des Aufrufers (Vorbild `appatlas/jxa.py`):
+
+- Vor `make` und `move` mit `exists` prüfen, dass der Zielordner da ist; der Treiber prüft ihn erst beim Schreiben, ein fehlender Ordner endet sonst als `unknown`.
+- `invalid_parameter` und fehlende Freigaben sind „nicht ausgeführt“, keine Ablehnung durch die App.
+
+Belege tragen unter `adapter` Bibliotheksversion, Adapter-ID und den SHA-256 über die verwendeten Adapterdateien. Weicht der installierte Code ab, gilt der Beleg nicht (`unverified`), bis neu geprüft wurde.
 
 ## Status
 

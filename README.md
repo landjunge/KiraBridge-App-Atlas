@@ -23,7 +23,13 @@ Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herst
 
 ## Benutzung
 
-Python ab 3.11, keine Zusatzpakete; `ssh-keygen` für Katalogsignaturen.
+Python ab 3.11; `ssh-keygen` für Katalogsignaturen. Paketformat, Bibliothek und Katalog brauchen keine Zusatzpakete. Apple Events (bauen und ausführen) laufen über die gemeinsame Bibliothek [KiraBridge App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters), die KiraBridge ebenfalls verwenden soll. Bis sie einen festen Stand hat, neben diesem Repository auschecken:
+
+```sh
+uv venv -p 3.11 build/venv && uv pip install -p build/venv/bin/python "websockets>=15,<19"
+export PYTHONPATH="$PWD/../KiraBridge-App-Adapters/src"
+alias python3="$PWD/build/venv/bin/python"
+```
 
 Selbstständiger Lauf für alle unterstützten Apps (macOS, derzeit Finder und Notizen). Er legt eigene Testordner und Testnotizen an und entfernt sie wieder:
 

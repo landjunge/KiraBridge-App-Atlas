@@ -1,17 +1,19 @@
-"""Apple events through the fixed JXA driver. macOS only."""
+"""Apple events through the shared library KiraBridge App Adapters.
 
-import json
-import subprocess
+Atlas has no driver of its own: what it verifies is the code KiraBridge executes. This module
+only translates routes and outcomes, and grants exactly the one permission each call needs.
+"""
+
 import time
 from functools import lru_cache
 from pathlib import Path
 
-from . import sdef
+from .schema import digest
 
-DRIVER = Path(__file__).with_name("driver.js")
 TIMEOUT = 20
-# -1743 not permitted, -600 app not running, -1744 consent needed: nothing was executed.
-NOT_EXECUTED = (-1743, -1744, -600)
+# The files whose behaviour a receipt depends on.
+USED = ("core.py", "sdef.py", "transport.py", "adapters/apple_events.py",
+        "adapters/apple_driver.js")
 
 
 class Blocked(Exception):
@@ -22,55 +24,98 @@ class Uncertain(Exception):
     """Execution started and its outcome is unknown."""
 
 
-def request(payload):
-    """Returns (reply dict, milliseconds)."""
-    start = time.perf_counter()
+def library():
     try:
-        done = subprocess.run(
-            ["/usr/bin/osascript", "-l", "JavaScript", str(DRIVER), json.dumps(payload)],
-            capture_output=True, text=True, timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
-        raise Uncertain("timeout") from None
-    except OSError as exc:
-        raise Blocked(str(exc)) from exc
+        import kirabridge_app_adapters as shared
+        from kirabridge_app_adapters import sdef
+        from kirabridge_app_adapters.adapters import apple_events
+    except ImportError as exc:
+        raise Blocked("KiraBridge App Adapters is not installed (see README): "
+                      f"{exc.name}") from exc
+    return shared, sdef, apple_events
+
+
+def fingerprint():
+    """Identifies the adapter code in use, or None if the library is absent."""
     try:
-        reply = json.loads(done.stdout)
-    except ValueError:
-        raise Uncertain(done.stderr.strip()[:200] or "no reply") from None
-    if not reply["ok"] and reply.get("code") in NOT_EXECUTED:
-        raise Blocked(reply["error"])
-    if not reply["ok"] and reply.get("code") == -1712:
-        raise Uncertain("apple event timed out")
-    return reply, (time.perf_counter() - start) * 1000
+        shared, _, _ = library()
+    except Blocked:
+        return None
+    root = Path(shared.__file__).parent
+    return digest({name: digest((root / name).read_bytes()) for name in USED})
 
 
 @lru_cache(maxsize=16)
+def adapter(bundle):
+    shared, _, apple_events = library()
+    try:
+        return apple_events.AppleEventsAdapter.for_app(bundle)
+    except shared.AdapterError as exc:
+        raise Blocked(str(exc)) from exc
+
+
+def adapter_info(bundle):
+    used = adapter(str(bundle))
+    return {"library": library()[0].__version__, "adapter": used.id, "version": used.version,
+            "sha256": fingerprint()}
+
+
 def dictionary(bundle):
-    data = sdef.raw(bundle)
-    if not data:
-        raise Blocked("app has no scripting dictionary")
-    return sdef.parse(data)
+    """The app's scripting dictionary as the shared parser reads it; empty if it has none."""
+    shared, sdef, _ = library()
+    try:
+        data = sdef.load(bundle)
+        return sdef.parse(data) if data else {"classes": {}, "commands": {}}
+    except shared.AdapterError as exc:
+        raise Blocked(str(exc)) from exc
+
+
+def properties(known, cls):
+    return library()[1].inherited(known, cls, "properties")
+
+
+def call(bundle, operation, params):
+    """One adapter operation, once. Returns {"ok", "value", "error"}."""
+    shared, _, _ = library()
+    used = adapter(str(bundle))
+    wanted = used.operations.get(operation)
+    if wanted is None:
+        raise Blocked(f"adapter has no operation {operation}")
+    result = shared.invoke(used, operation, params, timeout=TIMEOUT,
+                           grants={shared.permission(used, wanted)})
+    text = f"{result.error}: {result.detail}"
+    if result.status == "ok":
+        value = (result.data or {}).get("value")
+        if isinstance(value, dict) and set(value) == {"id"}:
+            value = value["id"]  # object references come back as their id
+        return {"ok": True, "value": value, "error": None}
+    if result.error == "target_missing":
+        return {"ok": False, "value": None, "error": "no such object"}
+    if result.status == "unknown" or result.error == "timeout" or "-1712" in result.detail:
+        raise Uncertain(text)
+    if result.status in ("rejected", "unavailable"):
+        raise Blocked(text)
+    return {"ok": False, "value": None, "error": text}
+
+
+def launch(bundle):
+    """Apple events need a running app; launching does not bring it to the front."""
+    call(bundle, "launch", {})
 
 
 def execute(bundle, route, values):
-    """Run one apple_event route against the installed app at `bundle`."""
-    known = dictionary(str(bundle))
-    cls, prop = route["class"], route.get("property")
-    if cls not in known["classes"]:
-        raise Blocked(f"class not in this app's dictionary: {cls}")
-    if prop is not None:
-        spec = sdef.properties(known, cls).get(prop)
-        if not spec or (route["command"] == "set" and not spec["writable"]):
-            raise Blocked(f"property not available for {route['command']}: {prop}")
-    if route["command"] == "make":
-        writable = {n for n, s in sdef.properties(known, cls).items() if s["writable"]}
-        unknown = set(values) - {"container", "object", "value"} - writable
-        if unknown:
-            raise Blocked(f"not writable properties of {cls}: {sorted(unknown)}")
-    payload = {"app": str(bundle), "command": route["command"], "class": cls, "property": prop}
-    payload.update({k: values[k] for k in ("object", "value", "container") if k in values})
-    # Every other parameter is a property of the object to be made.
-    extra = {k: v for k, v in values.items() if k not in payload}
-    if extra:
-        payload["properties"] = extra
-    return request(payload)
+    """Run one apple_event route. Returns (reply, milliseconds)."""
+    apple_events = library()[2]
+    start = time.perf_counter()
+    reply = None
+    # The driver resolves a destination only while acting, so a missing folder would look
+    # like an unclear write. Ask first; nothing is dispatched if it is not there.
+    if route["command"] in ("make", "move"):
+        _, probe = apple_events.from_atlas_route(
+            {"command": "exists", "class": "folder"}, {"object": values["container"]})
+        present = call(bundle, "exists", probe)
+        if not (present["ok"] and present["value"] is True):
+            reply = {"ok": False, "value": None, "error": "no such container"}
+    if reply is None:
+        reply = call(bundle, *apple_events.from_atlas_route(route, values))
+    return reply, (time.perf_counter() - start) * 1000
