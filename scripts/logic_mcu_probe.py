@@ -7,7 +7,7 @@ import ctypes
 import json
 import sys
 import time
-from ctypes import POINTER, byref, c_char_p, c_int, c_long, c_size_t, c_uint32, c_uint64, c_void_p
+from ctypes import POINTER, byref, c_char_p, c_size_t, c_uint32, c_uint64, c_void_p
 from pathlib import Path
 
 OUT = Path(sys.argv[1])

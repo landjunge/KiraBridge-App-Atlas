@@ -152,3 +152,15 @@ offenes Protokoll wurde nicht gefunden (TouchOSC und Logic Remote richten sich s
 
 **Offen:** Instrument wechseln, Spur anlegen/umbenennen, 16 und mehr Kanäle (XT oder
 Bankwechsel um 8), Plug-in-Parameter, Editor, OSC.
+
+### Mehr als 8 Kanäle (Kopie „Hip Hop“, 34 Spuren laut Datei)
+
+- Mit Versatz 8 zeigte das Gerät die Kanäle ab 9; „Bank rechts“ rückte nur um 2 weiter, weil
+  dort mit `Output` und `Master` das Ende erreicht war; „Bank links“ ging zurück (26 bis 36 ms).
+  Kanäle deshalb über den LCD-Namen zuordnen, nicht durch Rechnen mit der Bankgröße.
+- Fader auf Kanal 2 des verschobenen Fensters: 52 ms, −7,6 dB; nach „Bank links“ steht derselbe
+  Wert auf dem erwarteten Kanal. Nicht am Bildschirm gegengelesen.
+- Ein zweites Drücken von „Spur“ zeigt den Kanalzug eines einzelnen Kanals mit Volume, Pan,
+  Instrument (`DMD`) und Inserts (`Comprs`, `Ovrdrv`).
+- Die Ansicht endete lange vor 34 Spuren. Vermutlich, weil eingeklappte Spurstapel nicht
+  erscheinen; nicht geprüft. MCU ersetzt die Spurliste aus der Datei also nicht.
