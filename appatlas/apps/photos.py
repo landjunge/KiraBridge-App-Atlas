@@ -13,7 +13,7 @@ import uuid
 from pathlib import Path
 
 from .. import jxa
-from ..providers import SETUP_TIMEOUT, is_, remove_test_folder, test_folder
+from ..providers import SETUP_TIMEOUT, is_, nfc, remove_test_folder, test_folder
 from ..verify import NAMES
 
 # Imports are permanent: one control picture, five import runs, one negative case.
@@ -357,7 +357,7 @@ class Photos:
             def check(reply):
                 self.imports += 1
                 ref = self.media_item(reply["value"], path.name)
-                ok = (self.contains(album, ref) and self.media("filename", ref) == path.name
+                ok = (self.contains(album, ref) and nfc(self.media("filename", ref)) == nfc(path.name)
                       and self.original_of(ref) == sha
                       and hashlib.sha256(path.read_bytes()).hexdigest() == sha)
                 if ok:
