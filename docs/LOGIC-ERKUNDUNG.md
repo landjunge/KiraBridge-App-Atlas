@@ -189,3 +189,18 @@ Inhaltsverzeichnis); ein offenes Protokoll ohne Registrierung ist damit unbelegt
 
 **Offen:** OSC, Spurstapel, ausgeblendete Spuren, Regionen im Editor bearbeiten, mehr als ein
 MCU-Gerät (XT).
+
+### Zweite Runde (24.12.2026): 16 Kanäle, ausgeblendete Spuren, Stapel
+
+Maschinenlesbar in `docs/contracts/logic-control-routes-v1.json` (`kb-logicroutes/1`).
+
+- MCU und Extender (`logic_mcu_probe.py <ordner> 2`) erkannte Logic selbst. Mit Versatz 0 (XT)
+  und 8 (MCU) standen 16 aufeinanderfolgende Kanäle gleichzeitig da. Fader auf beiden (42 bis
+  57 ms) und Pan auf dem XT (12 ms); XT am Bildschirm gegengelesen.
+- `Spur > Spurstapel reduzieren` **löst den Stapel auf** (34 → 33 Spuren in der Datei), es
+  klappt ihn nicht ein. Ein oben beschriebener Versuch mit diesem Titel ist so zu lesen.
+- Ausgeblendete Spuren verschwinden vom Controller; die Datei enthält sie mit den Nummern, die
+  Logic anzeigt. Nach „Alle Spuren einblenden“ waren sie wieder da.
+- Der Editor-Reiter „Notation“ ließ sich über die Bedienungshilfen wählen.
+- Testvorlage „Hip Hop“: ohne `ChromaGlow`, das auf Intel den M1-Hinweis auslöst (den bringt
+  „Songwriter“ mit).

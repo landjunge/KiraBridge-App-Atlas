@@ -1,0 +1,328 @@
+{
+ "format": "kb-logicroutes/1",
+ "app": {
+  "bundle_id": "com.apple.logic10",
+  "version": "12.2",
+  "build": "6644",
+  "arch": "x86_64",
+  "language": "de"
+ },
+ "date": "2026-12-24",
+ "runs": 1,
+ "status": "tested_once",
+ "executor": {
+  "mcu": "scripts/logic_mcu_probe.py",
+  "forbidden_notes": [
+   "0-7 record arm",
+   "91-95 transport"
+  ]
+ },
+ "evidence_levels": {
+  "screen": "seen on the Logic window or in the project file",
+  "lcd_only": "only the control surface answer"
+ },
+ "setup": [
+  "back up com.apple.logic.pro.cs and restore it after quitting Logic",
+  "an already configured control surface shifts new units by 8 channels",
+  "dismiss the startup notice before using menus"
+ ],
+ "routes": [
+  {
+   "id": "track_list",
+   "function": "list all tracks with number and name",
+   "via": "file",
+   "adapter": "macos.logic",
+   "operation": "track_list",
+   "readback": "file",
+   "evidence": "screen",
+   "note": "includes hidden tracks and members of collapsed stacks; needs a saved project"
+  },
+  {
+   "id": "track_names",
+   "function": "names of the visible channels",
+   "via": "mcu",
+   "mcu": {
+    "note": 40
+   },
+   "readback": "lcd",
+   "evidence": "screen",
+   "note": "pressing the current view again switches to another view; check the LCD before reading"
+  },
+  {
+   "id": "pan_view",
+   "function": "pan of 8 channels per unit",
+   "via": "mcu",
+   "mcu": {
+    "note": 42
+   },
+   "readback": "lcd",
+   "evidence": "screen"
+  },
+  {
+   "id": "fader",
+   "function": "set volume of a channel",
+   "via": "mcu",
+   "mcu": {
+    "fader": [
+     "channel 0-7",
+     "value 0-16383"
+    ]
+   },
+   "readback": "fader_echo+screen",
+   "evidence": "screen",
+   "first_echo_ms": [
+    42,
+    58
+   ]
+  },
+  {
+   "id": "pan",
+   "function": "turn pan of a channel",
+   "via": "mcu",
+   "mcu": {
+    "vpot": [
+     "channel 0-7",
+     "ticks, negative is left"
+    ]
+   },
+   "readback": "lcd+screen",
+   "evidence": "screen",
+   "requires": "pan_view",
+   "first_echo_ms": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "mute",
+   "function": "toggle mute",
+   "via": "mcu",
+   "mcu": {
+    "note": "16+channel"
+   },
+   "readback": "led+screen",
+   "evidence": "screen",
+   "first_echo_ms": [
+    25,
+    25
+   ]
+  },
+  {
+   "id": "solo",
+   "function": "toggle solo",
+   "via": "mcu",
+   "mcu": {
+    "note": "8+channel"
+   },
+   "readback": "led+screen",
+   "evidence": "screen",
+   "first_echo_ms": [
+    24,
+    24
+   ]
+  },
+  {
+   "id": "select",
+   "function": "select a channel",
+   "via": "mcu",
+   "mcu": {
+    "note": "24+channel"
+   },
+   "readback": "led+screen",
+   "evidence": "screen",
+   "first_echo_ms": [
+    26,
+    26
+   ]
+  },
+  {
+   "id": "bank",
+   "function": "move by 8 channels per unit",
+   "via": "mcu",
+   "mcu": {
+    "note": "46 left, 47 right"
+   },
+   "readback": "lcd",
+   "evidence": "lcd_only",
+   "note": "all units of the group move together; stops at the end, so identify channels by name"
+  },
+  {
+   "id": "channel_shift",
+   "function": "move by one channel",
+   "via": "mcu",
+   "mcu": {
+    "note": "48 left, 49 right"
+   },
+   "readback": "lcd",
+   "evidence": "lcd_only"
+  },
+  {
+   "id": "sixteen_channels",
+   "function": "16 consecutive channels at once",
+   "via": "mcu",
+   "units": [
+    "Mackie Control",
+    "Mackie Control Extender"
+   ],
+   "readback": "lcd+screen",
+   "evidence": "screen",
+   "requires": "bank offsets 0 and 8 set in the control surface setup"
+  },
+  {
+   "id": "instrument_view",
+   "function": "instrument of each channel",
+   "via": "mcu",
+   "mcu": {
+    "note": 45
+   },
+   "readback": "lcd",
+   "evidence": "screen"
+  },
+  {
+   "id": "instrument_change",
+   "function": "load another instrument",
+   "via": "mcu",
+   "steps": [
+    {
+     "vpot": [
+      "channel",
+      1
+     ]
+    },
+    {
+     "note": "32+channel"
+    }
+   ],
+   "readback": "screen",
+   "evidence": "screen",
+   "requires": "instrument_view",
+   "risk": "replaces the loaded instrument"
+  },
+  {
+   "id": "plugin_parameter",
+   "function": "change a parameter of the open plug-in",
+   "via": "mcu",
+   "mcu": {
+    "vpot": [
+     "slot 0-7",
+     "ticks"
+    ]
+   },
+   "readback": "lcd",
+   "evidence": "lcd_only",
+   "requires": "instrument_change or a plug-in view"
+  },
+  {
+   "id": "eq_view",
+   "function": "EQ frequencies",
+   "via": "mcu",
+   "mcu": {
+    "note": 44
+   },
+   "readback": "lcd",
+   "evidence": "lcd_only"
+  },
+  {
+   "id": "add_instrument_track",
+   "function": "new software instrument track",
+   "via": "ax_menu",
+   "menu": [
+    "Spur",
+    "Neue Spur für Software-Instrument"
+   ],
+   "readback": "file+lcd",
+   "evidence": "screen"
+  },
+  {
+   "id": "rename_track",
+   "function": "rename the selected track",
+   "via": "ax_menu",
+   "steps": [
+    {
+     "menu": [
+      "Spur",
+      "Spur umbenennen"
+     ]
+    },
+    "replace the text of the focused field",
+    "click another track header"
+   ],
+   "readback": "file+lcd",
+   "evidence": "screen",
+   "note": "Return alone did not close the field"
+  },
+  {
+   "id": "hide_tracks",
+   "function": "hide the selected tracks",
+   "via": "ax_menu",
+   "menu": [
+    "Spur",
+    "Ausgewählte Spuren aus-/einblenden"
+   ],
+   "readback": "lcd",
+   "evidence": "screen",
+   "note": "hidden tracks leave the control surface and stay in the file"
+  },
+  {
+   "id": "show_all_tracks",
+   "function": "show hidden tracks",
+   "via": "ax_menu",
+   "menu": [
+    "Spur",
+    "Alle Spuren einblenden"
+   ],
+   "readback": "lcd",
+   "evidence": "screen"
+  },
+  {
+   "id": "dissolve_stack",
+   "function": "remove a track stack and keep its members",
+   "via": "ax_menu",
+   "menu": [
+    "Spur",
+    "Spurstapel reduzieren"
+   ],
+   "readback": "file",
+   "evidence": "screen",
+   "risk": "destructive: despite the German title it does not collapse the stack"
+  },
+  {
+   "id": "editor_toggle",
+   "function": "show or hide the editor",
+   "via": "ax_menu",
+   "menu": [
+    "Ansicht",
+    "Editor"
+   ],
+   "readback": "screen",
+   "evidence": "screen"
+  },
+  {
+   "id": "editor_tab",
+   "function": "switch the editor to notation",
+   "via": "ax_element",
+   "element": "radio button 'Notation'",
+   "readback": "screen",
+   "evidence": "screen"
+  },
+  {
+   "id": "save",
+   "function": "save the open project",
+   "via": "ax_menu",
+   "menu": [
+    "Ablage",
+    "Sichern"
+   ],
+   "readback": "file",
+   "evidence": "screen"
+  }
+ ],
+ "limits": [
+  "stack collapse/expand: the disclosure triangle accepts the accessibility press but does not change; no route",
+  "create a track stack: dialog confirmed once, no stack appeared; not proven",
+  "OSC/network: Logic listens on UDP 7000, but no manufacturer protocol could be retrieved; nothing was sent",
+  "editing regions or notes: not tested (would create music)",
+  "LCD names are Logic's own abbreviations of at most 6 characters; they cannot be expanded back",
+  "several Alternatives, non-German menus and Logic versions other than 12.2: not tested"
+ ]
+}
