@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import catalog, discover, inventory, jxa, package, release, robot, runners, schema, status
+from . import catalog, discover, frameworks, inventory, jxa, package, release, robot, runners, schema, status
 from .library import Library
 from .verify import verify
 
@@ -120,7 +120,9 @@ def execute(args):
         app, parts, gaps = discover.discover(args.app)
         handbook = load_json(args.handbook) if args.handbook else None
         result = inventory.merge(app, parts, handbook)
-        return {**result, "gaps": gaps, "coverage": inventory.coverage(result)}, True
+        routes = frameworks.evaluate(args.app) if host["platform"] == "macos" else []
+        return {**result, "gaps": gaps, "coverage": inventory.coverage(result),
+                "route_candidates": routes}, True
     if args.command in ("build", "auto"):
         reports = []
         apps = args.app if args.command == "build" else robot.stale_apps(library)

@@ -27,7 +27,11 @@ def carry(data, extra, reason):
     for (action_id, route_id), receipt in sorted(receipts.items()):
         route = next(r for r in actions[action_id]["routes"] if r["id"] == route_id)
         current = execpath.fingerprint(route["kind"], *status.apple_app(card, route))
-        if route["kind"] == "apple_event" and receipt.get("path") != current:
+        proven = receipt.get("carried") or receipt
+        if route["kind"] == "apple_event" and (
+                proven.get("path") != current
+                or (proven.get("adapter") or {}).get("sha256", proven.get("adapter"))
+                != jxa.fingerprint()):
             receipt = {**receipt, "carried": {"path": current, "adapter": jxa.fingerprint(),
                                               "reason": reason, "utc": now}}
         result.append(receipt)
