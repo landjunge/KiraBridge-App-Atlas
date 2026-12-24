@@ -34,8 +34,11 @@ def app_files(app_id):
 @lru_cache(maxsize=None)
 def fingerprint(kind, app_id=None):
     """Atlas' own execution files, plus the shared adapter library for Apple events. For
-    ``cli`` routes ``app_id`` is the tool."""
+    ``cli`` routes ``app_id`` is the tool, for
+    ``adapter`` routes the adapter."""
     patterns = FILES.get(kind, ("runners.py",))
+    if (kind, app_id) == ("adapter", "macos.logic"):
+        patterns = ("logic.py",)
     if kind == "cli":
         from .tools.inspect import TOOLS as later
 

@@ -37,6 +37,8 @@ def apple_app(card, route):
     """What execpath.fingerprint needs besides the route kind."""
     if route["kind"] == "cli":
         return (route["tool"],)
+    if route["kind"] == "adapter":
+        return (route["adapter"],)
     return (card["app"]["id"],) if route["kind"] == "apple_event" else ()
 
 

@@ -39,10 +39,14 @@ Grenzen: nicht gesicherte Änderungen stehen nicht darin; nur Alternative `000` 
 | Bedienoberflächen-Module (16, u. a. TouchOSC, Logic Control, HUI) | OSC bzw. MIDI, Einrichtung in Logic nötig | einziger erkennbarer Weg zu Transport und Mixer; verändert die laufende Sitzung, nur mit eigenem Testprojekt |
 | Menüs und Tastenbefehle (Bedienungshilfen) | Atlas hat keinen Ausführer | offen |
 
-## Vorschlag
+## Gebaut: Karte `macos.com.apple.logic10.project`
 
-1. Lesende Karte „Logic-Projekt“ über den vorhandenen `plutil`-Weg: Tempo, Tonart, Taktart,
-   Spurzahl, Abtastrate; Prüfung an Kopien von Werksprojekten.
-2. Prüfung auf fehlende Dateien als eigene Funktion (braucht einen kleinen Ausführer).
-3. Steuerung (OSC/MIDI) erst mit ausdrücklicher Freigabe, eigenem leeren Testprojekt und
-   geschlossener Arbeit.
+Sechs lesende Funktionen (Tempo, Tonart, Takt, Spurzahl, Abtastrate, fehlende Dateien), je
+einmal geprüft mit `scripts/logic_check.py` an selbst erzeugten Projektordnern (nur
+`MetaData.plist`, XML und binär, ohne Musik). `plutil` las dieselben Werte als zweiter Leser.
+Dass Logic die Schlüssel so schreibt, ist an den 43 Werksprojekten beobachtet, nicht durch
+einen Speichervorgang in Logic geprüft.
+
+Projekte mit mehreren Alternativen werden abgelehnt. Relative Dateiverweise gelten als
+`unresolved`, nicht als fehlend. Steuerung (OSC/MIDI) bleibt offen und braucht eine eigene
+Freigabe mit leerem Testprojekt.
