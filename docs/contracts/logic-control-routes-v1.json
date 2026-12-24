@@ -56,7 +56,8 @@
     "note": 42
    },
    "readback": "lcd",
-   "evidence": "screen"
+   "evidence": "screen",
+   "indicator": "LED note 42 (track view 40, instrument view 45)"
   },
   {
    "id": "fader",
@@ -91,7 +92,8 @@
    "first_echo_ms": [
     3,
     12
-   ]
+   ],
+   "lcd_value": "signed whole number in the lower row: '0', '+3', '-4'"
   },
   {
    "id": "mute",
@@ -323,6 +325,7 @@
   "OSC/network: Logic listens on UDP 7000, but no manufacturer protocol could be retrieved; nothing was sent",
   "editing regions or notes: not tested (would create music)",
   "LCD names are Logic's own abbreviations of at most 6 characters; they cannot be expanded back",
-  "several Alternatives, non-German menus and Logic versions other than 12.2: not tested"
+  "several Alternatives, non-German menus and Logic versions other than 12.2: not tested",
+  "automation points: showing track automation works; creating, reading and changing points is not proven"
  ]
 }

@@ -204,3 +204,12 @@ Maschinenlesbar in `docs/contracts/logic-control-routes-v1.json` (`kb-logicroute
 - Der Editor-Reiter „Notation“ ließ sich über die Bedienungshilfen wählen.
 - Testvorlage „Hip Hop“: ohne `ChromaGlow`, das auf Intel den M1-Hinweis auslöst (den bringt
   „Songwriter“ mit).
+
+### Automation (24.12.2026, abgebrochen)
+
+An einer eigenen Kopie von „05 Multi-Track Stereo Production“ (25 Audiospuren, keine Regionen
+sichtbar): `Mix > Automation einblenden` ging; je Spur standen Modus `Read`, Parameter
+`Main: 7 = Volume` und `+0,0 dB` da. `Mix > Spurautomation erstellen > 1 Automationspunkt für
+sichtbaren Parameter erstellen` war im Hintergrund gesperrt (Ursache nicht geklärt). Vor dem
+Test der Ereignisliste (Ctrl-Cmd-E) meldete das Werkzeug einen offenen Systemdialog mit
+Nutzereingabe, danach war Logic beendet. Nichts wurde angelegt oder gespeichert.
