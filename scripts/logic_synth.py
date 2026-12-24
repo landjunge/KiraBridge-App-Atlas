@@ -213,32 +213,69 @@ def step(slider, direction):
 
 
 def write_number(window, identifier, target):
-    """A written slider value moves one step only, so step until the display arrives."""
+    """A written slider value moves one step only, so go in blocks of steps.
+
+    The block size follows the distance still to go, grows at most twofold (time
+    sliders are far from linear) and shrinks to single steps near the target.
+    """
     entry = read(window, identifier)
     slider, row = entry["_element"], entry["_row"]
-    # Some sliders run backwards (pulse width), so find out which way is up.
-    before = shown_value(identifier, row)
+
+    def shown():
+        return shown_value(identifier, row)
+
+    def move(direction, count):
+        for _ in range(count):
+            if not step(slider, direction):
+                return False
+        return True
+
+    current = shown()
+    if current == target:
+        return
+    # Some sliders run backwards (pulse width) and some show a new value only
+    # after many steps, so probe for direction and resolution first.
+    up = per = None
     for probe in (1, -1):
         if step(slider, probe):
-            change = shown_value(identifier, row) - before
-            step(slider, -probe)
-            if change:
-                up = probe if change > 0 else -probe
+            count = 1
+            for more in (4, 16, 64):
+                if shown() != current:
+                    break
+                move(probe, more)
+                count += more
+            new = shown()
+            if new != current:
+                up = probe if new > current else -probe
+                per = abs(new - current) / count
+                current = new
                 break
-    else:
+    if up is None:
         sys.exit(f"{identifier}: Regler reagiert nicht.")
-    for _ in range(int(entry["raw_max"] - entry["raw_min"]) + 1):
-        shown = shown_value(identifier, row)
-        if shown == target:
+    size = 1
+    for _ in range(200):
+        if current == target:
             return
-        direction = up if shown < target else -up
-        if not step(slider, direction):
-            return  # end of the range
-        after = shown_value(identifier, row)
-        if (after - target) * (shown - target) < 0:
-            if abs(shown - target) < abs(after - target):
+        direction = up if current < target else -up
+        estimate = int(abs(target - current) / max(per, 1e-9) * 0.7)
+        size = max(1, min(400, size * 2, estimate))
+        moved = move(direction, size)
+        new = shown()
+        if new != current:
+            per = abs(new - current) / size
+        elif size == 1:  # one step does not change the display: take a few
+            size = 8
+            moved = move(direction, size)
+            new = shown()
+            if new == current:
+                return
+        if (new - target) * (current - target) < 0 and size == 1:
+            if abs(current - target) < abs(new - target):
                 step(slider, -direction)
             return  # the target lies between two steps: keep the nearer one
+        if not moved and (target > new) == (direction == up):
+            return  # end of the range
+        current = new
 
 
 def write_choice(window, entry, wanted):

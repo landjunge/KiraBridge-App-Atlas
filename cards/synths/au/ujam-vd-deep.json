@@ -1,0 +1,651 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "UJAM: VD-DEEP",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "VDDE",
+  "manufacturer": "UJAM",
+  "version": "2.5.0"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 70,
+ "named_parameter_count": 70,
+ "parameters": [
+  {
+   "au_id": 48,
+   "name": "Kit",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "Grit",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.3,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Mix",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "Saturate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "Maximize",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "Latch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "Swing",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "Feel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1567,
+   "name": "Humanize",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1568,
+   "name": "Style",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.413793,
+   "writable": true
+  },
+  {
+   "au_id": 1569,
+   "name": "HiHat Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1570,
+   "name": "Ride Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1571,
+   "name": "Crash Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1572,
+   "name": "Kick Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1573,
+   "name": "Snare Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1574,
+   "name": "Toms Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1575,
+   "name": "Overheads Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1576,
+   "name": "Room Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1598,
+   "name": "Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.3,
+   "writable": true
+  },
+  {
+   "au_id": 1599,
+   "name": "Master Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1600,
+   "name": "Kick Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1601,
+   "name": "Kick Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1602,
+   "name": "Kick Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1603,
+   "name": "Kick Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1604,
+   "name": "Kick Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1605,
+   "name": "Kick Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1606,
+   "name": "Snare Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1607,
+   "name": "Snare Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1629,
+   "name": "Snare Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1630,
+   "name": "Snare Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1631,
+   "name": "Snare Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1632,
+   "name": "Snare Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1633,
+   "name": "Toms Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1634,
+   "name": "Toms Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1635,
+   "name": "Toms Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1636,
+   "name": "Toms Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1637,
+   "name": "Toms Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1638,
+   "name": "Toms Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1660,
+   "name": "HiHat Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1661,
+   "name": "HiHat Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1662,
+   "name": "HiHat Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1663,
+   "name": "HiHat Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1664,
+   "name": "HiHat Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1665,
+   "name": "HiHat Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1666,
+   "name": "Ride Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1667,
+   "name": "Ride Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1668,
+   "name": "Ride Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1669,
+   "name": "Ride Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1691,
+   "name": "Ride Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1692,
+   "name": "Ride Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1693,
+   "name": "Crash Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1694,
+   "name": "Crash Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1695,
+   "name": "Crash Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1696,
+   "name": "Crash Tune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1697,
+   "name": "Crash Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1698,
+   "name": "Crash Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1699,
+   "name": "Room Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1700,
+   "name": "Room Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1722,
+   "name": "Room LP",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1723,
+   "name": "Room HP",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1724,
+   "name": "Room Compressor",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1725,
+   "name": "Overheads Mute",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1726,
+   "name": "Overheads Solo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1727,
+   "name": "Overheads LP",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1728,
+   "name": "Overheads HP",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1729,
+   "name": "Overheads Compressor",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1730,
+   "name": "Reverb Preset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1731,
+   "name": "Player Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}
