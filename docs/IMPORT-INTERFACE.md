@@ -70,6 +70,8 @@ Route: `{"kind": "adapter", "adapter": "macos.logic", "operation": ..., "params"
 `project` ist der Pfad eines `.logicx`-Ordners. Ausführer ist `appatlas/logic.py` (`run(route,
 values)`); er liest nur Dateien und startet Logic nicht. Operationen und Werte: `tempo` Zahl,
 `key` `{key, mode}`, `time_signature` `{numerator, denominator}`, `track_count` und
-`sample_rate` Ganzzahl, `missing_files` `{missing[], unresolved[], checked}`. Der Belegwert des
+`sample_rate` Ganzzahl, `missing_files` `{missing[], unresolved[], checked}`, `track_list`
+`[{number, name}]` (ab Kartenversion 2; Spurnamen sind Inhalte des Nutzers und gehören nicht in
+Belege oder Protokolle). Der Belegwert des
 Adapters ist `logic.fingerprint()`, der Pfadwert `execpath.fingerprint("adapter",
 "macos.logic")`. Ein Verbraucher ohne diesen Adapter darf die Karte nicht ausführen.

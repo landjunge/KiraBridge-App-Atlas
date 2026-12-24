@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from appatlas import logic
+from scripts.logic_check import project_data
 
 GOOD = {"BeatsPerMinute": 70.0, "SongKey": "C", "SongGenderKey": "major",
         "SongSignatureNumerator": 4, "SongSignatureDenominator": 4, "NumberOfTracks": 3,
@@ -69,3 +70,16 @@ class LogicProjectTests(unittest.TestCase):
     def test_other_routes_are_not_run(self):
         with self.assertRaises(logic.Blocked):
             logic.run({"adapter": "macos.photos", "operation": "tempo", "params": {}}, {})
+
+    def test_track_list_in_order_and_refused_when_unclear(self):
+        path = self.project({**GOOD, "NumberOfTracks": 2})
+        data = path / "Alternatives/000/ProjectData"
+        data.write_bytes(project_data(["Kick", "Bass"]))
+        self.assertEqual([{"number": 1, "name": "Kick"}, {"number": 2, "name": "Bass"}],
+                         self.run_op("track_list", path)["value"])
+        whole = data.read_bytes()
+        for broken in (whole[:-3], b"xxxx" + whole[4:], project_data(["Kick"])):
+            data.write_bytes(broken)
+            self.assertFalse(self.run_op("track_list", path)["accepted"])
+        data.unlink()
+        self.assertFalse(self.run_op("track_list", path)["accepted"])

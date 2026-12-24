@@ -140,6 +140,8 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
     "missing_files": ("Fehlende Dateien eines Logic-Projekts finden",
                       "Find missing files of a Logic project", ["Samples", "Vollständigkeit"],
                       ["samples", "completeness"]),
+    "track_list": ("Spurliste eines Logic-Projekts lesen", "Read the track list of a Logic project",
+                   ["Spurnummer", "Spurname", "Kanäle"], ["track number", "track name"]),
 }
 BACKEND = {  # adapter: (how, German and English; app words; permissions)
     "macos.photos": ({"de": "über PhotoKit", "en": "using PhotoKit"},
@@ -243,7 +245,7 @@ def result(action, route):
                  "import": ("list", "object_id"), "export": ("file", None),
                  "tempo": ("value", "number"), "key": ("value", "object"),
                  "time_signature": ("value", "object"), "track_count": ("value", "integer"),
-                 "sample_rate": ("value", "integer"), "missing_files": ("value", "object")}
+                 "sample_rate": ("value", "integer"), "missing_files": ("value", "object"), "track_list": ("list", "object")}
         kind, value = known.get(route["operation"], ("state_change", None))
         return {"kind": kind, "value_type": value}
     elif "output_file" in kinds:

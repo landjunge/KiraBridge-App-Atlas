@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.project",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -160,12 +160,36 @@
      }
     }
    ]
+  },
+  {
+   "id": "track-list",
+   "title": "Spurliste eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.track-list",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "track_list",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
   }
  ],
  "origin": {
   "author": "KiraBridge App Atlas",
   "sources": [
-   "Alternatives/000/MetaData.plist, beobachtet an 43 Werksprojekten von Logic Pro 12.2"
+   "Alternatives/000/MetaData.plist, beobachtet an 43 Werksprojekten von Logic Pro 12.2",
+   "Alternatives/000/ProjectData, Spurliste gegen NumberOfTracks an 43 Werksprojekten geprüft"
   ]
  }
 }

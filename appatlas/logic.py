@@ -1,12 +1,14 @@
 """Read what a Logic Pro project says about itself, from its files. Logic is not involved.
 
 A `.logicx` project is a folder; `Alternatives/<n>/MetaData.plist` describes its last saved
-state. Nothing is written, and a value that is absent or of another type is an error, never a
-guess. A project with several alternatives is refused: which one is meant is not known here.
+state; `ProjectData` beside it holds the track list in an undocumented chunk format, read here
+as far as it was established (docs/LOGIC-ERKUNDUNG.md). Nothing is written, and a value that
+is absent or of another type is an error, never a guess. A project with several alternatives is refused: which one is meant is not known here.
 """
 
 import os
 import plistlib
+import struct
 import time
 from pathlib import Path
 
@@ -16,6 +18,9 @@ from .schema import digest
 ADAPTER = "macos.logic"
 LIMIT = 5_000_000  # bytes; the factory projects stay far below
 NOT_USED = "UnusedAudioFiles"
+DATA_LIMIT = 100_000_000
+MAGIC = bytes.fromhex("2347c0ab")
+HEAD = 36  # per chunk: reversed tag, 24 bytes of ids, payload length (u64) at offset 28
 
 
 def fingerprint():
@@ -78,6 +83,64 @@ def sample_rate(data, project):
     return number(data, "SampleRate")
 
 
+def chunks(raw):
+    """(tag, header, payload) of every chunk; the file must be covered exactly."""
+    if raw[:4] != MAGIC:
+        raise Blocked("not the known project data format")
+    offset = 24
+    while offset < len(raw):
+        if offset + HEAD > len(raw):
+            raise Blocked("project data ends inside a chunk")
+        size = struct.unpack_from("<Q", raw, offset + 28)[0]
+        if size > len(raw) - offset - HEAD:
+            raise Blocked("project data ends inside a chunk")
+        yield (raw[offset:offset + 4][::-1], raw[offset:offset + HEAD],
+               raw[offset + HEAD:offset + HEAD + size])
+        offset += HEAD + size
+
+
+def number_at(blob, offset):
+    return struct.unpack_from("<I", blob, offset)[0]
+
+
+def name_at(blob, offset):
+    size = struct.unpack_from("<H", blob, offset)[0]
+    found = blob[offset + 2:offset + 2 + size]
+    if len(found) != size:
+        raise Blocked("project data holds a cut off name")
+    return found.decode("utf-8")
+
+
+def track_list(data, project):
+    """Number and name of every track, in the order of the arrange area.
+
+    Established on Logic's factory projects: one sequence besides the automation folder has
+    exactly NumberOfTracks entries plus a last one for the output; each entry names its channel
+    strip object. Anything else is refused."""
+    count = number(data, "NumberOfTracks")
+    path = next((Path(project) / "Alternatives").glob("*/MetaData.plist")).with_name("ProjectData")
+    if not path.is_file() or path.stat().st_size > DATA_LIMIT:
+        raise Blocked("project data is not a plain file of plausible size")
+    strips, sequences, entries = {}, {}, {}
+    try:
+        for tag, head, body in chunks(path.read_bytes()):
+            if tag == b"Envi":
+                strips[number_at(head, 10)] = name_at(body, 158)
+            elif tag == b"MSeq":
+                sequences[number_at(head, 6), number_at(head, 10)] = name_at(body, 16)
+            elif tag == b"Trak" and body:
+                key_ = number_at(head, 6), number_at(head, 10)
+                entries.setdefault(key_, []).append((number_at(head, 18), number_at(body, 8)))
+        found = [sorted(rows) for k, rows in entries.items()
+                 if len(rows) == count + 1 and "Automation" not in sequences.get(k, "")]
+        if len(found) != 1:
+            raise Blocked("the track list is not unambiguous")
+        return [{"number": place, "name": strips[strip]}
+                for place, (_, strip) in enumerate(found[0][:-1], 1)]
+    except (struct.error, KeyError, UnicodeDecodeError) as exc:
+        raise Blocked("project data is not as expected") from exc
+
+
 def missing_files(data, project):
     """Listed files that are not there. Only absolute paths are judged: what a relative one
     is relative to is not established, so it is reported as unresolved."""
@@ -96,7 +159,7 @@ def missing_files(data, project):
 
 
 OPERATIONS = {f.__name__: f for f in (tempo, key, time_signature, track_count, sample_rate,
-                                      missing_files)}
+                                      missing_files, track_list)}
 
 
 def run(route, values):

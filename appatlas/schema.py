@@ -39,7 +39,7 @@ ADAPTER_OPS = {"macos.photos": {
     "revert": "destructive", "delete_assets": "destructive", "delete_album": "destructive"},
     # Project files only (appatlas/logic.py).
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
-                    "track_count": "read", "sample_rate": "read", "missing_files": "read"}}
+                    "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")
 ID = re.compile(r"[a-z0-9](?:[a-z0-9_-]|\.(?!\.)){0,126}[a-z0-9]|[a-z0-9]", re.I)
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")

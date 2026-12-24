@@ -50,3 +50,28 @@ einen Speichervorgang in Logic geprüft.
 Projekte mit mehreren Alternativen werden abgelehnt. Relative Dateiverweise gelten als
 `unresolved`, nicht als fehlend. Steuerung (OSC/MIDI) bleibt offen und braucht eine eigene
 Freigabe mit leerem Testprojekt.
+
+## Version 2: Spurliste (Nummer und Name), 24.12.2026
+
+`ProjectData` besteht aus Blöcken (36 Byte Kopf, Länge an Stelle 28). Spureinträge (`Trak`)
+einer Sequenz (`MSeq`) verweisen auf Kanalzug-Objekte (`Envi`), die den Namen tragen. An den
+Werksprojekten hat genau eine Sequenz außer dem Automationsordner `NumberOfTracks` Einträge
+plus einen für den Ausgang. Gegenprobe ist diese von Logic selbst geschriebene Zahl.
+Gemessen: 45 Projekte, Median 4 ms, höchstens 11 ms, 5 bis 165 Spuren.
+
+Nicht belegt: dass Logic dieselbe Nummer anzeigt (keine Gegenprobe in der App); die Namen
+haben keine zweite Quelle; das Format ist undokumentiert und kann sich mit jeder Version
+ändern. Passt es nicht, wird abgelehnt.
+
+## Offen, nicht erprobt
+
+Während in Logic gearbeitet wird, wurde nichts an der laufenden App versucht: Jede dieser
+Routen liest oder verändert das dort offene Projekt. Nötig sind Logic mit einem leeren
+Testprojekt und eine Freigabe dafür.
+
+| Ziel | Kandidat | Was fehlt |
+| --- | --- | --- |
+| Lautstärke, Panorama | Control Surface (Logic Control über virtuellen MIDI-Port); in den Dateien nicht zugeordnet | Testprojekt; Einrichtung der Surface ändert Logic-Einstellungen |
+| Instrument, Patch | `AuCU`-Blöcke nennen Plug-ins, Zuordnung zum Kanalzug ungeklärt | zweite Quelle zum Gegenlesen |
+| Mixer, Editor öffnen | Tastenbefehl oder Bedienungshilfen | ändert die Oberfläche; Atlas hat keinen Ausführer |
+| Live-Spurliste | Bedienungshilfen oder Control Surface | Testprojekt |
