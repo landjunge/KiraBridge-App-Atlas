@@ -62,6 +62,68 @@ def main(project, window, plugin, out):
     def others():
         return [s for i, s in enumerate(state(project)) if i != number - 1]
 
+    def listed():
+        return [t["name"] for t in run_operation("tracks", {"project": project})["value"]["tracks"]]
+
+    tracks_before, test = listed(), {}
+
+    def on_test(name, **extra):
+        return run_operation(name, {"project": project, "track": test["track"],
+                                    "name": test["name"], **extra})
+
+    def points():
+        return on_test("automation_points")["value"]["points"]
+
+    def refused_for(name, **extra):
+        return run_operation(name, {"project": project, "track": test["track"],
+                                    "name": ABSENT, **extra})
+
+    def track_check(name):
+        if name == "add_track":
+            reply = run_operation(name, {"project": project})
+            test.update(track=reply["value"]["track"]["number"],
+                        name=reply["value"]["track"]["name"])
+            good = bool(reply["accepted"] and len(listed()) == len(tracks_before) + 1)
+            refused = run_operation(name, {"project": ABSENT})
+        elif name == "rename_track":
+            reply = on_test(name, new_name="Atlas-Test")
+            refused = refused_for(name, new_name="x")
+            good = bool(reply["accepted"] and listed()[test["track"] - 1] == "Atlas-Test")
+            test["name"] = listed()[test["track"] - 1]
+        elif name == "create_automation":
+            empty = points() == []
+            reply = on_test(name)
+            good = bool(empty and reply["accepted"] and len(points()) >= 2)
+            refused = refused_for(name)
+        elif name == "automation_points":
+            reply = on_test(name)
+            refused = refused_for(name)
+            good = bool(reply["accepted"] and reply["value"]["points"])
+        elif name in ("set_automation_value", "move_automation_point"):
+            first = next(p for p in points() if p["parameter"] == 7)
+            at = {"parameter": 7, "position": first["position"]}
+            if name == "set_automation_value":
+                reply = on_test(name, **at, value=60)
+                good = any(p["position"] == first["position"] and p["value"] == 60
+                           for p in points())
+                refused = on_test(name, parameter=7, position="999 1 1 1", value=60)
+            else:
+                reply = on_test(name, **at, to="3 2 1 1")
+                good = any(p["parameter"] == 7 and p["position"] == "3 2 1 1" for p in points())
+                refused = on_test(name, parameter=7, position="999 1 1 1", to="4 1 1 1")
+            good = bool(reply["accepted"] and good)
+        elif name == "clear_automation":
+            refused = refused_for(name)
+            reply = on_test(name)
+            good = bool(reply["accepted"] and points() == [])
+        else:  # delete_track
+            refused = refused_for(name)
+            reply = on_test(name)
+            good = bool(reply["accepted"] and listed() == tracks_before)
+        # The test track is new; every other channel must be as before.
+        others_now = [s for s in state(project) if s["name"] in names]
+        return good, not refused["accepted"], others_now == before, reply["metrics"]["ms"]
+
     def check(name):
         """(positive passed, negative refused, neighbours unchanged and target restored, ms)"""
         if name in ("tracks", "mixer", "transport"):
@@ -104,29 +166,32 @@ def main(project, window, plugin, out):
                 good = bool(reply["accepted"] and chain() == start + ["Tape Delay"])
                 refused = run_operation(name, {**target, "path": "Delay/" + ABSENT})
                 if chain() == start + ["Tape Delay"]:  # remove only what this run added
-                    run_operation("remove_effect", {**target, "slot": len(start) + 1})
+                    run_operation("remove_effect",
+                                  {**target, "slot": len(start) + 1, "plugin": "Tape Delay"})
             else:
                 run_operation("insert_effect", path)
                 if chain() != start + ["Tape Delay"]:
                     return False, False, False, 0
-                reply = run_operation(name, {**target, "slot": len(start) + 1})
+                mine = {**target, "slot": len(start) + 1, "plugin": "Tape Delay"}
+                refused = run_operation(name, {**mine, "plugin": ABSENT})
+                reply = run_operation(name, mine)
                 good = bool(reply["accepted"] and chain() == start)
-                refused = run_operation(name, {**target, "slot": 15})
         else:
             index = next(i for i, s in enumerate(before) if s["inserts"])
             slot = before[index]["inserts"][0]
             values = {"project": project, "strip": index + 1, "name": before[index]["name"],
-                      "slot": slot["slot"]}
+                      "slot": slot["slot"], "plugin": slot["plugin"]}
             reply = run_operation(name, {**values, "bypassed": not slot["bypassed"]})
             good = bool(reply["accepted"]
                         and state(project)[index]["inserts"][0]["bypassed"] != slot["bypassed"])
-            refused = run_operation(name, {**values, "slot": 15, "bypassed": True})
+            refused = run_operation(name, {**values, "plugin": ABSENT, "bypassed": True})
             run_operation(name, {**values, "bypassed": slot["bypassed"]})
         return good, not refused["accepted"], state(project) == before, reply["metrics"]["ms"]
 
     for action in card["actions"]:
         route, name = action["routes"][0], action["id"]
-        positive, negative, unchanged, ms = check(name)
+        runner = track_check if "automation" in name or name.endswith("_track") else check
+        positive, negative, unchanged, ms = runner(name)
         cases = {"positive": "pass" if positive else "fail",
                  "negative": "pass" if negative else "fail",
                  "control_unchanged": "pass" if unchanged else "fail"}

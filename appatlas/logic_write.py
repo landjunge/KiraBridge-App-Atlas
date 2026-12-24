@@ -144,7 +144,7 @@ def parameter(window_title, plugin, identifier, raw, apply=False):
     raise LogicError("parameter_unknown")
 
 
-def strip(number, name, control, value, apply=False, project=None):
+def strip(number, name, control, value, apply=False, project=None, plugin=None):
     _prepare()
     app = live.logic()
     _, window = live.project_window(app, project)
@@ -162,7 +162,7 @@ def strip(number, name, control, value, apply=False, project=None):
     elif control in ("mute", "solo"):
         element = live._child(target, live.MUTE if control == "mute" else live.SOLO)
     elif control.startswith("bypass:"):
-        element = live._child(_slot(target, control[7:]), {"Umgehen"})
+        element = live._child(_slot(target, control[7:], plugin), {"Umgehen"})
     else:
         raise LogicError("control_unknown")
     if element is None:
@@ -243,11 +243,13 @@ def _find_strip(app, project, number, name):
     return strips[number - 1]
 
 
-def _slot(target, number):
+def _slot(target, number, plugin=None):
     """The slot at this position of the signal chain, also among equal plug-ins."""
     found = [s for s in live._strip(target, True)["inserts"] if str(s["slot"]) == str(int(number))]
     if not found:
-        raise LogicError("slot_unknown")
+        raise NothingWritten("slot_unknown")
+    if plugin is not None and found[0]["plugin"] != plugin:
+        raise NothingWritten("slot_holds_other_plugin")
     return found[0]["_element"]
 
 
@@ -255,7 +257,7 @@ def _plugins(target):
     return [s["plugin"] for s in live._strip(target)["inserts"]]
 
 
-def effect(number, name, change, what, apply=False, project=None):
+def effect(number, name, change, what, apply=False, project=None, plugin=None):
     """change "insert": what is the menu path "Delay/Tape Delay" -> appended to the chain.
     change "remove": what is the slot number."""
     _prepare()
@@ -271,7 +273,7 @@ def effect(number, name, change, what, apply=False, project=None):
             raise LogicError("no_empty_slot")
         button, names = empty[-1], str(what).split("/")
     elif change == "remove":
-        button, names = live._child(_slot(target, what), {"Liste"}), ["Kein Plug-in"]
+        button, names = live._child(_slot(target, what, plugin), {"Liste"}), ["Kein Plug-in"]
     else:
         raise LogicError("control_unknown")
     result["wanted"] = what
@@ -287,7 +289,9 @@ def effect(number, name, change, what, apply=False, project=None):
         if len(after) == expected:
             break
     result["after"] = after
-    result["reached"] = len(after) == expected
+    wanted = (before if change == "insert" else
+              before[:int(what) - 1] + before[int(what):])
+    result["reached"] = len(after) == expected and after[:len(wanted)] == wanted
     return result
 
 

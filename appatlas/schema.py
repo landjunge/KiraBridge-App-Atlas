@@ -42,7 +42,11 @@ ADAPTER_OPS = {"macos.photos": {
     "macos.logic.live": {"tracks": "read", "mixer": "read", "transport": "read",
                          "parameters": "read", "set_parameter": "write", "set_strip": "write",
                          "set_bypass": "write", "insert_effect": "write",
-                         "remove_effect": "destructive"},
+                         "remove_effect": "destructive",
+                         "add_track": "write", "rename_track": "write",
+                         "delete_track": "destructive", "automation_points": "read",
+                         "create_automation": "write", "set_automation_value": "write",
+                         "move_automation_point": "write", "clear_automation": "destructive"},
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
                     "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")

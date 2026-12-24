@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 2,
+ "version": 3,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -229,6 +229,9 @@
     },
     "bypassed": {
      "type": "boolean"
+    },
+    "plugin": {
+     "type": "text"
     }
    },
    "routes": [
@@ -242,7 +245,8 @@
       "strip": "{strip}",
       "name": "{name}",
       "slot": "{slot}",
-      "bypassed": "{bypassed}"
+      "bypassed": "{bypassed}",
+      "plugin": "{plugin}"
      }
     }
    ]
@@ -304,6 +308,9 @@
      "type": "integer",
      "min": 1,
      "max": 15
+    },
+    "plugin": {
+     "type": "text"
     }
    },
    "routes": [
@@ -316,7 +323,288 @@
       "project": "{project}",
       "strip": "{strip}",
       "name": "{name}",
-      "slot": "{slot}"
+      "slot": "{slot}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "add_track",
+   "title": "Neue Instrumentenspur anlegen",
+   "effect": "write",
+   "capability": "track.add",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "add_track",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rename_track",
+   "title": "Spur umbenennen",
+   "effect": "write",
+   "capability": "track.rename",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "rename_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "new_name": "{new_name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "create_automation",
+   "title": "Automationspunkte für Lautstärke, Panorama und Sends anlegen",
+   "effect": "write",
+   "capability": "automation.points.create",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "create_automation",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "automation_points",
+   "title": "Automationspunkte einer Spur lesen",
+   "effect": "read",
+   "capability": "automation.points.list",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "automation_points",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_automation_value",
+   "title": "Wert eines Automationspunkts setzen",
+   "effect": "write",
+   "capability": "automation.point.value",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    },
+    "position": {
+     "type": "text"
+    },
+    "value": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_automation_value",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "parameter": "{parameter}",
+      "position": "{position}",
+      "value": "{value}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_automation_point",
+   "title": "Automationspunkt verschieben",
+   "effect": "write",
+   "capability": "automation.point.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    },
+    "position": {
+     "type": "text"
+    },
+    "to": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_automation_point",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "parameter": "{parameter}",
+      "position": "{position}",
+      "to": "{to}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clear_automation",
+   "title": "Alle Automationsdaten einer Spur löschen",
+   "effect": "destructive",
+   "capability": "automation.clear",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "clear_automation",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_track",
+   "title": "Spur löschen",
+   "effect": "destructive",
+   "capability": "track.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
      }
     }
    ]

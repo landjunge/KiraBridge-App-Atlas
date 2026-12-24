@@ -8,7 +8,7 @@ An error after writing began raises Uncertain: observe, do not repeat.
 import time
 from pathlib import Path
 
-from . import logic_live, logic_write
+from . import logic_automation, logic_live, logic_tracks, logic_write
 from .jxa import Blocked
 from .schema import digest
 
@@ -20,12 +20,17 @@ class Uncertain(RuntimeError):
 
 
 def fingerprint():
-    files = (Path(__file__), Path(logic_live.__file__), Path(logic_write.__file__))
+    files = [Path(__file__)] + [Path(m.__file__) for m in
+                                (logic_live, logic_write, logic_tracks, logic_automation)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
-def _strip(v, control, value, apply):
-    return logic_write.strip(v["strip"], v["name"], control, value, apply, v["project"])
+def _strip(v, control, value, apply, plugin=None):
+    return logic_write.strip(v["strip"], v["name"], control, value, apply, v["project"], plugin)
+
+
+def _track(v):
+    return v["project"], v["track"], v["name"]
 
 
 # operation: (writes, parameters, call)
@@ -40,15 +45,35 @@ OPERATIONS = {
                           v["window"], v["plugin"], v["parameter"], float(v["raw"]), apply)),
     "set_strip": (True, ("project", "strip", "name", "control", "value"),
                   lambda v, apply: _strip(v, v["control"], v["value"], apply)),
-    "set_bypass": (True, ("project", "strip", "name", "slot", "bypassed"),
+    "set_bypass": (True, ("project", "strip", "name", "slot", "plugin", "bypassed"),
                    lambda v, apply: _strip(v, f"bypass:{int(v['slot'])}",
-                                           int(bool(v["bypassed"])), apply)),
+                                           int(bool(v["bypassed"])), apply, v["plugin"])),
     "insert_effect": (True, ("project", "strip", "name", "path"),
                       lambda v, apply: logic_write.effect(
                           v["strip"], v["name"], "insert", v["path"], apply, v["project"])),
-    "remove_effect": (True, ("project", "strip", "name", "slot"),
+    "remove_effect": (True, ("project", "strip", "name", "slot", "plugin"),
                       lambda v, apply: logic_write.effect(
-                          v["strip"], v["name"], "remove", v["slot"], apply, v["project"])),
+                          v["strip"], v["name"], "remove", v["slot"], apply, v["project"],
+                          v["plugin"])),
+    "add_track": (True, ("project",),
+                  lambda v, apply: logic_tracks.add_track(v["project"], apply)),
+    "rename_track": (True, ("project", "track", "name", "new_name"),
+                     lambda v, apply: logic_tracks.rename_track(*_track(v), v["new_name"], apply)),
+    "delete_track": (True, ("project", "track", "name"),
+                     lambda v, apply: logic_tracks.delete_track(*_track(v), apply)),
+    "automation_points": (False, ("project", "track", "name"),
+                          lambda v, _: logic_automation.points(*_track(v))),
+    "create_automation": (True, ("project", "track", "name"),
+                          lambda v, apply: logic_automation.create_points(*_track(v), apply)),
+    "set_automation_value": (True, ("project", "track", "name", "parameter", "position", "value"),
+                             lambda v, apply: logic_automation.set_value(
+                                 *_track(v), int(v["parameter"]), v["position"], int(v["value"]),
+                                 apply)),
+    "move_automation_point": (True, ("project", "track", "name", "parameter", "position", "to"),
+                              lambda v, apply: logic_automation.move_point(
+                                  *_track(v), int(v["parameter"]), v["position"], v["to"], apply)),
+    "clear_automation": (True, ("project", "track", "name"),
+                         lambda v, apply: logic_automation.clear_track(*_track(v), apply)),
 }
 
 
