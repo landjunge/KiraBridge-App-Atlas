@@ -177,7 +177,8 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
 
     result = series(once, negative, runs)
     result["variants"] = len(set(used[:result["passed"]]))
-    result["path"] = execpath.fingerprint("apple_event")
+    result["path"] = execpath.fingerprint("apple_event", provider.app_id) if hasattr(
+        provider, "app_id") else execpath.fingerprint("apple_event")
     if notes and varies and result["passed"] < runs:
         notes[0] += f" (object name suffix {used[-1]!r})"
     passed = result["passed"] == runs and result["cases"].get("negative") == "pass"

@@ -24,6 +24,16 @@ def compatibility(card, host):
     return "ok" if exact else "recheck"
 
 
+def apple_app(card, route):
+    return (card["app"]["id"],) if route["kind"] == "apple_event" else ()
+
+
+def covers(receipt, key, current):
+    """Proven with this code, or carried over to it by a recorded maintainer decision."""
+    carried = receipt.get("carried") or {}
+    return current in (receipt.get(key), carried.get(key))
+
+
 def passes(receipt, card, action, route, host, mode):
     try:
         required = REQUIRED + (GUI_REQUIRED if route["kind"] in GUI_KINDS else ())
@@ -36,11 +46,13 @@ def passes(receipt, card, action, route, host, mode):
             and receipt["host"]["locale"] == host["locale"]
             # Apple events run through the shared adapter library: same code, or recheck.
             and (route["kind"] != "apple_event"
-                 or receipt.get("adapter", {}).get("sha256") == host.get("adapter"))
+                 or host.get("adapter") in (receipt.get("adapter", {}).get("sha256"),
+                                            (receipt.get("carried") or {}).get("adapter")))
             and all(receipt["cases"].get(name) == "pass" for name in required)
             # Version 2 also binds Atlas' own translation and asks for differing situations.
             and (card.get("format") != schema.FORMAT_2
-                 or (receipt["path"] == execpath.fingerprint(route["kind"])
+                 or (covers(receipt, "path",
+                            execpath.fingerprint(route["kind"], *apple_app(card, route)))
                      and receipt["variants"] >= MIN_VARIANTS))
             and receipt["runs"] >= MIN_REPEATS
             and receipt["passed"] == receipt["runs"]
@@ -94,6 +106,7 @@ def rank(card, action, receipts, host, **trust):
                    if type(metrics.get(k)) in (int, float)}
         rows.append({"route": route["id"], "kind": route["kind"], "status": state,
                      "runs": best[-1]["runs"] if best else 0,
+                     "carried": bool(best and best[-1].get("carried")),
                      "ack_reliable": bool(best and best[-1].get("ack_reliable") is True),
                      **numbers})
     big = float("inf")

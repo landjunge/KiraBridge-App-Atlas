@@ -13,7 +13,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import execpath, schema
+from . import execpath, schema, status
 from .oracles import ORACLES
 from .runners import Blocked, Refused, Uncertain, run
 
@@ -231,6 +231,7 @@ def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
                     lambda: attempt(card, action, route, plan["negative"], runner), runs)
     if card["format"] == schema.FORMAT_2:
         result["variants"] = len({schema.digest(c) for c in cases[:result["passed"]]})
-        result["path"] = execpath.fingerprint(route["kind"])
+        result["path"] = execpath.fingerprint(
+            route["kind"], *status.apple_app(card, route))
     return receipt(card, action, route, host, result,
                    "native" if runner is run else "simulated", plan, "filesystem")
