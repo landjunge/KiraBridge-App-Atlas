@@ -38,6 +38,11 @@ def action_for(identifier, route, params, effect):
             "routes": [{"id": "jxa", "kind": "apple_event", **route}]}
 
 
+def as_values(ref):
+    """A provider names an object by one string, or by several parameters for nested items."""
+    return dict(ref) if isinstance(ref, dict) else {"object": ref}
+
+
 def candidates(provider, dictionary):
     """Yields (action, prepare(n) -> (values, check(reply)), oracle) and collects skips."""
     skipped = {}
@@ -54,10 +59,12 @@ def candidates(provider, dictionary):
                 def read(number, cls=cls, prop=prop):
                     ref = provider.fresh(cls)
                     match, _ = provider.expected(cls, prop, ref)
-                    return {"object": ref}, lambda reply: match(reply["value"])
+                    return as_values(ref), lambda reply: match(reply["value"])
                 route = {"command": "get", "class": cls, "property": prop}
                 oracle = provider.expected(cls, prop, provider.fresh(cls))[1]
-                plans.append((action_for(get_id, route, {"object": obj}, "read"), read, oracle))
+                params = {key: obj if key == "object" else {"type": "text"}
+                          for key in as_values(provider.fresh(cls))}
+                plans.append((action_for(get_id, route, params, "read"), read, oracle))
             if not spec["writable"]:
                 continue
             set_id = discover.slug("set", cls, prop)
@@ -71,13 +78,17 @@ def candidates(provider, dictionary):
                 value, holds = provider.change(cls, prop, ref, number)
                 if holds():
                     raise RuntimeError("expected state already holds before the call")
-                return {"object": ref, "value": value}, lambda reply: holds()
+                return {**as_values(ref), "value": value}, lambda reply: holds()
             route = {"command": "set", "class": cls, "property": prop}
-            params = {"object": obj, "value": {"type": kind}}
-            oracle = "filesystem" if provider.app_id == "com.apple.finder" else "app_readback"
+            params = {key: obj if key == "object" else {"type": "text"}
+                      for key in as_values(provider.scratch(cls))}
+            params["value"] = {"type": kind}
+            oracle = provider.write_oracle
             plans.append((action_for(set_id, route, params, "write"), write, oracle))
     for identifier, route, params, prepare, effect, oracle in provider.scenarios():
         plans.append((action_for(identifier, route, params, effect), prepare, oracle))
+    for action, _, _ in plans:
+        skipped.pop(action["id"], None)  # a scenario covers what the automatic loop could not
     for name in dictionary["commands"]:
         identifier = discover.slug("script", name)
         if not any(a["id"] == identifier or a["id"].startswith(identifier + ".")
@@ -90,9 +101,12 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
     """Returns (series result, reason for failure or None)."""
     route = action["routes"][0]
     notes = []
+    # Providers of powerful apps refuse every object they did not create, before the call.
+    guard = getattr(provider, "guard", lambda values: None)
 
     def once(number):
         values, check = prepare(number + 1)
+        guard(values)
         before = provider.snapshot()
         try:
             reply, ms = execute(bundle, route, values)
@@ -122,6 +136,7 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
         values, _ = prepare(runs + 1)
         key = "object" if "object" in values else "container"
         values[key] = provider.missing("folder" if key == "container" else cls)
+        guard(values)
         before = provider.snapshot()
         try:
             reply, _ = execute(bundle, route, values)
