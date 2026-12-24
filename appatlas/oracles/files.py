@@ -12,6 +12,7 @@ import io
 import json
 import os
 import plistlib
+import unicodedata
 import zipfile
 from xml.parsers.expat import ExpatError
 
@@ -45,8 +46,17 @@ def bzip2_of(path, expect, root):
 def zip_of(path, expect, root):
     """The files of the archive are exactly "members" ({name: text})."""
     with zipfile.ZipFile(path) as archive:
-        found = {i.filename: archive.read(i) for i in archive.infolist() if not i.is_dir()}
-    return found == {n: t.encode("utf-8") for n, t in expect["members"].items()}
+        # ditto stores UTF-8 names without the flag that says so.
+        found = {(i.filename if i.flag_bits & 0x800
+                  else i.filename.encode("cp437").decode("utf-8")): archive.read(i)
+                 for i in archive.infolist() if not i.is_dir()}
+    return nfc_names(found) == nfc_names(
+        {n: t.encode("utf-8") for n, t in expect["members"].items()})
+
+
+def nfc_names(members):
+    """HFS+ hands names to archivers decomposed; both forms are the same name."""
+    return {unicodedata.normalize("NFC", name): data for name, data in members.items()}
 
 
 def cpio_members(data):
@@ -70,7 +80,8 @@ def cpio_of(path, expect, root):
     packing = expect.get("packing")
     if packing:
         data = {"gzip": gzip, "bzip2": bz2}[packing].decompress(data)
-    return cpio_members(data) == {n: t.encode("utf-8") for n, t in expect["members"].items()}
+    return nfc_names(cpio_members(data)) == nfc_names(
+        {n: t.encode("utf-8") for n, t in expect["members"].items()})
 
 
 def base64_of(path, expect, root):

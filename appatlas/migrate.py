@@ -58,6 +58,12 @@ def folder(path):
     card.update(format=schema.FORMAT_2, version=card["version"] + 1,
                 actions=[action_2(path.name, a, plans[a["id"]]) for a in card["actions"]])
     schema.validate(card)
+    if path.name == "split":  # names its outputs by appending a counter to the prefix
+        for plan in plans.values():
+            for case in [*as_list(plan["positive"]), plan["negative"]]:
+                case["derived"] = "append"
+        (path / "plan.json").write_text(json.dumps(plans, indent=1, ensure_ascii=False) + "\n",
+                                        encoding="utf-8", newline="\n")
     (path / "card.json").write_text(json.dumps(card, indent=1, ensure_ascii=False) + "\n",
                                     encoding="utf-8", newline="\n")
     return True

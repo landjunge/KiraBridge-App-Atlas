@@ -30,6 +30,10 @@ def bundle_of(app_id):
     return found[0]
 
 
+class Refused(Blocked):
+    """The runner's rules forbid this call; nothing was started."""
+
+
 def check_values(card, route, values):
     """Refuse values that would act as switches, and targets that lead elsewhere."""
     previous = ""
@@ -37,21 +41,21 @@ def check_values(card, route, values):
         for name in PLACEHOLDER.findall(template):
             guarded = route["tool"] in STRICT or not previous.startswith("-")
             if template.startswith("{") and guarded and values[name].startswith("-"):
-                raise Blocked(f"{name}: value must not start with '-'")
+                raise Refused(f"{name}: value must not start with '-'")
         previous = template
     action = next((a for a in card["actions"] if route in a["routes"]), {"params": {}})
     for name, spec in action["params"].items():
         if spec["type"] == "integer" and name in values:
             number = int(values[name])
             if not spec.get("min", number) <= number <= spec.get("max", number):
-                raise Blocked(f"{name}: outside the allowed range")
+                raise Refused(f"{name}: outside the allowed range")
         if spec["type"] == "output_file" and name in values:
             target = Path(values[name])
             if target.is_symlink() or (target.is_dir()
                                        and any(p.is_symlink() for p in target.rglob("*"))):
-                raise Blocked(f"{name}: target is or contains a symlink")
+                raise Refused(f"{name}: target is or contains a symlink")
             if action.get("on_existing") == "fail" and target.exists():
-                raise Blocked(f"{name}: target already exists")
+                raise Refused(f"{name}: target already exists")
 
 
 def run(card, route, values, cwd, bundle=None):

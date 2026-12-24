@@ -8,6 +8,7 @@ the route; "app_readback" asks the same app again in a separate process.
 """
 
 import hashlib
+import html
 import os
 import plistlib
 import shutil
@@ -61,6 +62,7 @@ def finder_label(path):
 
 
 class Finder:
+    suffix = ""  # set per run by the robot
     app_id = "com.apple.finder"
     bundle = "/System/Library/CoreServices/Finder.app"
     classes = ("file", "folder")
@@ -99,10 +101,10 @@ class Finder:
         folder = self.root / "A" / f"{cls}-{self.count}"
         folder.mkdir(parents=True)
         if cls == "file":
-            target = folder / "Probe-47.txt"
+            target = folder / f"Probe-47{self.suffix}.txt"
             target.write_text("Nordlicht 47\n" * 3)
         else:
-            target = folder / "Ordner-47"
+            target = folder / f"Ordner-47{self.suffix}"
             target.mkdir()
             (target / "inhalt.txt").write_text("Nordlicht 47\n")
         return str(target)
@@ -198,6 +200,7 @@ class Finder:
 class Notes:
     """Works only on folders and notes it created in the default account."""
 
+    suffix = ""  # set per run by the robot
     app_id = "com.apple.Notes"
     bundle = "/System/Applications/Notes.app"
     classes = ("note", "folder")
@@ -219,8 +222,8 @@ class Notes:
     def get(self, cls, prop, ref):
         return self.call("get", cls, prop, object=ref)
 
-    def new_folder(self):
-        name = f"AppAtlas-Test-{uuid.uuid4().hex[:6]}"
+    def new_folder(self, suffix=""):
+        name = f"AppAtlas-Test-{uuid.uuid4().hex[:6]}{suffix}"
         # No container: Notes creates it in the default account.
         reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}})
         if not reply["ok"]:
@@ -231,7 +234,8 @@ class Notes:
 
     def new_note(self, folder, title, marker):
         ref = self.call("make", "note", container=folder,
-                        body=f"<div><h1>{title}</h1></div><div>{marker}</div>")
+                        body=f"<div><h1>{html.escape(title, quote=False)}</h1></div>"
+                             f"<div>{marker}</div>")
         self.notes.append(ref)
         return ref
 
@@ -247,6 +251,9 @@ class Notes:
         self.writable_folder = self.new_folder()
         self.writable_note = self.new_note(self.writable_folder, "Entwurf 47", "Entwurf")
         self.control = self.new_note(self.other, "Suedlicht 47", "Kontrolle-47")
+        # Read trials: one folder and note per name variant.
+        self.readers = {"": {"note": self.note, "folder": self.home}}
+        self.titles = {self.note: "Nordlicht 47", self.home: self.name}
 
     def cleanup(self):
         left = []
@@ -271,7 +278,14 @@ class Notes:
         return tuple(self.get("note", p, self.control) for p in ("name", "plaintext", "container"))
 
     def fresh(self, cls):
-        return self.note if cls == "note" else self.home
+        if self.suffix not in self.readers:
+            folder = self.new_folder(self.suffix)
+            title = f"Nordlicht 47{self.suffix}"
+            note = self.new_note(folder, title, "Kuestenprobe-47")
+            self.created = time.time()
+            self.readers[self.suffix] = {"note": note, "folder": folder}
+            self.titles.update({note: title, folder: self.get("folder", "name", folder)})
+        return self.readers[self.suffix][cls]
 
     def scratch(self, cls):
         return self.writable_note if cls == "note" else self.writable_folder
@@ -290,20 +304,22 @@ class Notes:
             return self.started - 2 <= seconds <= self.created + 2
 
         note = {
-            "name": is_("Nordlicht 47"), "id": is_(ref), "container": is_(self.home),
+            "name": is_(self.titles.get(ref)), "id": is_(ref),
+            "container": is_(self.readers[self.suffix]["folder"]),
             "plaintext": lambda v: "Kuestenprobe-47" in str(v),
             "body": lambda v: "Kuestenprobe-47" in str(v) and "<div>" in str(v),
             "shared": is_(False), "password protected": is_(False),
             "creation date": between, "modification date": between,
         }
-        folder = {"id": is_(ref), "shared": is_(False), "name": is_(getattr(self, "name", None))}
+        folder = {"id": is_(ref), "shared": is_(False), "name": is_(self.titles.get(ref))}
         table = note if cls == "note" else folder
         return (table[prop], "fixture") if prop in table else None
 
     def change(self, cls, prop, ref, number):
-        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}"
+        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
         if cls == "note" and prop in ("name", "body"):
-            value = marker if prop == "name" else f"<div><h1>{marker}</h1></div>"
+            value = (marker if prop == "name"
+                     else f"<div><h1>{html.escape(marker, quote=False)}</h1></div>")
             read = "name" if prop == "name" else "plaintext"
             return value, lambda: marker in self.get("note", read, ref)
         if cls == "folder" and prop == "name":
@@ -466,8 +482,11 @@ class SystemEvents:
         folder.mkdir(parents=True)
         return folder
 
+    suffix = ""  # set per run by the robot
+
     def item(self, cls):
-        path = self.folder() / self.NAMES[cls]
+        stem, dot, extension = self.NAMES[cls].partition(".")
+        path = self.folder() / f"{stem}{self.suffix}{dot}{extension}"
         if cls == "folder":
             path.mkdir()
             (path / "inhalt.txt").write_text("Nordlicht 47\n")

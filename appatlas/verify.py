@@ -9,12 +9,17 @@ import math
 import platform
 import statistics
 import tempfile
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
 from . import execpath, schema
 from .oracles import ORACLES
-from .runners import Blocked, Uncertain, run
+from .runners import Blocked, Refused, Uncertain, run
+
+
+def nfc(name):
+    return unicodedata.normalize("NFC", name)
 
 
 def inside(root, relative):
@@ -25,7 +30,8 @@ def inside(root, relative):
 
 
 def snapshot(root):
-    return {p.relative_to(root).as_posix():
+    # HFS+ returns names decomposed; compare them in one form.
+    return {nfc(p.relative_to(root).as_posix()):
             "link" if p.is_symlink() else schema.digest(p.read_bytes())
             for p in sorted(root.rglob("*")) if p.is_file() or p.is_symlink()}
 
@@ -89,12 +95,15 @@ def attempt(card, action, route, case, runner):
             raise schema.CardError("oracle is already satisfied before execution")
         try:
             result = runner(card, route, values, root)
+        except Refused:
+            # The runner's own rule refused: right for a case that must be refused.
+            return ("pass" if refused and snapshot(root) == before else "blocked"), {}, True
         except Blocked:
             return "blocked", {}, True
         except Uncertain:
             return "uncertain", {}, True
         after = snapshot(root)
-        allowed = {e["file"] for e in case["expect"]}
+        allowed = {nfc(e["file"]) for e in case["expect"]}
         untouched = all(after.get(n) == d for n, d in before.items() if n not in allowed)
         no_extras = set(after) - set(before) <= allowed
         ok = (all(check(e, root) for e in case["expect"]) and untouched and no_extras
@@ -114,21 +123,41 @@ def renamed(action, case, number):
         return case
     paths = {case["values"][n] for n, s in action["params"].items()
              if s["type"] in ("input_file", "output_file")}
-    table = {}
+    names = {}
     for path in paths:
-        head, slash, tail = path.rpartition("/")
-        stem, dot, ext = tail.partition(".")
-        table[path] = f"{head}{slash}{stem}{suffix}{dot}{ext}"
+        base = path.rpartition("/")[2]
+        stem, dot, ext = base.partition(".")
+        names[base] = stem, f"{stem}{suffix}{dot}{ext}"
+
+    def part(text):
+        """One path component: the name itself, or one derived from it ("name.txt.gz")."""
+        for base, (stem, new) in names.items():
+            if text == base:
+                return new
+        for base, (stem, _) in names.items():
+            if stem and (text == stem or text.startswith(stem + ".")):
+                return stem + suffix + text[len(stem):]
+        # "append": the program writes <name><counter>, as split does.
+        for stem, _ in names.values():
+            if case.get("derived") == "append" and stem and text.startswith(stem):
+                return stem + suffix + text[len(stem):]
+        return text
 
     def move(path):
-        for old in sorted(table, key=len, reverse=True):
-            if path == old or path.startswith(old + "/"):
-                return table[old] + path[len(old):]
-        return path
+        return "/".join(part(p) for p in path.split("/"))
+
+    def refer(value):
+        """What an expectation says about a renamed file: its path, name or archive member."""
+        if isinstance(value, str):
+            return move(value) if value in paths or value in names else value
+        if isinstance(value, dict):
+            return {move(k): refer(v) for k, v in value.items()}
+        return [refer(v) for v in value] if isinstance(value, list) else value
 
     return {**case, "files": {move(k): v for k, v in case["files"].items()},
-            "expect": [{**e, "file": move(e["file"])} for e in case["expect"]],
-            "values": {k: table.get(v, v) if isinstance(v, str) else v
+            "expect": [{k: move(v) if k == "file" else refer(v) for k, v in e.items()}
+                       for e in case["expect"]],
+            "values": {k: move(v) if v in paths else v
                        for k, v in case["values"].items()}}
 
 
