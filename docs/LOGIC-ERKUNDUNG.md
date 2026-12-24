@@ -162,5 +162,30 @@ Bankwechsel um 8), Plug-in-Parameter, Editor, OSC.
   Wert auf dem erwarteten Kanal. Nicht am Bildschirm gegengelesen.
 - Ein zweites Drücken von „Spur“ zeigt den Kanalzug eines einzelnen Kanals mit Volume, Pan,
   Instrument (`DMD`) und Inserts (`Comprs`, `Ovrdrv`).
-- Die Ansicht endete lange vor 34 Spuren. Vermutlich, weil eingeklappte Spurstapel nicht
-  erscheinen; nicht geprüft. MCU ersetzt die Spurliste aus der Datei also nicht.
+- Die Ansicht endete vor 34 Spuren, weil der Stapel „Trap Heat“ eingeklappt war (siehe unten).
+
+### Restliche Funktionen (24.12.2026, je einmal, an eigenen Kopien)
+
+| Funktion | Weg | Ergebnis | Rücklesen |
+| --- | --- | --- | --- |
+| Spur duplizieren/anlegen | Menü `Spur > Neue Spur für Software-Instrument` | ging | Anzeige, LCD (`Inst 3`), Projektdatei |
+| Spur umbenennen | Menü `Spur > Spur umbenennen`, Feld über Bedienungshilfen, dann andere Spur anklicken | ging; Return allein schloss das Feld nicht | Anzeige, LCD, Projektdatei |
+| Instrument wechseln | MCU Instrumentansicht: V-Pot drehen, V-Pot drücken | `Piano` → `Bass` | Kanalzug am Bildschirm |
+| Plug-in-Parameter | MCU nach dem Laden: V-Pot drehen (`Tone` 100 → 90 %), 5 ms | ging | nur LCD |
+| EQ-Ansicht | MCU | zeigt Frequenzen | nur LCD |
+| Editor ein-/ausblenden | Menü `Ansicht > Editor` | ging | Anzeige |
+| Spurstapel erzeugen | Menü und Dialog | **nicht belegt**: Dialog bestätigt, kein Stapel sichtbar | Anzeige |
+
+**Eingeklappte Stapel:** Am Bildschirm standen Spur 1 und 27 bis 34. `track_list` lieferte alle
+34 mit denselben Nummern. MCU zeigt nur die sichtbaren Spuren (plus Aux, Output, Master).
+Für die vollständige Liste ist die Projektdatei der richtige Weg.
+
+**Start:** Ein Hinweisfenster (nicht verfügbares Plug-in, geänderte MIDI-Ports) kann beim Öffnen
+alle Menübefehle sperren; erst „Weiter“, dann arbeiten. Das Setup-Fenster öffnet sich bei einem
+neuen Gerät von selbst.
+
+**OSC:** Nicht erprobt. Apples Seite „OSC message paths“ ließ sich nicht laden (nur
+Inhaltsverzeichnis); ein offenes Protokoll ohne Registrierung ist damit unbelegt.
+
+**Offen:** OSC, Spurstapel, ausgeblendete Spuren, Regionen im Editor bearbeiten, mehr als ein
+MCU-Gerät (XT).
