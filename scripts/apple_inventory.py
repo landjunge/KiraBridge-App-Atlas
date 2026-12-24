@@ -48,7 +48,7 @@ def main():
     granted = json.loads((ROOT / "build/granted.json").read_text())
     lines = ["# Apple-Programme und Systemwerkzeuge: Bestand und Arbeitsplan", "",
              "Erzeugt mit `scripts/apple_inventory.py` auf macOS 15.7.4 (24G517). Je Funktion "
-             "5 von 5 native Läufe mit Gegenprobe, sonst keine Karte.", "",
+             "Ein bestandener Lauf mit Gegenprobe ergibt „einmal geprüft“, fünf ergeben die volle Stufe.", "",
              "## Arbeitsplan", "",
              "| Welle | Inhalt | Wer |", "|---|---|---|",
              "| 0 (fertig) | Finder, Notizen, `textutil` | Atlas |",

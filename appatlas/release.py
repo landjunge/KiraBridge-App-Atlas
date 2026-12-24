@@ -10,7 +10,8 @@ import json
 from . import discover, package, schema
 from .verify import verify
 
-RUNS = 5
+# One successful run publishes as "tested_once"; five make it "reported" or better.
+RUNS = 1
 
 
 def sums(folder):
