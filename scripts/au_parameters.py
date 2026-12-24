@@ -193,7 +193,8 @@ def main(argv):
                     json.dumps(card(data), ensure_ascii=False, indent=1) + "\n")
                 row.update(card=file, parameter_count=len(data["parameters"]))
             except (RuntimeError, subprocess.TimeoutExpired) as error:
-                row.update(card=None, error=str(error)[:200])
+                row.update(card=None, error="Zeitlimit 180 s" if isinstance(error, subprocess.TimeoutExpired)
+                           else str(error)[:200])
             print(row["name"], row.get("parameter_count"), row.get("error", ""), flush=True)
             index.append(row)
         (target / "index.json").write_text(
