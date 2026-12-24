@@ -42,6 +42,7 @@ class Logic:
             sys.exit("Logic Pro läuft nicht.")
         self.app = ax.AXUIElementCreateApplication(int(pid[0]))
         self.channel = channel
+        self.index = None  # loading renames the channel; its position stays
 
     def front(self):
         true = ctypes.c_void_p.in_dll(L.cf, "kCFBooleanTrue")
@@ -85,13 +86,15 @@ class Logic:
                     strips = A(mixer, "AXChildren") or []
                     if len(strips) < 3:
                         continue
-                    for strip in strips:
-                        if A(strip, "AXDescription") != self.channel:
+                    if self.index is None:
+                        names = [A(s, "AXDescription") for s in strips]
+                        if names.count(self.channel) != 1:
                             continue
-                        kids = A(strip, "AXChildren") or []
-                        for i, kid in enumerate(kids):
-                            if A(kid, "AXDescription") == "MIDI-Plug-in" and i:
-                                return kids[i - 1]
+                        self.index = names.index(self.channel)
+                    kids = A(strips[self.index], "AXChildren") or []
+                    for i, kid in enumerate(kids):
+                        if A(kid, "AXDescription") == "MIDI-Plug-in" and i:
+                            return kids[i - 1]
             time.sleep(1)
         raise RuntimeError(f"Kanal '{self.channel}' nicht im Mixer gefunden")
 
@@ -203,6 +206,8 @@ def parameters(window):
 def roundtrip(slider):
     """One step up (or down at the end) and back again."""
     before = A(slider, "AXValue")
+    if not isinstance(before, float):
+        return "no_value"
     for direction in (1, -1):
         if L.step(slider, direction):
             L.set_raw(slider, before)
