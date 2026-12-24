@@ -16,6 +16,8 @@ from .. import jxa
 from ..providers import SETUP_TIMEOUT, is_, remove_test_folder, test_folder
 from ..verify import NAMES
 
+# Imports are permanent: one control picture, five import runs, one negative case.
+MAX_IMPORTS = 7
 SUFFIX = {"album": "/L0/040", "folder": "/L0/020", "media item": "/L0/001"}
 IMAGES = Path.home() / "Claude-Arbeiten" / "Atlas-Fotos-Testbilder-20261224"
 
@@ -87,6 +89,7 @@ class Photos:
         self.with_media = (os.environ.get("APPATLAS_PHOTOS_MEDIA") == "1"
                            if media is None else media)
         self.root = None
+        self.imports = 0
         self.base, self.images = test_folder(base), Path(images)
         self.tag = f"AtlasTest{uuid.uuid4().hex[:8]}"
         self.ids, self.fakes = set(), set()
@@ -159,6 +162,8 @@ class Photos:
     def picture(self, number):
         """A verified copy of one synthetic picture under a name with this run's suffix."""
         listed = json.loads((self.images / "manifest.json").read_text(encoding="utf-8"))
+        if self.imports >= MAX_IMPORTS:
+            raise RuntimeError("import limit reached; nothing more is imported")
         entry = listed[number % len(listed)]
         source = self.images / entry["file"]
         data = source.read_bytes()
@@ -169,6 +174,7 @@ class Photos:
         return copy, entry["sha256"], image_size(data)
 
     def import_picture(self, path, album):
+        self.imports += 1
         operation = translate({"command": "import", "class": "media item"},
                               {"file": str(path), "container": album})
         reply = self.send(*operation)
@@ -222,10 +228,6 @@ class Photos:
             self.read[self.suffix] = {c: self.new(c, f"Lesen-{c}") for c in self.classes}
             self.writable[self.suffix] = {c: self.new(c, f"Entwurf-{c}") for c in self.classes}
             self.homes[self.suffix] = self.new("folder", "Ziel")
-            if self.with_media:
-                album = self.new("album", "Bilder")
-                path, sha, size = self.picture(len(self.pictures))
-                self.pictures[self.suffix] = (self.import_picture(path, album), sha, size)
         self.suffix = ""
         self.control = {cls: self.new(cls, f"Kontrolle-{cls}") for cls in self.classes}
         if self.with_media:
@@ -319,20 +321,31 @@ class Photos:
     def media_scenarios(self):
         obj = {"type": "app_object"}
 
+        def imported():
+            """Export and add reuse the pictures the import runs brought in."""
+            if self.suffix not in self.pictures:
+                raise RuntimeError("no picture: import was not verified under this name")
+            return self.pictures[self.suffix]
+
         def import_(number):
-            path, sha, _ = self.picture(number)
+            path, sha, size = self.picture(number)
             album = self.new("album", f"Import-{number}")
+            suffix = self.suffix
 
             def check(reply):
+                self.imports += 1
                 ref = self.media_item(reply["value"])
-                return (self.contains(album, ref) and self.media("filename", ref) == path.name
-                        and self.original_of(ref) == sha
-                        and hashlib.sha256(path.read_bytes()).hexdigest() == sha)
+                ok = (self.contains(album, ref) and self.media("filename", ref) == path.name
+                      and self.original_of(ref) == sha
+                      and hashlib.sha256(path.read_bytes()).hexdigest() == sha)
+                if ok:
+                    self.pictures[suffix] = (ref, sha, size)
+                return ok
 
             return {"file": str(path), "container": album}, check
 
         def export(number):
-            ref, sha, size = self.pictures[self.suffix]
+            ref, sha, size = imported()
             folder = self.directory() / "export"  # must not exist yet
             originals = number % 2 == 0
 
@@ -349,7 +362,7 @@ class Photos:
             return {"object": ref, "folder": str(folder), "originals": originals}, check
 
         def add(number):
-            ref = self.pictures[self.suffix][0]
+            ref = imported()[0]
             album = self.new("album", f"Dazu-{number}")
             if self.contains(album, ref):
                 raise RuntimeError("picture is already in the new album")

@@ -13,6 +13,9 @@ from ..providers import SETUP_TIMEOUT, is_
 from ..verify import NAMES
 
 ITEMS = ("email", "phone", "url", "address", "custom date", "related name", "social profile")
+# Seen natively: delete reports success and the entry stays (address), or fails with -10000.
+# They disappear with their person.
+UNDELETABLE = ("address", "custom date", "social profile")
 # Contacts takes these only as typed dates; the card value is text.
 DATE_PROPERTIES = {("person", "birth date"), ("custom date", "value")}
 BIRTHDAY, BIRTHDAY_NEW = "1990-04-07T12:00:00Z", "1985-11-23T12:00:00Z"
@@ -47,6 +50,11 @@ def item_values(cls, suffix):
     return values
 
 
+def parameter(prop):
+    """Card parameter names allow no spaces."""
+    return prop.replace(" ", "_")
+
+
 def day(text):
     """Contacts keeps dates without a time and reports them at local noon."""
     try:
@@ -67,7 +75,8 @@ def translate(route, values):
 
     if command == "make":
         owner = "person" if cls in ITEMS else "group"
-        properties = {k: typed(k, v) for k, v in values.items() if k != "container"}
+        properties = {k.replace("_", " "): typed(k.replace("_", " "), v)
+                      for k, v in values.items() if k != "container"}
         return "make", {"class": cls, "at": [ref(owner, values["container"])],
                         "properties": properties}
     if command in ("add", "remove"):
@@ -369,7 +378,7 @@ class Contacts:
                         and self.send("exists", {"object": [
                             {"class": "group", "id": self.writing},
                             {"class": "person", "id": ref}]})["value"] is True)
-            return {"container": self.writing, "first name": first, "last name": self.tag}, check
+            return {"container": self.writing, "first_name": first, "last_name": self.tag}, check
 
         def make_group(number):
             name = f"{self.tag}-Neu-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
@@ -383,7 +392,7 @@ class Contacts:
             return {"container": self.writing, "name": name}, check
 
         add("script.make.person", "make", "person",
-            {"container": obj, "first name": text, "last name": text}, make_person)
+            {"container": obj, "first_name": text, "last_name": text}, make_person)
         add("script.make.group", "make", "group", {"container": obj, "name": text}, make_group)
 
         for cls in ITEMS:
@@ -401,7 +410,8 @@ class Contacts:
                         if got != wanted:
                             return False
                     return True
-                return {"container": person, **values}, check
+                named = {parameter(k): v for k, v in values.items()}
+                return {"container": person, **named}, check
 
             def exists(number, cls=cls):
                 return self.fresh(cls), lambda reply: reply["value"] is True
@@ -413,10 +423,12 @@ class Contacts:
                                        and self.call("exists", "person", object=person))
 
             add(f"script.make.{slugged(cls)}", "make", cls,
-                {"container": obj, **dict.fromkeys(ITEM_VALUES[cls], text)}, make_item)
+                {"container": obj, **dict.fromkeys(map(parameter, ITEM_VALUES[cls]), text)},
+                make_item)
             both = {"object": obj, "item": text}
             add(f"script.exists.{slugged(cls)}", "exists", cls, both, exists, "read", "fixture")
-            add(f"script.delete.{slugged(cls)}", "delete", cls, both, delete, "destructive")
+            if cls not in UNDELETABLE:
+                add(f"script.delete.{slugged(cls)}", "delete", cls, both, delete, "destructive")
 
         for cls in ("person", "group"):
             def exists(number, cls=cls):

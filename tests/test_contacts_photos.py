@@ -1,8 +1,11 @@
+import tempfile
 import unittest
+from pathlib import Path
 
+from appatlas import robot, schema
 from appatlas.apps import PROVIDERS, TRANSLATORS
 from appatlas.apps.contacts import ITEM_VALUES, ITEMS, Contacts, translate
-from appatlas.apps.photos import Photos, image_size
+from appatlas.apps.photos import MAX_IMPORTS, Photos, image_size
 from appatlas.apps.photos import translate as photos_translate
 from appatlas.verify import NAMES
 
@@ -128,6 +131,14 @@ class PhotosMedia(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             plain.guard({"file": "/tmp/x.png"})
 
+    def test_imports_are_capped(self):
+        provider = Photos(media=True, images="/nonexistent")
+        provider.imports = MAX_IMPORTS
+        provider.images = Path(tempfile.mkdtemp())
+        (provider.images / "manifest.json").write_text('[{"file": "a.png", "sha256": "x"}]')
+        with self.assertRaises(RuntimeError):
+            provider.picture(0)
+
     def test_media_commands_and_image_headers(self):
         operation, params = photos_translate({"command": "export", "class": "media item"},
                                              {"object": "m", "folder": "/t/e",
@@ -240,6 +251,16 @@ class Scenarios(unittest.TestCase):
         self.assertEqual([o for o in provider.objects.values()
                           if o["class"] in ("person", "group")], [])
 
+    def test_every_action_fits_the_card_schema(self):
+        contacts, photos = Store(), Photos(media=True)
+        contacts.setup()
+        photos.read = {"": {}}
+        for provider in (contacts, photos):
+            for identifier, route, params, _, effect, _ in provider.scenarios():
+                with self.subTest(identifier):
+                    action = robot.action_for(identifier, route, params, effect)
+                    schema.validate_action(action, set(), True)
+
     def test_a_failed_setup_leaves_nothing(self):
         class Broken(Store):
             def new_item(self, cls, person, **values):
@@ -275,8 +296,9 @@ class Translation(unittest.TestCase):
         _, params = self.operation("set", "person", {"object": "p", "value": "1990-04-07"},
                                    "birth date")
         self.assertEqual(params["value"], {"$date": "1990-04-07"})
-        _, params = self.operation("make", "person", {"container": "g", "first name": "a"})
+        _, params = self.operation("make", "person", {"container": "g", "first_name": "a"})
         self.assertEqual(params["at"], [{"class": "group", "id": "g"}])
+        self.assertEqual(params["properties"], {"first name": "a"})
 
 
 if __name__ == "__main__":
