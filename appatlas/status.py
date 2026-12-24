@@ -24,6 +24,14 @@ def compatibility(card, host):
     return "ok" if exact else "recheck"
 
 
+def adapter_values(receipt):
+    """Every recorded value for the adapter code this receipt counts for. Format 2 stores the
+    library's execution fingerprint as sha256 and the digest over its files beside it."""
+    used, carried = receipt.get("adapter") or {}, receipt.get("carried") or {}
+    return [v for v in (used.get("sha256"), used.get("files"), carried.get("adapter"),
+                        carried.get("files")) if v]
+
+
 def apple_app(card, route):
     return (card["app"]["id"],) if route["kind"] == "apple_event" else ()
 
@@ -46,8 +54,7 @@ def passes(receipt, card, action, route, host, mode):
             and receipt["host"]["locale"] == host["locale"]
             # Apple events run through the shared adapter library: same code, or recheck.
             and (route["kind"] != "apple_event"
-                 or host.get("adapter") in (receipt.get("adapter", {}).get("sha256"),
-                                            (receipt.get("carried") or {}).get("adapter")))
+                 or host.get("adapter") in adapter_values(receipt))
             and all(receipt["cases"].get(name) == "pass" for name in required)
             # Version 2 also binds Atlas' own translation and asks for differing situations.
             and (card.get("format") != schema.FORMAT_2
