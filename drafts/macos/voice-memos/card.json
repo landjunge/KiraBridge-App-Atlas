@@ -1,0 +1,179 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.voicememos",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.VoiceMemos",
+  "name": "Sprachmemos"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.1",
+    "build": "1274"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "play-pause",
+   "title": "Wiedergabe starten oder anhalten",
+   "effect": "write",
+   "capability": "play.pause",
+   "params": {},
+   "intents": {
+    "de": [
+     "Memo abspielen"
+    ],
+    "en": [
+     "play or pause"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "space"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duplicate",
+   "title": "Aufnahme duplizieren",
+   "effect": "write",
+   "capability": "duplicate",
+   "params": {},
+   "intents": {
+    "de": [
+     "Memo kopieren"
+    ],
+    "en": [
+     "duplicate recording"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+d"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skip-forward",
+   "title": "15 Sekunden vorspringen",
+   "effect": "write",
+   "capability": "skip.forward",
+   "params": {},
+   "intents": {
+    "de": [
+     "vorspulen"
+    ],
+    "en": [
+     "jump forward"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+right"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skip-back",
+   "title": "15 Sekunden zurückspringen",
+   "effect": "write",
+   "capability": "skip.back",
+   "params": {},
+   "intents": {
+    "de": [
+     "zurückspulen"
+    ],
+    "en": [
+     "jump backward"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+left"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sidebar-toggle",
+   "title": "Seitenleiste ein- oder ausblenden",
+   "effect": "write",
+   "capability": "sidebar.toggle",
+   "params": {},
+   "intents": {
+    "de": [
+     "Seitenleiste"
+    ],
+    "en": [
+     "toggle sidebar"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "ctrl+cmd+s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "folder-create",
+   "title": "Ordner anlegen",
+   "effect": "write",
+   "capability": "folder.create",
+   "params": {
+    "name": {
+     "type": "text"
+    }
+   },
+   "intents": {
+    "de": [
+     "neuer Memo-Ordner"
+    ],
+    "en": [
+     "create a folder"
+    ]
+   },
+   "routes": [
+    {
+     "id": "shortcut",
+     "kind": "shortcut",
+     "name": "Atlas Sprachmemos Ordner anlegen"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas (Entwurf)",
+  "sources": [
+   "https://support.apple.com/guide/voice-memos/vm5b49792b0d/mac"
+  ]
+ }
+}

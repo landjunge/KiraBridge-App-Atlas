@@ -40,7 +40,7 @@ def case(files, values, expect, **extra):
     return {"files": files, "values": values, "expect": expect, **extra}
 
 
-def card(folder, bundle, name, sources, actions):
+def card(folder, bundle, name, sources, actions, version=1):
     built, plans = [], {}
     for action in actions:
         route = {"id": "cli", "kind": "cli", "tool": action["tool"], "args": action["args"]}
@@ -55,7 +55,7 @@ def card(folder, bundle, name, sources, actions):
         positive = action["positive"]
         assert len({json.dumps(c, sort_keys=True) for c in positive}) == 5, action["id"]
         plans[action["id"]] = {"positive": positive, "negative": action["negative"]}
-    data = {"format": "kb-appcard/2", "id": f"macos.{bundle.lower()}", "version": 1,
+    data = {"format": "kb-appcard/2", "id": f"macos.{bundle.lower()}", "version": version,
             "platform": "macos", "app": {"id": bundle, "name": name},
             "compat": {"builds": [{"version": "0", "build": "0"}], "archs": ["x86_64"],
                        "locales": ["de"]},
@@ -329,21 +329,18 @@ card("spotlight", "com.apple.Spotlight", "Spotlight", ["man mdls"], [
 
 
 def account(aid, title, de, en, key, category, numbers):
-    # An unknown number answers nothing and reports success, so only the existing target is a
-    # case the call can be held to.
-    found = looked_up(aid, title, de, en, key, number(0, 999999), "dscacheutil",
-                     ["-q", category, "-a", key, "{%s}" % key], f"account_{category}",
-                     [(n, {key: n}) for n in numbers], None)
-    return {**found, "negative": taken({key: numbers[0]})}
+    return looked_up(aid, title, de, en, key, number(0, 999999), "atlas-accounts",
+                     [category, "{%s}" % key], f"account_{category}",
+                     [(n, {key: n}) for n in numbers], 987654)
 
 
 card("directory-utility", "com.apple.DirectoryUtility", "Verzeichnisdienste",
-     ["man dscacheutil"], [
-    account("user-by-id", "Benutzer zu einer Nummer nachschlagen", ["welcher Benutzer hat diese UID"],
-            ["look up a user by id"], "uid", "user", (0, 1, 4, 13, 501)),
-    account("group-by-id", "Gruppe zu einer Nummer nachschlagen", ["welche Gruppe hat diese GID"],
-            ["look up a group by id"], "gid", "group", (0, 1, 2, 3, 4)),
-])
+     ["Apple Collaboration CBIdentity"], [
+    account("user-by-id", "Benutzername zu einer Nummer", ["welcher Benutzer hat diese UID"],
+            ["look up a user name by id"], "uid", "user", (0, 1, 4, 13, 501)),
+    account("group-by-id", "Gruppenname zu einer Nummer", ["welche Gruppe hat diese GID"],
+            ["look up a group name by id"], "gid", "group", (0, 1, 2, 3, 4)),
+], version=2)
 
 TEXTS = (("kurz.txt", "Nordlicht 47\n"), ("zeilen.txt", "Zeile\n" * 40),
          ("seiten.txt", "Seite um Seite\n" * 200), ("umlaute.txt", "Grüße aus Köln äöüß\n"),

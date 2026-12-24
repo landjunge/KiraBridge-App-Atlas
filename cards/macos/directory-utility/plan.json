@@ -84,17 +84,16 @@
   ],
   "negative": {
    "files": {
-    "A/out": "bleibt\n"
+    "A/.keep": ""
    },
    "values": {
-    "uid": 0,
+    "uid": 987654,
     "target": "A/out"
    },
    "expect": [
     {
      "file": "A/out",
-     "is": "exact_text",
-     "text": "bleibt\n"
+     "is": "absent"
     }
    ],
    "refused": true
@@ -185,17 +184,16 @@
   ],
   "negative": {
    "files": {
-    "A/out": "bleibt\n"
+    "A/.keep": ""
    },
    "values": {
-    "gid": 0,
+    "gid": 987654,
     "target": "A/out"
    },
    "expect": [
     {
      "file": "A/out",
-     "is": "exact_text",
-     "text": "bleibt\n"
+     "is": "absent"
     }
    ],
    "refused": true

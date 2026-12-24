@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.directoryutility",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.DirectoryUtility",
@@ -25,7 +25,7 @@
  "actions": [
   {
    "id": "user-by-id",
-   "title": "Benutzer zu einer Nummer nachschlagen",
+   "title": "Benutzername zu einer Nummer",
    "effect": "write",
    "capability": "directory-utility.user-by-id",
    "on_existing": "fail",
@@ -45,19 +45,16 @@
      "welcher Benutzer hat diese UID"
     ],
     "en": [
-     "look up a user by id"
+     "look up a user name by id"
     ]
    },
    "routes": [
     {
      "id": "cli",
      "kind": "cli",
-     "tool": "dscacheutil",
+     "tool": "atlas-accounts",
      "args": [
-      "-q",
       "user",
-      "-a",
-      "uid",
       "{uid}"
      ],
      "stdout": "{target}"
@@ -66,7 +63,7 @@
   },
   {
    "id": "group-by-id",
-   "title": "Gruppe zu einer Nummer nachschlagen",
+   "title": "Gruppenname zu einer Nummer",
    "effect": "write",
    "capability": "directory-utility.group-by-id",
    "on_existing": "fail",
@@ -86,19 +83,16 @@
      "welche Gruppe hat diese GID"
     ],
     "en": [
-     "look up a group by id"
+     "look up a group name by id"
     ]
    },
    "routes": [
     {
      "id": "cli",
      "kind": "cli",
-     "tool": "dscacheutil",
+     "tool": "atlas-accounts",
      "args": [
-      "-q",
       "group",
-      "-a",
-      "gid",
       "{gid}"
      ],
      "stdout": "{target}"
@@ -109,7 +103,7 @@
  "origin": {
   "author": "KiraBridge App Atlas",
   "sources": [
-   "man dscacheutil"
+   "Apple Collaboration CBIdentity"
   ]
  }
 }

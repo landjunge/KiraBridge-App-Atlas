@@ -16,6 +16,7 @@ ROUTES = {
     "apple_event": {"command", "class"},
     "adapter": {"adapter", "operation", "params"},
     "shortcut": {"name"},
+    "url": {"url"},
     "hotkey": {"keys"},
     "menu": {"path"},
     "accessibility": {"role", "identifier", "action"},
@@ -217,6 +218,9 @@ def validate_action(action, layers, second=False):
                 text(item, f"{where}.{field}")
                 for name in PLACEHOLDER.findall(item):
                     need(name in action["params"], f"{where}: unknown placeholder {name}")
+        if kind == "url":  # only Apple's documented map links
+            need(route["url"].startswith("https://maps.apple.com/"),
+                 f"{where}: url must be a maps.apple.com link")
         if kind == "apple_event":
             command = route["command"]
             need(command in APPLE_EFFECTS, f"{where}: command")

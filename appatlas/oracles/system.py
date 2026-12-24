@@ -172,23 +172,16 @@ def profile_airport(path, expect, root):
     return bool(found) and found <= names
 
 
-def pairs(path):
-    return dict(line.split(": ", 1) for line in path.read_text().splitlines() if ": " in line)
-
-
 def account_user(path, expect, root):
     import pwd  # POSIX only; the module itself loads on every platform
 
-    entry, told = pwd.getpwuid(expect["uid"]), pairs(path)
-    return (told.get("name"), told.get("uid"), told.get("dir")) == (
-        entry.pw_name, str(expect["uid"]), entry.pw_dir)
+    return path.read_text() == pwd.getpwuid(expect["uid"]).pw_name + "\n"
 
 
 def account_group(path, expect, root):
     import grp
 
-    entry, told = grp.getgrgid(expect["gid"]), pairs(path)
-    return (told.get("name"), told.get("gid")) == (entry.gr_name, str(expect["gid"]))
+    return path.read_text() == grp.getgrgid(expect["gid"]).gr_name + "\n"
 
 
 def printable_pdf(path, expect, root):

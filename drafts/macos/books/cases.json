@@ -1,0 +1,268 @@
+{
+ "status": "unverified",
+ "not_live_tested": true,
+ "open": [
+  "Cmd-Plus hängt am Tastaturlayout; live auf deutschem Layout prüfen.",
+  "App-Intents (z. B. Open Book, Set Audiobook Sleep Timer) brauchen je einen Kurzbefehl."
+ ],
+ "actions": {
+  "page-next": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "sichtbaren Text über Bedienungshilfen lesen; jede Testseite trägt eine eigene Marke",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, Seite 1",
+     "values": {},
+     "expect": "eine Seite weiter ab Kapitel 1, Seite 1"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, letzte Seite",
+     "values": {},
+     "expect": "eine Seite weiter über die Kapitelgrenze"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5",
+     "values": {},
+     "expect": "eine Seite weiter ab der Mitte"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 5, letzte Seite",
+     "values": {},
+     "expect": "am Buchende: Seite bleibt"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5, Schrift vergrößert",
+     "values": {},
+     "expect": "eine Seite weiter bei anderem Umbruch"
+    }
+   ]
+  },
+  "page-previous": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "sichtbaren Text über Bedienungshilfen lesen; jede Testseite trägt eine eigene Marke",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, Seite 1",
+     "values": {},
+     "expect": "am Anfang: Seite bleibt"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 2, Seite 1",
+     "values": {},
+     "expect": "Kapitel 1"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5",
+     "values": {},
+     "expect": "Seite 4"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 5, letzte Seite",
+     "values": {},
+     "expect": "vorletzte Seite"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Schrift vergrößert",
+     "values": {},
+     "expect": "eine Seite zurück"
+    }
+   ]
+  },
+  "chapter-next": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "sichtbaren Text über Bedienungshilfen lesen; jede Testseite trägt eine eigene Marke",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, Seite 1",
+     "values": {},
+     "expect": "nächstes Kapitel ab Kapitel 1, Seite 1"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, letzte Seite",
+     "values": {},
+     "expect": "nächstes Kapitel über die Kapitelgrenze"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5",
+     "values": {},
+     "expect": "nächstes Kapitel ab der Mitte"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 5, letzte Seite",
+     "values": {},
+     "expect": "am Buchende: Kapitel bleibt"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5, Schrift vergrößert",
+     "values": {},
+     "expect": "nächstes Kapitel bei anderem Umbruch"
+    }
+   ]
+  },
+  "contents-show": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "Liste über Bedienungshilfen: genau die 5 Kapitelnamen",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1",
+     "values": {},
+     "expect": "Inhaltsverzeichnis offen"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3",
+     "values": {},
+     "expect": "Inhaltsverzeichnis offen"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, letzte Seite",
+     "values": {},
+     "expect": "Inhaltsverzeichnis offen"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Vollbild",
+     "values": {},
+     "expect": "Inhaltsverzeichnis offen"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Inhaltsverzeichnis bereits offen",
+     "values": {},
+     "expect": "kein zweites Fenster; Verhalten festhalten"
+    }
+   ]
+  },
+  "bookmark-toggle": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "Lesezeichenliste (Shift-Command-D) lesen",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 1, Seite 1",
+     "values": {},
+     "expect": "Lesezeichen gesetzt"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Kapitel 3, Seite 5",
+     "values": {},
+     "expect": "gesetzt"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, letzte Seite",
+     "values": {},
+     "expect": "gesetzt"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Seite mit Lesezeichen",
+     "values": {},
+     "expect": "Lesezeichen entfernt"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Vollbild, Seite ohne Lesezeichen",
+     "values": {},
+     "expect": "gesetzt"
+    }
+   ]
+  },
+  "font-bigger": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "eigenes Test-EPUB; keine Bücher aus der Mediathek anfassen"
+   ],
+   "check": "Wortzahl der sichtbaren Seite sinkt",
+   "cleanup": "Test-EPUB schließen und aus der Mediathek entfernen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Standardgröße",
+     "values": {},
+     "expect": "größer"
+    },
+    {
+     "id": 2,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, kleinste Größe",
+     "values": {},
+     "expect": "größer"
+    },
+    {
+     "id": 3,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, größte Größe",
+     "values": {},
+     "expect": "unverändert"
+    },
+    {
+     "id": 4,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, zweimal verkleinert",
+     "values": {},
+     "expect": "eine Stufe größer"
+    },
+    {
+     "id": 5,
+     "setup": "eigenes Test-EPUB (5 Kapitel, je 10 Seiten) geöffnet, Vollbild",
+     "values": {},
+     "expect": "größer"
+    }
+   ]
+  }
+ }
+}

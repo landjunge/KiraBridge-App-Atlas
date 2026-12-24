@@ -1,0 +1,179 @@
+{
+ "status": "unverified",
+ "not_live_tested": true,
+ "open": [
+  "Apple dokumentiert keine Tastenkurzbefehle.",
+  "Timer starten/abbrechen, Wecker anlegen/löschen, Stadt hinzufügen, Stoppuhr: laut Handbuch nur über Tasten im Fenster. Kennungen erst live ermittelbar, deshalb noch keine Karte.",
+  "Testwecker und -timer nur selbst anlegen, ohne Ton, und danach entfernen."
+ ],
+ "actions": {
+  "show-world-clock": {
+   "live_status": "not_run",
+   "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "gewählten Reiter über Bedienungshilfen lesen",
+   "cleanup": "vorherige Ansicht wählen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Ansicht Wecker offen",
+     "values": {},
+     "expect": "Ansicht Weltuhr ist gewählt"
+    },
+    {
+     "id": 2,
+     "setup": "Ansicht Stoppuhr offen",
+     "values": {},
+     "expect": "Ansicht Weltuhr ist gewählt"
+    },
+    {
+     "id": 3,
+     "setup": "Ansicht Timer offen",
+     "values": {},
+     "expect": "Ansicht Weltuhr ist gewählt"
+    },
+    {
+     "id": 4,
+     "setup": "Uhr läuft, Fenster minimiert",
+     "values": {},
+     "expect": "Ansicht Weltuhr ist gewählt"
+    },
+    {
+     "id": 5,
+     "setup": "Ansicht Weltuhr schon offen",
+     "values": {},
+     "expect": "Ansicht Weltuhr ist gewählt"
+    }
+   ]
+  },
+  "show-alarms": {
+   "live_status": "not_run",
+   "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "gewählten Reiter über Bedienungshilfen lesen",
+   "cleanup": "vorherige Ansicht wählen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Ansicht Weltuhr offen",
+     "values": {},
+     "expect": "Ansicht Wecker ist gewählt"
+    },
+    {
+     "id": 2,
+     "setup": "Ansicht Stoppuhr offen",
+     "values": {},
+     "expect": "Ansicht Wecker ist gewählt"
+    },
+    {
+     "id": 3,
+     "setup": "Ansicht Timer offen",
+     "values": {},
+     "expect": "Ansicht Wecker ist gewählt"
+    },
+    {
+     "id": 4,
+     "setup": "Uhr läuft, Fenster minimiert",
+     "values": {},
+     "expect": "Ansicht Wecker ist gewählt"
+    },
+    {
+     "id": 5,
+     "setup": "Ansicht Wecker schon offen",
+     "values": {},
+     "expect": "Ansicht Wecker ist gewählt"
+    }
+   ]
+  },
+  "show-stopwatch": {
+   "live_status": "not_run",
+   "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "gewählten Reiter über Bedienungshilfen lesen",
+   "cleanup": "vorherige Ansicht wählen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Ansicht Weltuhr offen",
+     "values": {},
+     "expect": "Ansicht Stoppuhr ist gewählt"
+    },
+    {
+     "id": 2,
+     "setup": "Ansicht Wecker offen",
+     "values": {},
+     "expect": "Ansicht Stoppuhr ist gewählt"
+    },
+    {
+     "id": 3,
+     "setup": "Ansicht Timer offen",
+     "values": {},
+     "expect": "Ansicht Stoppuhr ist gewählt"
+    },
+    {
+     "id": 4,
+     "setup": "Uhr läuft, Fenster minimiert",
+     "values": {},
+     "expect": "Ansicht Stoppuhr ist gewählt"
+    },
+    {
+     "id": 5,
+     "setup": "Ansicht Stoppuhr schon offen",
+     "values": {},
+     "expect": "Ansicht Stoppuhr ist gewählt"
+    }
+   ]
+  },
+  "show-timers": {
+   "live_status": "not_run",
+   "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "gewählten Reiter über Bedienungshilfen lesen",
+   "cleanup": "vorherige Ansicht wählen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Ansicht Weltuhr offen",
+     "values": {},
+     "expect": "Ansicht Timer ist gewählt"
+    },
+    {
+     "id": 2,
+     "setup": "Ansicht Wecker offen",
+     "values": {},
+     "expect": "Ansicht Timer ist gewählt"
+    },
+    {
+     "id": 3,
+     "setup": "Ansicht Stoppuhr offen",
+     "values": {},
+     "expect": "Ansicht Timer ist gewählt"
+    },
+    {
+     "id": 4,
+     "setup": "Uhr läuft, Fenster minimiert",
+     "values": {},
+     "expect": "Ansicht Timer ist gewählt"
+    },
+    {
+     "id": 5,
+     "setup": "Ansicht Timer schon offen",
+     "values": {},
+     "expect": "Ansicht Timer ist gewählt"
+    }
+   ]
+  }
+ }
+}

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ...flags import FLAGS, STRICT
 
-FILES = {"atlas-certificate": "certificate.js", "atlas-colorsync": "colorsync.js",
+FILES = {"atlas-accounts": "accounts.js", "atlas-certificate": "certificate.js", "atlas-colorsync": "colorsync.js",
          "atlas-dictionary": "dictionary.js", "atlas-fonts": "fonts.js", "atlas-pdf": "pdf.js"}
 TOOLS = {"macos": {name: str(Path(__file__).parent / file) for name, file in FILES.items()}}
 
