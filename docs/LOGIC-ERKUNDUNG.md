@@ -89,9 +89,30 @@ Nur über Logics Standard-Skriptbefehle und `open`, ohne Bildschirmsteuerung.
 | Schließen | `command.close` (kein Parameter `saving`); vorher `modified` prüfen |
 | Beenden | `command.quit` ohne offene Dokumente, 1,4 bis 1,5 s |
 
-Regeln für einen Bot: erst `documents` lesen; bei `modified` = true nichts schließen, sondern
+Regeln für einen Bot: `documents` allein genügt nicht (nach einem abgebrochenen Schließen meldete
+Logic keine Dokumente, obwohl ein Projektfenster offen war), deshalb zusätzlich die Fenster prüfen; bei `modified` = true nichts schließen, sondern
 fragen; das Dokument über seinen Namen ansprechen (ein Index wird für Änderungen abgelehnt);
 auf das erwartete Dokument warten statt auf eine feste Zeit (mindestens 90 s Geduld).
 
 Offen: ob beim Start ohne Datei ein Projektwähler erscheint (braucht den Bildschirm) und was
 die gespeicherte Einstellung `startupAction` = 6 bedeutet.
+
+## Durchlauf mit neuem Projekt (24.12.2026, je einmal)
+
+Bildschirmsteuerung (Hintergrund) für „Ablage > Neu“, 3 leere Audiospuren und Schließen; der
+Name im Speicherdialog wurde von Hand eingegeben, weil Hintergrundtippen dort gesperrt ist.
+
+- Gespeichert von Logic Pro 12.2 (6644). Alle sieben Funktionen bestanden (0,2 bis 1,0 ms),
+  die Dateien blieben dabei unverändert. 120 BPM, 4/4, C-Dur und `Audio 1` bis `Audio 3`
+  entsprechen der Anzeige; die Abtastrate (48000) wurde nicht am Bildschirm gegengelesen.
+- Zusätzlich an einer Kopie der Werksvorlage „Songwriter“: angezeigte Nummern 1 bis 5 und
+  Namen gleich der Datei-Lesung. Spurstapel und ausgeblendete Spuren sind nicht geprüft.
+- Mixer über den Knopf in der Steuerungsleiste geöffnet; Lautstärke (0,0 dB) und Panorama
+  (+63) dort sichtbar. Dafür hat Atlas keinen Ausführer und keine Funktion.
+- Schließen ohne Rückfrage, erneut geöffnet nach 1,3 s, `modified` = false, danach beendet.
+- Nicht geprüft: Editor, Instrument/Patch, Control Surface.
+
+Andere Projekte lesen Lautstärke und Panorama live über die Bedienungshilfen, etwa
+`MongLong0214/logic-pro-mcp` (MIT; laut README an Logic 13.0 qualifiziert). Nicht
+installiert und nicht erprobt. Die Dateistruktur beschreibt ebenso
+<https://miyagawa.co/blog/logic-projectdata> (Logic 12.4).
