@@ -64,6 +64,9 @@ BY_APP = {
 # Document types an app declares: what else can be done with the same files.
 BY_TYPE = {
     "com.adobe.pdf": ("PDFKit",), "public.image": ("ImageIO", "CoreImage", "Vision"),
+    # Apps often name the concrete formats only, not the type they conform to.
+    **{f"public.{ext}": ("ImageIO", "CoreImage", "Vision") for ext in ("png", "jpeg", "tiff")},
+    "public.mpeg-4": ("AVFoundation",), "com.apple.quicktime-movie": ("AVFoundation",),
     "public.movie": ("AVFoundation",), "public.audio": ("AVFoundation",),
     "public.text": ("Foundation", "NaturalLanguage"),
     "public.plain-text": ("Foundation", "NaturalLanguage"),

@@ -8,7 +8,7 @@ Stufen (kleiner zuerst): 1 = public data API; 2 = app interface; 3 = own files, 
 |---|---|
 | App Store | AppIntents (2) |
 | Automator | – |
-| Books | AppIntents (2), PDFKit (3) |
+| Books | AppIntents (2), AVFoundation (3), PDFKit (3) |
 | Calculator | AppIntents (2) |
 | Calendar | EventKit (1), ScriptingBridge (2) |
 | Chess | – |
@@ -35,8 +35,8 @@ Stufen (kleiner zuerst): 1 = public data API; 2 = app interface; 3 = own files, 
 | Photo Booth | – |
 | Photos | Photos (1), ScriptingBridge (2) |
 | Podcasts | AppIntents (2) |
-| Preview | AppIntents (2), PDFKit (3) |
-| QuickTime Player | ScriptingBridge (2), AVFoundation (3) |
+| Preview | AppIntents (2), CoreImage (3), ImageIO (3), PDFKit (3), Vision (3) |
+| QuickTime Player | ScriptingBridge (2), AVFoundation (3), CoreImage (3), ImageIO (3), Vision (3) |
 | Reminders | EventKit (1), AppIntents (2), ScriptingBridge (2) |
 | Shortcuts | AppIntents (2), ScriptingBridge (2) |
 | Siri | – |
@@ -46,6 +46,6 @@ Stufen (kleiner zuerst): 1 = public data API; 2 = app interface; 3 = own files, 
 | TextEdit | Foundation (3), NaturalLanguage (3) |
 | Time Machine | – |
 | Tips | AppIntents (2) |
-| TV | ScriptingBridge (2) |
+| TV | ScriptingBridge (2), AVFoundation (3) |
 | VoiceMemos | AppIntents (2) |
 | Weather | AppIntents (2) |
