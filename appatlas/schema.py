@@ -19,7 +19,8 @@ ROUTES = {
     "visual": {"anchor", "action"},
 }
 # Optional fields per kind. Apple events are limited to these verbs; no script text anywhere.
-OPTIONAL = {"apple_event": {"property"}}
+# cli "stdout": output_file parameter that receives what the tool prints.
+OPTIONAL = {"apple_event": {"property"}, "cli": {"stdout"}}
 APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write",
                  "duplicate": "write", "move": "write", "delete": "destructive"}
 TERM = re.compile(r"[a-zA-Z][a-zA-Z ]{0,60}")
@@ -164,3 +165,7 @@ def validate_action(action, layers):
         if kind == "cli":
             ident(route["tool"], f"{where}.tool")
             strings(route["args"], f"{where}.args")
+            if "stdout" in route:
+                found = PLACEHOLDER.fullmatch(str(route["stdout"]))
+                need(found and action["params"][found[1]]["type"] == "output_file",
+                     f"{where}: stdout must be an output_file placeholder")

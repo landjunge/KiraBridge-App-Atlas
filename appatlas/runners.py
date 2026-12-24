@@ -7,14 +7,15 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 from . import jxa
 from .jxa import Blocked, Uncertain
 from .schema import PLACEHOLDER
+from .tools import TOOLS
 
 __all__ = ["TOOLS", "Blocked", "Uncertain", "run"]
 
-TOOLS = {"macos": {"textutil": "/usr/bin/textutil"}, "linux": {}, "windows": {}}
 TIMEOUT = 15
 
 
@@ -43,10 +44,17 @@ def run(card, route, values, cwd, bundle=None):
     args = [PLACEHOLDER.sub(lambda m: values[m[1]], a) for a in route["args"]]
     env = {k: os.environ[k] for k in ("PATH", "LANG", "SYSTEMROOT") if k in os.environ}
     env.update(HOME=str(cwd), TMPDIR=tempfile.gettempdir())
+    target = None
+    if "stdout" in route:
+        target = Path(values[PLACEHOLDER.fullmatch(route["stdout"])[1]])
+        if target.exists():
+            raise Blocked("output file already exists")
+    captured = tempfile.TemporaryFile()
     start = time.perf_counter()
     try:
         process = subprocess.Popen([program, *args], cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                   stdout=captured if target else subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL)
     except OSError as exc:
         raise Blocked(str(exc)) from exc
     metrics = {}
@@ -74,4 +82,9 @@ def run(card, route, values, cwd, bundle=None):
     metrics["ms"] = (time.perf_counter() - start) * 1000
     if code < 0:
         raise Uncertain("terminated by signal")
+    # A failed call leaves no output file behind.
+    if target and code == 0:
+        captured.seek(0)
+        target.write_bytes(captured.read())
+    captured.close()
     return {"accepted": code == 0, "metrics": metrics}

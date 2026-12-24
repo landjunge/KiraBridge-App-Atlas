@@ -27,4 +27,4 @@ packages = ["appatlas"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-extend-exclude = ["prototypes", "scripts/apple_pilot"]
+extend-exclude = ["prototypes", "scripts/apple_pilot", "build"]

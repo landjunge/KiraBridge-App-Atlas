@@ -4,6 +4,7 @@ The oracle reads the file system itself and ignores whatever the route reports.
 An unclear outcome stops the whole series: no retry and no other route.
 """
 
+import base64
 import math
 import platform
 import statistics
@@ -12,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import schema
+from .oracles import ORACLES
 from .runners import Blocked, Uncertain, run
 
 
@@ -53,14 +55,11 @@ def check(expect, root):
     kind = expect["is"]
     if kind == "absent":
         return not path.exists()
-    if not path.is_file():
+    if not path.is_file() or path.is_symlink():
         return False
-    content = path.read_bytes().decode("utf-8", "replace")
-    if kind == "contains":
-        return expect["text"] in content
-    if kind == "equals":
-        return content == expect["text"]
-    raise schema.CardError(f"unknown expectation {kind!r}")
+    if kind not in ORACLES:
+        raise schema.CardError(f"unknown expectation {kind!r}")
+    return ORACLES[kind](path, expect, root)
 
 
 def attempt(card, action, route, case, runner):
@@ -74,7 +73,10 @@ def attempt(card, action, route, case, runner):
         for name, content in case["files"].items():
             path = inside(root, name)
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content.encode("utf-8"))
+            # Text, or {"base64": "..."} for binary fixtures.
+            data = (base64.b64decode(content["base64"], validate=True)
+                    if isinstance(content, dict) else content.encode("utf-8"))
+            path.write_bytes(data)
         before = snapshot(root)
         values = bind(action, case["values"], root)
         refused = case.get("refused", False)

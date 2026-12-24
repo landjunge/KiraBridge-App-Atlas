@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import catalog, discover, inventory, jxa, package, robot, runners, schema, status
+from . import catalog, discover, inventory, jxa, package, release, robot, runners, schema, status
 from .library import Library
 from .verify import verify
 
@@ -43,6 +43,12 @@ def parser():
     s.add_argument("--build", required=True, help="installed app build")
     s.add_argument("--runs", type=int, default=5)
     s.add_argument("--out", required=True, help="folder for the receipts")
+    s = sub.add_parser("release", help="verify card folders and add them to the shared catalog")
+    s.add_argument("card_dirs", nargs="+")
+    s.add_argument("--dist", default="dist")
+    s.add_argument("--version", required=True, help="installed version (system tools: macOS)")
+    s.add_argument("--build", required=True)
+    s.add_argument("--runs", type=int, default=release.RUNS)
     s = sub.add_parser("pack")
     s.add_argument("card")
     s.add_argument("--receipts")
@@ -136,6 +142,10 @@ def execute(args):
         ok = all(r["cases"].get("negative") == "pass" and r["passed"] == r["runs"]
                  for r in receipts)
         return receipts, ok
+    if args.command == "release":
+        reports = [release.release(d, args.dist, args.version, args.build, args.runs)
+                   for d in args.card_dirs]
+        return reports, all(r["verified"] and not r["failed"] for r in reports)
     if args.command == "pack":
         folder = Path(args.receipts) if args.receipts else None
         receipts = [load_json(f) for f in sorted(folder.glob("*.json"))] if folder else []
