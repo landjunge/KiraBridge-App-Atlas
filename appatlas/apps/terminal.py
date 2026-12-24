@@ -1,7 +1,7 @@
 """Terminal, reading only, and only two windows this run opens itself.
 
 Each window runs a fixed script that records its tty and process id and waits; Terminal names
-the tab after the script file. Nothing is typed into any session. Of other windows only the tty is read, to find the own one. Objects are
+the tab after the script file. Nothing is typed into any session. Of other windows only the tab title is read, to find the own one. Objects are
 passed as the shared driver's references, so no translation of its own is needed: a tab has no
 identifier and can only be addressed below its window.
 """
@@ -36,49 +36,106 @@ class Terminal(Documents):
                                                            "move")},
     }
 
+    # The three places that touch the machine; tests replace them.
+    def launch(self, script):
+        subprocess.run(["/usr/bin/open", "-g", "-a", "Terminal", str(script)], check=True)
+
+    def process_of(self, pid):
+        """(tty, start time, command) of a running process, or None."""
+        out = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "tty=,lstart=,command="],
+                             capture_output=True, text=True, env={"LC_ALL": "C"}).stdout.split(None, 6)
+        return (out[0], " ".join(out[1:6]), out[6].strip()) if len(out) == 7 else None
+
+    def kill(self, pid):
+        os.kill(pid, signal.SIGTERM)
+
+    def pause(self):
+        time.sleep(0.25)
+
     def setup(self):
+        """Either both test windows stand, or whatever was opened is taken down again."""
+        self.windows = []
         self.root = self.base / f"run-{uuid.uuid4().hex[:8]}"
         self.root.mkdir(parents=True)
-        self.test, self.control = self.window("Test"), self.window("Kontrolle")
+        try:
+            self.test, self.control = self.window("Test"), self.window("Kontrolle")
+        except BaseException as exc:
+            try:
+                self.cleanup()
+            except RuntimeError as left:
+                raise RuntimeError(f"{exc}; cleanup: {left}") from exc
+            raise
 
     def window(self, label):
         title = f"atlas-{label}-{uuid.uuid4().hex[:6]}"
         script, seen = self.root / f"{title}.command", self.root / f"{title}.tty"
+        # A duration no other process has: it tells this script's sleep from any other.
+        argument = f"{SECONDS}.{uuid.uuid4().int % 1_000_000:06d}"
         script.write_text("#!/bin/sh\n"
                           "echo 'App Atlas Testfenster'\n"
                           f"echo $$ > {shlex.quote(str(seen) + '.pid')}\n"
                           f"tty > {shlex.quote(str(seen))}\n"
-                          f"exec /bin/sleep {SECONDS}\n", encoding="utf-8")
+                          f"exec /bin/sleep {argument}\n", encoding="utf-8")
         script.chmod(0o700)
-        subprocess.run(["/usr/bin/open", "-g", "-a", "Terminal", str(script)], check=True)
+        found = {"title": script.name, "seen": seen, "command": f"/bin/sleep {argument}",
+                 "pid": None, "tty": None, "start": None, "id": None}
+        self.windows.append(found)  # before opening: a half-made window is cleaned up too
+        self.launch(script)
         for _ in range(60):
-            if seen.exists() and seen.read_text().strip():
+            pid = self.pid_of(found)
+            process = self.process_of(pid) if pid and seen.exists() else None
+            if process and process[2] == found["command"]:
                 break
-            time.sleep(0.25)
+            self.pause()
         else:
             raise RuntimeError("the test window did not start")
-        tty = seen.read_text().strip()
-        pid = int(Path(f"{seen}.pid").read_text())  # kept by exec: this is the sleep
-        ident = self.find(tty)
+        found.update(pid=pid, tty=seen.read_text().strip(), start=process[1])
+        ids = self.listed(found["title"])
+        if len(ids) != 1:
+            raise RuntimeError("the test window was not found")
+        found["id"] = ids[0]
         _, _, shared = jxa.library()
-        found = {"id": ident, "tty": tty, "title": script.name, "pid": pid,
-                 "window": shared.encode_ref([{"class": "window", "id": ident}]),
-                 "tab": shared.encode_ref([{"class": "window", "id": ident},
-                                           {"class": "tab", "index": 0}])}
+        found["window"] = shared.encode_ref([{"class": "window", "id": ids[0]}])
+        found["tab"] = shared.encode_ref([{"class": "window", "id": ids[0]},
+                                          {"class": "tab", "index": 0}])
         self.own.update((found["window"], found["tab"]))
         return found
 
-    def find(self, tty):
-        reply = jxa.call(self.bundle, "list", {"object": [], "element": "window"})
-        if not reply["ok"]:
-            raise RuntimeError(f"could not list windows: {reply['error']}")
-        for item in reply["value"]:
-            ident = item["id"] if isinstance(item, dict) else item
-            chain = [{"class": "window", "id": ident}, {"class": "tab", "index": 0}]
-            answer = jxa.call(self.bundle, "get", {"object": chain, "property": "tty"})
-            if answer["ok"] and answer["value"] == tty:
-                return ident
-        raise RuntimeError("the test window was not found")
+    def pid_of(self, found):
+        if found["pid"]:
+            return found["pid"]
+        try:
+            return int(Path(f"{found['seen']}.pid").read_text())
+        except (OSError, ValueError):
+            return None
+
+    def own_process(self, found):
+        """The script's own sleep if it still runs: a reused process id does not count."""
+        pid = self.pid_of(found)
+        process = self.process_of(pid) if pid else None
+        if not process or process[2] != found["command"]:
+            return None
+        if found["start"] and process[1] != found["start"]:
+            return None
+        if found["tty"] and process[0] != found["tty"].removeprefix("/dev/"):
+            return None
+        return pid
+
+    def ask(self, operation, params):
+        reply = jxa.call(self.bundle, operation, params)
+        return reply["value"] if reply["ok"] else None
+
+    def listed(self, title):
+        """Ids of the windows whose first tab carries this run's title. A tty alone is not
+        enough: a closed window still reports one that may belong to another window by now."""
+        windows = self.ask("list", {"object": [], "element": "window"})
+        if windows is None:
+            raise RuntimeError("could not list windows")
+        ids = [w["id"] if isinstance(w, dict) else w for w in windows]
+        return [i for i in ids
+                if self.ask("get", {"object": [{"class": "window", "id": i},
+                                               {"class": "tab", "index": 0}],
+                                    "property": "custom title"}) == title]
 
     def read(self, ref, prop):
         _, _, shared = jxa.library()
@@ -117,24 +174,55 @@ class Terminal(Documents):
         return [self.read(self.control["tab"], prop) for prop in ("tty", "custom title", "busy")]
 
     def cleanup(self):
-        """End only the two own scripts, by their process id; then close their windows."""
-        for found in (self.test, self.control):
+        """End only this run's own scripts, close only their windows and read back that they
+        are gone. Whatever cannot be shown to be done is reported, not forced."""
+        windows, self.windows = self.windows, []
+        problems = []
+        for found in windows:
+            pid = self.own_process(found)
+            if pid:
+                try:
+                    self.kill(pid)
+                except ProcessLookupError:
+                    pass
+                for _ in range(20):
+                    if not self.own_process(found):
+                        break
+                    self.pause()
+                else:
+                    problems.append(f"{found['title']}: its script still runs")
+        for found in windows:
             try:
-                os.kill(found["pid"], signal.SIGTERM)
-            except ProcessLookupError:
-                pass
-        time.sleep(1.5)
-        for found in (self.test, self.control):
-            _, _, shared = jxa.library()
-            chain = shared.decode_ref(found["window"])
-            if self.read(found["tab"], "tty") == found["tty"] \
-                    and self.read(found["tab"], "busy") is False:
-                jxa.call(self.bundle, "command.close", {"direct": {"$object": chain}})
+                problems += self.close_window(found["title"])
+            except (RuntimeError, jxa.Blocked, jxa.Uncertain) as exc:
+                problems.append(f"{found['title']}: {exc}")
         for path in self.root.iterdir():
             path.unlink()
         self.root.rmdir()
         if not any(self.base.iterdir()):
             self.base.rmdir()
+        if problems:
+            raise RuntimeError("; ".join(problems))
+
+    def close_window(self, title):
+        for ident in self.listed(title):
+            window = [{"class": "window", "id": ident}]
+            tab = [*window, {"class": "tab", "index": 0}]
+            tabs = self.ask("list", {"object": window, "element": "tab"})
+            if tabs is None or len(tabs) != 1:
+                return [f"{title}: the window has other tabs, left open"]
+            for _ in range(20):
+                if self.ask("get", {"object": tab, "property": "busy"}) is False:
+                    break
+                self.pause()
+            else:
+                return [f"{title}: still busy, left open"]
+            jxa.call(self.bundle, "command.close", {"direct": {"$object": window}})
+            self.pause()
+            if ident in self.listed(title) \
+                    and self.ask("get", {"object": window, "property": "visible"}) is not False:
+                return [f"{title}: still listed after closing"]
+        return []
 
 
 PROVIDERS = (Terminal,)

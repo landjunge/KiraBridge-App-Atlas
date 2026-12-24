@@ -21,3 +21,15 @@ zweiten Durchgang nicht angefasst. Auf Anweisung wird nichts weiter beendet oder
   so im dritten Lauf, der nichts zurückließ).
 - Nie über tty, Titel oder Befehlsnamen beenden. `close` mit Rückgabe „ok“ gilt erst nach
   erneutem Lesen als erledigt.
+
+## Nachgebessert (nur simuliert geprüft, `tests/test_terminal.py`)
+
+- Jedes Fenster wird vor dem Öffnen vorgemerkt; scheitert der Aufbau, wird das Geöffnete abgebaut.
+- Jedes Testskript wartet mit einer eigenen, einmaligen Dauer. Beendet wird eine Prozess-ID nur,
+  wenn Befehl, Startzeit und tty noch passen.
+- Das eigene Fenster wird am Tab-Titel erkannt, nicht an der tty. Geschlossen wird nur mit genau
+  einem Tab und ohne laufenden Prozess; danach wird nachgelesen, und ein Rest wird gemeldet.
+
+Die fünf Belege sind deshalb „übernommen“ (`carried`, mit Begründung im Paket): Die Datei hat sich
+nach dem Lauf geändert, ein neuer nativer Lauf fand nicht statt. Die Aussage oben, der dritte Lauf
+habe nichts zurückgelassen, gilt für die damalige Fassung.
