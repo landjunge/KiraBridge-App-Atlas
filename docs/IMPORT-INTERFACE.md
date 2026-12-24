@@ -44,7 +44,8 @@ Belege tragen unter `adapter` Bibliotheksversion, Adapter-ID und den SHA-256 üb
 | `incompatible` | Plattform, App, Architektur oder Sprache passt nicht |
 | `recheck` | anderer App-Build |
 | `unverified` | kein passender nativer Beleg |
-| `reported` | Belege vorhanden, aber von niemandem signiert |
+| `tested_once` | „einmal geprüft“: Positiv-, Negativ- und Kontrollfall bestanden, aber weniger als 5 Läufe oder (Fassung 2) weniger als 3 Situationen (`runs` ≥ 1, `passed` = `runs`, `variants` ≥ 1); Rang über `unverified`, unter `reported`, auch mit Signatur |
+| `reported` | Belege mit 5 Läufen vorhanden, aber von niemandem signiert |
 | `native_verified` | signiert, nativ belegt |
 | `approved` | zusätzlich über die installierte KiraBridge belegt |
 

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import execpath, discover, frameworks, handbook, inventory, jxa, package, schema, status
+from . import execpath, discover, fingerprints, frameworks, handbook, inventory, jxa, package, schema, status
 from .apps import PROVIDERS
 from .verify import NAMES, receipt, series
 
@@ -195,7 +195,7 @@ def current(library, provider):
                 adapter=jxa.fingerprint())
     # Outdated also means: verified with adapter code that has changed since.
     return any(
-        status.route_status(item["card"], action, route, item["receipts"], host) == "reported"
+        status.route_status(item["card"], action, route, item["receipts"], host) in ("tested_once", "reported")
         for item in library.cards("macos") if "card" in item and not item["revoked"]
         for action in item["card"]["actions"] for route in action["routes"])
 
@@ -205,7 +205,17 @@ def stale_apps(library):
     return [p.bundle for p in PROVIDERS.values() if not current(library, p)]
 
 
-def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambda text: None,
+def checkpoint(out, card, receipts):
+    """Evidence survives an interrupted or unpackageable build: {"card", "receipts"} on disk,
+    the same form appatlas.carry reads."""
+    out.mkdir(parents=True, exist_ok=True)
+    part = out / "partial.json.tmp"
+    part.write_text(json.dumps({"card": card, "receipts": receipts}, ensure_ascii=False),
+                    encoding="utf-8")
+    part.replace(out / "partial.json")
+
+
+def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambda text: None,
           only=None):
     """Runs the whole loop for one app and installs the resulting card."""
     out = Path(out)
@@ -232,6 +242,7 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
     receipts, failed = [], {}
     jxa.launch(provider.bundle)
     used = jxa.adapter_info(provider.bundle)
+    used = {**used, "files": used["sha256"], "sha256": fingerprints.execution(provider.bundle)}
     provider.setup()
     cleanup_error = None
     try:
@@ -252,6 +263,7 @@ def build(app_bundle, out, library, runs=5, fetch=True, provider=None, log=lambd
             proof = receipt(card, action, action["routes"][0], host, result, "native", plan,
                             oracle)
             receipts.append({**proof, "adapter": used})
+            checkpoint(out, card, receipts)
     finally:
         try:
             provider.cleanup()
