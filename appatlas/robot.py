@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from . import discover, handbook, inventory, jxa, package, schema, status
-from .providers import PROVIDERS
+from .apps import PROVIDERS
 from .verify import receipt, series
 
 VALUE_TYPES = {"text": "text", "boolean": "boolean", "integer": "integer"}

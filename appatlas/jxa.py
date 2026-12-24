@@ -127,6 +127,10 @@ def _system_events_object(cls, values, key="object"):
 
 def translate(bundle_id, route, values):
     """Route -> (operation, parameters) for apps the shared translation cannot address."""
+    from .apps import TRANSLATORS  # apps import providers, which import this module
+
+    if bundle_id in TRANSLATORS:
+        return TRANSLATORS[bundle_id](route, values)
     if bundle_id != SYSTEM_EVENTS:
         return library()[2].from_atlas_route(route, values)
     command, cls = route["command"], route["class"]
