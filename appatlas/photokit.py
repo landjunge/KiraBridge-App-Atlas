@@ -12,6 +12,7 @@ from .runners import Blocked, Uncertain
 
 HELPER = "APPATLAS_PHOTOS_HELPER"
 TIMEOUT = 120.0
+DIALOG_TIMEOUT = 600.0  # deleting waits for the person at the screen
 TYPED = {"limit": int, "hashes": lambda v: str(v).lower() == "true",
          "favorite": lambda v: str(v).lower() == "true"}
 
@@ -64,7 +65,8 @@ def run(route, values, helper=None, used=None):
     if wanted is None:
         raise Blocked(f"adapter has no operation {route['operation']}")
     begun = time.perf_counter()
-    result = shared.invoke(used, route["operation"], arguments(route, values), timeout=TIMEOUT,
+    result = shared.invoke(used, route["operation"], arguments(route, values),
+                           timeout=DIALOG_TIMEOUT if wanted.effect == "destructive" else TIMEOUT,
                            grants={shared.permission(used, wanted)})
     text = f"{result.error}: {result.detail}"
     if result.status == "unknown":
