@@ -43,6 +43,12 @@ OPERATIONS = {
     "set_bypass": (True, ("project", "strip", "name", "slot", "bypassed"),
                    lambda v, apply: _strip(v, f"bypass:{int(v['slot'])}",
                                            int(bool(v["bypassed"])), apply)),
+    "insert_effect": (True, ("project", "strip", "name", "path"),
+                      lambda v, apply: logic_write.effect(
+                          v["strip"], v["name"], "insert", v["path"], apply, v["project"])),
+    "remove_effect": (True, ("project", "strip", "name", "slot"),
+                      lambda v, apply: logic_write.effect(
+                          v["strip"], v["name"], "remove", v["slot"], apply, v["project"])),
 }
 
 
@@ -60,6 +66,8 @@ def run(route, values):
             call(wanted, False)
             try:
                 found = call(wanted, True)
+            except logic_write.NothingWritten:
+                raise
             except (logic_live.LogicError, OSError, StopIteration) as exc:
                 raise Uncertain(str(exc)[:80]) from None
             if not found.get("reached"):

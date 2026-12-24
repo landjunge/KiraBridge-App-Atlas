@@ -95,6 +95,23 @@ def main(project, window, plugin, out):
                 good = good and state(project)[number - 1][key] == value
                 run_operation(name, {**target, "control": control, "value": int(strip[key])})
             refused = run_operation(name, {**target, "name": ABSENT, "control": "mute", "value": 1})
+        elif name in ("insert_effect", "remove_effect"):
+            chain = lambda: [i["plugin"] for i in state(project)[number - 1]["inserts"]]
+            start = chain()
+            path = {**target, "path": "Delay/Tape Delay"}
+            if name == "insert_effect":
+                reply = run_operation(name, path)
+                good = bool(reply["accepted"] and chain() == start + ["Tape Delay"])
+                refused = run_operation(name, {**target, "path": "Delay/" + ABSENT})
+                if chain() == start + ["Tape Delay"]:  # remove only what this run added
+                    run_operation("remove_effect", {**target, "slot": len(start) + 1})
+            else:
+                run_operation("insert_effect", path)
+                if chain() != start + ["Tape Delay"]:
+                    return False, False, False, 0
+                reply = run_operation(name, {**target, "slot": len(start) + 1})
+                good = bool(reply["accepted"] and chain() == start)
+                refused = run_operation(name, {**target, "slot": 15})
         else:
             index = next(i for i, s in enumerate(before) if s["inserts"])
             slot = before[index]["inserts"][0]

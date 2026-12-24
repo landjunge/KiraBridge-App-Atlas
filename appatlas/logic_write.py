@@ -18,6 +18,7 @@ import ctypes
 import json
 import re
 import sys
+import threading
 import time
 from ctypes import byref, c_double, c_int32, c_void_p
 
@@ -161,15 +162,7 @@ def strip(number, name, control, value, apply=False, project=None):
     elif control in ("mute", "solo"):
         element = live._child(target, live.MUTE if control == "mute" else live.SOLO)
     elif control.startswith("bypass:"):
-        state = live._strip(target)
-        wanted = [s for s in state["inserts"] if str(s["slot"]) == control[7:]]
-        if not wanted:
-            raise LogicError("slot_unknown")
-        groups = [g for g in kids(target) if attr(g, "AXRole") == "AXGroup"
-                  and live._child(g, {"Umgehen"}) is not None and label(g) == wanted[0]["plugin"]]
-        if len(groups) != 1:
-            raise LogicError("slot_ambiguous")
-        element = live._child(groups[0], {"Umgehen"})
+        element = live._child(_slot(target, control[7:]), {"Umgehen"})
     else:
         raise LogicError("control_unknown")
     if element is None:
@@ -186,6 +179,115 @@ def strip(number, name, control, value, apply=False, project=None):
         time.sleep(0.3)
         result["after"] = read()
         result["reached"] = result["after"] == wanted_value
+    return result
+
+
+class NothingWritten(LogicError):
+    """The way to the control failed; the project is as it was."""
+
+
+def _popup(app, depth=0):
+    for child in kids(app):
+        role = attr(child, "AXRole")
+        if role == "AXMenu":
+            yield child
+        elif depth < 3 and role != "AXMenuBar":
+            yield from _popup(child, depth + 1)
+
+
+def _open(app, button):
+    """A menu button only returns from AXPress when its menu closes again."""
+    for menu in list(_popup(app)):
+        live._ax.AXUIElementPerformAction(menu, _string("AXCancel"))
+    threading.Thread(target=_press, args=(button,), daemon=True).start()
+    for _ in range(30):
+        time.sleep(0.3)
+        menu = next(_popup(app), None)
+        if menu is not None:
+            return menu
+    raise NothingWritten("menu_did_not_open")
+
+
+def _entry(app, menu, names):
+    """Walk a menu path; a plug-in entry ends in its channel formats, Stereo if offered."""
+    item = None
+    for name in names:
+        found = [i for i in kids(menu) if attr(i, "AXTitle") == name]
+        if not found:
+            for popup in list(_popup(app)):
+                live._ax.AXUIElementPerformAction(popup, _string("AXCancel"))
+            raise NothingWritten("menu_entry_missing")
+        item = found[0]
+        below = [c for c in kids(item) if attr(c, "AXRole") == "AXMenu"]
+        if below and not kids(below[0]):
+            _press(item)
+            time.sleep(0.5)
+        menu = below[0] if below else None
+    if menu is not None:
+        variants = kids(menu)
+        stereo = [v for v in variants if attr(v, "AXTitle") == "Stereo"]
+        item = (stereo or variants or [item])[0]
+    return item
+
+
+def _find_strip(app, project, number, name):
+    _, window = live.project_window(app, project)
+    areas = [e for e in walk(window)
+             if attr(e, "AXRole") == "AXLayoutArea" and label(e) == "Mixer" and len(kids(e)) > 2]
+    if not areas:
+        raise LogicError("mixer_not_open")
+    strips = [s for s in kids(max(areas, key=lambda a: len(kids(a))))
+              if attr(s, "AXRole") == "AXLayoutItem"]
+    if not 1 <= number <= len(strips) or label(strips[number - 1]) != name:
+        raise LogicError("strip_does_not_match")
+    return strips[number - 1]
+
+
+def _slot(target, number):
+    """The slot at this position of the signal chain, also among equal plug-ins."""
+    found = [s for s in live._strip(target, True)["inserts"] if str(s["slot"]) == str(int(number))]
+    if not found:
+        raise LogicError("slot_unknown")
+    return found[0]["_element"]
+
+
+def _plugins(target):
+    return [s["plugin"] for s in live._strip(target)["inserts"]]
+
+
+def effect(number, name, change, what, apply=False, project=None):
+    """change "insert": what is the menu path "Delay/Tape Delay" -> appended to the chain.
+    change "remove": what is the slot number."""
+    _prepare()
+    app = live.logic()
+    target = _find_strip(app, project, number, name)
+    before = _plugins(target)
+    result = {"strip": number, "name": name, "change": change, "before": before,
+              "applied": bool(apply)}
+    if change == "insert":
+        empty = [c for c in kids(target) if label(c) in live.EMPTY_SLOT
+                 and attr(c, "AXRole") == "AXButton"]
+        if not empty:
+            raise LogicError("no_empty_slot")
+        button, names = empty[-1], str(what).split("/")
+    elif change == "remove":
+        button, names = live._child(_slot(target, what), {"Liste"}), ["Kein Plug-in"]
+    else:
+        raise LogicError("control_unknown")
+    result["wanted"] = what
+    if not apply:
+        return result
+    item = _entry(app, _open(app, button), names)
+    # Loading a plug-in opens its window and only then returns.
+    threading.Thread(target=_press, args=(item,), daemon=True).start()
+    expected = len(before) + (1 if change == "insert" else -1)
+    for _ in range(30):
+        time.sleep(0.4)
+        after = _plugins(_find_strip(app, project, number, name))
+        if len(after) == expected:
+            break
+    result["after"] = after
+    result["reached"] = len(after) == expected
     return result
 
 

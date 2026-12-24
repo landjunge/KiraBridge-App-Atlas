@@ -41,7 +41,8 @@ ADAPTER_OPS = {"macos.photos": {
     # The open project through Accessibility (appatlas/logic_adapter.py).
     "macos.logic.live": {"tracks": "read", "mixer": "read", "transport": "read",
                          "parameters": "read", "set_parameter": "write", "set_strip": "write",
-                         "set_bypass": "write"},
+                         "set_bypass": "write", "insert_effect": "write",
+                         "remove_effect": "destructive"},
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
                     "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")

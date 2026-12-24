@@ -171,7 +171,8 @@ def tracks(project=None):
             "complete": "visible_headers_only", "dialogs": blocking(app)}
 
 
-def _strip(element):
+def _strip(element, keep_elements=False):
+    """Accessibility lists the effect slots bottom up; `slot` counts in signal order."""
     strip = {"name": label(element), "inserts": [], "sends_button": False}
     midi_seen = False
     for child in kids(element):
@@ -198,7 +199,7 @@ def _strip(element):
             bypass = _child(child, {"Umgehen"})
             if bypass is not None:
                 strip["inserts"].append({
-                    "slot": len(strip["inserts"]) + 1, "plugin": text,
+                    "plugin": text, "_element": child,
                     "bypassed": switched(bypass),
                     "before_midi_slot": not midi_seen,
                 })
@@ -207,6 +208,10 @@ def _strip(element):
     if midi_seen and ahead:
         strip["instrument"] = ahead[-1]["plugin"]
         strip["inserts"] = [s for s in strip["inserts"] if s is not ahead[-1]]
+    strip["inserts"] = [{"slot": n, **s} for n, s in enumerate(reversed(strip["inserts"]), 1)]
+    if not keep_elements:
+        for insert in strip["inserts"]:
+            del insert["_element"]
     return strip
 
 

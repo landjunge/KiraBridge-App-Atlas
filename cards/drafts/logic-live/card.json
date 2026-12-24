@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -243,6 +243,80 @@
       "name": "{name}",
       "slot": "{slot}",
       "bypassed": "{bypassed}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert_effect",
+   "title": "Effekt in den nächsten freien Slot eines Kanalzugs einfügen",
+   "effect": "write",
+   "capability": "mixer.insert.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "insert_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove_effect",
+   "title": "Effekt aus einem Slot entfernen",
+   "effect": "destructive",
+   "capability": "mixer.insert.remove",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "remove_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}"
      }
     }
    ]
