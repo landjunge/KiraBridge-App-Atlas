@@ -41,7 +41,7 @@ def fingerprint(kind, app_id=None):
         patterns = ("logic.py",)
     if (kind, app_id) == ("adapter", "macos.logic.live"):
         patterns = ("logic_adapter.py", "logic_live.py", "logic_write.py", "logic_tracks.py",
-                    "logic_automation.py", "logic_project.py", "logic_routing.py", "logic_effects.py")
+                    "logic_automation.py", "logic_project.py", "logic_routing.py", "logic_effects.py", "logic_timeline.py")
     if kind == "cli":
         from .tools.inspect import TOOLS as later
 

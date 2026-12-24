@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 6,
+ "version": 7,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -1257,6 +1257,324 @@
       "slot": "{slot}",
       "plugin": "{plugin}",
       "to": "{to}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "Vorhandene Regionen auflisten",
+   "effect": "read",
+   "capability": "arrange.region.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "regions",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "split_region",
+   "title": "Region an einem Takt teilen",
+   "effect": "write",
+   "capability": "arrange.region.split",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "split_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_region",
+   "title": "Region an einen Takt verschieben",
+   "effect": "write",
+   "capability": "arrange.region.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_region",
+   "title": "Region löschen",
+   "effect": "destructive",
+   "capability": "arrange.region.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "markers",
+   "title": "Marker auflisten",
+   "effect": "read",
+   "capability": "arrange.marker.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "markers",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "create_marker",
+   "title": "Marker an einem Takt anlegen",
+   "effect": "write",
+   "capability": "arrange.marker.create",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "create_marker",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_marker",
+   "title": "Marker an einem Takt löschen",
+   "effect": "destructive",
+   "capability": "arrange.marker.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_marker",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_playhead",
+   "title": "Abspielposition setzen",
+   "effect": "write",
+   "capability": "transport.position.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    },
+    "beat": {
+     "type": "integer",
+     "min": 1,
+     "max": 32
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_playhead",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}",
+      "beat": "{beat}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_cycle",
+   "title": "Cycle ein- oder ausschalten",
+   "effect": "write",
+   "capability": "transport.cycle.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "on": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_cycle",
+     "params": {
+      "project": "{project}",
+      "on": "{on}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_playback",
+   "title": "Wiedergabe starten oder stoppen",
+   "effect": "write",
+   "capability": "transport.playback.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "playing": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_playback",
+     "params": {
+      "project": "{project}",
+      "playing": "{playing}"
      }
     }
    ]

@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from . import (logic_automation, logic_effects, logic_live, logic_project, logic_routing,
-               logic_tracks, logic_write)
+               logic_timeline, logic_tracks, logic_write)
 from .jxa import Blocked
 from .schema import digest
 
@@ -23,7 +23,7 @@ class Uncertain(RuntimeError):
 def fingerprint():
     files = [Path(__file__)] + [Path(m.__file__) for m in
                                 (logic_live, logic_write, logic_tracks, logic_automation,
-                                 logic_project, logic_routing, logic_effects)]
+                                 logic_project, logic_routing, logic_effects, logic_timeline)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
@@ -33,6 +33,10 @@ def _strip(v, control, value, apply, plugin=None):
 
 def _send(v):
     return v["strip"], v["name"], int(v["slot"]), v["bus"]
+
+
+def _region(v):
+    return v["project"], v["track"], v["name"], v["region"], v["start"]
 
 
 def _track(v):
@@ -61,6 +65,26 @@ OPERATIONS = {
                       lambda v, apply: logic_write.effect(
                           v["strip"], v["name"], "remove", v["slot"], apply, v["project"],
                           v["plugin"])),
+    "regions": (False, ("project",), lambda v, _: logic_timeline.regions(v["project"])),
+    "split_region": (True, ("project", "track", "name", "region", "start", "bar"),
+                     lambda v, apply: logic_timeline.split_region(*_region(v), v["bar"], apply)),
+    "move_region": (True, ("project", "track", "name", "region", "start", "bar"),
+                    lambda v, apply: logic_timeline.move_region(*_region(v), v["bar"], apply)),
+    "delete_region": (True, ("project", "track", "name", "region", "start"),
+                      lambda v, apply: logic_timeline.delete_region(*_region(v), apply)),
+    "markers": (False, ("project",), lambda v, _: logic_timeline.markers(v["project"])),
+    "create_marker": (True, ("project", "bar"),
+                      lambda v, apply: logic_timeline.create_marker(v["project"], v["bar"], apply)),
+    "delete_marker": (True, ("project", "bar"),
+                      lambda v, apply: logic_timeline.delete_marker(v["project"], v["bar"], apply)),
+    "set_playhead": (True, ("project", "bar", "beat"),
+                     lambda v, apply: logic_timeline.set_playhead(
+                         v["project"], v["bar"], v["beat"], apply)),
+    "set_cycle": (True, ("project", "on"),
+                  lambda v, apply: logic_timeline.set_cycle(v["project"], v["on"], apply)),
+    "set_playback": (True, ("project", "playing"),
+                     lambda v, apply: logic_timeline.set_playback(
+                         v["project"], v["playing"], apply)),
     "insert_effect_at": (True, ("project", "strip", "name", "path", "position"),
                          lambda v, apply: logic_effects.insert_at(
                              v["strip"], v["name"], v["path"], v["position"], apply,

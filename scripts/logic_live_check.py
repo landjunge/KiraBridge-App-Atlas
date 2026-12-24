@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from appatlas import (discover, execpath, logic_adapter, logic_project,  # noqa: E402
+from appatlas import (discover, execpath, logic_adapter, logic_live, logic_project,  # noqa: E402
                       logic_write, package, robot, schema)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
@@ -296,6 +296,118 @@ def main(project, window, plugin, out):
         return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
             reply["metrics"]["ms"]
 
+    TL = ("regions", "split_region", "move_region", "delete_region", "markers", "create_marker",
+          "delete_marker", "set_playhead", "set_cycle", "set_playback")
+    tl = {}
+
+    def read(name):
+        return run_operation(name, {"project": project})["value"]
+
+    def region_list():
+        return [{k: v for k, v in r.items() if k != "selected"}
+                for r in read("regions")["regions"]]
+
+    def timeline_check(name):
+        """One long region is split, moved, deleted and brought back with Logic's undo."""
+        if not tl:
+            tl["regions"] = region_list()
+            tl["markers"] = read("markers")["markers"]
+            tl["target"] = next(r for r in tl["regions"] if r["start"] == "1 Takt"
+                                and int(r["end"].split()[0]) > 64)
+        one = {k: tl["target"][k] for k in ("track", "name", "region", "start")}
+        one["project"] = project
+        here = {"project": project}
+        absent = {"project": ABSENT}
+
+        def parts():
+            return [r for r in region_list() if r["track"] == one["track"]]
+
+        if name in ("regions", "markers"):
+            reply = run_operation(name, here)
+            refused = run_operation(name, absent)
+            good = bool(reply["value"] and reply["value"][name])
+        elif name == "split_region":
+            refused = run_operation(name, {**one, "bar": 2000})
+            reply = run_operation(name, {**one, "bar": 33})
+            good = [p["start"] for p in parts()] == ["1 Takt", "33 Takte"]
+        elif name == "move_region":
+            second = {**one, "start": "33 Takte"}
+            refused = run_operation(name, {**second, "start": "34 Takte", "bar": 41})
+            reply = run_operation(name, {**second, "bar": 41})
+            good = [p["start"] for p in parts()] == ["1 Takt", "41 Takte"]
+        elif name == "delete_region":
+            moved = {**one, "start": "41 Takte"}
+            refused = run_operation(name, {**moved, "region": ABSENT})
+            reply = run_operation(name, moved)
+            good = [p["start"] for p in parts()] == ["1 Takt"]
+            for _ in range(3):
+                undo()
+            good = good and region_list() == tl["regions"]
+        elif name in ("create_marker", "delete_marker"):
+            used = {m["bar"] for m in tl["markers"]}
+            free = tl.setdefault("free", next(b for b in range(2, 200) if b not in used))
+            if name == "create_marker":
+                refused = run_operation(name, {**here, "bar": tl["markers"][0]["bar"]})
+                reply = run_operation(name, {**here, "bar": free})
+                good = len(read("markers")["markers"]) == len(tl["markers"]) + 1
+            else:
+                refused = run_operation(name, {**here, "bar": free + 200})
+                reply = run_operation(name, {**here, "bar": free})
+                good = read("markers")["markers"] == tl["markers"]
+        elif name == "set_playhead":
+            refused = run_operation(name, {**absent, "bar": 2, "beat": 1})
+            reply = run_operation(name, {**here, "bar": 21, "beat": 3})
+            now = read("transport")
+            good = (now["bar"], now["beat"]) == (21, 3)
+            run_operation(name, {**here, "bar": 1, "beat": 1})
+        elif name == "set_cycle":
+            old = bool(read("transport")["cycle"])
+            refused = run_operation(name, {**absent, "on": not old})
+            reply = run_operation(name, {**here, "on": not old})
+            good = read("transport")["cycle"] is (not old)
+            run_operation(name, {**here, "on": old})
+            good = good and read("transport")["cycle"] is old
+        else:  # set_playback, silent: the stereo output is muted for the run
+            index = strips_named("Stereo Out")[0][0]
+            master = {"project": project, "strip": index, "name": "Stereo Out",
+                      "control": "mute"}
+            was = strips_named("Stereo Out")[0][1]["mute"]
+            run_operation("set_strip", {**master, "value": 1})
+            try:
+                refused = run_operation(name, {**absent, "playing": True})
+                run_operation("set_playhead", {**here, "bar": 1, "beat": 1})
+                reply = run_operation(name, {**here, "playing": True})
+                time.sleep(3)
+                now = read("transport")
+                good = now["playing"] is True and (now["bar"], now["beat"]) > (1, 1)
+                stop = run_operation(name, {**here, "playing": False})
+                good = good and stop["accepted"] and read("transport")["playing"] is False
+            finally:  # unmute only once playback has really ended
+                if read("transport")["playing"] is False:
+                    run_operation("set_strip", {**master, "value": int(bool(was))})
+                else:
+                    print("  still playing: the stereo output stays muted", flush=True)
+        unchanged = placed(state(project)) == tl.setdefault("strips", placed(state(project)))
+        return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
+            reply["metrics"]["ms"]
+
+    def placed(strips):
+        """Faders follow controller data and automation at the playhead, which these
+        actions move; everything else on the channels must stay."""
+        return [{k: v for k, v in s.items() if k not in ("volume_raw", "pan_raw",
+                                                          "volume_shown")} for s in strips]
+
+    def undo():
+        app = logic_live.logic()
+        menu = next(m for m in logic_live.kids(logic_live.attr(app, "AXMenuBar"))
+                    if logic_live.attr(m, "AXTitle") == "Bearbeiten")
+        logic_write._press(menu)
+        time.sleep(0.8)
+        item = next(i for i in logic_live.kids(logic_live.kids(menu)[0])
+                    if (logic_live.attr(i, "AXTitle") or "").endswith("widerrufen"))
+        logic_write._press(item)
+        time.sleep(1.5)
+
     def check(name):
         """(positive passed, negative refused, neighbours unchanged and target restored, ms)"""
         if name in ("tracks", "mixer", "transport"):
@@ -370,6 +482,7 @@ def main(project, window, plugin, out):
             names = [s["name"] for s in before]
         runner = (routing_check if name in SENDS
                   else effects_check if name in FX
+                  else timeline_check if name in TL
                   else track_check if "automation" in name or name.endswith("_track")
                   else project_check if name.endswith(("_project", "_project_as", "_window"))
                   else check)
@@ -408,7 +521,8 @@ def main(project, window, plugin, out):
     now = test["copy"].name if "copy" in test else project
     print("verified", len(done), "of", len(card["actions"]),
           "| project as before:",
-          [s for s in state(now) if s["name"] in names] == before)
+          placed([s for s in state(now) if s["name"] in names]) == placed(before),
+          "(faders follow the playhead)")
 
 
 if __name__ == "__main__":

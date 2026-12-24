@@ -1,10 +1,10 @@
 # Logic-Steuerung: Stand der Abnahme (24.12.2026, Logic Pro 12.2, deutsch, Intel)
 
-Geprüft an einem gespeicherten Projekt. 35 Aktionen (`cards/drafts/logic-live`, Belege in
+Geprüft an einem gespeicherten Projekt. 45 Aktionen (`cards/drafts/logic-live`, Belege in
 `evidence/`, Lauf `scripts/logic_live_check.py`) sind über den Adapter `macos.logic.live` ausführbar:
 tracks, mixer, transport, parameters, set_parameter, set_strip, set_bypass, insert_effect, remove_effect, add/rename/delete_track, automation_points, create/set/move/clear
 (siehe Karte). dazu open_window, save_project, save_project_as, close_project,
-open_project. Mit Sends/Routing 35 Aktionen: mit Effekten/Presets 35 von 35 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
+open_project. Mit Sends/Routing 45 Aktionen: mit Transport/Markern/Regionen 45 von 45 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
 Zweig `feat/logic-live-adapter`; installiert ist er nicht. Ob der installierte KiraBridge-Dienst die
 Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem Terminal).
 
@@ -74,3 +74,17 @@ insert_effect_at, replace_effect, move_effect, open_effect_window, presets, load
 - Verschieben: Einstellung kopieren, am Ziel einsetzen, alle Werte der Regleransicht vergleichen, erst dann
   das Original entfernen. Automation des Plug-ins wandert nicht mit; mit Sidechain wird abgelehnt.
 - Belegte Busse heißen in den Menüs „Bus 9 → Aux 1“ und werden so gefunden.
+
+## Transport, Marker, Regionen (24.12.2026)
+
+regions, split_region, move_region, delete_region, markers, create_marker, delete_marker,
+set_playhead, set_cycle, set_playback. Trimmen ist Teilen plus Löschen.
+
+- Eine Position wird vom Projektanfang aus angefahren: die Steuerungsleiste zeigt nur Takt und Beat,
+  ein Rest darunter bliebe sonst stehen (beobachtet: Teilung bei „33 4 19“ statt 33).
+- `AXSelected` einer Region schaltet um. Stopp geht über „Stoppen“; „Wiedergabe“ erneut startet nur neu.
+- Beim Bewegen der Abspielposition führt Logic Fader den Controllerdaten/der Automation nach; die
+  Abnahme vergleicht für diese Aktionen Pegel und Pan deshalb nicht.
+- Die Abnahme spielt stumm (Stereo Out) und hebt die Stummschaltung erst nach bestätigtem Stopp auf.
+- Offen: Marker umbenennen, Cycle-Bereich setzen, Tempo/Taktart, Piano Roll, Event-/Notations-/Audioeditor,
+  Rückfrage beim Teilen überlappender Noten (wird gemeldet, nicht beantwortet).
