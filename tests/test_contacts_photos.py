@@ -1,8 +1,10 @@
 import unittest
 
 from appatlas.apps import PROVIDERS, TRANSLATORS
-from appatlas.apps.contacts import Contacts, translate
-from appatlas.apps.photos import Photos
+from appatlas.apps.contacts import ITEM_VALUES, ITEMS, Contacts, translate
+from appatlas.apps.photos import Photos, image_size
+from appatlas.apps.photos import translate as photos_translate
+from appatlas.verify import NAMES
 
 
 class FakeContacts(Contacts):
@@ -43,7 +45,7 @@ class Guards(unittest.TestCase):
 
     def test_only_own_containers_and_no_import(self):
         self.assertEqual(Photos.classes, ("album", "folder"))
-        for name in ("import", "add", "duplicate", "export", "search"):
+        for name in ("duplicate", "search", "open"):
             self.assertIn(name, Photos.excluded)
         for cls in ("application", "entry"):
             self.assertNotIn(cls, Contacts.classes)
@@ -67,7 +69,7 @@ class FakePhotos(Photos):
     """A folder takes its contents with it; nested folders cannot be deleted directly."""
 
     def __init__(self, keeps_children=False):
-        super().__init__()
+        super().__init__(media=False, base="/nonexistent")
         self.parents, self.deleted, self.keeps_children = {}, [], keeps_children
 
     def send(self, operation, params):
@@ -94,6 +96,159 @@ class PhotosCleanup(unittest.TestCase):
             else:
                 provider.cleanup()
             self.assertEqual(provider.deleted, [top])
+
+
+class NameSuffixes(unittest.TestCase):
+    def test_new_objects_carry_the_suffix_of_the_run(self):
+        provider = FakeContacts()
+        provider.suffix = " (Kopie) 'x' & y"
+        sent = []
+        provider.send = lambda operation, params: (
+            sent.append(params) or {"ok": True, "value": "g:ABGroup", "error": None})
+        group = provider.new_group("Lesen")
+        self.assertTrue(sent[-1]["properties"]["name"].endswith(provider.suffix))
+        provider.new_person(group)
+        self.assertEqual(sent[-1]["properties"]["first name"], "Quirin" + provider.suffix)
+
+
+class PhotosMedia(unittest.TestCase):
+    def test_nothing_is_imported_unless_asked_for(self):
+        for media in (False, True):
+            provider = Photos(media=media)
+            provider.read = {"": {}}
+            identifiers = [s[0] for s in provider.scenarios()]
+            self.assertEqual("script.import.media-item" in identifiers, media)
+        plain = Photos(media=False)
+        sent = []
+        plain.send = lambda operation, params: (sent.append(operation) or {
+            "ok": True, "error": None,
+            "value": f"{len(sent)}/L0/0{'4' if params.get('class') == 'album' else '2'}0"})
+        plain.setup()
+        self.assertEqual({o for o in sent}, {"make", "set"})
+        with self.assertRaises(RuntimeError):
+            plain.guard({"file": "/tmp/x.png"})
+
+    def test_media_commands_and_image_headers(self):
+        operation, params = photos_translate({"command": "export", "class": "media item"},
+                                             {"object": "m", "folder": "/t/e",
+                                              "originals": "False"})
+        self.assertEqual(operation, "command.export")
+        self.assertIs(params["arguments"]["using originals"], False)
+        operation, params = photos_translate({"command": "import", "class": "media item"},
+                                             {"file": "/t/a.png", "container": "a"})
+        self.assertEqual(params["direct"], [{"$path": "/t/a.png"}])
+        png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + (960).to_bytes(4, "big") * 2
+        self.assertEqual(image_size(png), (960, 960))
+        jpeg = b"\xff\xd8\xff\xc0\x00\x11\x08\x02\x80\x03\xc0\x03"
+        self.assertEqual(image_size(jpeg), (960, 640))
+        self.assertIsNone(image_size(b"nothing"))
+
+
+class Store(Contacts):
+    """An in-memory Contacts that answers the driver operations the provider uses."""
+
+    def __init__(self):
+        super().__init__()
+        self.objects, self.members, self.number = {}, set(), 0
+
+    def settle(self, quiet=0, limit=0):
+        pass
+
+    def found(self, chain):
+        for index, step in enumerate(chain):
+            entry = self.objects.get(step["id"])
+            if not entry or entry["class"] != step["class"]:
+                return None
+            if index:
+                owner = chain[index - 1]["id"]
+                if entry["owner"] != owner and (owner, step["id"]) not in self.members:
+                    return None
+        return self.objects[chain[-1]["id"]]
+
+    def send(self, operation, params):
+        def reply(value=None, ok=True):
+            return {"ok": ok, "value": value, "error": None if ok else "no such object"}
+
+        if operation == "command.save":
+            return reply()
+        if operation == "make":
+            owner = params["at"][-1]["id"] if "at" in params else None
+            if owner and owner not in self.objects:
+                return reply(ok=False)
+            self.number += 1
+            ref, cls = f"id{self.number}", params["class"]
+            values = {k: v["$date"] if isinstance(v, dict) else v
+                      for k, v in params["properties"].items()}
+            self.objects[ref] = {"class": cls, "owner": owner if cls in ITEMS else None,
+                                 "values": values}
+            if owner and cls not in ITEMS:
+                self.members.add((owner, ref))
+            return reply(ref)
+        if operation.startswith("command."):
+            person = params["direct"]["$object"][0]["id"]
+            key = "to" if operation == "command.add" else "from"
+            group = params["arguments"][key]["$object"][0]["id"]
+            if not {person, group} <= set(self.objects):
+                return reply(ok=False)
+            getattr(self.members, "add" if key == "to" else "discard")((group, person))
+            return reply()
+        entry = self.found(params["object"])
+        if operation == "exists":
+            return reply(entry is not None)
+        if operation == "list":
+            return reply([])
+        if not entry:
+            return reply(ok=False)
+        ref, values = params["object"][-1]["id"], entry["values"]
+        if operation == "delete":
+            del self.objects[ref]
+            return reply()
+        if operation == "set":
+            value = params["value"]
+            values[params["property"]] = value["$date"] if isinstance(value, dict) else value
+            return reply()
+        prop = params["property"]
+        computed = {"id": ref, "company": values.get("company", False),
+                    "vcard": f"BEGIN:VCARD {self.tag} {sorted(values.items())}",
+                    "name": f"{values.get('first name')} {values.get('last name')}"
+                    if entry["class"] == "person" else values.get("name"),
+                    "formatted address": " ".join(map(str, values.values()))}
+        return reply(computed.get(prop, values.get(prop)))
+
+
+class Scenarios(unittest.TestCase):
+    def test_every_contacts_scenario_under_every_name(self):
+        provider = Store()
+        provider.setup()
+        number = 0
+        for provider.suffix in NAMES:
+            for identifier, route, _, prepare, _, _ in provider.scenarios():
+                with self.subTest(identifier, suffix=provider.suffix):
+                    number += 1
+                    values, check = prepare(number)
+                    provider.guard(values)
+                    reply = provider.send(*translate(route, values))
+                    self.assertTrue(reply["ok"] and check(reply))
+            for cls in ("person", "group", *ITEMS):
+                for prop in ("id", "label", "name", "vcard", *ITEM_VALUES.get(cls, ())):
+                    ref = provider.fresh(cls)
+                    found = provider.expected(cls, prop, ref)
+                    if found:
+                        with self.subTest(cls, prop=prop, suffix=provider.suffix):
+                            self.assertTrue(found[0](provider.get(cls, prop, ref)))
+        provider.cleanup()
+        self.assertEqual([o for o in provider.objects.values()
+                          if o["class"] in ("person", "group")], [])
+
+    def test_a_failed_setup_leaves_nothing(self):
+        class Broken(Store):
+            def new_item(self, cls, person, **values):
+                raise KeyError(cls)
+
+        provider = Broken()
+        with self.assertRaises(KeyError):
+            provider.setup()
+        self.assertEqual(provider.objects, {})
 
 
 class Translation(unittest.TestCase):

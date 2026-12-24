@@ -9,7 +9,8 @@ import uuid
 from datetime import datetime
 
 from .. import jxa
-from ..providers import is_
+from ..providers import SETUP_TIMEOUT, is_
+from ..verify import NAMES
 
 ITEMS = ("email", "phone", "url", "address", "custom date", "related name", "social profile")
 # Contacts takes these only as typed dates; the card value is text.
@@ -35,6 +36,15 @@ ITEM_VALUES = {
 
 def slugged(text):
     return text.lower().replace(" ", "-")
+
+
+def item_values(cls, suffix):
+    """A detail's label is its free name, so it carries the run's name suffix.
+    Social profiles have none; their person's name carries it."""
+    values = dict(ITEM_VALUES[cls])
+    if "label" in values:
+        values["label"] += suffix
+    return values
 
 
 def day(text):
@@ -84,6 +94,7 @@ class Contacts:
     bundle = "/System/Applications/Contacts.app"
     classes = ("person", "group", *ITEMS)
     write_oracle = "app_readback"
+    suffix = ""  # set per run by the robot
     excluded = {
         "save": "no object, so the robot has no honest negative case for it",
         **dict.fromkeys(("action property", "action title", "perform action",
@@ -104,7 +115,7 @@ class Contacts:
                 raise RuntimeError(f"not a test object: {key}")
 
     def send(self, operation, params):
-        return jxa.call(self.bundle, operation, params)
+        return jxa.call(self.bundle, operation, params, timeout=SETUP_TIMEOUT)
 
     def call(self, command, cls, prop=None, **values):
         self.guard(values)
@@ -137,39 +148,57 @@ class Contacts:
 
     def new_group(self, label):
         reply = self.send("make", {"class": "group",
-                                   "properties": {"name": f"{self.tag}-{label}"}})
+                                   "properties": {"name": f"{self.tag}-{label}{self.suffix}"}})
         if not reply["ok"]:
             raise RuntimeError(f"Contacts make group: {reply['error']}")
         return self.register("group", reply["value"])
 
     def new_person(self, group, first="Quirin", **more):
         ref = self.call("make", "person", container=group,
-                        **{"first name": first, "last name": self.tag, **more})
+                        **{"first name": first + self.suffix, "last name": self.tag, **more})
         return self.register("person", ref)
 
     def new_item(self, cls, person, **values):
-        ref = self.call("make", cls, container=person, **(values or ITEM_VALUES[cls]))
+        ref = self.call("make", cls, container=person, **(values or item_values(cls, self.suffix)))
         self.ids.add(ref)
         return {"object": person, "item": ref}
 
     def setup(self):
+        try:
+            self.create()
+        except BaseException:
+            self.cleanup()  # the robot only cleans up after a setup that succeeded
+            raise
+
+    def create(self):
         self.started = time.time()
-        self.home = self.new_group("Lesen")
-        self.writing = self.new_group("Schreiben")
-        # Read trials use objects that no write trial touches.
-        self.person = self.new_person(self.home, **PERSON)
-        self.call("set", "person", "birth date", object=self.person, value=BIRTHDAY)
-        self.items = {cls: self.new_item(cls, self.person) for cls in ITEMS}
+        # One set of read and write objects per name suffix; reads and writes never share.
+        self.readers, self.writers = {}, {}
+        for self.suffix in NAMES:
+            home = self.new_group("Lesen")
+            person = self.new_person(home, **PERSON)
+            self.call("set", "person", "birth date", object=person, value=BIRTHDAY)
+            items = {cls: self.new_item(cls, person) for cls in ITEMS}
+            self.readers[self.suffix] = {"group": home, "person": person, **items}
         self.created = time.time()
-        self.writable = self.new_person(self.writing, first="Entwurf")
-        self.writable_group = self.new_group("Entwurf")
-        self.writable_items = {cls: self.new_item(cls, self.writable) for cls in ITEMS}
+        for self.suffix in NAMES:
+            writing = self.new_group("Schreiben")
+            person = self.new_person(writing, first="Entwurf")
+            items = {cls: self.new_item(cls, person) for cls in ITEMS}
+            self.writers[self.suffix] = {"writing": writing, "person": person,
+                                         "group": self.new_group("Entwurf"), **items}
+        self.suffix = ""
         self.control_group = self.new_group("Kontrolle")
         self.control = self.new_person(self.control_group, first="Konrad", note="unberuehrt")
         self.control_item = self.new_item("email", self.control)
         self.save()
         self.settle()
         self.settled = time.time()
+
+    @property
+    def writing(self):
+        """Group that receives what the current run creates."""
+        return self.writers[self.suffix]["writing"]
 
     def settle(self, quiet=60, limit=300):
         """Account sync touches new cards once, some time after saving. Trials start only when
@@ -221,14 +250,12 @@ class Contacts:
                 self.get("group", "name", self.control_group), member)
 
     def fresh(self, cls):
-        if cls in ITEMS:
-            return dict(self.items[cls])
-        return self.person if cls == "person" else self.home
+        found = self.readers[self.suffix][cls]
+        return dict(found) if cls in ITEMS else found
 
     def scratch(self, cls):
-        if cls in ITEMS:
-            return dict(self.writable_items[cls])
-        return self.writable if cls == "person" else self.writable_group
+        found = self.writers[self.suffix][cls]
+        return dict(found) if cls in ITEMS else found
 
     def missing(self, cls):
         suffix = ":ABPerson" if cls == "person" else ":ABGroup"
@@ -246,7 +273,7 @@ class Contacts:
 
     def expected(self, cls, prop, ref):
         if cls in ITEMS:
-            wanted = ITEM_VALUES[cls]
+            wanted = item_values(cls, self.suffix)
             if prop == "id":
                 return is_(ref["item"]), "fixture"
             if (cls, prop) in DATE_PROPERTIES:
@@ -262,10 +289,10 @@ class Contacts:
         if prop == "modification date":  # sync may move it until setup ends
             return (lambda v: self.between(v, self.settled)), "fixture"
         if cls == "group":
-            return (is_(f"{self.tag}-Lesen"), "fixture") if prop == "name" else None
+            return (is_(f"{self.tag}-Lesen{self.suffix}"), "fixture") if prop == "name" else None
         table = {
             **{key: is_(value) for key, value in PERSON.items()},
-            "first name": is_("Quirin"), "last name": is_(self.tag), "company": is_(False),
+            "first name": is_("Quirin" + self.suffix), "last name": is_(self.tag), "company": is_(False),
             "name": lambda v: "Quirin" in str(v) and self.tag in str(v),
             "vcard": lambda v: str(v).startswith("BEGIN:VCARD") and self.tag in str(v),
             "birth date": lambda v: day(v) == day(BIRTHDAY),
@@ -273,7 +300,8 @@ class Contacts:
         return (table[prop], "fixture") if prop in table else None
 
     def change(self, cls, prop, ref, number):
-        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}"
+        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
+        plain = marker.split()[0]  # addresses and URLs take no spaces
         if cls == "person" and prop == "company":
             value = not self.get("person", prop, ref)
             return value, lambda: self.get("person", prop, ref) is value
@@ -285,17 +313,19 @@ class Contacts:
         elif cls == "custom date" and prop == "value":
             value = f"2010-05-{1 + number % 27:02d}T12:00:00Z"
         elif cls == "person" and prop in (*PERSON, "first name", "last name"):
-            value = (f"https://example.invalid/{marker}" if prop == "home page"
+            value = (f"https://example.invalid/{plain}" if prop == "home page"
                      # The tag stays in the last name so that the person remains recognisable.
                      else f"{self.tag}-{marker}" if prop == "last name" else marker)
         elif cls in ITEMS and prop in ITEM_VALUES[cls]:
-            value = {"email": f"{marker.lower()}@example.invalid",
-                     "phone": f"+00 000 {number:07d}",
-                     "url": f"https://example.invalid/{marker}"}.get(cls, marker)
-            if prop == "label":
-                value = marker
-            elif prop == "url":
-                value = f"https://example.invalid/{marker}"
+            value = marker
+            if prop == "country code":
+                value = ("fr", "us")[number % 2]  # Contacts takes exactly two letters
+            elif prop == "url" or (cls, prop) == ("url", "value"):
+                value = f"https://example.invalid/{plain}"
+            elif (cls, prop) == ("email", "value"):
+                value = f"{plain.lower()}@example.invalid"
+            elif (cls, prop) == ("phone", "value"):
+                value = f"+00 000 {number:07d}"
         else:
             return None
         if (cls, prop) in DATE_PROPERTIES:
@@ -330,7 +360,7 @@ class Contacts:
             add(f"set.{slugged(cls)}.{slugged(prop)}", "set", cls, params, write, prop=prop)
 
         def make_person(number):
-            first = f"Neu{number}{uuid.uuid4().hex[:4]}"
+            first = f"Neu{number}{uuid.uuid4().hex[:4]}{self.suffix}"
 
             def check(reply):
                 ref = self.register("person", reply["value"])
@@ -342,7 +372,7 @@ class Contacts:
             return {"container": self.writing, "first name": first, "last name": self.tag}, check
 
         def make_group(number):
-            name = f"{self.tag}-Neu-{number}-{uuid.uuid4().hex[:4]}"
+            name = f"{self.tag}-Neu-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
 
             def check(reply):
                 ref = self.register("group", reply["value"])
@@ -359,7 +389,7 @@ class Contacts:
         for cls in ITEMS:
             def make_item(number, cls=cls):
                 person = self.new_person(self.writing, first=f"Neu{number}")
-                values = dict(ITEM_VALUES[cls])
+                values = item_values(cls, self.suffix)
 
                 def check(reply):
                     ref = {"object": person, "item": reply["value"]}
