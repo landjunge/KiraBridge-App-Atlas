@@ -165,6 +165,12 @@ def validate_action(action, layers):
         if kind == "cli":
             ident(route["tool"], f"{where}.tool")
             strings(route["args"], f"{where}.args")
+            for arg in route["args"]:
+                # Paths come only from parameters. A card must not name a place of its own,
+                # nor extend a given path to somewhere else.
+                literal = PLACEHOLDER.sub("", arg)
+                need(not any(mark in literal for mark in ("/", "\\", "..", "~")),
+                     f"{where}: literal path in argument {arg!r}")
             if "stdout" in route:
                 found = PLACEHOLDER.fullmatch(str(route["stdout"]))
                 need(found and action["params"][found[1]]["type"] == "output_file",

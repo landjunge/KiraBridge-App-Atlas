@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from . import catalog, discover, inventory, jxa, package, release, robot, runners, schema, status
@@ -103,7 +104,12 @@ def run_action(library, host, args):
     if best["status"] not in ("reported", "native_verified", "approved"):
         raise schema.CardError(f"not executable here: {best['status']}")
     route = next(r for r in action["routes"] if r["id"] == best["route"])
-    result = runners.run(card, route, given, Path.cwd(), bundle)
+    for name, spec in action["params"].items():
+        if spec["type"] in ("input_file", "output_file") and not Path(given[name]).is_absolute():
+            raise schema.CardError(f"{name}: absolute path required")
+    # Programs start in an empty folder, so a bare file name in a card reaches nothing.
+    with tempfile.TemporaryDirectory(prefix="atlas-run-") as folder:
+        result = runners.run(card, route, given, Path(folder), bundle)
     return {"status": best["status"], **result}, result["accepted"]
 
 

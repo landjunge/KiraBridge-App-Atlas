@@ -47,7 +47,8 @@ def state(receipts, host=HOST, **trust):
 class CardTests(unittest.TestCase):
     def test_rejects_code_and_unknown_fields(self):
         for change in ({"kind": "shell"}, {"script": "x"}, {"tool": "../bin/sh"},
-                       {"args": ["{unknown}"]}):
+                       {"args": ["{unknown}"]}, {"args": ["-o", "/etc/x", "{source}"]},
+                       {"args": ["{source}/../x"]}, {"args": ["~"]}):
             card = copy.deepcopy(CARD)
             card["actions"][0]["routes"][0].update(change)
             with self.subTest(change=change), self.assertRaises(schema.CardError):
