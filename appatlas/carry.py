@@ -12,7 +12,7 @@ from . import execpath, fingerprints, jxa, package, runners, schema, status
 
 def carry(data, extra, reason):
     """data: {"card", "receipts"}; extra: further such results whose actions and receipts win.
-    Returns the merged package bytes, every Apple event receipt carried to the current code."""
+    Returns the merged package bytes, every receipt carried to the current code."""
     if not reason.strip():
         raise ValueError("a reason is required")
     card = data["card"]
@@ -22,7 +22,8 @@ def carry(data, extra, reason):
         actions.update({a["id"]: a for a in item["card"]["actions"]})
         receipts.update({(r["action"], r["route"]): r for r in item["receipts"]})
     card = {**card, "actions": [actions[k] for k in sorted(actions)]}
-    adapter = fingerprints.of_card(card, runners.bundle_of(card["app"]["id"]))
+    apple = any(r["kind"] == "apple_event" for a in card["actions"] for r in a["routes"])
+    adapter = fingerprints.of_card(card, runners.bundle_of(card["app"]["id"])) if apple else None
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     result = []
     for (action_id, route_id), receipt in sorted(receipts.items()):
@@ -34,11 +35,13 @@ def carry(data, extra, reason):
             # Run with exactly the installed library, recorded as its file digest: add the
             # value format 2 readers compare. Nothing about the run changes.
             receipt = {**receipt, "adapter": {**used, "files": used["sha256"], "sha256": adapter}}
-        if route["kind"] == "apple_event" and (
-                current not in (receipt.get("path"), (receipt.get("carried") or {}).get("path"))
-                or adapter not in status.adapter_values(receipt)):
-            receipt = {**receipt, "carried": {"path": current, "adapter": adapter,
-                                              "files": jxa.fingerprint(),
-                                              "reason": reason, "utc": now}}
+        moved = current not in (receipt.get("path"), (receipt.get("carried") or {}).get("path"))
+        if route["kind"] == "apple_event":
+            if moved or adapter not in status.adapter_values(receipt):
+                receipt = {**receipt, "carried": {"path": current, "adapter": adapter,
+                                                  "files": jxa.fingerprint(),
+                                                  "reason": reason, "utc": now}}
+        elif moved and receipt.get("path"):  # format 1 command line receipts bind no code
+            receipt = {**receipt, "carried": {"path": current, "reason": reason, "utc": now}}
         result.append(receipt)
     return package.build(card, result)
