@@ -1,0 +1,251 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.logic10.live",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.logic10",
+  "name": "Logic Pro (offenes Projekt)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.2",
+    "build": "6644"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Accessibility-Baum von Logic Pro 12.2, deutsche Oberfläche; docs/LOGIC-STEUERUNG-STAND.md"
+  ]
+ },
+ "actions": [
+  {
+   "id": "tracks",
+   "title": "Sichtbare Spuren mit Nummer und Name lesen",
+   "effect": "read",
+   "capability": "tracks.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "tracks",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixer",
+   "title": "Kanalzüge, Instrumente und Effekt-Slots lesen",
+   "effect": "read",
+   "capability": "mixer.read",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "mixer",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "title": "Transport, Takt, Tempo und Dialoge lesen",
+   "effect": "read",
+   "capability": "transport.read",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "transport",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "title": "Parameter eines offenen Plug-in-Fensters lesen",
+   "effect": "read",
+   "capability": "plugin.parameters",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "parameters",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_parameter",
+   "title": "Plug-in-Parameter auf einen Rohwert setzen",
+   "effect": "write",
+   "capability": "plugin.parameter.set",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "text"
+    },
+    "raw": {
+     "type": "integer",
+     "min": -1000000,
+     "max": 1000000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_parameter",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}",
+      "parameter": "{parameter}",
+      "raw": "{raw}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_strip",
+   "title": "Pegel, Pan, Mute oder Solo eines Kanalzugs setzen",
+   "effect": "write",
+   "capability": "mixer.strip.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "control": {
+     "type": "choice",
+     "choices": [
+      "volume",
+      "pan",
+      "mute",
+      "solo"
+     ]
+    },
+    "value": {
+     "type": "integer",
+     "min": 0,
+     "max": 233
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_strip",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "control": "{control}",
+      "value": "{value}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_bypass",
+   "title": "Effekt-Slot umgehen oder einschalten",
+   "effect": "write",
+   "capability": "mixer.insert.bypass",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bypassed": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_bypass",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bypassed": "{bypassed}"
+     }
+    }
+   ]
+  }
+ ]
+}

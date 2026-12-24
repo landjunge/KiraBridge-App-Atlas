@@ -1,7 +1,10 @@
 # Logic-Steuerung: Stand der Abnahme (24.12.2026, Logic Pro 12.2, deutsch, Intel)
 
-Geprüft an einem gespeicherten Projekt auf einem eigenen Testkanal. Nichts davon ist schon in
-KiraBridge ausführbar: dafür fehlen die Adapter-Operationen im KiraBridge-Schema.
+Geprüft an einem gespeicherten Projekt. Sieben Aktionen (`cards/drafts/logic-live`, Belege in
+`evidence/`, Lauf `scripts/logic_live_check.py`) sind über den Adapter `macos.logic.live` ausführbar:
+tracks, mixer, transport, parameters, set_parameter, set_strip, set_bypass. KiraBridge braucht dafür den
+Zweig `feat/logic-live-adapter`; installiert ist er nicht. Ob der installierte KiraBridge-Dienst die
+Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem Terminal).
 
 | Funktion | Weg | Stand |
 |---|---|---|

@@ -1,0 +1,72 @@
+"""The adapter routes `macos.logic.live`: the open Logic project, read and written.
+
+Same answer shape as runners.run. A write is made once and read back; a value
+that was not reached is an answer with accepted=False and what is there now.
+An error after writing began raises Uncertain: observe, do not repeat.
+"""
+
+import time
+from pathlib import Path
+
+from . import logic_live, logic_write
+from .jxa import Blocked
+from .schema import digest
+
+ADAPTER = "macos.logic.live"
+
+
+class Uncertain(RuntimeError):
+    pass
+
+
+def fingerprint():
+    files = (Path(__file__), Path(logic_live.__file__), Path(logic_write.__file__))
+    return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
+
+
+def _strip(v, control, value, apply):
+    return logic_write.strip(v["strip"], v["name"], control, value, apply, v["project"])
+
+
+# operation: (writes, parameters, call)
+OPERATIONS = {
+    "tracks": (False, ("project",), lambda v, _: logic_live.tracks(v["project"])),
+    "mixer": (False, ("project",), lambda v, _: logic_live.mixer(v["project"])),
+    "transport": (False, ("project",), lambda v, _: logic_live.transport(v["project"])),
+    "parameters": (False, ("window", "plugin"),
+                   lambda v, _: logic_write.parameters(v["window"], v["plugin"])),
+    "set_parameter": (True, ("window", "plugin", "parameter", "raw"),
+                      lambda v, apply: logic_write.parameter(
+                          v["window"], v["plugin"], v["parameter"], float(v["raw"]), apply)),
+    "set_strip": (True, ("project", "strip", "name", "control", "value"),
+                  lambda v, apply: _strip(v, v["control"], v["value"], apply)),
+    "set_bypass": (True, ("project", "strip", "name", "slot", "bypassed"),
+                   lambda v, apply: _strip(v, f"bypass:{int(v['slot'])}",
+                                           int(bool(v["bypassed"])), apply)),
+}
+
+
+def run(route, values):
+    begun = time.perf_counter()
+    spec = OPERATIONS.get(route.get("operation"))
+    if route.get("adapter") != ADAPTER or not spec or set(route["params"]) != set(spec[1]):
+        raise Blocked("not a live Logic route")
+    writes, names, call = spec
+    found = error = None
+    try:
+        wanted = {name: values[name] for name in names}
+        if writes:
+            # The preview finds the one target and refuses before anything changes.
+            call(wanted, False)
+            try:
+                found = call(wanted, True)
+            except (logic_live.LogicError, OSError, StopIteration) as exc:
+                raise Uncertain(str(exc)[:80]) from None
+            if not found.get("reached"):
+                error = "value_not_reached"
+        else:
+            found = call(wanted, False)
+    except (logic_live.LogicError, KeyError, ValueError, TypeError, OSError) as exc:
+        error = str(exc)[:80]
+    return {"accepted": error is None, "value": found, "error": error,
+            "metrics": {"ms": (time.perf_counter() - begun) * 1000}}

@@ -1,0 +1,143 @@
+"""One run of the seven live Logic routes against the OPEN project.
+
+usage: python -B scripts/logic_live_check.py <project> <window> <plugin> <out>
+
+Needs: Logic Pro with <project> open, the mixer open and the Controls view of <plugin>
+open in the window titled <window>. Writes go to one channel and are put back; nothing
+is saved or played. A receipt is written only for an action whose three cases pass.
+The second reader is Logic itself in another place: track headers against mixer strips.
+"""
+
+import json
+import platform
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from appatlas import discover, execpath, logic_adapter, package, robot, schema  # noqa: E402
+
+DRAFT = ROOT / "cards/drafts/logic-live/card.json"
+ABSENT = "Atlas-gibt-es-nicht"
+
+
+def state(project):
+    """Everything a run must leave as it was."""
+    reply = run_operation("mixer", {"project": project})
+    return reply["value"]["strips"]
+
+
+def run_operation(operation, values):
+    route = {"adapter": logic_adapter.ADAPTER, "operation": operation,
+             "params": {name: "{%s}" % name for name in logic_adapter.OPERATIONS[operation][1]}}
+    return logic_adapter.run(route, values)
+
+
+def main(project, window, plugin, out):
+    out = Path(out)
+    card = json.loads(DRAFT.read_text("utf-8"))
+    host = discover.host()
+    app = discover.macos_app("/Applications/Logic Pro.app")[0]
+    host.update(version=app["version"], build=app["build"])
+    before = state(project)
+    names = [s["name"] for s in before]
+    number = names.index(window) + 1
+    strip = before[number - 1]
+    target = {"project": project, "strip": number, "name": window}
+    parameter = next(p for p in run_operation("parameters", {"window": window, "plugin": plugin})
+                     ["value"]["parameters"]
+                     if p["type"] == "number" and p["enabled"] and p["raw_max"] - p["raw_min"] > 20)
+    old = int(parameter["raw"])
+    new = old + 10 if old + 10 <= parameter["raw_max"] else old - 10
+    receipts, done = [], []
+
+    def parameter_values(raw, ident=parameter["id"]):
+        return {"window": window, "plugin": plugin, "parameter": ident, "raw": raw}
+
+    def current_raw():
+        rows = run_operation("parameters", {"window": window, "plugin": plugin})["value"]
+        return next(p for p in rows["parameters"] if p["id"] == parameter["id"])["raw"]
+
+    def others():
+        return [s for i, s in enumerate(state(project)) if i != number - 1]
+
+    def check(name):
+        """(positive passed, negative refused, neighbours unchanged and target restored, ms)"""
+        if name in ("tracks", "mixer", "transport"):
+            reply = run_operation(name, {"project": project})
+            refused = run_operation(name, {"project": ABSENT})
+            value = reply["value"] or {}
+            if name == "tracks":
+                shown = [t["name"] for t in value.get("tracks", [])]
+                good = bool(shown) and shown == names[:len(shown)]
+            elif name == "mixer":
+                good = [s["name"] for s in value.get("strips", [])] == names
+            else:
+                good = value.get("playing") is False and isinstance(value.get("tempo"), float)
+        elif name == "parameters":
+            reply = run_operation(name, {"window": window, "plugin": plugin})
+            refused = run_operation(name, {"window": ABSENT, "plugin": plugin})
+            good = bool(reply["accepted"] and reply["value"]["parameters"])
+        elif name == "set_parameter":
+            reply = run_operation(name, parameter_values(new))
+            good = bool(reply["accepted"] and current_raw() == new)
+            refused = run_operation(name, parameter_values(new, ABSENT))
+            run_operation(name, parameter_values(old))
+            good = good and current_raw() == old
+        elif name == "set_strip":
+            good = True
+            for control, value in (("volume", int(strip["volume_raw"]) - 20),
+                                   ("pan", int(strip["pan_raw"]) + 10), ("mute", 1), ("solo", 1)):
+                reply = run_operation(name, {**target, "control": control, "value": value})
+                good = good and reply["accepted"]
+                key = {"volume": "volume_raw", "pan": "pan_raw"}.get(control, control)
+                good = good and state(project)[number - 1][key] == value
+                run_operation(name, {**target, "control": control, "value": int(strip[key])})
+            refused = run_operation(name, {**target, "name": ABSENT, "control": "mute", "value": 1})
+        else:
+            index = next(i for i, s in enumerate(before) if s["inserts"])
+            slot = before[index]["inserts"][0]
+            values = {"project": project, "strip": index + 1, "name": before[index]["name"],
+                      "slot": slot["slot"]}
+            reply = run_operation(name, {**values, "bypassed": not slot["bypassed"]})
+            good = bool(reply["accepted"]
+                        and state(project)[index]["inserts"][0]["bypassed"] != slot["bypassed"])
+            refused = run_operation(name, {**values, "slot": 15, "bypassed": True})
+            run_operation(name, {**values, "bypassed": slot["bypassed"]})
+        return good, not refused["accepted"], state(project) == before, reply["metrics"]["ms"]
+
+    for action in card["actions"]:
+        route, name = action["routes"][0], action["id"]
+        positive, negative, unchanged, ms = check(name)
+        cases = {"positive": "pass" if positive else "fail",
+                 "negative": "pass" if negative else "fail",
+                 "control_unchanged": "pass" if unchanged else "fail"}
+        print(name, cases, round(ms), "ms", flush=True)
+        if set(cases.values()) != {"pass"}:
+            continue
+        ms = round(ms, 2)
+        receipts.append({
+            "format": "kb-receipt/1", "mode": "native", "action": name, "route": route["id"],
+            "digest": schema.action_digest(card, action, route),
+            "plan_sha256": schema.digest(Path(__file__).read_bytes()),
+            "oracle": "logic-second-view+readback+restore",
+            "host": {k: host[k] for k in ("platform", "os", "arch", "locale", "version", "build")},
+            "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "python": platform.python_version(), "runs": 1, "passed": 1, "variants": 1,
+            "cases": cases, "metrics": {"p50_ms": ms, "p95_ms": ms}, "ack_reliable": True,
+            "path": execpath.fingerprint("adapter", logic_adapter.ADAPTER),
+            "adapter": {"library": "app-atlas", "adapter": logic_adapter.ADAPTER,
+                        "sha256": logic_adapter.fingerprint()}})
+        done.append(name)
+    if done:
+        kept = {**card, "actions": [a for a in card["actions"] if a["id"] in done]}
+        out.mkdir(parents=True, exist_ok=True)
+        robot.checkpoint(out, kept, receipts)
+        (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
+    print("verified", len(done), "of", len(card["actions"]),
+          "| project as before:", state(project) == before)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])
