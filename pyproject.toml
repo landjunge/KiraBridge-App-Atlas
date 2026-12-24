@@ -12,7 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 # Apple events. Pinned: receipts are only valid for the adapter code they were made with.
 apple = [
-    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters@fe963751862588008455720779e02a48fb8affde",
+    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters@d251c6e5431373f2687f9afbe721bfe74ed3ef16",
 ]
 
 [tool.hatch.metadata]

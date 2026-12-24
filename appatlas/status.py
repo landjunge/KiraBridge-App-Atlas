@@ -56,6 +56,9 @@ def passes(receipt, card, action, route, host, mode, once=False):
             # Apple events run through the shared adapter library: same code, or recheck.
             and (route["kind"] != "apple_event"
                  or host.get("adapter") in adapter_values(receipt))
+            # Other library adapters: the receipt must name the code installed now.
+            and (route["kind"] != "adapter"
+                 or host.get("adapters", {}).get(route["adapter"]) in adapter_values(receipt))
             and all(receipt["cases"].get(name) == "pass" for name in required)
             # Version 2 also binds Atlas' own translation and asks for differing situations.
             and (card.get("format") != schema.FORMAT_2
