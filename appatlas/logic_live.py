@@ -131,6 +131,41 @@ def _child(element, names, role=None):
     return None
 
 
+class _Point(ctypes.Structure):
+    _fields_ = [("x", c_double), ("y", c_double)]
+
+
+def top(element):
+    """Screen height of an element, for controls Accessibility does not nest."""
+    value = attr(element, "AXPosition")
+    point = _Point()
+    _ax.AXValueGetValue.argtypes = [c_void_p, c_int32, c_void_p]
+    _ax.AXValueGetValue.restype = ctypes.c_bool
+    if not value or not _ax.AXValueGetValue(value, 1, byref(point)):
+        return None
+    return point.y
+
+
+def bus_name(text):
+    """Logic shortens "Bus 10" to "B 10" on narrow strips."""
+    return re.sub(r"^B (\d+)$", r"Bus \1", text)
+
+
+def decibels(text):
+    """"-95,0" -> -95.0, "-∞" -> -inf."""
+    if not isinstance(text, str):
+        return None
+    text = text.replace("dB", "").replace("\xa0", "").strip().replace(",", ".")
+    try:
+        return float(text.replace("∞", "inf"))
+    except ValueError:
+        return None
+
+
+def _help(element):
+    return attr(element, "AXHelp") or ""
+
+
 def switched(element):
     """Logic's switches answer 0/1, or the words "aus"/"ein" on mixer buttons."""
     value = None if element is None else attr(element, "AXValue")
@@ -174,8 +209,9 @@ def tracks(project=None):
 
 def _strip(element, keep_elements=False):
     """Accessibility lists the effect slots bottom up; `slot` counts in signal order."""
-    strip = {"name": label(element), "inserts": [], "sends_button": False}
+    strip = {"name": label(element), "inserts": [], "sends_button": False, "sends": []}
     midi_seen = False
+    knobs = []
     for child in kids(element):
         text, role = label(child), attr(child, "AXRole")
         if text in MUTE:
@@ -190,6 +226,12 @@ def _strip(element, keep_elements=False):
             midi_seen = True
         elif text == "Taste „Send“" or text == "sendButton":
             strip["sends_button"] = True
+        elif text == "Drehregler „Send“" or (role == "AXSlider" and "Send-" in _help(child)):
+            knobs.append(child)
+        elif role == "AXButton" and "Output-Slot" in _help(child):
+            strip["output"] = bus_name(text)
+        elif role == "AXButton" and "Input-Slot" in _help(child):
+            strip["input"] = bus_name(text)
         elif text.endswith("Automation aktiviert"):
             strip["automation"] = text.split(",")[0]
         elif role == "AXTextField" and isinstance(attr(child, "AXValue"), str):
@@ -198,7 +240,12 @@ def _strip(element, keep_elements=False):
                 strip.setdefault("volume_shown", shown)
         elif role == "AXGroup":
             bypass = _child(child, {"Umgehen"})
-            if bypass is not None:
+            opens = [c for c in kids(child)
+                     if attr(c, "AXRole") == "AXButton" and label(c) != "Liste"]
+            if bypass is not None and not opens:  # a plug-in slot can be opened, a send cannot
+                strip["sends"].append({"bus": bus_name(text), "_element": child,
+                                       "bypassed": switched(bypass)})
+            elif bypass is not None:
                 strip["inserts"].append({
                     "plugin": text, "_element": child,
                     "bypassed": switched(bypass),
@@ -210,9 +257,25 @@ def _strip(element, keep_elements=False):
         strip["instrument"] = ahead[-1]["plugin"]
         strip["inserts"] = [s for s in strip["inserts"] if s is not ahead[-1]]
     strip["inserts"] = [{"slot": n, **s} for n, s in enumerate(reversed(strip["inserts"]), 1)]
+    if strip["sends"]:  # knob and slot are siblings; the screen row pairs them
+        heights = [(top(s["_element"]), s) for s in strip["sends"]]
+        strip["sends"] = []
+        for slot, (height, send) in enumerate(sorted(heights, key=lambda h: h[0] or 0), 1):
+            row = [k for k in knobs if height is not None and top(k) is not None
+                   and abs(top(k) - height) < 4]
+            knob = row[0] if len(row) == 1 else None
+            strip["sends"].append({
+                "slot": slot, **send, "_knob": knob,
+                "level_db": None if knob is None
+                else decibels(attr(knob, "AXValueDescription"))})
     if not keep_elements:
         for insert in strip["inserts"]:
             del insert["_element"]
+        for send in strip["sends"]:
+            del send["_element"]
+            send.pop("_knob", None)
+            if send.get("level_db") == float("-inf"):
+                send["level_db"] = "-inf"
     return strip
 
 

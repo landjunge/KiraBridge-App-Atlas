@@ -1,10 +1,10 @@
 # Logic-Steuerung: Stand der Abnahme (24.12.2026, Logic Pro 12.2, deutsch, Intel)
 
-Geprüft an einem gespeicherten Projekt. 22 Aktionen (`cards/drafts/logic-live`, Belege in
+Geprüft an einem gespeicherten Projekt. 29 Aktionen (`cards/drafts/logic-live`, Belege in
 `evidence/`, Lauf `scripts/logic_live_check.py`) sind über den Adapter `macos.logic.live` ausführbar:
 tracks, mixer, transport, parameters, set_parameter, set_strip, set_bypass, insert_effect, remove_effect, add/rename/delete_track, automation_points, create/set/move/clear
 (siehe Karte). dazu open_window, save_project, save_project_as, close_project,
-open_project. Abnahme 22 von 22 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
+open_project. Mit Sends/Routing 29 Aktionen: Abnahme 29 von 29 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
 Zweig `feat/logic-live-adapter`; installiert ist er nicht. Ob der installierte KiraBridge-Dienst die
 Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem Terminal).
 
@@ -46,3 +46,21 @@ Volume-/Pan-Daten in den Regionen, setzt Logic den Regler beim Laden wieder auf 
   KiraBridges `select_track` nutzt diesen Knopf (nicht geändert, zu prüfen).
 - Stumme oder soloierte Spuren tragen den Zusatz „, stumm“ in der Beschriftung.
 - Spur löschen mit Regionen: Logic fragt nach; die Frage wird gemeldet, nicht beantwortet.
+
+## Sends und Routing (24.12.2026)
+
+add_send, set_send_level, set_send_mode, set_send_bypass, remove_send, set_output, set_input; `mixer`
+liefert je Kanal sends (slot, bus, level_db, bypassed), output und input. Nach Sichern, Schließen und
+Neuöffnen gleich: Send, Pegel, Modus, Umgehen, Ausgang, Aux-Kanäle.
+
+- Sends waren vorher als Effekt mitgezählt (verschobene Slotnummern). Unterschieden wird am Öffnen-Knopf.
+- Send-Pegel: ein Schreibzugriff bewegt eine Stufe (grob 2 dB weit unten, feiner nahe 0 dB); gesetzt wird
+  die nächstliegende Stufe. Ab „Bus 10“ kürzt Logic die Beschriftung zu „B 10“.
+- Ein Send/Ausgang auf einen unbenutzten Bus legt einen Aux an; er bleibt nach Entfernen bestehen.
+- Offen: Panorama im Send, unabhängiges Panorama, Gruppen, Summing-Stacks, Surround-Ausgänge,
+  umbenannte Busse (I/O-Beschriftungen).
+
+## select_track in KiraBridge
+
+Knopf „Hat Fokus“ wechselt nicht auf andere Spuren (an Logic nachgestellt); Fix im KiraBridge-Zweig
+`fix/logic-select-track`. Der geänderte native Helfer ist noch nicht installiert geprüft.

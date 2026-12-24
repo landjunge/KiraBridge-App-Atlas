@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 4,
+ "version": 5,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -730,6 +730,299 @@
      "operation": "open_project",
      "params": {
       "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "add_send",
+   "title": "Send auf einen Bus anlegen",
+   "effect": "write",
+   "capability": "mixer.send.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "bus": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "add_send",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "bus": "{bus}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_level",
+   "title": "Send-Pegel in dB setzen",
+   "effect": "write",
+   "capability": "mixer.send.level",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "level_db": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_level",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "level_db": "{level_db}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_mode",
+   "title": "Send-Abgriff setzen",
+   "effect": "write",
+   "capability": "mixer.send.mode",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "mode": {
+     "type": "choice",
+     "choices": [
+      "post_pan",
+      "post_fader",
+      "pre_fader"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_mode",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "mode": "{mode}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_bypass",
+   "title": "Send umgehen oder aktivieren",
+   "effect": "write",
+   "capability": "mixer.send.bypass",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "bypassed": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_bypass",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "bypassed": "{bypassed}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove_send",
+   "title": "Send entfernen",
+   "effect": "destructive",
+   "capability": "mixer.send.remove",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "remove_send",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_output",
+   "title": "Ausgang eines Kanalzugs setzen",
+   "effect": "write",
+   "capability": "mixer.output.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "output": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_output",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "output": "{output}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_input",
+   "title": "Eingang eines Aux-Kanals setzen",
+   "effect": "write",
+   "capability": "mixer.input.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "source": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_input",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "source": "{source}"
      }
     }
    ]

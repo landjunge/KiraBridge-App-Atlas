@@ -167,6 +167,72 @@ def main(project, window, plugin, out):
             unchanged = True  # compared as a whole after reopening
         return good, not refused["accepted"], unchanged, reply["metrics"]["ms"]
 
+    SENDS = ("add_send", "set_send_level", "set_send_mode", "set_send_bypass", "remove_send",
+             "set_output", "set_input")
+    routing = {}
+
+    def strips_named(name):
+        return [(i + 1, s) for i, s in enumerate(state(project)) if s["name"] == name]
+
+    def mine():
+        return state(project)[number - 1]
+
+    def routing_check(name):
+        """Bus 31 carries the test send, bus 32 the test output; other channels stay."""
+        def rest():
+            return [s for s in state(project) if s["name"] in names and s["name"] != window]
+
+        others_before = [s for s in before if s["name"] != window]
+        send = {**target, "slot": len(strip["sends"]) + 1, "bus": "Bus 31"}
+        wrong = {**send, "bus": "Bus 30"}
+        if name == "add_send":
+            channels = [s["name"] for s in state(project)]
+            reply = run_operation(name, {**target, "bus": "Bus 31"})
+            good = [s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == ["Bus 31"]
+            refused = run_operation(name, {**target, "name": ABSENT, "bus": "Bus 31"})
+            routing["aux"] = [s["name"] for s in state(project) if s["name"] not in channels]
+        elif name == "set_send_level":
+            reply = run_operation(name, {**send, "level_db": "-12"})
+            good = mine()["sends"][-1]["level_db"] == -12
+            refused = run_operation(name, {**wrong, "level_db": "-6"})
+            good = good and mine()["sends"][-1]["level_db"] == -12
+        elif name == "set_send_mode":
+            reply = run_operation(name, {**send, "mode": "pre_fader"})
+            good = reply["value"]["after"] == ["pre_fader"]
+            refused = run_operation(name, {**wrong, "mode": "post_pan"})
+            good = good and run_operation(name, {**send, "mode": "post_pan"})["accepted"]
+        elif name == "set_send_bypass":
+            reply = run_operation(name, {**send, "bypassed": True})
+            good = mine()["sends"][-1]["bypassed"] is True
+            refused = run_operation(name, {**wrong, "bypassed": False})
+            run_operation(name, {**send, "bypassed": False})
+            good = good and mine()["sends"][-1]["bypassed"] is False
+        elif name == "remove_send":
+            refused = run_operation(name, wrong)
+            reply = run_operation(name, send)
+            good = mine() == strip
+        elif name == "set_output":
+            old = strip["output"]
+            reply = run_operation(name, {**target, "output": "Bus 32"})
+            good = mine()["output"] == "Bus 32"
+            refused = run_operation(name, {**target, "output": "Bus 999"})
+            run_operation(name, {**target, "output": old})
+            good = good and mine() == strip
+        else:  # set_input, on the aux that add_send created
+            aux = routing["aux"][0]
+            index = strips_named(aux)[0][0]
+            values = {"project": project, "strip": index, "name": aux}
+            reply = run_operation(name, {**values, "source": "Bus 30"})
+            good = strips_named(aux)[0][1]["input"] == "Bus 30"
+            refused = run_operation(name, {**values, "name": ABSENT, "source": "Bus 29"})
+            run_operation(name, {**values, "source": "Bus 31"})
+            good = good and strips_named(aux)[0][1]["input"] == "Bus 31"
+        kept = {k: v for k, v in mine().items() if k not in ("sends", "output")}
+        unchanged = rest() == others_before and kept == {
+            k: v for k, v in strip.items() if k not in ("sends", "output")}
+        return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
+            reply["metrics"]["ms"]
+
     def check(name):
         """(positive passed, negative refused, neighbours unchanged and target restored, ms)"""
         if name in ("tracks", "mixer", "transport"):
@@ -233,7 +299,14 @@ def main(project, window, plugin, out):
 
     for action in card["actions"]:
         route, name = action["routes"][0], action["id"]
-        runner = (track_check if "automation" in name or name.endswith("_track")
+        if name == SENDS[0] and "copy" in test:  # the open project is now the copy
+            project = test["copy"].name
+            target["project"] = project
+            before = state(project)
+            strip = before[number - 1]
+            names = [s["name"] for s in before]
+        runner = (routing_check if name in SENDS
+                  else track_check if "automation" in name or name.endswith("_track")
                   else project_check if name.endswith(("_project", "_project_as", "_window"))
                   else check)
         positive, negative, unchanged, ms = runner(name)
@@ -264,7 +337,8 @@ def main(project, window, plugin, out):
         (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
     now = test["copy"].name if "copy" in test else project
     print("verified", len(done), "of", len(card["actions"]),
-          "| project as before:", state(now) == before)
+          "| project as before:",
+          [s for s in state(now) if s["name"] in names] == before)
 
 
 if __name__ == "__main__":

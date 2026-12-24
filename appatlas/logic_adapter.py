@@ -8,7 +8,8 @@ An error after writing began raises Uncertain: observe, do not repeat.
 import time
 from pathlib import Path
 
-from . import logic_automation, logic_live, logic_project, logic_tracks, logic_write
+from . import (logic_automation, logic_live, logic_project, logic_routing, logic_tracks,
+               logic_write)
 from .jxa import Blocked
 from .schema import digest
 
@@ -22,12 +23,16 @@ class Uncertain(RuntimeError):
 def fingerprint():
     files = [Path(__file__)] + [Path(m.__file__) for m in
                                 (logic_live, logic_write, logic_tracks, logic_automation,
-                                 logic_project)]
+                                 logic_project, logic_routing)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
 def _strip(v, control, value, apply, plugin=None):
     return logic_write.strip(v["strip"], v["name"], control, value, apply, v["project"], plugin)
+
+
+def _send(v):
+    return v["strip"], v["name"], int(v["slot"]), v["bus"]
 
 
 def _track(v):
@@ -56,6 +61,26 @@ OPERATIONS = {
                       lambda v, apply: logic_write.effect(
                           v["strip"], v["name"], "remove", v["slot"], apply, v["project"],
                           v["plugin"])),
+    "add_send": (True, ("project", "strip", "name", "bus"),
+                 lambda v, apply: logic_routing.add_send(
+                     v["strip"], v["name"], v["bus"], apply, v["project"])),
+    "remove_send": (True, ("project", "strip", "name", "slot", "bus"),
+                    lambda v, apply: logic_routing.remove_send(*_send(v), apply, v["project"])),
+    "set_send_level": (True, ("project", "strip", "name", "slot", "bus", "level_db"),
+                       lambda v, apply: logic_routing.set_send_level(
+                           *_send(v), v["level_db"], apply, v["project"])),
+    "set_send_bypass": (True, ("project", "strip", "name", "slot", "bus", "bypassed"),
+                        lambda v, apply: logic_routing.set_send_bypass(
+                            *_send(v), v["bypassed"], apply, v["project"])),
+    "set_send_mode": (True, ("project", "strip", "name", "slot", "bus", "mode"),
+                      lambda v, apply: logic_routing.set_send_mode(
+                          *_send(v), v["mode"], apply, v["project"])),
+    "set_output": (True, ("project", "strip", "name", "output"),
+                   lambda v, apply: logic_routing.set_output(
+                       v["strip"], v["name"], v["output"], apply, v["project"])),
+    "set_input": (True, ("project", "strip", "name", "source"),
+                  lambda v, apply: logic_routing.set_input(
+                      v["strip"], v["name"], v["source"], apply, v["project"])),
     "open_window": (True, ("project", "strip", "name"),
                     lambda v, apply: logic_write.open_window(
                         v["strip"], v["name"], apply, v["project"])),
