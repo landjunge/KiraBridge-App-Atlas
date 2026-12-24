@@ -216,6 +216,11 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool == "uniq":  # a second file operand is where uniq writes
+                files = [n for arg in route["args"] for n in PLACEHOLDER.findall(arg)
+                         if action["params"].get(n, {}).get("type") in ("input_file",
+                                                                        "output_file")]
+                need(len(files) <= 1, f"{where}: uniq takes only one file operand")
             if "stdout" in route:
                 found = PLACEHOLDER.fullmatch(str(route["stdout"]))
                 need(found and action["params"][found[1]]["type"] == "output_file",
