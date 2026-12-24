@@ -107,15 +107,5 @@ def execute(bundle, route, values):
     """Run one apple_event route. Returns (reply, milliseconds)."""
     apple_events = library()[2]
     start = time.perf_counter()
-    reply = None
-    # The driver resolves a destination only while acting, so a missing folder would look
-    # like an unclear write. Ask first; nothing is dispatched if it is not there.
-    if route["command"] in ("make", "move"):
-        _, probe = apple_events.from_atlas_route(
-            {"command": "exists", "class": "folder"}, {"object": values["container"]})
-        present = call(bundle, "exists", probe)
-        if not (present["ok"] and present["value"] is True):
-            reply = {"ok": False, "value": None, "error": "no such container"}
-    if reply is None:
-        reply = call(bundle, *apple_events.from_atlas_route(route, values))
+    reply = call(bundle, *apple_events.from_atlas_route(route, values))
     return reply, (time.perf_counter() - start) * 1000
