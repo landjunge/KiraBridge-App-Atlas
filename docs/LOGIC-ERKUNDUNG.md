@@ -213,3 +213,15 @@ sichtbar): `Mix > Automation einblenden` ging; je Spur standen Modus `Read`, Par
 sichtbaren Parameter erstellen` war im Hintergrund gesperrt (Ursache nicht geklärt). Vor dem
 Test der Ereignisliste (Ctrl-Cmd-E) meldete das Werkzeug einen offenen Systemdialog mit
 Nutzereingabe, danach war Logic beendet. Nichts wurde angelegt oder gespeichert.
+
+### Automation (24.12.2026, zweiter Lauf, je einmal)
+
+Eigene Kopie von „05 Multi-Track Stereo Production“, nichts abgespielt, keine Noten.
+
+- `Mix > Automation einblenden`, dann `… > 1 Automationspunkt für sichtbaren Parameter erstellen`:
+  ein Volume-Punkt auf Spur 1 bei `1 1 1 1`, Wert 90 (0,0 dB).
+- Ctrl-Cmd-E öffnet die Ereignisliste: Position, Nummer (7 Volume, 10 Pan), Wert, Name.
+- Jedes Drücken auf einen Regler der Zeile ändert das Feld um 1. So auf `5 1 1 1` und 87 gebracht.
+- Speichern, Beenden, Neuöffnen: Volume-Punkt unverändert. Danach Nummer auf 10 (Pan),
+  erneut gespeichert und neu geöffnet: unverändert.
+- Nicht erreicht: ein zweiter Punkt, Plug-in-Parameter, Schreibmodi (bräuchten Wiedergabe).

@@ -317,6 +317,59 @@
    ],
    "readback": "file",
    "evidence": "screen"
+  },
+  {
+   "id": "automation_show",
+   "function": "show track automation",
+   "via": "ax_menu",
+   "menu": [
+    "Mix",
+    "Automation einblenden"
+   ],
+   "readback": "screen",
+   "evidence": "screen"
+  },
+  {
+   "id": "automation_create_point",
+   "function": "create one point of the visible parameter on the focused track",
+   "via": "ax_menu",
+   "menu": [
+    "Mix",
+    "Spurautomation erstellen",
+    "1 Automationspunkt für sichtbaren Parameter erstellen"
+   ],
+   "readback": "event_list",
+   "evidence": "screen",
+   "note": "worked once, right after showing automation and focusing track 1; disabled on later attempts"
+  },
+  {
+   "id": "automation_list",
+   "function": "open the track automation event list",
+   "via": "ax_element",
+   "element": "key Ctrl-Cmd-E on the tracks window",
+   "readback": "rows: position, number, value, parameter name",
+   "evidence": "screen"
+  },
+  {
+   "id": "automation_edit",
+   "function": "change position, value or parameter of a point",
+   "via": "ax_element",
+   "element": "sliders of the event list row: one press steps the field by one (right side up, left side down); position has bar, beat, division, tick",
+   "readback": "event_list",
+   "evidence": "screen",
+   "note": "set AXValue answers 'ineffective' although the step happens; always read the row back"
+  },
+  {
+   "id": "automation_persist",
+   "function": "point survives save, quit and reopen",
+   "via": "ax_menu",
+   "menu": [
+    "Ablage",
+    "Sichern"
+   ],
+   "readback": "event_list",
+   "evidence": "screen",
+   "note": "checked for volume (number 7) and pan (number 10) at 5 1 1 1, value 87"
   }
  ],
  "limits": [
@@ -326,6 +379,8 @@
   "editing regions or notes: not tested (would create music)",
   "LCD names are Logic's own abbreviations of at most 6 characters; they cannot be expanded back",
   "several Alternatives, non-German menus and Logic versions other than 12.2: not tested",
-  "automation points: showing track automation works; creating, reading and changing points is not proven"
+  "automation: a second point could not be created (menu items disabled, copy/paste refused as clipboard use); '+' of the event list was not pressed because it was set to notes",
+  "plug-in parameter automation: not proven (the lane parameter pop-up cannot be pressed in the background)",
+  "automation write modes (Touch/Latch) need playback and were not tried"
  ]
 }
