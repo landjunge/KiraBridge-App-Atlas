@@ -10,8 +10,8 @@
  "compat": {
   "builds": [
    {
-    "version": "0",
-    "build": "0"
+    "version": "12.1.0",
+    "build": "431"
    }
   ],
   "archs": [
@@ -24,10 +24,10 @@
  "layers": [],
  "actions": [
   {
-   "id": "profile-space",
-   "title": "Farbraum eines ICC-Profils lesen",
+   "id": "name",
+   "title": "Namen eines Farbprofils lesen",
    "effect": "write",
-   "capability": "colorsync-utility.profile-space",
+   "capability": "colorsync-utility.name",
    "on_existing": "fail",
    "params": {
     "source": {
@@ -41,20 +41,93 @@
    },
    "intents": {
     "de": [
-     "welchen Farbraum hat dieses Profil"
+     "wie heißt das Farbprofil"
     ],
     "en": [
-     "read the colour space of an ICC profile"
+     "read the name of a colour profile"
     ]
    },
    "routes": [
     {
      "id": "cli",
      "kind": "cli",
-     "tool": "sips",
+     "tool": "atlas-colorsync",
      "args": [
-      "-g",
-      "space",
+      "name",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "title": "Farbraum eines Farbprofils lesen",
+   "effect": "write",
+   "capability": "colorsync-utility.model",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welchen Farbraum hat das Profil"
+    ],
+    "en": [
+     "read the colour model of a profile"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-colorsync",
+     "args": [
+      "model",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "components",
+   "title": "Farbkanäle eines Farbprofils zählen",
+   "effect": "write",
+   "capability": "colorsync-utility.components",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wie viele Farbkanäle"
+    ],
+    "en": [
+     "count the colour components of a profile"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-colorsync",
+     "args": [
+      "components",
       "{source}"
      ],
      "stdout": "{target}"
@@ -65,7 +138,7 @@
  "origin": {
   "author": "KiraBridge App Atlas",
   "sources": [
-   "man sips"
+   "Apple AppKit NSColorSpace"
   ]
  }
 }

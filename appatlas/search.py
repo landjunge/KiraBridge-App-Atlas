@@ -151,6 +151,13 @@ BACKEND = {  # adapter: (how, German and English; app words; permissions)
                     {"de": "Logic Pro", "en": "Logic Pro"}, []),
 }
 LABELS = {
+    "degrees": ("Drehung in Grad", "rotation in degrees"),
+    "family": ("Schriftfamilie", "font family"),
+    "first": ("erste Datei", "first file"),
+    "first_page": ("erste Seite", "first page"),
+    "font": ("Schriftname", "font name"),
+    "last_page": ("letzte Seite", "last page"),
+    "word": ("Wort", "word"),
     "gid": ("Gruppennummer", "group id"), "uid": ("Benutzernummer", "user id"),
     "pid": ("Prozessnummer", "process id"),
     "package": ("Paketkennung", "package identifier"),  # parameter name: (German, English); property names fall back to PROPERTIES

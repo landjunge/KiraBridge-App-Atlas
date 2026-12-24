@@ -1,21 +1,87 @@
 {
  "user-by-id": {
-  "positive": {
-   "files": {
-    "A/.keep": ""
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "uid": 0,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_user",
+      "uid": 0
+     }
+    ]
    },
-   "values": {
-    "uid": 0,
-    "target": "A/out"
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "uid": 1,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_user",
+      "uid": 1
+     }
+    ]
    },
-   "expect": [
-    {
-     "file": "A/out",
-     "is": "account_user",
-     "uid": 0
-    }
-   ]
-  },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "uid": 4,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_user",
+      "uid": 4
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "uid": 13,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_user",
+      "uid": 13
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "uid": 501,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_user",
+      "uid": 501
+     }
+    ]
+   }
+  ],
   "negative": {
    "files": {
     "A/out": "bleibt\n"
@@ -35,22 +101,88 @@
   }
  },
  "group-by-id": {
-  "positive": {
-   "files": {
-    "A/.keep": ""
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "gid": 0,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_group",
+      "gid": 0
+     }
+    ]
    },
-   "values": {
-    "gid": 0,
-    "target": "A/out"
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "gid": 1,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_group",
+      "gid": 1
+     }
+    ]
    },
-   "expect": [
-    {
-     "file": "A/out",
-     "is": "account_group",
-     "gid": 0
-    }
-   ]
-  },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "gid": 2,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_group",
+      "gid": 2
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "gid": 3,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_group",
+      "gid": 3
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "gid": 4,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "account_group",
+      "gid": 4
+     }
+    ]
+   }
+  ],
   "negative": {
    "files": {
     "A/out": "bleibt\n"

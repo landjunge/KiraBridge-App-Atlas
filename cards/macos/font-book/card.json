@@ -1,0 +1,173 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.fontbook",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.FontBook",
+  "name": "Schriftsammlung"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.0",
+    "build": "506.6.0.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "families-list",
+   "title": "Schriftfamilien auflisten",
+   "effect": "write",
+   "capability": "font-book.families-list",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Schriften sind installiert"
+    ],
+    "en": [
+     "list installed font families"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-fonts",
+     "args": [
+      "families"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "family-faces",
+   "title": "Schnitte einer Schriftfamilie auflisten",
+   "effect": "write",
+   "capability": "font-book.family-faces",
+   "on_existing": "fail",
+   "params": {
+    "family": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Schnitte hat die Schrift"
+    ],
+    "en": [
+     "list the faces of a font family"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-fonts",
+     "args": [
+      "faces",
+      "{family}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "family-of-font",
+   "title": "Familie zu einem Schriftnamen",
+   "effect": "write",
+   "capability": "font-book.family-of-font",
+   "on_existing": "fail",
+   "params": {
+    "font": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "zu welcher Familie gehört die Schrift"
+    ],
+    "en": [
+     "which family does this font belong to"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-fonts",
+     "args": [
+      "family-of",
+      "{font}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "file-of-font",
+   "title": "Datei zu einem Schriftnamen",
+   "effect": "write",
+   "capability": "font-book.file-of-font",
+   "on_existing": "fail",
+   "params": {
+    "font": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wo liegt die Schriftdatei"
+    ],
+    "en": [
+     "where is the font file"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-fonts",
+     "args": [
+      "file-of",
+      "{font}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Apple AppKit NSFontManager"
+  ]
+ }
+}

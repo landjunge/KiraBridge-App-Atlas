@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.certificateassistant",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.CertificateAssistant",
+  "name": "Zertifikatsassistent"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "5.0",
+    "build": "55202"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "subject",
+   "title": "Inhaber einer Zertifikatsdatei lesen",
+   "effect": "write",
+   "capability": "certificate-assistant.subject",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "auf wen ist das Zertifikat ausgestellt"
+    ],
+    "en": [
+     "read the subject of a certificate file"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-certificate",
+     "args": [
+      "subject",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Apple Security SecCertificate"
+  ]
+ }
+}

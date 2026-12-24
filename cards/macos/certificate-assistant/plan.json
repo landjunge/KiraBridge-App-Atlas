@@ -1,0 +1,118 @@
+{
+ "subject": {
+  "positive": [
+   {
+    "files": {
+     "A/eins.der": {
+      "base64": "MIICvDCCAaQCCQCVYe1nPT/S4TANBgkqhkiG9w0BAQsFADAgMR4wHAYDVQQDDBVBdGxhcyBQcnVlZnplcnRpZmlrYXQwHhcNMjYxMjI0MjAyNTEyWhcNMzYxMjIxMjAyNTEyWjAgMR4wHAYDVQQDDBVBdGxhcyBQcnVlZnplcnRpZmlrYXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC9Gu1zPnyYUSKn2JKdCLUuWmxm9woK8Qerp1zG3686WT3cEpq5M/2h4jWYIRPFeQhrrpQs6UULB6AXnn4zMLSboupVxWUjKqo5FEQMMH/OoXL/HhJgF/bdbvU5ChfDE6gYQAxxgkCS33ngjHB6k2LMRXHDq+TRRgaYkfaYCfsJaUulJ4QXo8Z2zN+3zzYVpPv2/csu4SVIIJy3Nutwm93BtsyRO6FC1WNTTcu2NnyfKOgYv4QOC2qjvud2eVTYOn+2jWjZyRhjsyEX+UE3Lc4652bWIWiecVhdScf+aSQhMPyQ48BfojahtJ/+sZ2NGrcKQRQ+sDXUj7TAh9L361hdAgMBAAEwDQYJKoZIhvcNAQELBQADggEBADVbIxGM09WepF5we9gN0mbbUlsNXSl2Hjy/nnsWEFWGT+7wp8AM4yGpH0ykyDbkxwtkqSc5YG3tL+4g1TQlB1EcPS5M7zSaGH/Y7RD248ni2uX6u++krTKWsgHnGVG50geH5IWuAFALyDNSC6J1dXzcNklp2Ojwi4GZrLUCxYwIoCD98sc4F6A5E8DV47HJ6rqN0jE9xgYsdau7NdwZkZv6UvIbvXOGVgpxPqmyNi6JXiO4F0/WmXg1x6jJSFSAfVuQ10BoPbjga6vmPGOjUF9+ynt0lbGNP7SftFWQ8/HnlwsFuCIcoTdxpawLBFgUaKHrvgK4uSyWj64cLio47rk="
+     }
+    },
+    "values": {
+     "source": "A/eins.der",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "certificate_subject",
+      "source": "A/eins.der",
+      "subject": "Atlas Pruefzertifikat"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/zwei.cer": {
+      "base64": "MIICtDCCAZwCCQDKSoufmv7VBDANBgkqhkiG9w0BAQsFADAcMRowGAYDVQQDDBFOb3JkbGljaHQgVGVzdCA0NzAeFw0yNjEyMjQyMDI1MTNaFw0zNjEyMjEyMDI1MTNaMBwxGjAYBgNVBAMMEU5vcmRsaWNodCBUZXN0IDQ3MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoOPkg1m9G/Ba1vnUh/SWQrK89NseBhgqZ4nr4Re7gI0npZpq8Qjx4VIdTAKAxY8nsrDEB0em+BCFEBYiy6qBOhqUV/d1qsl5BZOhYGxvSkxoayF2bvZPbNsv9FDlvhaifeixc6qCVg+cpvbLoKPZf323Xbl8l9/S/lyAod70YCsZR3L4k4H8tn8qJd1ok8Ehdo8yKoQ4GAI/cAMi+xBIGwiIz66NTrpeVwUkuJxoPbr5MmspWqTr5HXFJRFPCmDPbprHfg5UPKtiSjr6kk4BALm4+uzxMbL3AH9hxF1j0EPkVQcT5Lg7jXMpRlOWPCqa8leUeXs5ZKJikEBnQXgs4QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAhIFiBPT2a0Wv5p2rDgaeQJ4ke2OcueZVoZ+mWeMIuhmQb1LkFVXEvolq9hhLJqoW2FO0ynHM9ZDXdXV8XbqLA4Vix/3zUExeH0Ct1+HydOZjLgAyGwtkWs+foWKDcBTC/J7vzqdaMt97y0aMb0WkI6MqGXChk5uD5tF9F8OnzzY2tMpbpGFGYJ+tF8n/7ksMMYzJGGTfInAM6V2ozEssGP2DkqFeTL/U5XFacUDQeqyRWnpiK8qV1Wuu2MCict2453Q7nel71UhU5FzaXCEUX19VutU+ztXf3/PETxnP9VZ2dTEI5EUWDkRtY8HnyJuLDmPf0lL86YHsDg/PIQ1qK"
+     }
+    },
+    "values": {
+     "source": "A/zwei.cer",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "certificate_subject",
+      "source": "A/zwei.cer",
+      "subject": "Nordlicht Test 47"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/umlaut.der": {
+      "base64": "MIICuDCCAaACCQCHHHm7UztkZDANBgkqhkiG9w0BAQsFADAeMRwwGgYDVQQDDBNNw7xsbGVyIELDvHJvIEvDtmxuMB4XDTI2MTIyNDIwMjUxM1oXDTM2MTIyMTIwMjUxM1owHjEcMBoGA1UEAwwTTcO8bGxlciBCw7xybyBLw7ZsbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALV0llrA1kfxNwlrgmVlR7yVIq6Wgehp+PF3rb0B6+TYhpnORH0pzCfv2i4+P3ZD/rv0rQ5BoFY60rwqK1tiD2x/M5pA9JukZF6tbfceokZkvbeuWqdMS3Q8frlFpBFE2NRuHMosn5e2dyZF6Ods/8SlFHIyzT4NVfMV8I06H9a4291KOtKNO3II4kpFzCXUQAv6RM/xJuPJVQ3o7FqCMPrET9/QWlDFvIFhFUAfnGORryQ25dNT4I+QGrIwSGWWQoheClq9GuARpB4U03A3KtrTKJ37UKcUk/Qm9fE6TAdEq6/mxuC8Up+ikfkt+ss4M/yClI1aub+sCm7nrP3Gz90CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAYEODPo7ew3HOUusYtMZnInWrrhyP5FYX1wFFaNX7VL0hlesvXbGVBLFkSff0WXj2KUWH9Wn7rL590Ma8TMVD+MI1k5R4JAZ4JEAx24Bwxi7dIVNCmqZsDWgNG/CrhUuJP4Xyj4SmtijuG1sz9m9WNgipp/j3hCxKs5cWrq+Q8GO9i1bXTAvOwUuZuk6WykpoQciiB/WFMuulmWR2OTxctHaaL57B4cxPOqUQ5B3PX17cE1sUeMvKlzid8+mie363DHYU9JlXrkIRmk0IU+//IhDZism90KcT8UbPlhtx4QAWmwzq76EC46DDAcOlKw1iK8/uNBrrIF+hhfAGmwKjwA=="
+     }
+    },
+    "values": {
+     "source": "A/umlaut.der",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "certificate_subject",
+      "source": "A/umlaut.der",
+      "subject": "Müller Büro Köln"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/zeichen.der": {
+      "base64": "MIICqjCCAZICCQCH5hiW8uhSqTANBgkqhkiG9w0BAQsFADAXMRUwEwYDVQQDDAxBICYgQiAoVGVzdCkwHhcNMjYxMjI0MjAyNTEzWhcNMzYxMjIxMjAyNTEzWjAXMRUwEwYDVQQDDAxBICYgQiAoVGVzdCkwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDU+qNvwc9Y0zOMBE4dcKMmirOURjHKGNTcPBinqFQe2lUvF+Vzv1niWU0UbLFLZ1+iCi5VqmHaEhEdyz0sbDNEvyUxoM9QWEIMPLVlLnoRVWvSlUBHx30eIS0xivWiehgRyBSBI+XHe2j7nzIC0E4mDJw7IK9v0ZMQFkS4U8YAX7SRwl3nLspNIUDQgIwLAxIpnHSxL07HVkrR0oPO5C1ydNb3SONVDOA+poNMHYZF5x1XWwOsxmaa4bIp9p0FAI10l9w/7qzZCs9nfzBJpMuMenafYABwlC/wtfWi3XJID2y7IujXaBbr7gf6Kktwr83NfKQBx0jF73fpMfU5jIbbAgMBAAEwDQYJKoZIhvcNAQELBQADggEBABR4prfMZRjA9+QtvIWVekyJFNZinwKWTWR5iHAkahwXTsG46SGbCSUT77rTY6Kd5ZjlpPCymnb9mKZ4cJ82CzhSP3hnDMct7jv7UnUWQPUKIzJA8SQILwFOp6orReT1PzI2uC48Kr15VkXGbv2JWReLgP057GlYZoDHFu7qzFwpulJTzoZDX8WuAEIjuj/dvZB5l5FRzOt0/dTe7yt700oHhpvh5jp63inqfszRPCcrO8+xoRgcR6RKweeVoyc/iUqlHUszE5lwVvLsaANBJG8xCy+C2uoU208l7VnGf3M7lcrKp/q9HvsLZnjYqddLlNDdPi87WkO0dlh7kQx2AiM="
+     }
+    },
+    "values": {
+     "source": "A/zeichen.der",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "certificate_subject",
+      "source": "A/zeichen.der",
+      "subject": "A & B (Test)"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/lang.der": {
+      "base64": "MIIC+jCCAeICCQCzAAtxrc82ajANBgkqhkiG9w0BAQsFADA/MT0wOwYDVQQDDDRMYW5nZXIgTmFtZSBMYW5nZXIgTmFtZSBMYW5nZXIgTmFtZSBMYW5nZXIgTmFtZSBFbmRlMB4XDTI2MTIyNDIwMjUxNFoXDTM2MTIyMTIwMjUxNFowPzE9MDsGA1UEAww0TGFuZ2VyIE5hbWUgTGFuZ2VyIE5hbWUgTGFuZ2VyIE5hbWUgTGFuZ2VyIE5hbWUgRW5kZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJ6aME6TYSbnlt5NrVUZUIFGlnyThCpBdZOogqhYrNSjv02tzHtg0C+kFRr3zEP3GFYhbGmOikBPL8CXVtr5kdDwqfGKuwojnQIoqgYSvEA+rf0o682s/4vdt+NB7Kr5Fozo0mvXREBTtDnF2niddVuQiJuvRMcWZkQgOnzxB5XyVK33IKa6A9frrpJGKM8CZMNFf7UHztTjW6McX4Xa8Uw8DOck7S49QlmxWNJbY6ZpeK7R7xCiWwWkTOCeKkQiTdQmnYbyCYOK9AuO58wpgx3bl3BUleWRyoUkRMrxmA6x0BZ6iV+wCoMUVfzoYB0W3H0yNbQFIoafEaW7ALCwLp0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAXjQRD2bLeZEh9vaeU0FgKA3nVgGmVa7vOt6sblxOURbJnSFpzBuLy1U71AhQ0MT2po/Teqcq730vQuN04U7/0gVBoAuJt3rPFIYkYyYSGWtg5pLg1GghGqwK8izfvwuiO+s8iobRpHFddVYoA8+lTNpGRNbFFoyNT2844qXRs4WPc+3FvgLeG8XMsWXPnmuKgaSYmcc8T/gTTMhTXNGJUd4+uf+GzqJ1y7wnZ4tu0A+SXB4wv3lm6ktbvK88P6tNDiy4aoCdQP7kb+G32SuopYLcW3ddHU2MKMJnWcW+hVZZ4Q7gG82wBnjfXEv3bAl/y+OXQzRqZiE9+vdpuntZAA=="
+     }
+    },
+    "values": {
+     "source": "A/lang.der",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "certificate_subject",
+      "source": "A/lang.der",
+      "subject": "Langer Name Langer Name Langer Name Langer Name Ende"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": "",
+    "A/kaputt.der": "kein Zertifikat\n"
+   },
+   "values": {
+    "source": "A/kaputt.der",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

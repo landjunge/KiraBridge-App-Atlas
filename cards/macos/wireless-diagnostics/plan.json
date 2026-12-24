@@ -1,19 +1,78 @@
 {
  "airport-status": {
-  "positive": {
-   "files": {
-    "A/.keep": ""
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_airport"
+     }
+    ]
    },
-   "values": {
-    "target": "A/out"
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_airport"
+     }
+    ]
    },
-   "expect": [
-    {
-     "file": "A/out",
-     "is": "profile_airport"
-    }
-   ]
-  },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_airport"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_airport"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_airport"
+     }
+    ]
+   }
+  ],
   "negative": {
    "files": {
     "A/out": "bleibt\n"

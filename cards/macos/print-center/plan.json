@@ -1,32 +1,93 @@
 {
  "print-preview": {
-  "positive": {
+  "positive": [
+   {
+    "files": {
+     "A/kurz.txt": "Nordlicht 47\n"
+    },
+    "values": {
+     "source": "A/kurz.txt",
+     "target": "A/out.pdf"
+    },
+    "expect": [
+     {
+      "file": "A/out.pdf",
+      "is": "printable_pdf"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/zeilen.txt": "Zeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\nZeile\n"
+    },
+    "values": {
+     "source": "A/zeilen.txt",
+     "target": "A/out.pdf"
+    },
+    "expect": [
+     {
+      "file": "A/out.pdf",
+      "is": "printable_pdf"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/seiten.txt": "Seite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\nSeite um Seite\n"
+    },
+    "values": {
+     "source": "A/seiten.txt",
+     "target": "A/out.pdf"
+    },
+    "expect": [
+     {
+      "file": "A/out.pdf",
+      "is": "printable_pdf"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/umlaute.txt": "Grüße aus Köln äöüß\n"
+    },
+    "values": {
+     "source": "A/umlaute.txt",
+     "target": "A/out.pdf"
+    },
+    "expect": [
+     {
+      "file": "A/out.pdf",
+      "is": "printable_pdf"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/breit.txt": "Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort \n"
+    },
+    "values": {
+     "source": "A/breit.txt",
+     "target": "A/out.pdf"
+    },
+    "expect": [
+     {
+      "file": "A/out.pdf",
+      "is": "printable_pdf"
+     }
+    ]
+   }
+  ],
+  "negative": {
    "files": {
-    "A/in.txt": "Nordlicht 47\n"
+    "A/.keep": ""
    },
    "values": {
-    "source": "A/in.txt",
+    "source": "A/fehlt.txt",
     "target": "A/out.pdf"
    },
    "expect": [
     {
      "file": "A/out.pdf",
-     "is": "printable_pdf"
-    }
-   ]
-  },
-  "negative": {
-   "files": {
-    "A/.keep": "",
-    "B/q.txt": "Suedlicht 47\n"
-   },
-   "values": {
-    "source": "A/fehlt.txt",
-    "target": "A/out"
-   },
-   "expect": [
-    {
-     "file": "A/out",
      "is": "absent"
     }
    ],

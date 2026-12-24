@@ -7,6 +7,7 @@ import os
 import platform
 import plistlib
 import socket
+import unicodedata
 import zlib
 from pathlib import Path
 
@@ -114,7 +115,10 @@ def utc_offset(stored):
 
 def line_set(path, expect, root):
     """Exactly these lines, in any order."""
-    return sorted(path.read_text(encoding="utf-8").splitlines()) == sorted(expect["lines"])
+    def plain(lines):  # HFS+ and packages return names decomposed
+        return sorted(unicodedata.normalize("NFC", line) for line in lines)
+
+    return plain(path.read_text(encoding="utf-8").splitlines()) == plain(expect["lines"])
 
 
 def exact_text(path, expect, root):
@@ -139,8 +143,6 @@ def file_size_text(path, expect, root):
 
 
 def file_name_text(path, expect, root):
-    import unicodedata
-
     name = (root / expect["source"]).name
     return unicodedata.normalize("NFC", path.read_text()) == unicodedata.normalize("NFC", name)
 
@@ -204,9 +206,17 @@ def simulator_entries(path, expect, root):
     return bool(entries)
 
 
+def process_path(path, expect, root):
+    """The program of this process as the kernel tells it, without asking `ps`."""
+    libc = ctypes.CDLL("/usr/lib/libSystem.dylib")
+    buffer = ctypes.create_string_buffer(4096)
+    length = libc.proc_pidpath(expect["pid"], buffer, len(buffer))
+    return length > 0 and path.read_text() == buffer.value.decode() + "\n"
+
+
 ORACLES = {f.__name__: f for f in (
     profile_software, profile_hardware, profile_storage, profile_displays, profile_network,
     profile_installs, profile_audio, package_list, package_info, line_set, exact_text,
     process_table, vm_statistics, file_size_text, file_name_text, raw_deflate_of, xz_of,
     apple_archive_of, profile_airport, account_user, account_group, printable_pdf,
-    simulator_entries)}
+    simulator_entries, process_path)}
