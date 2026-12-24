@@ -74,14 +74,14 @@ def properties(known, cls):
     return library()[1].inherited(known, cls, "properties")
 
 
-def call(bundle, operation, params):
+def call(bundle, operation, params, timeout=None):
     """One adapter operation, once. Returns {"ok", "value", "error"}."""
     shared, _, _ = library()
     used = adapter(str(bundle))
     wanted = used.operations.get(operation)
     if wanted is None:
         raise Blocked(f"adapter has no operation {operation}")
-    result = shared.invoke(used, operation, params, timeout=TIMEOUT,
+    result = shared.invoke(used, operation, params, timeout=timeout or TIMEOUT,
                            grants={shared.permission(used, wanted)})
     text = f"{result.error}: {result.detail}"
     if result.status == "ok":
@@ -98,14 +98,70 @@ def call(bundle, operation, params):
     return {"ok": False, "value": None, "error": text}
 
 
+SYSTEM_EVENTS = "com.apple.systemevents"
+# Card values are text; the driver needs these as typed dates.
+DATES = ("modification date",)
+
+
+def _system_events_object(cls, values, key="object"):
+    """Disk items are named by POSIX path; plist and XML items hang below their file."""
+    path = values[key]
+    if not path.startswith("/"):
+        raise Blocked("System Events objects are addressed by absolute path")
+
+    def named(class_name, name):
+        return {"class": class_name, "name": name}
+
+    if cls == "property list item":
+        chain = [named("property list file", path)]
+        return [*chain, named(cls, values["item"])] if "item" in values else chain
+    if cls in ("XML element", "XML attribute"):
+        chain = [named("XML file", path), {"class": "XML element", "index": 0}]
+        if "element" in values:
+            chain.append(named("XML element", values["element"]))
+        if "attribute" in values:
+            chain.append(named("XML attribute", values["attribute"]))
+        return chain
+    return [named(cls, path)]
+
+
+def translate(bundle_id, route, values):
+    """Route -> (operation, parameters) for apps the shared translation cannot address."""
+    from .apps import TRANSLATORS  # apps import providers, which import this module
+
+    if bundle_id in TRANSLATORS:
+        return TRANSLATORS[bundle_id](route, values)
+    if bundle_id != SYSTEM_EVENTS:
+        return library()[2].from_atlas_route(route, values)
+    command, cls = route["command"], route["class"]
+    if command == "make":
+        properties = {k: v for k, v in values.items() if k != "container"}
+        params = {"class": cls, "properties": properties}
+        outer = cls if cls in ("property list item", "XML element") else "folder"
+        params["at"] = _system_events_object(outer, {"object": values["container"]})
+        return command, params
+    params = {"object": _system_events_object(cls, values)}
+    if command in ("get", "set"):
+        params["property"] = route["property"]
+    if command == "set":
+        value = values["value"]
+        params["value"] = {"$date": value} if route["property"] in DATES else value
+    if command in ("move", "duplicate") and "container" in values:
+        params["to"] = _system_events_object("folder", {"object": values["container"]})
+    return command, params
+
+
 def launch(bundle):
     """Apple events need a running app; launching does not bring it to the front."""
     call(bundle, "launch", {})
 
 
-def execute(bundle, route, values):
+def execute(bundle, route, values, timeout=None):
     """Run one apple_event route. Returns (reply, milliseconds)."""
-    apple_events = library()[2]
-    start = time.perf_counter()
-    reply = call(bundle, *apple_events.from_atlas_route(route, values))
+    start = time.perf_counter()  # the caller waits for translation and launch too
+    bundle_id = adapter(str(bundle)).bundle_id
+    operation = translate(bundle_id, route, values)
+    if bundle_id == SYSTEM_EVENTS:
+        launch(bundle)  # it quits by itself when idle
+    reply = call(bundle, *operation, timeout=timeout)
     return reply, (time.perf_counter() - start) * 1000

@@ -22,7 +22,7 @@ Je Plattform getrennt: `<plattform>/index.json`, `index.json.sig` (OpenSSH, Name
 2. Vertrauen nur aus einem gültig signierten Katalog ableiten, mit vom Nutzer hinterlegtem Prüferschlüssel. Ein Direktimport ist nie vertrauenswürdig.
 3. Status berechnen, nie aus dem Paket übernehmen (`appatlas/status.py`).
 4. Eine Route nur über die eigenen, vorhandenen Werkzeuge und Berechtigungen ausführen. `tool` ist ein Name, den KiraBridge selbst einem geprüften Programm zuordnet. Unbekannter Name oder unbekannte Art: nicht ausführen.
-5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade an den freigegebenen Bereich binden.
+5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade absolut verlangen und an den freigegebenen Bereich binden. Feste Argumente einer Karte dürfen keine Pfade enthalten (`appatlas/schema.py`); Programme in einem leeren Arbeitsordner starten. Nur Schalter aus `appatlas/flags.py` zulassen, Pflichtschalter verlangen, Werte mit führendem `-` wie in `runners.check_values` abweisen und keine Ziele mit symbolischen Verknüpfungen beschreiben. System-Events-Aktionen brauchen die Übersetzung in `appatlas/jxa.py` (`translate`); `delete` löscht dort sofort, nicht in den Papierkorb, und ist wie jede `destructive`-Aktion nur nach Bestätigung auszuführen. `unzip` lässt bei Prüfsummenfehlern die defekte Datei liegen.
 6. Bei `ack_reliable: false` das Ergebnis selbst prüfen. Bei unklarem Ausgang weder wiederholen noch einen zweiten Weg nehmen.
 
 ## Route `apple_event`
@@ -44,7 +44,8 @@ Belege tragen unter `adapter` Bibliotheksversion, Adapter-ID und den SHA-256 üb
 | `incompatible` | Plattform, App, Architektur oder Sprache passt nicht |
 | `recheck` | anderer App-Build |
 | `unverified` | kein passender nativer Beleg |
-| `reported` | Belege vorhanden, aber von niemandem signiert |
+| `tested_once` | „einmal geprüft“: Positiv-, Negativ- und Kontrollfall bestanden, aber weniger als 5 Läufe oder (Fassung 2) weniger als 3 Situationen (`runs` ≥ 1, `passed` = `runs`, `variants` ≥ 1); Rang über `unverified`, unter `reported`, auch mit Signatur |
+| `reported` | Belege mit 5 Läufen vorhanden, aber von niemandem signiert |
 | `native_verified` | signiert, nativ belegt |
 | `approved` | zusätzlich über die installierte KiraBridge belegt |
 

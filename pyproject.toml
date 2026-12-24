@@ -12,7 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 # Apple events. Pinned: receipts are only valid for the adapter code they were made with.
 apple = [
-    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters@712f44c7827996347b266367e738799cff65542e",
+    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters@fe963751862588008455720779e02a48fb8affde",
 ]
 
 [tool.hatch.metadata]
@@ -27,4 +27,4 @@ packages = ["appatlas"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-extend-exclude = ["prototypes", "scripts/apple_pilot"]
+extend-exclude = ["prototypes", "scripts/apple_pilot", "build"]

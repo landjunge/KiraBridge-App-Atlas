@@ -4,9 +4,10 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-from . import catalog, discover, inventory, jxa, package, robot, runners, schema, status
+from . import catalog, discover, frameworks, inventory, jxa, package, release, robot, runners, schema, status
 from .library import Library
 from .verify import verify
 
@@ -25,12 +26,12 @@ def parser():
     s = sub.add_parser("build", help="read documentation, try every candidate, build the card")
     s.add_argument("app", nargs="+", help="installed .app bundles")
     s.add_argument("--out", required=True)
-    s.add_argument("--runs", type=int, default=5)
+    s.add_argument("--runs", type=int, default=1)
     s.add_argument("--offline", action="store_true", help="do not fetch the user guide")
     s.add_argument("--only", action="append", help="limit to these action ids")
     s = sub.add_parser("auto", help="build cards for every supported app that lacks a current one")
     s.add_argument("--out", required=True)
-    s.add_argument("--runs", type=int, default=5)
+    s.add_argument("--runs", type=int, default=1)
     s.add_argument("--offline", action="store_true")
     s = sub.add_parser("run", help="execute one action of an installed card")
     s.add_argument("card_id")
@@ -41,8 +42,14 @@ def parser():
     s.add_argument("plan")
     s.add_argument("--version", required=True, help="installed app version")
     s.add_argument("--build", required=True, help="installed app build")
-    s.add_argument("--runs", type=int, default=5)
+    s.add_argument("--runs", type=int, default=1)
     s.add_argument("--out", required=True, help="folder for the receipts")
+    s = sub.add_parser("release", help="verify card folders and add them to the shared catalog")
+    s.add_argument("card_dirs", nargs="+")
+    s.add_argument("--dist", default="dist")
+    s.add_argument("--version", required=True, help="installed version (system tools: macOS)")
+    s.add_argument("--build", required=True)
+    s.add_argument("--runs", type=int, default=release.RUNS)
     s = sub.add_parser("pack")
     s.add_argument("card")
     s.add_argument("--receipts")
@@ -94,10 +101,15 @@ def run_action(library, host, args):
             given[name] = {"true": True, "false": False}[given[name]]
     trust = {"revoked": found["revoked"], "trusted": found["trusted"]}
     best = status.rank(card, action, found["receipts"], host, **trust)[0]
-    if best["status"] not in ("reported", "native_verified", "approved"):
+    if best["status"] not in ("tested_once", "reported", "native_verified", "approved"):
         raise schema.CardError(f"not executable here: {best['status']}")
     route = next(r for r in action["routes"] if r["id"] == best["route"])
-    result = runners.run(card, route, given, Path.cwd(), bundle)
+    for name, spec in action["params"].items():
+        if spec["type"] in ("input_file", "output_file") and not Path(given[name]).is_absolute():
+            raise schema.CardError(f"{name}: absolute path required")
+    # Programs start in an empty folder, so a bare file name in a card reaches nothing.
+    with tempfile.TemporaryDirectory(prefix="atlas-run-") as folder:
+        result = runners.run(card, route, given, Path(folder), bundle)
     return {"status": best["status"], **result}, result["accepted"]
 
 
@@ -108,7 +120,9 @@ def execute(args):
         app, parts, gaps = discover.discover(args.app)
         handbook = load_json(args.handbook) if args.handbook else None
         result = inventory.merge(app, parts, handbook)
-        return {**result, "gaps": gaps, "coverage": inventory.coverage(result)}, True
+        routes = frameworks.evaluate(args.app) if host["platform"] == "macos" else []
+        return {**result, "gaps": gaps, "coverage": inventory.coverage(result),
+                "route_candidates": routes}, True
     if args.command in ("build", "auto"):
         reports = []
         apps = args.app if args.command == "build" else robot.stale_apps(library)
@@ -136,6 +150,10 @@ def execute(args):
         ok = all(r["cases"].get("negative") == "pass" and r["passed"] == r["runs"]
                  for r in receipts)
         return receipts, ok
+    if args.command == "release":
+        reports = [release.release(d, args.dist, args.version, args.build, args.runs)
+                   for d in args.card_dirs]
+        return reports, all(r["verified"] and not r["failed"] for r in reports)
     if args.command == "pack":
         folder = Path(args.receipts) if args.receipts else None
         receipts = [load_json(f) for f in sorted(folder.glob("*.json"))] if folder else []

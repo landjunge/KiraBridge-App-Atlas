@@ -1,14 +1,16 @@
 """Status is computed from receipts and host facts. A package cannot declare it."""
 
-from . import schema
+from . import execpath, schema
 
 MIN_REPEATS = 5
+MIN_VARIANTS = 3
 REQUIRED = ("positive", "negative", "control_unchanged")
 GUI_REQUIRED = ("wrong_window", "restart", "layout_change")
 # Routes that act on a window. CLI and Apple events address files and objects directly.
 GUI_KINDS = ("hotkey", "menu", "accessibility", "visual")
-ORDER = ("blocked", "incompatible", "recheck", "unverified", "reported", "native_verified",
-         "approved")
+# "tested_once": every case passed, but in fewer than MIN_REPEATS runs.
+ORDER = ("blocked", "incompatible", "recheck", "unverified", "tested_once", "reported",
+         "native_verified", "approved")
 
 
 def compatibility(card, host):
@@ -23,7 +25,25 @@ def compatibility(card, host):
     return "ok" if exact else "recheck"
 
 
-def passes(receipt, card, action, route, host, mode):
+def adapter_values(receipt):
+    """Every recorded value for the adapter code this receipt counts for. Format 2 stores the
+    library's execution fingerprint as sha256 and the digest over its files beside it."""
+    used, carried = receipt.get("adapter") or {}, receipt.get("carried") or {}
+    return [v for v in (used.get("sha256"), used.get("files"), carried.get("adapter"),
+                        carried.get("files")) if v]
+
+
+def apple_app(card, route):
+    return (card["app"]["id"],) if route["kind"] == "apple_event" else ()
+
+
+def covers(receipt, key, current):
+    """Proven with this code, or carried over to it by a recorded maintainer decision."""
+    carried = receipt.get("carried") or {}
+    return current in (receipt.get(key), carried.get(key))
+
+
+def passes(receipt, card, action, route, host, mode, once=False):
     try:
         required = REQUIRED + (GUI_REQUIRED if route["kind"] in GUI_KINDS else ())
         return (
@@ -35,9 +55,14 @@ def passes(receipt, card, action, route, host, mode):
             and receipt["host"]["locale"] == host["locale"]
             # Apple events run through the shared adapter library: same code, or recheck.
             and (route["kind"] != "apple_event"
-                 or receipt.get("adapter", {}).get("sha256") == host.get("adapter"))
+                 or host.get("adapter") in adapter_values(receipt))
             and all(receipt["cases"].get(name) == "pass" for name in required)
-            and receipt["runs"] >= MIN_REPEATS
+            # Version 2 also binds Atlas' own translation and asks for differing situations.
+            and (card.get("format") != schema.FORMAT_2
+                 or (covers(receipt, "path",
+                            execpath.fingerprint(route["kind"], *apple_app(card, route)))
+                     and receipt["variants"] >= (1 if once else MIN_VARIANTS)))
+            and receipt["runs"] >= (1 if once else MIN_REPEATS)
             and receipt["passed"] == receipt["runs"]
         )
     except (KeyError, TypeError, AttributeError):
@@ -52,7 +77,8 @@ def route_status(card, action, route, receipts, host, revoked=False, trusted=Fal
     if state != "ok":
         return state
     if not any(passes(r, card, action, route, host, "native") for r in receipts):
-        return "unverified"
+        once = any(passes(r, card, action, route, host, "native", once=True) for r in receipts)
+        return "tested_once" if once else "unverified"
     # Receipts are claims of whoever built the package until a reviewer signs it.
     if not trusted:
         return "reported"
@@ -62,14 +88,16 @@ def route_status(card, action, route, receipts, host, revoked=False, trusted=Fal
 
 
 def missing_evidence(card, receipts):
-    """Actions without a passing native receipt for any declared build, arch and language."""
+    """Actions without a native receipt that passed at least once for a declared build, arch
+    and language."""
     hosts = [{**build, "arch": arch, "locale": lang} for build in card["compat"]["builds"]
              for arch in card["compat"]["archs"] for lang in card["compat"]["locales"]]
     def proven(action):
         for receipt in receipts:
             used = receipt.get("adapter") if isinstance(receipt, dict) else None
             code = used.get("sha256") if isinstance(used, dict) else None
-            if any(passes(receipt, card, action, route, {**host, "adapter": code}, "native")
+            if any(passes(receipt, card, action, route, {**host, "adapter": code}, "native",
+                          once=True)
                    for route in action["routes"] for host in hosts):
                 return True
         return False
@@ -82,16 +110,19 @@ def rank(card, action, receipts, host, **trust):
     rows = []
     for route in action["routes"]:
         state = route_status(card, action, route, receipts, host, **trust)
-        best = [r for r in receipts if passes(r, card, action, route, host, "native")]
+        best = [r for r in receipts
+                if passes(r, card, action, route, host, "native", once=True)]
         metrics = best[-1].get("metrics") if best else None
         metrics = metrics if isinstance(metrics, dict) else {}
         numbers = {k: metrics[k] for k in ("p50_ms", "p95_ms", "cpu_ms", "max_rss_kb")
                    if type(metrics.get(k)) in (int, float)}
         rows.append({"route": route["id"], "kind": route["kind"], "status": state,
                      "runs": best[-1]["runs"] if best else 0,
+                     "carried": bool(best and best[-1].get("carried")),
                      "ack_reliable": bool(best and best[-1].get("ack_reliable") is True),
                      **numbers})
     big = float("inf")
-    rows.sort(key=lambda r: (-ORDER.index(r["status"]), -r["runs"], r.get("p95_ms", big),
+    # Beyond the required repeats, more runs say nothing about which route is better.
+    rows.sort(key=lambda r: (-ORDER.index(r["status"]), r.get("p95_ms", big),
                              r.get("cpu_ms", big), r.get("max_rss_kb", big)))
     return rows
