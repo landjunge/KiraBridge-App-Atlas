@@ -19,7 +19,9 @@ REALS = (*BANDS, "preamp")
 
 
 def ref_to(cls, ident):
-    return [{"class": cls, "id": int(ident)}]
+    # The application answers "playlists" and "userPlaylists", but has no "folderPlaylists".
+    step = "playlist" if cls == "folder playlist" else cls
+    return [{"class": step, "id": int(ident)}]
 
 
 def translate(route, values):
@@ -68,7 +70,7 @@ class Playlists(Container):
     def reset(self):
         super().reset()
         self.absent = random.randint(10**8, 2 * 10**8)  # an id no object has
-        self.folders, self.items = [], []
+        self.folders, self.items, self.unanswered = [], [], {}
         self.readers, self.writers, self.titles, self.parents = {}, {}, {}, {}
 
     def setup(self):
@@ -87,7 +89,9 @@ class Playlists(Container):
         params = {"class": cls, "properties": {"name": name, **properties}}
         if folder is not None:
             params["at"] = ref_to("folder playlist", folder)
+        self.unanswered[name] = cls
         ref = self.call("make", params)
+        del self.unanswered[name]
         self.keep(cls, ref)
         self.titles[ref], self.parents[ref] = name, folder
         return ref
@@ -134,8 +138,11 @@ class Playlists(Container):
                 raise RuntimeError(f"not a test object: {values[key]}")
 
     def cleanup(self):
-        # Folders take their content with them; then whatever is left, by id.
-        self.remove([ref_to(cls, ref) for cls, ref in self.folders]
+        # Folders take their content with them; then whatever is left, by id. A "make" that
+        # never answered is looked up by its name.
+        lost = [[{"class": "playlist" if cls in PLAYLISTS else cls, "name": name}]
+                for name, cls in self.unanswered.items()]
+        self.remove(lost + [ref_to(cls, ref) for cls, ref in self.folders]
                     + [ref_to(cls, ref) for cls, ref in self.items])
 
     def snapshot(self):

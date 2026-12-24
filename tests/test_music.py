@@ -22,7 +22,7 @@ class Translation(unittest.TestCase):
         for app in (Music.app_id, TV.app_id):
             _, params = jxa.translate(app, {"command": "make", "class": "user playlist"},
                                       {"container": "7", "name": "n"})
-            self.assertEqual(params["at"], [{"class": "folder playlist", "id": 7}])
+            self.assertEqual(params["at"], [{"class": "playlist", "id": 7}])
             self.assertEqual(params["properties"], {"name": "n"})
         _, params = jxa.translate(Music.app_id,
                                   {"command": "set", "class": "EQ preset", "property": "band 1"},
