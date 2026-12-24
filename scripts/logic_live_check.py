@@ -178,18 +178,23 @@ def main(project, window, plugin, out):
         return state(project)[number - 1]
 
     def routing_check(name):
-        """Bus 31 carries the test send, bus 32 the test output; other channels stay."""
+        """Buses nothing uses yet carry the test send and output; other channels stay."""
+        if not routing:
+            used = {v for s in state(project) for v in
+                    [s.get("input"), s.get("output")] + [x["bus"] for x in s["sends"]]}
+            routing["free"] = [f"Bus {n}" for n in range(32, 0, -1) if f"Bus {n}" not in used]
+        SEND, OUT, IN, OTHER = routing["free"][:4]
         def rest():
             return [s for s in state(project) if s["name"] in names and s["name"] != window]
 
         others_before = [s for s in before if s["name"] != window]
-        send = {**target, "slot": len(strip["sends"]) + 1, "bus": "Bus 31"}
-        wrong = {**send, "bus": "Bus 30"}
+        send = {**target, "slot": len(strip["sends"]) + 1, "bus": SEND}
+        wrong = {**send, "bus": IN}
         if name == "add_send":
             channels = [s["name"] for s in state(project)]
-            reply = run_operation(name, {**target, "bus": "Bus 31"})
-            good = [s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == ["Bus 31"]
-            refused = run_operation(name, {**target, "name": ABSENT, "bus": "Bus 31"})
+            reply = run_operation(name, {**target, "bus": SEND})
+            good = [s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == [SEND]
+            refused = run_operation(name, {**target, "name": ABSENT, "bus": SEND})
             routing["aux"] = [s["name"] for s in state(project) if s["name"] not in channels]
         elif name == "set_send_level":
             reply = run_operation(name, {**send, "level_db": "-12"})
@@ -213,8 +218,8 @@ def main(project, window, plugin, out):
             good = mine() == strip
         elif name == "set_output":
             old = strip["output"]
-            reply = run_operation(name, {**target, "output": "Bus 32"})
-            good = mine()["output"] == "Bus 32"
+            reply = run_operation(name, {**target, "output": OUT})
+            good = mine()["output"] == OUT
             refused = run_operation(name, {**target, "output": "Bus 999"})
             run_operation(name, {**target, "output": old})
             good = good and mine() == strip
@@ -222,14 +227,72 @@ def main(project, window, plugin, out):
             aux = routing["aux"][0]
             index = strips_named(aux)[0][0]
             values = {"project": project, "strip": index, "name": aux}
-            reply = run_operation(name, {**values, "source": "Bus 30"})
-            good = strips_named(aux)[0][1]["input"] == "Bus 30"
-            refused = run_operation(name, {**values, "name": ABSENT, "source": "Bus 29"})
-            run_operation(name, {**values, "source": "Bus 31"})
-            good = good and strips_named(aux)[0][1]["input"] == "Bus 31"
+            reply = run_operation(name, {**values, "source": IN})
+            good = strips_named(aux)[0][1]["input"] == IN
+            refused = run_operation(name, {**values, "name": ABSENT, "source": OTHER})
+            run_operation(name, {**values, "source": SEND})
+            good = good and strips_named(aux)[0][1]["input"] == SEND
         kept = {k: v for k, v in mine().items() if k not in ("sends", "output")}
         unchanged = rest() == others_before and kept == {
             k: v for k, v in strip.items() if k not in ("sends", "output")}
+        return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
+            reply["metrics"]["ms"]
+
+    FX = ("insert_effect_at", "replace_effect", "open_effect_window", "presets", "load_preset",
+          "move_effect")
+    fx = {}
+
+    def chain():
+        return [i["plugin"] for i in mine()["inserts"]]
+
+    def effects_check(name):
+        """An extra Echo is appended, moved and removed again; the rest of the chain stays."""
+        if not fx:
+            fx["start"] = mine()["inserts"]
+            fx["others"] = [s for s in state(project) if s["name"] != window]
+        plain = [i["plugin"] for i in fx["start"]]
+        last = len(plain) + 1
+        at = {**target, "slot": last, "plugin": "Echo"}
+        wrong = {**at, "plugin": ABSENT}
+        head = {"window": window, "plugin": "Echo"}
+        if name == "insert_effect_at":
+            reply = run_operation(name, {**target, "path": "Delay/Tape Delay", "position": 2})
+            good = chain() == plain[:1] + ["Tape Delay"] + plain[1:]
+            refused = run_operation(name, {**target, "path": "Delay/Tape Delay", "position": 15})
+            run_operation("remove_effect", {**target, "slot": 2, "plugin": "Tape Delay"})
+            good = good and chain() == plain
+        elif name == "replace_effect":
+            run_operation("insert_effect", {**target, "path": "Delay/Tape Delay"})
+            mine_slot = {**target, "slot": last, "plugin": "Tape Delay"}
+            refused = run_operation(name, {**mine_slot, "plugin": ABSENT, "path": "Delay/Echo"})
+            reply = run_operation(name, {**mine_slot, "path": "Delay/Echo"})
+            good = chain() == plain + ["Echo"]
+        elif name == "open_effect_window":
+            refused = run_operation(name, wrong)
+            reply = run_operation(name, at)
+            good = bool(reply["value"] and reply["value"]["controls_view"])
+        elif name == "presets":
+            reply = run_operation(name, head)
+            fx["presets"] = reply["value"]["presets"]
+            good = len(fx["presets"]) > 1
+            refused = run_operation(name, {**head, "plugin": ABSENT})
+        elif name == "load_preset":
+            reply = run_operation(name, {**head, "preset": fx["presets"][-1]})
+            good = reply["value"]["after"] == fx["presets"][-1].split("/")[-1]
+            refused = run_operation(name, {**head, "preset": ABSENT})
+        else:  # move_effect
+            logic_write.close_windows()
+            refused = run_operation(name, {**wrong, "to": 1})
+            reply = run_operation(name, {**at, "to": 1})
+            good = chain() == ["Echo"] + plain
+            back = run_operation(name, {**target, "slot": 1, "plugin": "Echo", "to": last})
+            good = good and back["accepted"] and chain() == plain + ["Echo"]
+            run_operation("remove_effect", at)
+            good = good and mine()["inserts"] == fx["start"]
+        kept = [i for i in mine()["inserts"] if i["plugin"] != "Echo"]
+        unchanged = ([(i["plugin"], i["bypassed"]) for i in kept]
+                     == [(i["plugin"], i["bypassed"]) for i in fx["start"]]
+                     and [s for s in state(project) if s["name"] != window] == fx["others"])
         return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
             reply["metrics"]["ms"]
 
@@ -306,10 +369,17 @@ def main(project, window, plugin, out):
             strip = before[number - 1]
             names = [s["name"] for s in before]
         runner = (routing_check if name in SENDS
+                  else effects_check if name in FX
                   else track_check if "automation" in name or name.endswith("_track")
                   else project_check if name.endswith(("_project", "_project_as", "_window"))
                   else check)
         positive, negative, unchanged, ms = runner(name)
+        if not unchanged:
+            was = {s["name"]: s for s in before}
+            for s in state(test["copy"].name if "copy" in test else project):
+                if s["name"] in was and s != was[s["name"]]:
+                    print("  changed", s["name"], {k: (was[s["name"]].get(k), v)
+                          for k, v in s.items() if was[s["name"]].get(k) != v}, flush=True)
         cases = {"positive": "pass" if positive else "fail",
                  "negative": "pass" if negative else "fail",
                  "control_unchanged": "pass" if unchanged else "fail"}

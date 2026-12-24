@@ -226,7 +226,9 @@ def _entry(app, menu, names):
     """Walk a menu path; a plug-in entry ends in its channel formats, Stereo if offered."""
     item = None
     for name in names:
-        found = [i for i in kids(menu) if attr(i, "AXTitle") == name]
+        # A bus in use reads "Bus 9 → Aux 1" in the send, output and input menus.
+        found = [i for i in kids(menu) if attr(i, "AXTitle") == name
+                 or (attr(i, "AXTitle") or "").startswith(name + " → ")]
         if not found:
             for popup in list(_popup(app)):
                 live._ax.AXUIElementPerformAction(popup, _string("AXCancel"))
@@ -267,6 +269,20 @@ def _slot(target, number, plugin=None):
     return found[0]["_element"]
 
 
+def _append_slot(target):
+    """The free slot right under the last plug-in. Removing from the middle leaves a gap,
+    and Accessibility lists that gap after the slots at the end."""
+    empty = [c for c in kids(target) if label(c) in live.EMPTY_SLOT
+             and attr(c, "AXRole") == "AXButton"]
+    lowest = max((live.top(s["_element"]) for s in live._strip(target, True)["inserts"]),
+                 default=None)
+    if lowest is not None:
+        empty = [c for c in empty if live.top(c) > lowest]
+    if not empty:
+        raise NothingWritten("no_empty_slot")
+    return min(empty, key=live.top)
+
+
 def _plugins(target):
     return [s["plugin"] for s in live._strip(target)["inserts"]]
 
@@ -281,11 +297,7 @@ def effect(number, name, change, what, apply=False, project=None, plugin=None):
     result = {"strip": number, "name": name, "change": change, "before": before,
               "applied": bool(apply)}
     if change == "insert":
-        empty = [c for c in kids(target) if label(c) in live.EMPTY_SLOT
-                 and attr(c, "AXRole") == "AXButton"]
-        if not empty:
-            raise LogicError("no_empty_slot")
-        button, names = empty[-1], str(what).split("/")
+        button, names = _append_slot(target), str(what).split("/")
     elif change == "remove":
         button, names = live._child(_slot(target, what, plugin), {"Liste"}), ["Kein Plug-in"]
     else:

@@ -8,8 +8,8 @@ An error after writing began raises Uncertain: observe, do not repeat.
 import time
 from pathlib import Path
 
-from . import (logic_automation, logic_live, logic_project, logic_routing, logic_tracks,
-               logic_write)
+from . import (logic_automation, logic_effects, logic_live, logic_project, logic_routing,
+               logic_tracks, logic_write)
 from .jxa import Blocked
 from .schema import digest
 
@@ -23,7 +23,7 @@ class Uncertain(RuntimeError):
 def fingerprint():
     files = [Path(__file__)] + [Path(m.__file__) for m in
                                 (logic_live, logic_write, logic_tracks, logic_automation,
-                                 logic_project, logic_routing)]
+                                 logic_project, logic_routing, logic_effects)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
@@ -61,6 +61,27 @@ OPERATIONS = {
                       lambda v, apply: logic_write.effect(
                           v["strip"], v["name"], "remove", v["slot"], apply, v["project"],
                           v["plugin"])),
+    "insert_effect_at": (True, ("project", "strip", "name", "path", "position"),
+                         lambda v, apply: logic_effects.insert_at(
+                             v["strip"], v["name"], v["path"], v["position"], apply,
+                             v["project"])),
+    "replace_effect": (True, ("project", "strip", "name", "slot", "plugin", "path"),
+                       lambda v, apply: logic_effects.replace(
+                           v["strip"], v["name"], v["slot"], v["plugin"], v["path"], apply,
+                           v["project"])),
+    "move_effect": (True, ("project", "strip", "name", "slot", "plugin", "to"),
+                    lambda v, apply: logic_effects.move(
+                        v["strip"], v["name"], v["slot"], v["plugin"], v["to"], apply,
+                        v["project"])),
+    "open_effect_window": (True, ("project", "strip", "name", "slot", "plugin"),
+                           lambda v, apply: logic_effects.open_effect(
+                               v["strip"], v["name"], v["slot"], v["plugin"], apply,
+                               v["project"])),
+    "presets": (False, ("window", "plugin"),
+                lambda v, _: logic_effects.presets(v["window"], v["plugin"])),
+    "load_preset": (True, ("window", "plugin", "preset"),
+                    lambda v, apply: logic_effects.load_preset(
+                        v["window"], v["plugin"], v["preset"], apply)),
     "add_send": (True, ("project", "strip", "name", "bus"),
                  lambda v, apply: logic_routing.add_send(
                      v["strip"], v["name"], v["bus"], apply, v["project"])),

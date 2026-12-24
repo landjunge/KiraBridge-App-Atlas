@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 5,
+ "version": 6,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -1023,6 +1023,240 @@
       "strip": "{strip}",
       "name": "{name}",
       "source": "{source}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert_effect_at",
+   "title": "Effekt an einer Position einfügen",
+   "effect": "write",
+   "capability": "mixer.insert.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    },
+    "position": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "insert_effect_at",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "path": "{path}",
+      "position": "{position}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "replace_effect",
+   "title": "Effekt in einem Slot ersetzen",
+   "effect": "destructive",
+   "capability": "mixer.insert.replace",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "replace_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}",
+      "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_effect_window",
+   "title": "Effektfenster in der Regleransicht öffnen",
+   "effect": "write",
+   "capability": "plugin.window.open",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_effect_window",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "presets",
+   "title": "Presets des offenen Plug-ins auflisten",
+   "effect": "read",
+   "capability": "plugin.preset.list",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "presets",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "load_preset",
+   "title": "Preset im offenen Plug-in laden",
+   "effect": "write",
+   "capability": "plugin.preset.load",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "preset": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "load_preset",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}",
+      "preset": "{preset}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_effect",
+   "title": "Effekt samt Einstellung auf eine andere Position verschieben",
+   "effect": "destructive",
+   "capability": "mixer.insert.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "to": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}",
+      "to": "{to}"
      }
     }
    ]

@@ -1,10 +1,10 @@
 # Logic-Steuerung: Stand der Abnahme (24.12.2026, Logic Pro 12.2, deutsch, Intel)
 
-Geprüft an einem gespeicherten Projekt. 29 Aktionen (`cards/drafts/logic-live`, Belege in
+Geprüft an einem gespeicherten Projekt. 35 Aktionen (`cards/drafts/logic-live`, Belege in
 `evidence/`, Lauf `scripts/logic_live_check.py`) sind über den Adapter `macos.logic.live` ausführbar:
 tracks, mixer, transport, parameters, set_parameter, set_strip, set_bypass, insert_effect, remove_effect, add/rename/delete_track, automation_points, create/set/move/clear
 (siehe Karte). dazu open_window, save_project, save_project_as, close_project,
-open_project. Mit Sends/Routing 29 Aktionen: Abnahme 29 von 29 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
+open_project. Mit Sends/Routing 35 Aktionen: mit Effekten/Presets 35 von 35 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
 Zweig `feat/logic-live-adapter`; installiert ist er nicht. Ob der installierte KiraBridge-Dienst die
 Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem Terminal).
 
@@ -64,3 +64,13 @@ Neuöffnen gleich: Send, Pegel, Modus, Umgehen, Ausgang, Aux-Kanäle.
 
 Knopf „Hat Fokus“ wechselt nicht auf andere Spuren (an Logic nachgestellt); Fix im KiraBridge-Zweig
 `fix/logic-select-track`. Der geänderte native Helfer ist noch nicht installiert geprüft.
+
+## Effekte und Presets (24.12.2026)
+
+insert_effect_at, replace_effect, move_effect, open_effect_window, presets, load_preset.
+
+- Entfernen aus der Mitte lässt in Logic eine Lücke; `slot` zählt nur belegte Slots. Anhängen nimmt den
+  freien Slot direkt unter dem letzten Effekt (vorher landete es in der Lücke).
+- Verschieben: Einstellung kopieren, am Ziel einsetzen, alle Werte der Regleransicht vergleichen, erst dann
+  das Original entfernen. Automation des Plug-ins wandert nicht mit; mit Sidechain wird abgelehnt.
+- Belegte Busse heißen in den Menüs „Bus 9 → Aux 1“ und werden so gefunden.
