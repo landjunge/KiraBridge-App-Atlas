@@ -21,11 +21,14 @@ class DraftTests(unittest.TestCase):
         for folder in DRAFTS:
             card, plans = load(folder)
             schema.validate(card)
-            self.assertEqual((plans["status"], plans["not_live_tested"]), ("unverified", True))
+            logs = list(folder.glob("live*.json"))
+            self.assertEqual((plans["status"], plans["not_live_tested"]),
+                             ("unverified", not logs))
             self.assertEqual(list(plans["actions"]), [a["id"] for a in card["actions"]])
             for action in card["actions"]:
                 plan = plans["actions"][action["id"]]
-                self.assertEqual(plan["live_status"], "not_run")
+                if not logs:  # no log, no claim
+                    self.assertEqual(plan["live_status"], "not_run")
                 cases = plan["cases"]
                 self.assertEqual(
                     len({json.dumps([c["setup"], c["values"]], sort_keys=True) for c in cases}), 5)

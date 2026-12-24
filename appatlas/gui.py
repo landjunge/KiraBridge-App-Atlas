@@ -1,6 +1,7 @@
 """Draft runner for routes that act on an app's window: hotkey, menu, url and shortcut.
 
-NOT LIVE TESTED. It is not wired into runners.py, so neither Atlas nor KiraBridge executes it.
+DRAFT. Only the Calculator hotkeys have been observed live (drafts/macos/calculator/live*.json).
+It is not wired into runners.py, so neither Atlas nor KiraBridge executes it.
 ``steps`` turns a route into plain steps and has no effect. ``run`` executes them only when
 APPATLAS_GUI_LIVE=1 is set, and never while Logic Pro is in front.
 """
@@ -9,6 +10,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -108,7 +110,14 @@ def run(card, route, values, call=osascript, act=perform, environ=None):
     if call(FRONT) in PROTECTED:
         raise Refused("Logic Pro is in front")
     for step in planned:
-        if step["op"] in ("require_front", "key", "type", "menu"):
+        if step["op"] == "require_front":  # activation takes a moment
+            for _ in range(20):
+                if call(FRONT) == step["bundle"]:
+                    break
+                time.sleep(0.15)
+            else:
+                raise Refused("the target app did not come to the front")
+        elif step["op"] in ("key", "type", "menu"):
             if call(FRONT) != card["app"]["id"]:
                 raise Refused("the target app is not in front")
         if step["op"] != "require_front":

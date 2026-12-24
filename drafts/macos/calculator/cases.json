@@ -1,13 +1,14 @@
 {
  "status": "unverified",
- "not_live_tested": true,
+ "not_live_tested": false,
  "open": [
   "Ergebnis lesen braucht einen Adapter für Bedienungshilfen; Kennungen erst live ermittelbar.",
+  "Option-Esc (laut Handbuch „alles löschen“) hatte am 24.12.2026 keine Wirkung; Esc wirkt.",
   "Umrechnen (Option-Command-C) und Rechennotizen sind nicht entworfen."
  ],
  "actions": {
   "view-basic": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -49,7 +50,7 @@
    ]
   },
   "view-scientific": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -91,7 +92,7 @@
    ]
   },
   "view-programmer": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5, start states unclean (live-first-run.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -133,14 +134,14 @@
    ]
   },
   "calculate": {
-   "live_status": "not_run",
+   "live_status": "observed 4/5, fifth expectation corrected afterwards (live-first-run.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
     "Bedienungshilfen-Freigabe"
    ],
    "check": "Anzeige über Bedienungshilfen lesen und mit Python-Rechnung vergleichen",
-   "cleanup": "Option-Esc (alles löschen)",
+   "cleanup": "Esc",
    "cases": [
     {
      "id": 1,
@@ -180,7 +181,7 @@
      "values": {
       "expression": "1234567+1"
      },
-     "expect": "Anzeige 1.234.568 mit Tausenderpunkt"
+     "expect": "Anzeige 1234568 (Tausenderpunkte je nach Einstellung)"
     }
    ]
   },
@@ -202,7 +203,7 @@
     },
     {
      "id": 2,
-     "setup": "offene Rechnung 3+",
+     "setup": "offene Rechnung 3+4",
      "values": {},
      "expect": "Anzeige 0, keine Rechnung"
     },

@@ -144,7 +144,7 @@
      "id": "hotkey",
      "kind": "hotkey",
      "keys": [
-      "opt+escape"
+      "escape"
      ]
     }
    ]

@@ -48,7 +48,8 @@ Leerzeichen, Umlauten, Sonderzeichen, Länge) und Nachbardateien, nicht die Frag
 
 ## Offen
 
-- Rechner, Uhr, Bücher, Karten, Sprachmemos: nur Entwürfe, nicht live geprüft (`drafts/`).
+- Rechner, Uhr, Bücher, Karten, Sprachmemos: nur Entwürfe ohne Belege; live
+  beobachtet ist allein ein Teil des Rechners (`drafts/README.md`).
 - Die installierte KiraBridge kennt diese Karten noch nicht. Ihre Kartenquelle muss auf einen
   Stand mit `appatlas/tools/system` und `appatlas/tools/native` umgestellt werden.
 

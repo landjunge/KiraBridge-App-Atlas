@@ -2,7 +2,7 @@
 
     python3 scripts/next_apps/drafts.py
 
-Nothing here has been run against an app. Drafts stay outside cards/ and dist/, carry no
+Only what OBSERVED lists has been run against an app (see live*.json). Drafts stay outside cards/ and dist/, carry no
 receipts and therefore count as "unverified".
 """
 
@@ -12,6 +12,11 @@ from pathlib import Path
 OUT = Path("drafts/macos")
 GUIDE = "https://support.apple.com/guide/"
 TEXT = {"type": "text"}
+# Observed on 24.12.2026, macOS 15.7.4. Observations are not release receipts.
+OBSERVED = {("calculator", "view-basic"): "observed 5/5 (live.json)",
+            ("calculator", "view-scientific"): "observed 5/5 (live.json)",
+            ("calculator", "view-programmer"): "observed 5/5, start states unclean (live-first-run.json)",
+            ("calculator", "calculate"): "observed 4/5, fifth expectation corrected afterwards (live-first-run.json)"}
 OUTF = {"type": "output_file", "kind": "file"}
 
 
@@ -35,13 +40,15 @@ def action(aid, title, de, en, route, cases, check, cleanup, needs, effect="writ
 def card(folder, bundle, name, version, build, sources, actions, open_points):
     target = OUT / folder
     target.mkdir(parents=True, exist_ok=True)
+    for entry, plan in actions:
+        plan["live_status"] = OBSERVED.get((folder, entry["id"]), "not_run")
     data = {"format": "kb-appcard/2", "id": f"macos.{bundle.lower()}", "version": 1,
             "platform": "macos", "app": {"id": bundle, "name": name},
             "compat": {"builds": [{"version": version, "build": build}], "archs": ["x86_64"],
                        "locales": ["de"]},
             "layers": [], "actions": [a for a, _ in actions],
             "origin": {"author": "KiraBridge App Atlas (Entwurf)", "sources": sources}}
-    plans = {"status": "unverified", "not_live_tested": True, "open": open_points,
+    plans = {"status": "unverified", "not_live_tested": not any(k[0] == folder for k in OBSERVED), "open": open_points,
              "actions": {a["id"]: p for a, p in actions}}
     (target / "card.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n",
                                       encoding="utf-8")
@@ -97,15 +104,16 @@ card("calculator", "com.apple.calculator", "Rechner", "11.0", "224",
         ("Modus Standard", {"expression": "9*8"}, "Anzeige 72"),
         ("Modus Standard", {"expression": "100/8"}, "Anzeige 12,5 (deutsches Komma)"),
         ("Modus Standard", {"expression": "5-12"}, "Anzeige −7 (Minuszeichen U+2212 möglich)"),
-        ("Modus Standard", {"expression": "1234567+1"}, "Anzeige 1.234.568 mit Tausenderpunkt")),
+        ("Modus Standard", {"expression": "1234567+1"}, "Anzeige 1234568 (Tausenderpunkte je nach Einstellung)")),
            "Anzeige über Bedienungshilfen lesen und mit Python-Rechnung vergleichen",
-           "Option-Esc (alles löschen)", FOCUS, params={"expression": TEXT}),
-    action("clear-all", "Alles löschen", "Rechner leeren", "clear all", key("opt+escape"), five(
-        ("Anzeige 47", {}, "Anzeige 0"), ("offene Rechnung 3+", {}, "Anzeige 0, keine Rechnung"),
+           "Esc", FOCUS, params={"expression": TEXT}),
+    action("clear-all", "Alles löschen", "Rechner leeren", "clear all", key("escape"), five(
+        ("Anzeige 47", {}, "Anzeige 0"), ("offene Rechnung 3+4", {}, "Anzeige 0, keine Rechnung"),
         ("Ergebnis nach =", {}, "Anzeige 0"), ("Fehleranzeige nach 1/0", {}, "Anzeige 0"),
         ("Anzeige bereits 0", {}, "Anzeige 0")),
            "Anzeige über Bedienungshilfen lesen", "nichts", FOCUS),
 ], ["Ergebnis lesen braucht einen Adapter für Bedienungshilfen; Kennungen erst live ermittelbar.",
+    "Option-Esc (laut Handbuch „alles löschen“) hatte am 24.12.2026 keine Wirkung; Esc wirkt.",
     "Umrechnen (Option-Command-C) und Rechennotizen sind nicht entworfen."])
 
 # --- Uhr --------------------------------------------------------------------------------------
