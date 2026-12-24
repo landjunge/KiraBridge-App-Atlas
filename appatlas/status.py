@@ -99,8 +99,9 @@ def missing_evidence(card, receipts):
         for receipt in receipts:
             used = receipt.get("adapter") if isinstance(receipt, dict) else None
             code = used.get("sha256") if isinstance(used, dict) else None
-            if any(passes(receipt, card, action, route, {**host, "adapter": code}, "native",
-                          once=True)
+            if any(passes(receipt, card, action, route,
+                          {**host, "adapter": code,
+                           "adapters": {route.get("adapter"): code}}, "native", once=True)
                    for route in action["routes"] for host in hosts):
                 return True
         return False
