@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.shasum",
- "version": 2,
+ "version": 3,
  "platform": "macos",
  "app": {
   "id": "com.apple.shasum",

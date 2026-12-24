@@ -94,7 +94,9 @@ def attempt(card, action, route, case, runner):
         if not refused and all(check(e, root) for e in case["expect"]):
             raise schema.CardError("oracle is already satisfied before execution")
         try:
-            result = runner(card, route, values, root)
+            # Like a real call: the program starts in an empty folder, not next to the files.
+            with tempfile.TemporaryDirectory(prefix="atlas-run-") as empty:
+                result = runner(card, route, values, Path(empty))
         except Refused:
             # The runner's own rule refused: right for a case that must be refused.
             return ("pass" if refused and snapshot(root) == before else "blocked"), {}, True
