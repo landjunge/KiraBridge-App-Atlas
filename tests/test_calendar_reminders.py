@@ -3,7 +3,7 @@
 import unittest
 from unittest import mock
 
-from appatlas import jxa
+from appatlas import jxa, robot
 from appatlas.apps.calendar import Calendar
 from appatlas.apps.reminders import Reminders
 
@@ -80,6 +80,55 @@ class Guard(unittest.TestCase):
             self.assertIn(name, Calendar.excluded)
         for cls in ("display alarm", "mail alarm", "sound alarm", "attendee"):
             self.assertNotIn(cls, Calendar.classes)
+
+
+class Preparation(unittest.TestCase):
+    def test_every_name_variant_gets_its_own_objects(self):
+        made = []
+
+        def call(bundle, operation, params, timeout=None):
+            made.append(params["properties"])
+            return {"ok": True, "value": f"id{len(made)}", "error": None}
+
+        for cls, key in ((Calendar, "summary"), (Reminders, "name")):
+            provider = cls()
+            provider.reset()
+            provider.lists, provider.account, provider.titles = [], "A", {}
+            provider.readers, provider.writers = {}, {}
+            provider.started = provider.created = 0
+            with mock.patch.object(jxa, "call", call):
+                made.clear()
+                provider.suffix = " mit Leerzeichen"
+                provider.writer()
+                provider.reader()
+                provider.reader()
+            self.assertEqual(len(made), 4)  # two containers, two items, each made once
+            for properties in made:
+                name = properties.get(key, properties.get("name"))
+                self.assertTrue(name.endswith(" mit Leerzeichen"), name)
+
+    def test_a_failing_preparation_skips_one_property_only(self):
+        class Slow:
+            classes, write_oracle, excluded = ("list",), "app_readback", {}
+
+            def fresh(self, cls):
+                return "x"
+
+            def expected(self, cls, prop, ref):
+                if prop == "color":
+                    raise jxa.Uncertain("timeout")
+                return (lambda value: True), "fixture"
+
+            def scenarios(self):
+                return []
+
+        dictionary = {"classes": {"list": {}}, "commands": {}}
+        spec = {"type": "text", "writable": False}
+        with mock.patch.object(jxa, "properties",
+                               return_value={"color": spec, "name": spec}):
+            plans, skipped = robot.candidates(Slow(), dictionary)
+        self.assertEqual([action["id"] for action, _, _ in plans], ["get.list.name"])
+        self.assertIn("test preparation failed", skipped["get.list.color"])
 
 
 if __name__ == "__main__":

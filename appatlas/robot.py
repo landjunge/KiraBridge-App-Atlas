@@ -48,48 +48,61 @@ def as_values(ref):
     return dict(ref) if isinstance(ref, dict) else {"object": ref}
 
 
+def _property_plans(provider, cls, prop, spec, plans, skipped):
+    """The get and set plan of one property. Asking the provider may call the app."""
+    obj = {"type": "app_object"}
+    get_id = discover.slug("get", cls, prop)
+    if provider.expected(cls, prop, provider.fresh(cls)) is None:
+        skipped[get_id] = "no independent expectation for this property"
+    else:
+        def read(number, cls=cls, prop=prop):
+            ref = provider.fresh(cls)
+            match, _ = provider.expected(cls, prop, ref)
+            return as_values(ref), lambda reply: match(reply["value"])
+        route = {"command": "get", "class": cls, "property": prop}
+        oracle = provider.expected(cls, prop, provider.fresh(cls))[1]
+        params = {key: obj if key == "object" else {"type": "text"}
+                  for key in as_values(provider.fresh(cls))}
+        plans.append((action_for(get_id, route, params, "read"), read, oracle))
+    if not spec["writable"]:
+        return
+    set_id = discover.slug("set", cls, prop)
+    kind = VALUE_TYPES.get(spec["type"])
+    if not kind or provider.change(cls, prop, provider.scratch(cls), 0) is None:
+        skipped[set_id] = f"no automatic write scenario (type {spec['type']})"
+        return
+
+    def write(number, cls=cls, prop=prop):
+        ref = provider.scratch(cls)
+        value, holds = provider.change(cls, prop, ref, number)
+        if holds():
+            raise RuntimeError("expected state already holds before the call")
+        return {**as_values(ref), "value": value}, lambda reply: holds()
+    route = {"command": "set", "class": cls, "property": prop}
+    params = {key: obj if key == "object" else {"type": "text"}
+              for key in as_values(provider.scratch(cls))}
+    params["value"] = {"type": kind}
+    oracle = provider.write_oracle
+    plans.append((action_for(set_id, route, params, "write"), write, oracle))
+
+
 def candidates(provider, dictionary):
     """Yields (action, prepare(n) -> (values, check(reply)), oracle) and collects skips."""
     skipped = {}
     plans = []
-    obj = {"type": "app_object"}
     for cls in provider.classes:
         if cls not in dictionary["classes"]:
             continue
         for prop, spec in jxa.properties(dictionary, cls).items():
-            get_id = discover.slug("get", cls, prop)
-            if provider.expected(cls, prop, provider.fresh(cls)) is None:
-                skipped[get_id] = "no independent expectation for this property"
-            else:
-                def read(number, cls=cls, prop=prop):
-                    ref = provider.fresh(cls)
-                    match, _ = provider.expected(cls, prop, ref)
-                    return as_values(ref), lambda reply: match(reply["value"])
-                route = {"command": "get", "class": cls, "property": prop}
-                oracle = provider.expected(cls, prop, provider.fresh(cls))[1]
-                params = {key: obj if key == "object" else {"type": "text"}
-                          for key in as_values(provider.fresh(cls))}
-                plans.append((action_for(get_id, route, params, "read"), read, oracle))
-            if not spec["writable"]:
-                continue
-            set_id = discover.slug("set", cls, prop)
-            kind = VALUE_TYPES.get(spec["type"])
-            if not kind or provider.change(cls, prop, provider.scratch(cls), 0) is None:
-                skipped[set_id] = f"no automatic write scenario (type {spec['type']})"
-                continue
-
-            def write(number, cls=cls, prop=prop):
-                ref = provider.scratch(cls)
-                value, holds = provider.change(cls, prop, ref, number)
-                if holds():
-                    raise RuntimeError("expected state already holds before the call")
-                return {**as_values(ref), "value": value}, lambda reply: holds()
-            route = {"command": "set", "class": cls, "property": prop}
-            params = {key: obj if key == "object" else {"type": "text"}
-                      for key in as_values(provider.scratch(cls))}
-            params["value"] = {"type": kind}
-            oracle = provider.write_oracle
-            plans.append((action_for(set_id, route, params, "write"), write, oracle))
+            try:
+                _property_plans(provider, cls, prop, spec, plans, skipped)
+            except (OSError, RuntimeError, jxa.Blocked, jxa.Uncertain) as exc:
+                # One slow or failing preparation must not abort the whole build.
+                planned = {action["id"] for action, _, _ in plans}
+                for verb in ("get", "set") if spec["writable"] else ("get",):
+                    identifier = discover.slug(verb, cls, prop)
+                    if identifier not in planned:
+                        skipped[identifier] = f"test preparation failed: {exc}"
     for identifier, route, params, prepare, effect, oracle in provider.scenarios():
         plans.append((action_for(identifier, route, params, effect), prepare, oracle))
     for action, _, _ in plans:
