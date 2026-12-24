@@ -1,5 +1,6 @@
 import plistlib
 import tempfile
+import sys
 import unittest
 from pathlib import Path
 
@@ -33,6 +34,7 @@ class Translation(unittest.TestCase):
             self.operation(jxa.SYSTEM_EVENTS, "delete", "file", {"object": "a.txt"})
 
 class Providers(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "darwin", "uses macOS file attributes")
     def test_system_events_refuses_objects_it_did_not_create(self):
         with tempfile.TemporaryDirectory() as tmp:
             provider = providers.SystemEvents(Path(tmp).resolve() / "base")
