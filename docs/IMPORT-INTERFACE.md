@@ -52,3 +52,13 @@ Belege tragen unter `adapter` Bibliotheksversion, Adapter-ID und den SHA-256 üb
 ## Zweite Abnahmestufe
 
 KiraBridge ruft dieselbe Funktion über die für Kira verfügbaren Werkzeuge auf, prüft das Ergebnis unabhängig und schreibt einen Beleg `kb-receipt/1` mit `mode: "kirabridge"` und denselben Feldern wie der native Beleg (`digest` = `appatlas.schema.action_digest`). Erst damit und mit signiertem Katalogeintrag wird `approved` erreicht.
+
+## Search companion files (kb-cardsearch/1)
+
+`<dist>/search/<package name>.json` plus `index.json`, written by `python -m appatlas.search`.
+They add words for finding an action: title, description and keywords (de/en), parameter labels,
+how an object parameter is resolved (`posix_path`, `name`, `id`, `adapter_id`), the result kind,
+permissions and examples. Bind an entry by `package_sha256` and the action's `digest`, ignore it
+otherwise. Everything that drives execution (route, types, effect, status) is read from the card
+only. `value_type: null` and an empty `examples` mean not proven; an example is listed only when
+the check plan it comes from is the one named in the receipt.
