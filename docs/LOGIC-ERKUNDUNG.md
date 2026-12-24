@@ -75,3 +75,23 @@ Testprojekt und eine Freigabe dafür.
 | Instrument, Patch | `AuCU`-Blöcke nennen Plug-ins, Zuordnung zum Kanalzug ungeklärt | zweite Quelle zum Gegenlesen |
 | Mixer, Editor öffnen | Tastenbefehl oder Bedienungshilfen | ändert die Oberfläche; Atlas hat keinen Ausführer |
 | Live-Spurliste | Bedienungshilfen oder Control Surface | Testprojekt |
+
+## Logic starten, öffnen, schließen (24.12.2026, je einmal gemessen)
+
+Nur über Logics Standard-Skriptbefehle und `open`, ohne Bildschirmsteuerung.
+
+| Schritt | Beobachtung |
+| --- | --- |
+| `open -g -a` ohne Datei | nach 7,8 s antwortet Logic; in 60 s kein Dokument und kein per Skript sichtbares Fenster |
+| `open -g -a` mit Projekt, Logic läuft | Dokument nach 13,2 s beim ersten, 1,9 s beim zweiten Mal |
+| Kaltstart mit Projekt | Dokument nach 47,0 s |
+| Speichern | `command.save` mit Ziel über den Dokumentnamen; danach `modified` = false |
+| Schließen | `command.close` (kein Parameter `saving`); vorher `modified` prüfen |
+| Beenden | `command.quit` ohne offene Dokumente, 1,4 bis 1,5 s |
+
+Regeln für einen Bot: erst `documents` lesen; bei `modified` = true nichts schließen, sondern
+fragen; das Dokument über seinen Namen ansprechen (ein Index wird für Änderungen abgelehnt);
+auf das erwartete Dokument warten statt auf eine feste Zeit (mindestens 90 s Geduld).
+
+Offen: ob beim Start ohne Datei ein Projektwähler erscheint (braucht den Bildschirm) und was
+die gespeicherte Einstellung `startupAction` = 6 bedeutet.
