@@ -9,6 +9,15 @@ description = "Checked, declarative app control cards for KiraBridge"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+# Apple events. Pinned: receipts are only valid for the adapter code they were made with.
+apple = [
+    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters@712f44c7827996347b266367e738799cff65542e",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
 [project.scripts]
 appatlas = "appatlas.__main__:main"
 

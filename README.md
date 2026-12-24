@@ -23,13 +23,16 @@ Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herst
 
 ## Benutzung
 
-Python ab 3.11; `ssh-keygen` für Katalogsignaturen. Paketformat, Bibliothek und Katalog brauchen keine Zusatzpakete. Apple Events (bauen und ausführen) laufen über die gemeinsame Bibliothek [KiraBridge App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters), die KiraBridge ebenfalls verwenden soll. Bis sie einen festen Stand hat, neben diesem Repository auschecken:
+Python ab 3.11; `ssh-keygen` für Katalogsignaturen. Paketformat, Bibliothek und Katalog brauchen keine Zusatzpakete. Apple Events (bauen und ausführen) laufen über die gemeinsame Bibliothek [KiraBridge App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters), die KiraBridge ebenfalls verwenden soll. Atlas pinnt deren Release v0.1.0 (`712f44c`):
 
 ```sh
-uv venv -p 3.11 build/venv && uv pip install -p build/venv/bin/python "websockets>=15,<19"
-export PYTHONPATH="$PWD/../KiraBridge-App-Adapters/src"
+uv venv -p 3.11 build/venv && uv pip install -p build/venv/bin/python -e ".[apple]"
 alias python3="$PWD/build/venv/bin/python"
 ```
+
+## Fertige Karten
+
+`dist/macos/` enthält die geprüften Pakete für Finder und Notizen mit `SHA256SUMS`. Sie sind unsigniert (Status `reported`) und gelten nur für den in den Belegen genannten App-Build, Architektur, Sprache und Adaptercode.
 
 Selbstständiger Lauf für alle unterstützten Apps (macOS, derzeit Finder und Notizen). Er legt eigene Testordner und Testnotizen an und entfernt sie wieder:
 

@@ -2,9 +2,9 @@
 
 ## Gemeinsame Adapterbibliothek
 
-Apple Events und SDEF kommen aus KiraBridge App Adapters; der eigene Treiber und Parser in Atlas sind entfernt. Der native Lauf wurde damit am 24.12. von Null wiederholt, gegen einen **noch nicht committeten** Stand der Bibliothek (Basis `e461375`). Ändern sich die verwendeten Dateien, baut `auto` die Karten neu.
+Apple Events und SDEF kommen aus KiraBridge App Adapters v0.1.0 (`712f44c`, gepinnt in `pyproject.toml`); der eigene Treiber und Parser in Atlas sind entfernt. Die Pakete in `dist/macos/` wurden am 24.12. damit von Null gebaut: Finder 33 und Notizen 20 Aktionen, je 10 von 10 Läufen.
 
-Noch offen: fester Versionsstand als Abhängigkeit (dann auch in der CI; der Übersetzungstest wird dort heute übersprungen), `cli`-Routen laufen weiter über Atlas, die übrigen Adapter der Bibliothek nutzt der Roboter noch nicht.
+Noch offen: Die Bibliothek ist privat, deshalb installiert die CI sie nicht (Übersetzungstest wird dort übersprungen; die Pakete selbst werden geprüft). `cli`-Routen laufen weiter über Atlas, die übrigen Adapter der Bibliothek nutzt der Roboter noch nicht.
 
 ## Selbstständiger Ablauf (macOS)
 
@@ -20,7 +20,7 @@ Nach einem App-Update erkennt `auto` den neuen Build und prüft neu. Veröffentl
 
 ## Nativ belegt
 
-macOS 15.7.4 (24G517), x86_64, Deutsch, je 5 Läufe:
+macOS 15.7.4 (24G517), x86_64, Deutsch, Finder und Notizen je 10 Läufe, `textutil` 30:
 
 | App | Aktionen | Prüfung |
 |---|---|---|

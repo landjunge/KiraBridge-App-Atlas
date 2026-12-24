@@ -310,6 +310,26 @@ class AdapterEvidenceTests(unittest.TestCase):
         self.assertEqual([], status.missing_evidence(card, [proof]))
 
 
+class ReleasedPackageTests(unittest.TestCase):
+    """What dist/ offers KiraBridge: intact, proven for every action, tied to one adapter."""
+
+    def test_packages_match_checksums_and_carry_native_evidence(self):
+        folder = ROOT / "dist/macos"
+        sums = (folder / "SHA256SUMS").read_text(encoding="utf-8").split("\n")
+        listed = {name: sha for sha, name in (line.split("  ") for line in sums if line)}
+        self.assertEqual(sorted(listed), sorted(p.name for p in folder.glob("*.kbcard")))
+        adapters = set()
+        for name, sha in listed.items():
+            item = package.read(folder / name)
+            self.assertEqual(sha, item["sha256"], name)
+            self.assertEqual([], status.missing_evidence(item["card"], item["receipts"]), name)
+            self.assertEqual(len(item["card"]["actions"]), len(item["receipts"]), name)
+            self.assertTrue(all(r["mode"] == "native" and r["passed"] == r["runs"] >= 10
+                                for r in item["receipts"]), name)
+            adapters |= {r["adapter"]["sha256"] for r in item["receipts"]}
+        self.assertEqual(1, len(adapters))
+
+
 class InventoryTests(unittest.TestCase):
     def test_coverage_marks_open_functions_and_updates(self):
         with tempfile.TemporaryDirectory() as tmp:
