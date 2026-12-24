@@ -37,7 +37,7 @@ class Refused(Blocked):
 def check_values(card, route, values):
     """Refuse values that would act as switches, and targets that lead elsewhere."""
     previous = ""
-    for template in route["args"]:
+    for template in route.get("args", []):
         for name in PLACEHOLDER.findall(template):
             guarded = route["tool"] in STRICT or not previous.startswith("-")
             if template.startswith("{") and guarded and values[name].startswith("-"):
@@ -61,6 +61,7 @@ def check_values(card, route, values):
 def run(card, route, values, cwd, bundle=None):
     begun = time.perf_counter()
     if route["kind"] == "apple_event" and card["platform"] == "macos" and sys.platform == "darwin":
+        check_values(card, route, values)  # existing export targets, ranges
         bundle = bundle or bundle_of(card["app"]["id"])
         jxa.launch(bundle)
         reply, ms = jxa.execute(bundle, route, values)

@@ -24,7 +24,9 @@ ROUTES = {
 # cli "stdout": output_file parameter that receives what the tool prints.
 OPTIONAL = {"apple_event": {"property"}, "cli": {"stdout"}}
 APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write",
-                 "duplicate": "write", "move": "write", "delete": "destructive"}
+                 "duplicate": "write", "move": "write", "delete": "destructive",
+                 # Group membership, and files into or out of an app's library.
+                 "add": "write", "remove": "write", "import": "write", "export": "write"}
 TERM = re.compile(r"[a-zA-Z][a-zA-Z ]{0,60}")
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")
 ID = re.compile(r"[a-z0-9](?:[a-z0-9_-]|\.(?!\.)){0,126}[a-z0-9]|[a-z0-9]", re.I)
