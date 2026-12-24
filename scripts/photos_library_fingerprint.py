@@ -5,10 +5,23 @@ picture. Photos' own databases are left out: macOS services rewrite them on thei
 """
 
 import hashlib
+import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT = Path.home() / "Pictures/Photos Library.photoslibrary"
+def open_library():
+    """The library Photos really has open. It need not be the one under ~/Pictures."""
+    pids = subprocess.run(["/usr/bin/pgrep", "-x", "Photos"], capture_output=True, text=True)
+    if pids.returncode:
+        raise SystemExit("start Photos first, or name the library as argument")
+    files = subprocess.run(["/usr/sbin/lsof", "-p", pids.stdout.split()[0], "-Fn"],
+                           capture_output=True, text=True).stdout
+    found = {line[1:line.index(".photoslibrary") + 14] for line in files.splitlines()
+             if line.startswith("n/") and ".photoslibrary/" in line
+             and "Syndication.photoslibrary" not in line}
+    if len(found) != 1:
+        raise SystemExit(f"cannot tell which library is open: {sorted(found)}")
+    return Path(found.pop())
 
 
 def fingerprint(library):
@@ -24,4 +37,4 @@ def fingerprint(library):
 
 
 if __name__ == "__main__":
-    print(*fingerprint(sys.argv[1] if len(sys.argv) > 1 else DEFAULT))
+    print(*fingerprint(sys.argv[1] if len(sys.argv) > 1 else open_library()))

@@ -104,7 +104,8 @@ class TrialTests(unittest.TestCase):
             return {"accepted": True, "metrics": {"ms": 1.0}}
 
         def messy(card, route, values, cwd):
-            (cwd / "B/quelle.txt").write_text("changed")
+            # The program starts elsewhere; it reaches files only through its parameters.
+            (Path(values["source"]).parents[1] / "B/quelle.txt").write_text("changed")
             return fake(card, route, values, cwd)
 
         for runner in (liar, messy):
