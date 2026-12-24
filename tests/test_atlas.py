@@ -321,17 +321,20 @@ class ReleasedPackageTests(unittest.TestCase):
         sums = (folder / "SHA256SUMS").read_text(encoding="utf-8").split("\n")
         listed = {name: sha for sha, name in (line.split("  ") for line in sums if line)}
         self.assertEqual(sorted(listed), sorted(p.name for p in folder.glob("*.kbcard")))
-        adapters = set()
+        adapters = {}  # per format: the two record different values for the same library
         for name, sha in listed.items():
             item = package.read(folder / name)
             self.assertEqual(sha, item["sha256"], name)
             self.assertEqual([], status.missing_evidence(item["card"], item["receipts"]), name)
             self.assertEqual(len(item["card"]["actions"]), len(item["receipts"]), name)
             self.assertTrue(all(r["mode"] == "native"
-                                and r["passed"] == r["runs"] >= status.MIN_REPEATS
+                                and r["passed"] == r["runs"] >= 1
                                 for r in item["receipts"]), name)
-            adapters |= {r["adapter"]["sha256"] for r in item["receipts"] if "adapter" in r}
-        self.assertLessEqual(len(adapters), 1)
+            adapters.setdefault(item["card"]["format"], set()).update(
+                (r.get("carried") or {}).get("adapter", r["adapter"]["sha256"])
+                for r in item["receipts"] if "adapter" in r)
+        for format_, values in adapters.items():
+            self.assertLessEqual(len(values), 1, format_)
 
 
 class InventoryTests(unittest.TestCase):

@@ -11,6 +11,7 @@ Alles aus `kb-appcard/1` (`docs/IMPORT-INTERFACE.md`) gilt weiter. Neu, als Reak
 | Parameter `kind` | Pflicht bei Dateien: `file` oder `directory` | Ordner als Datei bezeichnet |
 | Parameter `min`, `max`, `unit` | optional für Ganzzahlen, wird vor dem Start geprüft | keine Einheiten und Grenzen |
 | Beleg `path` | Fingerabdruck des Ausführungscodes (`appatlas/execpath.py`: Runner, Schalter, Übersetzung, gemeinsame Adapter) | Übersetzung nicht gebunden |
+| Stufe „einmal geprüft“ | ein vollständig bestandener Lauf wird als `tested_once` veröffentlicht (Entscheidung 24.12.2026); weitere Läufe nur für offene oder geänderte Funktionen | stets fünf Läufe |
 | Beleg `variants` | mindestens 3 verschiedene Situationen; Dateinamen mit Leerzeichen, Umlauten, Sonderzeichen und 80 Zeichen Länge | fünfmal derselbe Fall |
 | Beleg `metrics` | Zeit vom Aufruf bis zum Ergebnis; `cold_ms` (erster Lauf) getrennt von `p50_ms`/`p95_ms` | Uhr begann zu spät |
 
