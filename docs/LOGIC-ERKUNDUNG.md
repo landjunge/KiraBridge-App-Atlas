@@ -116,3 +116,39 @@ Andere Projekte lesen Lautstärke und Panorama live über die Bedienungshilfen, 
 `MongLong0214/logic-pro-mcp` (MIT; laut README an Logic 13.0 qualifiziert). Nicht
 installiert und nicht erprobt. Die Dateistruktur beschreibt ebenso
 <https://miyagawa.co/blog/logic-projectdata> (Logic 12.4).
+
+## Steuerwege: virtueller Mackie Control (24.12.2026, je einmal)
+
+`scripts/logic_mcu_probe.py` legt per CoreMIDI zwei virtuelle Ports („Atlas MCU“) an; Transport
+und Aufnahme sind darin gesperrt. Logic 12.2 erkannte das Gerät selbst und legte es als
+„Mackie Control“ an. An einer eigenen Kopie der Vorlage „Songwriter“, nichts abgespielt.
+
+| Funktion | Erste Rückmeldung | Rücklesen |
+| --- | --- | --- |
+| Spurnamen (gekürzt auf 6 Zeichen) und Fader aller 8 Kanäle | sofort | Anzeige |
+| Fader setzen (Kanal 2) | 48 ms | Echo 9990 bei 10000, −5,8 dB; Fader in der Anzeige bewegt |
+| Pan per V-Pot | 3 bis 8 ms | LCD +3 und −4; Regler in der Anzeige gedreht |
+| Mute, Solo, Auswahl | 24 bis 26 ms | LEDs und Anzeige |
+| Ansicht Pan / Spur / Instrument | 21 bis 33 ms | LCD; Instrumentansicht nennt `DrmKit`, `Piano` |
+| Kanalfenster um eins verschieben | 26 bis 34 ms | LCD |
+
+Die Zeiten sind die erste MIDI-Antwort nach dem Senden, nicht die Bestätigung des Werts.
+
+Zu beachten: Ein bereits eingerichtetes Gerät (hier „MCU Pro“) verschiebt das neue um 8 Kanäle
+(Faderbank-Versatz, von Hand auf 0 gestellt). Befehle wirken je nach gewählter Ansicht
+anders (ein V-Pot-Befehl blieb wirkungslos), deshalb vorher das LCD lesen. Die
+Einstellungsdatei `com.apple.logic.pro.cs` wurde vorher gesichert und nach dem Beenden
+byte-gleich wiederhergestellt.
+
+**Vergleich Bedienungshilfen:** Spurköpfe und Regler sind sichtbar, Pan und Lautstärke lassen
+sich laut KiraBridge (`logic_control.py`) nur schrittweise ändern; Menüs gingen, Aufklappmenüs
+und das Tippen im Speicherdialog nicht. Latenz hier nicht messbar.
+
+**Vorhandene Route:** KiraBridge hat denselben Weg bereits (`mcu.py`, `midi_mcu_bank.py`,
+Portpaare „KiraBridge MCU“, XT 1–3); dort weiterbauen, nicht in Atlas doppeln.
+
+**Netzwerk:** Logic hört auf UDP 7000 und einem TCP-Port. Nicht erprobt; ein dokumentiertes
+offenes Protokoll wurde nicht gefunden (TouchOSC und Logic Remote richten sich selbst ein).
+
+**Offen:** Instrument wechseln, Spur anlegen/umbenennen, 16 und mehr Kanäle (XT oder
+Bankwechsel um 8), Plug-in-Parameter, Editor, OSC.
