@@ -41,6 +41,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -72,6 +73,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "docx",
             "-format",
@@ -103,6 +105,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "doc",
             "-format",
@@ -134,6 +137,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "odt",
             "-format",
@@ -165,6 +169,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "wordml",
             "-format",
@@ -196,6 +201,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "webarchive",
             "-format",
@@ -227,6 +233,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -256,6 +263,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "html",
             "-format",
@@ -285,6 +293,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -314,6 +323,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -343,6 +353,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -462,6 +473,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -495,6 +507,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -528,6 +541,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "txt",
             "-format",
@@ -561,6 +575,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -592,6 +607,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -628,6 +644,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -664,6 +681,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -700,6 +718,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -736,6 +755,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -772,6 +792,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -808,6 +829,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -844,6 +866,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -877,6 +900,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -910,6 +934,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -943,6 +968,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -976,6 +1002,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "rtf",
             "-format",
@@ -1009,6 +1036,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-cat",
             "txt",
             "-format",
@@ -1044,6 +1072,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-cat",
             "rtf",
             "-format",
@@ -1079,6 +1108,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-cat",
             "docx",
             "-format",
@@ -1136,6 +1166,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "html",
             "-format",
@@ -1167,6 +1198,7 @@
           "kind": "cli",
           "tool": "textutil",
           "args": [
+            "-noload",
             "-convert",
             "html",
             "-format",

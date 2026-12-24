@@ -22,7 +22,7 @@ Je Plattform getrennt: `<plattform>/index.json`, `index.json.sig` (OpenSSH, Name
 2. Vertrauen nur aus einem gültig signierten Katalog ableiten, mit vom Nutzer hinterlegtem Prüferschlüssel. Ein Direktimport ist nie vertrauenswürdig.
 3. Status berechnen, nie aus dem Paket übernehmen (`appatlas/status.py`).
 4. Eine Route nur über die eigenen, vorhandenen Werkzeuge und Berechtigungen ausführen. `tool` ist ein Name, den KiraBridge selbst einem geprüften Programm zuordnet. Unbekannter Name oder unbekannte Art: nicht ausführen.
-5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade absolut verlangen und an den freigegebenen Bereich binden. Feste Argumente einer Karte dürfen keine Pfade enthalten (`appatlas/schema.py`); Programme in einem leeren Arbeitsordner starten.
+5. Parameter als einzelne Argumente übergeben, nie über eine Shell. Dateipfade absolut verlangen und an den freigegebenen Bereich binden. Feste Argumente einer Karte dürfen keine Pfade enthalten (`appatlas/schema.py`); Programme in einem leeren Arbeitsordner starten. Nur Schalter aus `appatlas/flags.py` zulassen, Pflichtschalter verlangen, Werte mit führendem `-` wie in `runners.check_values` abweisen und keine Ziele mit symbolischen Verknüpfungen beschreiben.
 6. Bei `ack_reliable: false` das Ergebnis selbst prüfen. Bei unklarem Ausgang weder wiederholen noch einen zweiten Weg nehmen.
 
 ## Route `apple_event`

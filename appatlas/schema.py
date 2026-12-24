@@ -4,6 +4,8 @@ import hashlib
 import json
 import re
 
+from .flags import FLAGS, REQUIRED
+
 FORMAT = "kb-appcard/1"
 PLATFORMS = ("macos", "windows", "linux")
 ARCHS = ("x86_64", "arm64")
@@ -171,6 +173,14 @@ def validate_action(action, layers):
                 literal = PLACEHOLDER.sub("", arg)
                 need(not any(mark in literal for mark in ("/", "\\", "..", "~")),
                      f"{where}: literal path in argument {arg!r}")
+            tool = route["tool"]
+            if tool in FLAGS:
+                for arg in route["args"]:
+                    need(not arg.startswith("-") or arg in FLAGS[tool],
+                         f"{where}: {tool} switch {arg!r} is not reviewed")
+                when, switch = REQUIRED.get(tool, (set(), None))
+                if switch and (when is None or when & set(route["args"])):
+                    need(switch in route["args"], f"{where}: {tool} requires {switch}")
             if "stdout" in route:
                 found = PLACEHOLDER.fullmatch(str(route["stdout"]))
                 need(found and action["params"][found[1]]["type"] == "output_file",

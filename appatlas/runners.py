@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from . import jxa
+from .flags import STRICT
 from .jxa import Blocked, Uncertain
 from .schema import PLACEHOLDER
 from .tools import TOOLS
@@ -29,6 +30,24 @@ def bundle_of(app_id):
     return found[0]
 
 
+def check_values(card, route, values):
+    """Refuse values that would act as switches, and targets that lead elsewhere."""
+    previous = ""
+    for template in route["args"]:
+        for name in PLACEHOLDER.findall(template):
+            guarded = route["tool"] in STRICT or not previous.startswith("-")
+            if template.startswith("{") and guarded and values[name].startswith("-"):
+                raise Blocked(f"{name}: value must not start with '-'")
+        previous = template
+    action = next((a for a in card["actions"] if route in a["routes"]), {"params": {}})
+    for name, spec in action["params"].items():
+        if spec["type"] == "output_file" and name in values:
+            target = Path(values[name])
+            if target.is_symlink() or (target.is_dir()
+                                       and any(p.is_symlink() for p in target.rglob("*"))):
+                raise Blocked(f"{name}: target is or contains a symlink")
+
+
 def run(card, route, values, cwd, bundle=None):
     if route["kind"] == "apple_event" and card["platform"] == "macos" and sys.platform == "darwin":
         bundle = bundle or bundle_of(card["app"]["id"])
@@ -41,12 +60,15 @@ def run(card, route, values, cwd, bundle=None):
     program = TOOLS[card["platform"]].get(route["tool"])
     if not program or not os.path.isfile(program):
         raise Blocked(f"tool not available: {route['tool']}")
+    check_values(card, route, values)
     args = [PLACEHOLDER.sub(lambda m: values[m[1]], a) for a in route["args"]]
     env = {k: os.environ[k] for k in ("PATH", "LANG", "SYSTEMROOT") if k in os.environ}
     env.update(HOME=str(cwd), TMPDIR=tempfile.gettempdir())
     target = None
     if "stdout" in route:
         target = Path(values[PLACEHOLDER.fullmatch(route["stdout"])[1]])
+        if not target.parent.is_dir():
+            raise Blocked("output folder does not exist")
         if target.exists():
             raise Blocked("output file already exists")
     captured = tempfile.TemporaryFile()

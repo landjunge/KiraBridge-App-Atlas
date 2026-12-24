@@ -7,9 +7,9 @@ import wave
 import zlib
 from pathlib import Path
 
+from appatlas.flags import FLAGS
 from appatlas import schema
 from appatlas.oracles import ORACLES
-from appatlas.tools import TOOLS
 
 CARDS = Path(__file__).resolve().parents[1] / "cards/macos"
 FOLDERS = ("afconvert", "afinfo", "iconutil", "say", "sips", "textutil-documents", "tiffutil")
@@ -80,7 +80,7 @@ class MediaCardTests(unittest.TestCase):
                 self.assertTrue(all(p["negative"]["refused"] for p in plan.values()))
 
     def test_no_card_runs_code_or_makes_a_sound(self):
-        self.assertNotIn("sips", TOOLS["macos"])  # -j runs JavaScript
+        self.assertFalse({"-j", "--js"} & FLAGS["sips"])  # runs JavaScript
         for folder in FOLDERS:
             card = json.loads((CARDS / folder / "card.json").read_text("utf-8"))
             for action in card["actions"]:
