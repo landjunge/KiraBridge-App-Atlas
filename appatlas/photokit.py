@@ -66,7 +66,7 @@ def run(route, values, helper=None, used=None):
         raise Blocked(f"adapter has no operation {route['operation']}")
     begun = time.perf_counter()
     result = shared.invoke(used, route["operation"], arguments(route, values),
-                           timeout=DIALOG_TIMEOUT if wanted.effect == "destructive" else TIMEOUT,
+                           timeout=DIALOG_TIMEOUT if route["operation"].startswith("delete") else TIMEOUT,
                            grants={shared.permission(used, wanted)})
     text = f"{result.error}: {result.detail}"
     if result.status == "unknown":
