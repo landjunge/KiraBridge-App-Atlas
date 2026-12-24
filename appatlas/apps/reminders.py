@@ -67,17 +67,11 @@ class Reminders(Container):
     def setup(self):
         self.reset()
         self.lists, self.account = [], None
-        self.started = time.time()
+        self.readers, self.writers, self.titles = {}, {}, {}
+        self.started = self.created = time.time()
         try:
-            self.home = self.new_list(color="#FF2968", emblem="symbol3")
-            self.name = self.get("list", "name", self.home)
-            self.account = self.get("list", "container", self.home)
-            self.own.add(self.account)
-            self.reminder = self.new_reminder(
-                self.home, name="Nordlicht 47", body="Kuestenprobe-47", flagged=True,
-                priority=5, **{"due date": date(DUE)})
-            self.writable = self.new_list()
-            self.writable_reminder = self.new_reminder(self.writable)
+            self.reader()
+            self.writer()
             self.other = self.new_list()
             self.control = self.new_reminder(self.other, name="Suedlicht 47",
                                              body="Kontrolle-47")
@@ -86,16 +80,40 @@ class Reminders(Container):
             self.cleanup()
             raise
 
+    def reader(self):
+        """List and reminder for the read trials of the current name variant."""
+        if self.suffix not in self.readers:
+            home = self.new_list(color="#FF2968", emblem="symbol3")
+            if not self.account:
+                self.account = self.get("list", "container", home)
+                self.own.add(self.account)
+            title = f"Nordlicht 47{self.suffix}"
+            reminder = self.new_reminder(
+                home, name=title, body="Kuestenprobe-47", flagged=True,
+                priority=5, **{"due date": date(DUE)})
+            self.titles[reminder] = title
+            self.readers[self.suffix] = {"list": home, "reminder": reminder}
+            self.created = time.time()
+        return self.readers[self.suffix]
+
+    def writer(self):
+        if self.suffix not in self.writers:
+            ref = self.new_list()
+            self.writers[self.suffix] = {"list": ref, "reminder": self.new_reminder(ref)}
+        return self.writers[self.suffix]
+
     def new_list(self, **properties):
         name = self.new_name()
         ref = self.call("make", {"class": "list", "properties": {"name": name, **properties}})
         self.own.add(ref)
         self.lists.append(ref)
+        self.titles[ref] = name
         return ref
 
     def new_reminder(self, container, **properties):
         ref = self.call("make", {"class": "reminder", "at": ref_to("list", container),
-                                 "properties": {"name": "Entwurf 47", **properties}})
+                                 "properties": {"name": f"Entwurf 47{self.suffix}",
+                                                **properties}})
         self.own.add(ref)
         return ref
 
@@ -124,10 +142,10 @@ class Reminders(Container):
                      for p in ("name", "body", "completed", "flagged", "container"))
 
     def fresh(self, cls):
-        return self.reminder if cls == "reminder" else self.home
+        return self.reader()[cls]
 
     def scratch(self, cls):
-        return self.writable_reminder if cls == "reminder" else self.writable
+        return self.writer()[cls]
 
     def missing(self, cls):
         return self.absent
@@ -142,19 +160,19 @@ class Reminders(Container):
 
         if cls == "reminder":
             table = {
-                "name": (is_("Nordlicht 47"), "fixture"),
+                "name": (is_(self.titles.get(ref)), "fixture"),
                 "body": (is_("Kuestenprobe-47"), "fixture"),
                 "flagged": (is_(True), "fixture"), "priority": (is_(5), "fixture"),
                 "completed": (is_(False), "fixture"),
                 "due date": (near(stamp(DUE)), "fixture"),
                 "id": (is_(ref), "app_readback"),
-                "container": (is_(self.home), "app_readback"),
+                "container": (is_(self.reader()["list"]), "app_readback"),
                 "creation date": (between, "fixture"),
                 "modification date": (between, "fixture"),
             }
         else:
             table = {
-                "name": (is_(self.name), "fixture"),
+                "name": (is_(self.titles.get(ref)), "fixture"),
                 "color": (is_("#FF2968"), "fixture"), "emblem": (is_("symbol3"), "fixture"),
                 "id": (is_(ref), "app_readback"),
                 "container": (is_(self.account), "app_readback"),
@@ -162,7 +180,7 @@ class Reminders(Container):
         return table.get(prop)
 
     def change(self, cls, prop, ref, number):
-        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}"
+        marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
 
         def holds_value(value):
             return value, lambda: self.get(cls, prop, ref) == value
@@ -191,7 +209,7 @@ class Reminders(Container):
 
         def read_date(prop, given, wanted):
             def prepare(number):
-                ref = self.new_reminder(self.writable, **{prop: date(given)})
+                ref = self.new_reminder(self.writer()["list"], **{prop: date(given)})
                 return {"object": ref}, lambda reply: near(wanted)(reply["value"])
             route = {"command": "get", "class": "reminder", "property": prop}
             return (f"get.reminder.{prop.replace(' ', '-')}", route, {"object": obj}, prepare,
@@ -199,7 +217,7 @@ class Reminders(Container):
 
         def set_date(prop, value, wanted):
             def prepare(number):
-                ref = self.new_reminder(self.writable)
+                ref = self.new_reminder(self.writer()["list"])
                 return ({"object": ref, "value": value},
                         lambda _: near(wanted)(self.get("reminder", prop, ref)))
             route = {"command": "set", "class": "reminder", "property": prop}
@@ -207,15 +225,16 @@ class Reminders(Container):
                     {"object": obj, "value": text}, prepare, "write", "app_readback")
 
         def exists_reminder(number):
-            return {"object": self.reminder}, lambda reply: reply["value"] is True
+            return {"object": self.reader()["reminder"]}, lambda reply: reply["value"] is True
 
         def exists_list(number):
-            return {"object": self.home}, lambda reply: reply["value"] is True
+            return {"object": self.reader()["list"]}, lambda reply: reply["value"] is True
 
         def make_reminder(with_due):
             def prepare(number):
-                name = f"Neu-{number}-{uuid.uuid4().hex[:4]}"
-                values = {"container": self.writable, "name": name, "body": f"Text {name}"}
+                name = f"Neu-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
+                target = self.writer()["list"]
+                values = {"container": target, "name": name, "body": f"Text {name}"}
                 if with_due:
                     values["due"] = DUE
 
@@ -224,7 +243,7 @@ class Reminders(Container):
                     self.own.add(ref)
                     return (self.get("reminder", "name", ref) == name
                             and self.get("reminder", "body", ref) == f"Text {name}"
-                            and self.get("reminder", "container", ref) == self.writable
+                            and self.get("reminder", "container", ref) == target
                             and (not with_due
                                  or near(stamp(DUE))(self.get("reminder", "due date", ref))))
                 return values, check
@@ -247,13 +266,14 @@ class Reminders(Container):
             return {"container": self.account, "name": name}, check
 
         def move_reminder(number):
-            ref = self.new_reminder(self.writable, name=f"Umzug-{number}")
-            target = self.home
+            ref = self.new_reminder(self.writer()["list"], name=f"Umzug-{number}{self.suffix}")
+            target = self.reader()["list"]
             return ({"object": ref, "container": target},
                     lambda _: self.get("reminder", "container", ref) == target)
 
         def delete_reminder(number):
-            ref = self.new_reminder(self.writable, name=f"Loeschen-{number}")
+            ref = self.new_reminder(self.writer()["list"],
+                                    name=f"Loeschen-{number}{self.suffix}")
             return {"object": ref}, lambda _: not self.exists("reminder", ref)
 
         def delete_list(number):

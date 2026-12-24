@@ -4,8 +4,8 @@ Never lists calendars or events. Events get no alarm, attendee or invitation and
 Calendars are addressed by name (``calendarIdentifier`` cannot be read), events by calendar
 and uid, so the card's routes need the translator below.
 
-No card has been released: on macOS 15.7.4 Calendar answered too slowly and unevenly (up to
-more than the 20 s limit) for any run to complete.
+Calendar answers unevenly, so preparing and checking calls get the longer setup limit; the call
+under test keeps the usual one. Every name variant has its own calendars and events.
 """
 
 import time
@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime
 
 from .. import jxa
-from ..providers import is_, near
+from ..providers import SETUP_TIMEOUT, is_, near
 
 PREFIX = "AppAtlas-Test-"
 DATES = ("start date", "end date")
@@ -59,12 +59,14 @@ class Container:
     """Guarded access shared with the Reminders provider: every object named in a call must
     have been made here (or be the name reserved for the negative case)."""
 
+    suffix = ""  # set per run by the robot
+
     def reset(self):
         self.own, self.names = set(), []
         self.absent = f"{PREFIX}fehlt-{uuid.uuid4().hex[:8]}"
 
     def new_name(self):
-        name = f"{PREFIX}{uuid.uuid4().hex[:8]}"
+        name = f"{PREFIX}{uuid.uuid4().hex[:8]}{self.suffix}"
         self.own.add(name)
         self.names.append(name)
         return name
@@ -84,7 +86,8 @@ class Container:
 
     def call(self, operation, params):
         self.check(operation, params)
-        reply = jxa.call(self.bundle, operation, params)
+        # Preparing and checking may be slow; only the route under test has the usual limit.
+        reply = jxa.call(self.bundle, operation, params, timeout=SETUP_TIMEOUT)
         if not reply["ok"]:
             raise RuntimeError(f"{self.app_id} {operation}: {reply['error']}")
         return reply["value"]
@@ -124,15 +127,11 @@ class Calendar(Container):
 
     def setup(self):
         self.reset()
-        self.started = time.time()
+        self.readers, self.writers, self.titles = {}, {}, {}
+        self.started = self.created = time.time()
         try:
-            self.home = self.new_calendar(description="Atlas Beschreibung")
-            self.event = self.new_event(
-                self.home, summary="Nordlicht 47", description="Kuestenprobe-47",
-                location="Raum 47", url="https://example.invalid/atlas",
-                recurrence="FREQ=WEEKLY;INTERVAL=1;COUNT=3", **{"allday event": False})
-            self.writable = self.new_calendar()
-            self.writable_event = self.new_event(self.writable)
+            self.reader()
+            self.writer()
             self.other = self.new_calendar()
             self.control = self.new_event(self.other, summary="Suedlicht 47",
                                           description="Kontrolle-47")
@@ -141,13 +140,35 @@ class Calendar(Container):
             self.cleanup()
             raise
 
+    def reader(self):
+        """Calendar and event for the read trials of the current name variant."""
+        if self.suffix not in self.readers:
+            home = self.new_calendar(description="Atlas Beschreibung")
+            title = f"Nordlicht 47{self.suffix}"
+            event = self.new_event(
+                home, summary=title, description="Kuestenprobe-47",
+                location="Raum 47", url="https://example.invalid/atlas",
+                recurrence="FREQ=WEEKLY;INTERVAL=1;COUNT=3", **{"allday event": False})
+            self.titles[event["object"]] = title
+            self.readers[self.suffix] = {"calendar": home, "event": event}
+            self.created = time.time()
+        return self.readers[self.suffix]
+
+    def writer(self):
+        """One calendar and event per name variant for all writes: every call syncs."""
+        if self.suffix not in self.writers:
+            calendar = self.new_calendar()
+            self.writers[self.suffix] = {"calendar": calendar,
+                                         "event": self.new_event(calendar)}
+        return self.writers[self.suffix]
+
     def new_calendar(self, **properties):
         name = self.new_name()
         self.call("make", {"class": "calendar", "properties": {"name": name, **properties}})
         return name
 
     def new_event(self, calendar, **properties):
-        properties = {"summary": "Entwurf 47", "start date": date(START),
+        properties = {"summary": f"Entwurf 47{self.suffix}", "start date": date(START),
                       "end date": date(END), **properties}
         ref = self.call("make", {"class": "event", "at": calendar_ref(calendar),
                                  "properties": properties})
@@ -181,11 +202,10 @@ class Calendar(Container):
                   for p in ("summary", "description", "start date", "end date")))
 
     def fresh(self, cls):
-        return self.event if cls == "event" else self.home
+        return self.reader()[cls]
 
     def scratch(self, cls):
-        # One event for all writes: every Calendar call is slow and syncs.
-        return self.writable_event if cls == "event" else self.writable
+        return self.writer()[cls]
 
     def missing(self, cls):
         return self.absent
@@ -203,7 +223,7 @@ class Calendar(Container):
                      "description": (is_("Atlas Beschreibung"), "fixture")}
         else:
             table = {
-                "summary": (is_("Nordlicht 47"), "fixture"),
+                "summary": (is_(self.titles.get(ref["object"])), "fixture"),
                 "description": (is_("Kuestenprobe-47"), "fixture"),
                 "location": (is_("Raum 47"), "fixture"),
                 "url": (is_("https://example.invalid/atlas"), "fixture"),
@@ -218,6 +238,8 @@ class Calendar(Container):
 
     def change(self, cls, prop, ref, number):
         marker = f"Atlas-{number}-{uuid.uuid4().hex[:4]}"
+        if prop in ("summary", "description", "location"):
+            marker += self.suffix
         if cls == "calendar":
             if prop == "name":
                 value = self.new_name()
@@ -228,7 +250,8 @@ class Calendar(Container):
                 def holds():
                     done = renamed()
                     if done:
-                        self.writable = value
+                        writer = self.writer()
+                        writer["calendar"] = writer["event"]["calendar"] = value
                     return done
                 return value, holds
             if prop == "description":
@@ -252,7 +275,7 @@ class Calendar(Container):
 
         def moved_date(prop, hour):
             def prepare(number):
-                ref = self.new_event(self.writable)
+                ref = self.new_event(self.writer()["calendar"])
                 value = f"2099-05-04T{hour + number % 3:02d}:{number % 60:02d}:00Z"
                 return ({**ref, "value": value},
                         lambda _: abs(stamp(self.get("event", prop, ref)) - stamp(value)) <= 2)
@@ -261,24 +284,26 @@ class Calendar(Container):
                     prepare, "write", "app_readback")
 
         def exists_event(number):
-            return dict(self.event), lambda reply: reply["value"] is True
+            return dict(self.reader()["event"]), lambda reply: reply["value"] is True
 
         def exists_calendar(number):
-            return {"object": self.home}, lambda reply: reply["value"] is True
+            return {"object": self.reader()["calendar"]}, lambda reply: reply["value"] is True
 
         def make_event(number):
-            summary = f"Neu-{number}-{uuid.uuid4().hex[:4]}"
+            summary = f"Neu-{number}-{uuid.uuid4().hex[:4]}{self.suffix}"
+            calendar = self.writer()["calendar"]
 
             def check(reply):
                 self.own.add(reply["value"])
-                ref = {"object": reply["value"], "calendar": self.writable}
+                ref = {"object": reply["value"], "calendar": calendar}
                 return (self.get("event", "summary", ref) == summary
                         and abs(stamp(self.get("event", "start date", ref)) - stamp(START)) <= 2)
-            return ({"container": self.writable, "summary": summary, "start": START,
+            return ({"container": calendar, "summary": summary, "start": START,
                      "end": END}, check)
 
         def delete_event(number):
-            ref = self.new_event(self.writable, summary=f"Loeschen-{number}")
+            ref = self.new_event(self.writer()["calendar"],
+                                 summary=f"Loeschen-{number}{self.suffix}")
             return dict(ref), lambda _: not self.exists("event", ref)
 
         def delete_calendar(number):
