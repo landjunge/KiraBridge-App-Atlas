@@ -126,6 +126,27 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
                ["Original wiederherstellen"], ["restore original"]),
     "delete_assets": ("Fotos löschen", "Delete photos", ["entfernen"], ["remove"]),
     "delete_album": ("Fotoalbum löschen", "Delete a photo album", ["entfernen"], ["remove"]),
+    "tempo": ("Tempo eines Logic-Projekts lesen", "Read the tempo of a Logic project",
+              ["BPM", "Geschwindigkeit"], ["BPM", "beats per minute"]),
+    "key": ("Tonart eines Logic-Projekts lesen", "Read the key of a Logic project",
+            ["Dur", "Moll"], ["major", "minor", "scale"]),
+    "time_signature": ("Taktart eines Logic-Projekts lesen",
+                       "Read the time signature of a Logic project", ["Takt"], ["meter"]),
+    "track_count": ("Spurzahl eines Logic-Projekts lesen",
+                    "Read the track count of a Logic project", ["Anzahl Spuren"],
+                    ["number of tracks"]),
+    "sample_rate": ("Abtastrate eines Logic-Projekts lesen",
+                    "Read the sample rate of a Logic project", ["Samplerate"], ["audio rate"]),
+    "missing_files": ("Fehlende Dateien eines Logic-Projekts finden",
+                      "Find missing files of a Logic project", ["Samples", "Vollständigkeit"],
+                      ["samples", "completeness"]),
+}
+BACKEND = {  # adapter: (how, German and English; app words; permissions)
+    "macos.photos": ({"de": "über PhotoKit", "en": "using PhotoKit"},
+                     {"de": "Fotos", "en": "Photos"}, ["photos"]),
+    "macos.logic": ({"de": "aus den Projektdateien, ohne Logic zu öffnen",
+                     "en": "from the project files, without opening Logic"},
+                    {"de": "Logic Pro", "en": "Logic Pro"}, []),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
     "address": ("E-Mail-Adresse", "email address"),
@@ -148,6 +169,7 @@ LABELS = {  # parameter name: (German, English); property names fall back to PRO
     "page": ("Seite", "page"), "path": ("Zieldatei", "target file"),
     "pattern": ("Suchmuster", "pattern"), "percent": ("Prozent", "percent"),
     "positions": ("Positionen", "positions"), "prefix": ("Präfix", "prefix"),
+    "project": ("Logic-Projekt", "Logic project"),
     "profile": ("Farbprofil", "color profile"), "second": ("zweite Datei", "second file"),
     "size": ("Größe", "size"), "source": ("Quelldatei", "source file"),
     "start": ("Startzeit", "start time"), "target": ("Zieldatei", "target file"),
@@ -218,7 +240,10 @@ def result(action, route):
     elif route["kind"] == "adapter":
         known = {"status": ("value", "object"), "asset": ("value", "object"),
                  "album_assets": ("list", "object"), "album_create": ("value", "object_id"),
-                 "import": ("list", "object_id"), "export": ("file", None)}
+                 "import": ("list", "object_id"), "export": ("file", None),
+                 "tempo": ("value", "number"), "key": ("value", "object"),
+                 "time_signature": ("value", "object"), "track_count": ("value", "integer"),
+                 "sample_rate": ("value", "integer"), "missing_files": ("value", "object")}
         kind, value = known.get(route["operation"], ("state_change", None))
         return {"kind": kind, "value_type": value}
     elif "output_file" in kinds:
@@ -269,9 +294,10 @@ def texts(card, action, route):
     elif route["kind"] == "adapter":
         de, en, de_more, en_more = ADAPTER[route["operation"]]
         title = {"de": de, "en": en}
-        lead = {"de": f"{de} über PhotoKit.", "en": f"{en} using PhotoKit."}
-        keys = {"de": words(["Fotos"], de.split(), de_more),
-                "en": words(["Photos"], en.split(), en_more)}
+        how, name, _ = BACKEND[route["adapter"]]
+        lead = {"de": f"{de} {how['de']}.", "en": f"{en} {how['en']}."}
+        keys = {"de": words([name["de"]], de.split(), de_more),
+                "en": words([name["en"]], en.split(), en_more)}
     else:
         tool = route["tool"]
         plain = action["id"].replace("-", " ").replace("_", " ")
@@ -317,7 +343,7 @@ def load_plans(cards):
 def permissions(card, route):
     if route["kind"] == "apple_event":
         return [f"automation:{card['app']['id']}"]
-    return ["photos"] if route["kind"] == "adapter" else []
+    return list(BACKEND[route["adapter"]][2]) if route["kind"] == "adapter" else []
 
 
 def actions(item, plans):

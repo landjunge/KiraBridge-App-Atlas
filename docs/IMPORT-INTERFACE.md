@@ -63,3 +63,13 @@ permissions and examples. Bind an entry by `package_sha256` and the action's `di
 otherwise. Everything that drives execution (route, types, effect, status) is read from the card
 only. `value_type: null` and an empty `examples` mean not proven; an example is listed only when
 the check plan it comes from is the one named in the receipt.
+
+## Adapter `macos.logic`
+
+Route: `{"kind": "adapter", "adapter": "macos.logic", "operation": ..., "params": {"project": "{project}"}}`.
+`project` ist der Pfad eines `.logicx`-Ordners. Ausführer ist `appatlas/logic.py` (`run(route,
+values)`); er liest nur Dateien und startet Logic nicht. Operationen und Werte: `tempo` Zahl,
+`key` `{key, mode}`, `time_signature` `{numerator, denominator}`, `track_count` und
+`sample_rate` Ganzzahl, `missing_files` `{missing[], unresolved[], checked}`. Der Belegwert des
+Adapters ist `logic.fingerprint()`, der Pfadwert `execpath.fingerprint("adapter",
+"macos.logic")`. Ein Verbraucher ohne diesen Adapter darf die Karte nicht ausführen.
