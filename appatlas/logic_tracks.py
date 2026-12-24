@@ -49,15 +49,33 @@ def _focus(app, project, number, name):
         raise NothingWritten("track_does_not_match")
     _true(app, "AXFrontmost")
     time.sleep(0.8)
+    _true(_window(app, project), "AXMain")  # key commands go to the main window
     # Pressing "Hat Fokus" does nothing for a track that is not selected (12.2);
     # setting the selection of the header column does.
     group = next(e for e in walk(_window(app, project)) if label(e) == "Spuren Titel")
     live._cf.CFArrayCreate.restype = ctypes.c_void_p
     live._cf.CFArrayCreate.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p),
                                        ctypes.c_long, ctypes.c_void_p]
-    selection = live._cf.CFArrayCreate(None, (ctypes.c_void_p * 1)(found[0]), 1, None)
-    live._ax.AXUIElementSetAttributeValue(group, _string("AXSelectedChildren"), selection)
-    time.sleep(0.8)
+    def choose(header):
+        selection = live._cf.CFArrayCreate(None, (ctypes.c_void_p * 1)(header), 1, None)
+        live._ax.AXUIElementSetAttributeValue(group, _string("AXSelectedChildren"), selection)
+        time.sleep(0.8)
+
+    def selected_numbers():
+        return [n for n, _, h in _headers(app, project) if attr(h, "AXSelected")]
+
+    # With one track selected this replaces the selection; with several it only toggles
+    # the given one, so the others are toggled off until the wanted track stands alone.
+    if selected_numbers() != [number]:
+        choose(found[0])
+    for _ in range(len(headers)):
+        chosen = selected_numbers()
+        others = [n for n in chosen if n != number]
+        if not others:
+            if not chosen:
+                choose(found[0])
+            break
+        choose(next(h for n, _, h in _headers(app, project) if n == others[0]))
     areas = _group(_window(app, project), "Spuren enthält")
     index = [n for n, _, _ in headers].index(number)
     if index < len(areas):

@@ -52,13 +52,28 @@ class _List:
     def __enter__(self):
         logic_tracks._focus(self.app, self.project, self.number, self.name)
         self.opened = _list_window(self.app, self.name) is None
-        if self.opened:
-            _key(KEY_E, CONTROL | COMMAND)
-        for _ in range(20):
+        if not self.opened or self._opens():
+            return self
+        # After a plug-in window was closed Logic no longer receives the key command;
+        # opening and closing its ordinary event list from the menu restores that.
+        logic_tracks._menu(self.app, ("Fenster", "Event-Liste öffnen"))
+        time.sleep(1.5)
+        for window in attr(self.app, "AXWindows") or []:
+            if (attr(window, "AXTitle") or "").endswith(" - Event-Liste"):
+                _press(attr(window, "AXCloseButton"))
+                time.sleep(0.8)
+        logic_tracks._focus(self.app, self.project, self.number, self.name)
+        if self._opens():
+            return self
+        raise NothingWritten("event_list_did_not_open")
+
+    def _opens(self):
+        _key(KEY_E, CONTROL | COMMAND)
+        for _ in range(10):
             time.sleep(0.3)
             if _list_window(self.app, self.name) is not None:
-                return self
-        raise NothingWritten("event_list_did_not_open")
+                return True
+        return False
 
     def __exit__(self, *exc):
         window = _list_window(self.app, self.name)
@@ -84,11 +99,13 @@ class _List:
                 continue
             shown = attr(sliders[6], "AXValueDescription")
             found.append({
+                # 1 is the channel strip itself; a plug-in's points carry its slot + 1.
+                "channel": int(attr(sliders[4], "AXValue")),
                 "parameter": int(attr(sliders[5], "AXValue")),
                 "parameter_name": popups[0] if popups else None,
                 "position": [int(attr(s, "AXValue")) for s in sliders[:4]],
                 "value": int(shown) if str(shown).isdigit() else None,
-                "_position": sliders[:4], "_value": sliders[6]})
+                "_channel": sliders[4], "_position": sliders[:4], "_value": sliders[6]})
         return found
 
     def point(self, parameter, position):
@@ -100,7 +117,8 @@ class _List:
 
 
 def _public(rows):
-    return [{"parameter": r["parameter"], "name": r["parameter_name"],
+    return [{"channel": r["channel"], "parameter": r["parameter"],
+             "name": r["parameter_name"],
              "position": " ".join(map(str, r["position"])), "value": r["value"]} for r in rows]
 
 
@@ -112,6 +130,85 @@ def _position(text):
     if len(parts) != 4 or min(parts) < 1:
         raise NothingWritten("position_unreadable")
     return parts
+
+
+def plugin_points(project, number, name):
+    """Points that belong to a plug-in: everything above the channel strip's own."""
+    with _List(project, number, name) as events:
+        return [r for r in _public(events.rows()) if r["channel"] > 1]
+
+
+def rechannel(project, number, name, source, target):
+    """Hand every point of one plug-in channel to another one."""
+    with _List(project, number, name) as events:
+        for row in [r for r in events.rows() if r["channel"] == source]:
+            key = (row["parameter"], row["position"], row["value"])
+            current = source
+            while current != target:
+                # The list reorders after a write; rows with this key are interchangeable.
+                found = next(r for r in events.rows() if r["channel"] == current
+                             and (r["parameter"], r["position"], r["value"]) == key)
+                step = current + (1 if target > current else -1)
+                _write(found["_channel"], step)
+                time.sleep(0.15)
+                current = step
+        return _public(events.rows())
+
+
+def restore_values(project, number, name, wanted):
+    """wanted: (channel, parameter, position, value) as the points read before."""
+    with _List(project, number, name) as events:
+        for channel, parameter, position, value in wanted:
+            def row():
+                return next((r for r in events.rows() if r["channel"] == channel
+                             and r["parameter"] == parameter
+                             and " ".join(map(str, r["position"])) == position), None)
+
+            found = row()
+            for _ in range(130):
+                if found is None or found["value"] is None or found["value"] == value:
+                    break
+                current = found["value"]
+                raw = attr(found["_value"], "AXValue")
+                _write(found["_value"], raw + (1 if value > current else -1))
+                time.sleep(0.15)
+                found = row()
+                if found is None or found["value"] == current:
+                    break
+        return _public(events.rows())
+
+
+class AutoSelect:
+    """Automation shown and Logic picking the touched parameter, restored afterwards."""
+
+    SHOW = ("Mix", "Automation einblenden")
+    PICK = ("Mix", "Automationsparameter im Modus „Read“ automatisch auswählen")
+
+    def __init__(self, app, project, number, name):
+        self.app, self.project, self.number, self.name = app, project, number, name
+
+    def __enter__(self):
+        logic_tracks._focus(self.app, self.project, self.number, self.name)
+        self.changed = [path for path in (self.SHOW, self.PICK)
+                        if not _checked(self.app, path)]
+        for path in self.changed:
+            logic_tracks._menu(self.app, path)
+            time.sleep(0.8)
+        return self
+
+    def shown(self):
+        """The lane's parameter in the track header, e.g. "2 Compressor: Threshold"."""
+        header = next(h for n, _, h in logic_tracks._headers(self.app, self.project)
+                      if n == self.number)
+        return next((attr(e, "AXValue") for e in walk(header, limit=4)
+                     if label(e) == "Automationsparameter"), "")
+
+    def __exit__(self, *exc):
+        logic_tracks._focus(self.app, self.project, self.number, self.name)
+        for path in reversed(self.changed):
+            logic_tracks._menu(self.app, path)
+            time.sleep(0.5)
+        return False
 
 
 def points(project, number, name):

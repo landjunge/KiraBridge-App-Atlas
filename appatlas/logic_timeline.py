@@ -54,8 +54,13 @@ def _step(app, project, name, target):
 
 
 def _go(app, project, bar, beat):
-    _press(_bar(app, project)["Zum Anfang gehen"])
-    time.sleep(0.5)
+    # One button: "Zum Anfang gehen", or "Stoppen" while playing and when already there.
+    button = _bar(app, project).get("Zum Anfang gehen")
+    if button:
+        _press(button)
+        time.sleep(0.5)
+    elif _position(app, project) != (1, 1):
+        raise NothingWritten("start_not_reachable")
     _step(app, project, "Takt", bar)
     _step(app, project, "Beat", beat)
 
@@ -88,7 +93,7 @@ def _switch(project, control, wanted, apply, off=None):
         after = live.switched(_bar(app, project)[control])
         if after == wanted:
             break
-    result.update(after=after, reached=after == wanted)
+    result.update(after=after, reached=after == wanted, dialogs=live.blocking(app))
     return result
 
 

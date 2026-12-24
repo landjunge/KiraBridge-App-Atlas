@@ -290,7 +290,10 @@ def mixer(project=None):
         raise LogicError("mixer_not_open")
     best = max(areas, key=lambda a: len(kids(a)))
     strips = [_strip(s) for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
-    return {"project": name, "strips": strips, "dialogs": blocking(app)}
+    # Faders follow automation and controller data: compare two readings only at one position.
+    now = transport(project)
+    return {"project": name, "playhead": {k: now.get(k) for k in ("bar", "beat", "playing")},
+            "strips": strips, "dialogs": blocking(app)}
 
 
 def transport(project=None):

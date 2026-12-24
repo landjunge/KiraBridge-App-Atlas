@@ -17,8 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from appatlas import (discover, execpath, logic_adapter, logic_live, logic_project,  # noqa: E402
-                      logic_write, package, robot, schema)
+from appatlas import (  # noqa: E402
+    discover, execpath, logic_adapter, logic_automation, logic_effects, logic_live,
+    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
 ABSENT = "Atlas-gibt-es-nicht"
@@ -42,6 +43,7 @@ def main(project, window, plugin, out):
     host = discover.host()
     app = discover.macos_app("/Applications/Logic Pro.app")[0]
     host.update(version=app["version"], build=app["build"])
+    run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
     before = state(project)
     names = [s["name"] for s in before]
     number = names.index(window) + 1
@@ -193,7 +195,8 @@ def main(project, window, plugin, out):
         if name == "add_send":
             channels = [s["name"] for s in state(project)]
             reply = run_operation(name, {**target, "bus": SEND})
-            good = [s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == [SEND]
+            good = ([s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == [SEND]
+                    and len(reply["value"]["receivers"]) == 1)
             refused = run_operation(name, {**target, "name": ABSENT, "bus": SEND})
             routing["aux"] = [s["name"] for s in state(project) if s["name"] not in channels]
         elif name == "set_send_level":
@@ -229,6 +232,8 @@ def main(project, window, plugin, out):
             values = {"project": project, "strip": index, "name": aux}
             reply = run_operation(name, {**values, "source": IN})
             good = strips_named(aux)[0][1]["input"] == IN
+            if not good:
+                print("  input", strips_named(aux)[0][1]["input"], reply["value"], flush=True)
             refused = run_operation(name, {**values, "name": ABSENT, "source": OTHER})
             run_operation(name, {**values, "source": SEND})
             good = good and strips_named(aux)[0][1]["input"] == SEND
@@ -280,11 +285,15 @@ def main(project, window, plugin, out):
             reply = run_operation(name, {**head, "preset": fx["presets"][-1]})
             good = reply["value"]["after"] == fx["presets"][-1].split("/")[-1]
             refused = run_operation(name, {**head, "preset": ABSENT})
-        else:  # move_effect
+        else:  # move_effect, with an automation point that has to travel along
             logic_write.close_windows()
             refused = run_operation(name, {**wrong, "to": 1})
+            automate(last, "Echo")
             reply = run_operation(name, {**at, "to": 1})
-            good = chain() == ["Echo"] + plain
+            carried = reply["value"].get("automation") or {}
+            good = chain() == ["Echo"] + plain and carried.get("kept") is True \
+                and carried.get("handed_over", 0) >= 1
+            print("  automation", carried, flush=True)
             back = run_operation(name, {**target, "slot": 1, "plugin": "Echo", "to": last})
             good = good and back["accepted"] and chain() == plain + ["Echo"]
             run_operation("remove_effect", at)
@@ -295,6 +304,68 @@ def main(project, window, plugin, out):
                      and [s for s in state(project) if s["name"] != window] == fx["others"])
         return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
             reply["metrics"]["ms"]
+
+    RENDER = ("dialogs", "answer_dialog", "export_midi", "export_track", "bounce_project",
+              "bounce_track")
+    rd = {}
+
+    def render_check(name):
+        """Every export leaves a new file or track; a second call on it is refused."""
+        here = {"project": project}
+        stamp = rd.setdefault("stamp", "%d" % time.time())
+        rd.setdefault("strips", placed())
+        rd.setdefault("tracks", read("tracks")["tracks"])
+        # an audible track: Logic bounces nothing from a muted one
+        heard = next(t for t in rd["tracks"] if t["name"].startswith("Kick"))
+        one = {**here, "track": heard["number"], "name": heard["name"]}
+        if name == "dialogs":
+            reply = run_operation(name, {})
+            refused = run_operation(name, {"title": ABSENT})
+            good = reply["value"] == {"dialogs": []}
+        elif name == "answer_dialog":
+            logic_render._front(logic_live.logic(), project)
+            logic_tracks._menu(logic_live.logic(), logic_render.MIX)
+            time.sleep(3)
+            title = run_operation("dialogs", {})["value"]["dialogs"][0]["title"]
+            refused = run_operation(name, {"title": title, "button": ABSENT})
+            reply = run_operation(name, {"title": title, "button": "Abbrechen"})
+            good = run_operation("dialogs", {})["value"] == {"dialogs": []}
+        elif name in ("export_midi", "bounce_project"):
+            args = {**here, "file_name": "Atlas-%s-%s" % (name, stamp)}
+            if name == "bounce_project":
+                args["end_bar"] = 3
+            reply = run_operation(name, args)
+            refused = run_operation(name, args)
+            good = bool(reply["value"] and reply["value"]["reached"])
+        elif name == "export_track":
+            refused = run_operation(name, {**one, "name": ABSENT})
+            reply = run_operation(name, one)
+            good = bool(reply["value"] and reply["value"]["reached"])
+        else:  # bounce_track
+            args = {**one, "new_name": "Atlas-BiP-%s" % stamp}
+            refused = run_operation(name, {**args, "new_name": heard["name"]})
+            reply = run_operation(name, args)
+            good = bool(reply["value"] and reply["value"]["reached"])
+            if good:
+                for _ in range(2):
+                    undo()
+                    if read("tracks")["tracks"] == rd["tracks"]:
+                        break
+                good = read("tracks")["tracks"] == rd["tracks"]
+        unchanged = placed() == rd["strips"]
+        return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
+            reply["metrics"]["ms"]
+
+    def automate(slot, plugin):
+        """Logic's own command: one point for the parameter just touched."""
+        app = logic_live.logic()
+        number = strips_named(window)[0][0]
+        with logic_automation.AutoSelect(app, project, number, window) as lanes:
+            logic_effects._channel(app, project, number, window, slot, plugin, lanes)
+            logic_tracks._focus(app, project, number, window)
+            logic_tracks._menu(app, ("Mix", "Spurautomation erstellen",
+                                     "1 Automationspunkt für sichtbaren Parameter erstellen"))
+            time.sleep(1.5)
 
     TL = ("regions", "split_region", "move_region", "delete_region", "markers", "create_marker",
           "delete_marker", "set_playhead", "set_cycle", "set_playback")
@@ -310,6 +381,7 @@ def main(project, window, plugin, out):
     def timeline_check(name):
         """One long region is split, moved, deleted and brought back with Logic's undo."""
         if not tl:
+            tl["strips"] = placed()
             tl["regions"] = region_list()
             tl["markers"] = read("markers")["markers"]
             tl["target"] = next(r for r in tl["regions"] if r["start"] == "1 Takt"
@@ -383,19 +455,26 @@ def main(project, window, plugin, out):
                 stop = run_operation(name, {**here, "playing": False})
                 good = good and stop["accepted"] and read("transport")["playing"] is False
             finally:  # unmute only once playback has really ended
+                # An audio device Logic cannot play on (sample rate) raises a dialog that
+                # holds everything; it is read out, acknowledged and reported.
+                for dialog in read("dialogs")["dialogs"]:
+                    print("  dialog", dialog["texts"][:3], flush=True)
+                    if "Weiter" in dialog["buttons"]:
+                        run_operation("answer_dialog", {"title": dialog["title"],
+                                                        "button": "Weiter"})
+                        run_operation(name, {**here, "playing": False})
                 if read("transport")["playing"] is False:
                     run_operation("set_strip", {**master, "value": int(bool(was))})
                 else:
                     print("  still playing: the stereo output stays muted", flush=True)
-        unchanged = placed(state(project)) == tl.setdefault("strips", placed(state(project)))
+        unchanged = placed() == tl["strips"]
         return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
             reply["metrics"]["ms"]
 
-    def placed(strips):
-        """Faders follow controller data and automation at the playhead, which these
-        actions move; everything else on the channels must stay."""
-        return [{k: v for k, v in s.items() if k not in ("volume_raw", "pan_raw",
-                                                          "volume_shown")} for s in strips]
+    def placed():
+        """Faders follow the playhead, so channels are always compared at bar 1."""
+        run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
+        return state(project)
 
     def undo():
         app = logic_live.logic()
@@ -483,16 +562,24 @@ def main(project, window, plugin, out):
         runner = (routing_check if name in SENDS
                   else effects_check if name in FX
                   else timeline_check if name in TL
+                  else render_check if name in RENDER
                   else track_check if "automation" in name or name.endswith("_track")
                   else project_check if name.endswith(("_project", "_project_as", "_window"))
                   else check)
-        positive, negative, unchanged, ms = runner(name)
-        if not unchanged:
-            was = {s["name"]: s for s in before}
-            for s in state(test["copy"].name if "copy" in test else project):
-                if s["name"] in was and s != was[s["name"]]:
-                    print("  changed", s["name"], {k: (was[s["name"]].get(k), v)
-                          for k, v in s.items() if was[s["name"]].get(k) != v}, flush=True)
+        try:
+            positive, negative, unchanged, ms = runner(name)
+        except Exception as error:  # one broken action must not lose all other results
+            print("  abgebrochen:", type(error).__name__, str(error)[:120], flush=True)
+            positive, negative, unchanged, ms = False, False, False, 0
+        try:  # which channel changed; the project may be gone after an abort
+            if not unchanged:
+                was = {s["name"]: s for s in before}
+                for s in state(test["copy"].name if "copy" in test else project):
+                    if s["name"] in was and s != was[s["name"]]:
+                        print("  changed", s["name"], {k: (was[s["name"]].get(k), v)
+                              for k, v in s.items() if was[s["name"]].get(k) != v}, flush=True)
+        except Exception as error:
+            print("  no comparison:", str(error)[:80], flush=True)
         cases = {"positive": "pass" if positive else "fail",
                  "negative": "pass" if negative else "fail",
                  "control_unchanged": "pass" if unchanged else "fail"}
@@ -518,11 +605,10 @@ def main(project, window, plugin, out):
         out.mkdir(parents=True, exist_ok=True)
         robot.checkpoint(out, kept, receipts)
         (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
-    now = test["copy"].name if "copy" in test else project
+    project = test["copy"].name if "copy" in test else project
     print("verified", len(done), "of", len(card["actions"]),
           "| project as before:",
-          placed([s for s in state(now) if s["name"] in names]) == placed(before),
-          "(faders follow the playhead)")
+          [s for s in placed() if s["name"] in names] == before, "(compared at bar 1)")
 
 
 if __name__ == "__main__":

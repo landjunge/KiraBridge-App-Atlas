@@ -53,6 +53,16 @@ def _state(app, project, number, name):
     return live._strip(_find_strip(app, project, number, name), True)
 
 
+def _receivers(app, project, bus):
+    """The channels whose input is this bus, read from the mixer; [] if none shows it."""
+    _, window = live.project_window(app, project)
+    areas = [e for e in live.walk(window) if attr(e, "AXRole") == "AXLayoutArea"
+             and label(e) == "Mixer" and len(kids(e)) > 2]
+    strips = [live._strip(s, True) for s in kids(max(areas, key=lambda a: len(kids(a))))
+              if attr(s, "AXRole") == "AXLayoutItem"]
+    return [s["name"] for s in strips if s.get("input") == bus]
+
+
 def _plain(sends):
     return [{"slot": s["slot"], "bus": s["bus"], "bypassed": s["bypassed"],
              "level_db": "-inf" if s["level_db"] == float("-inf") else s["level_db"]}
@@ -117,7 +127,8 @@ def add_send(number, name, bus, apply=False, project=None):
     after, reached = _wait(lambda: _state(app, project, number, name),
                            lambda s: bus in [x["bus"] for x in s["sends"]])
     result.update(after=_plain(after["sends"]), reached=reached,
-                  new_channels=[n for n in _names(app, project) if n not in channels])
+                  new_channels=[n for n in _names(app, project) if n not in channels],
+                  receivers=_receivers(app, project, bus))
     return result
 
 
@@ -243,6 +254,8 @@ def _route(number, name, field, kind, wanted, apply, project):
         lambda value: value == shown if shown else value != result["before"])
     result.update(after=after, reached=reached,
                   new_channels=[n for n in _names(app, project) if n not in channels])
+    if field == "output" and str(shown).startswith("Bus "):
+        result["receivers"] = _receivers(app, project, shown)
     return result
 
 

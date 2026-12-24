@@ -8,8 +8,8 @@ An error after writing began raises Uncertain: observe, do not repeat.
 import time
 from pathlib import Path
 
-from . import (logic_automation, logic_effects, logic_live, logic_project, logic_routing,
-               logic_timeline, logic_tracks, logic_write)
+from . import (logic_automation, logic_effects, logic_live, logic_project, logic_render,
+               logic_routing, logic_timeline, logic_tracks, logic_write)
 from .jxa import Blocked
 from .schema import digest
 
@@ -23,7 +23,8 @@ class Uncertain(RuntimeError):
 def fingerprint():
     files = [Path(__file__)] + [Path(m.__file__) for m in
                                 (logic_live, logic_write, logic_tracks, logic_automation,
-                                 logic_project, logic_routing, logic_effects, logic_timeline)]
+                                 logic_project, logic_routing, logic_effects, logic_timeline,
+                             logic_render)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
@@ -85,6 +86,18 @@ OPERATIONS = {
     "set_playback": (True, ("project", "playing"),
                      lambda v, apply: logic_timeline.set_playback(
                          v["project"], v["playing"], apply)),
+    "dialogs": (False, (), lambda v, _: logic_render.dialogs()),
+    "answer_dialog": (True, ("title", "button"),
+                      lambda v, apply: logic_render.answer_dialog(v["title"], v["button"], apply)),
+    "export_midi": (True, ("project", "file_name"),
+                    lambda v, apply: logic_render.export_midi(v["project"], v["file_name"], apply)),
+    "export_track": (True, ("project", "track", "name"),
+                     lambda v, apply: logic_render.export_track(*_track(v), apply)),
+    "bounce_project": (True, ("project", "file_name", "end_bar"),
+                       lambda v, apply: logic_render.bounce_project(
+                           v["project"], v["file_name"], v["end_bar"], apply)),
+    "bounce_track": (True, ("project", "track", "name", "new_name"),
+                     lambda v, apply: logic_render.bounce_track(*_track(v), v["new_name"], apply)),
     "insert_effect_at": (True, ("project", "strip", "name", "path", "position"),
                          lambda v, apply: logic_effects.insert_at(
                              v["strip"], v["name"], v["path"], v["position"], apply,

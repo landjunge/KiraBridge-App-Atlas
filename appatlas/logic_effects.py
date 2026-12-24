@@ -2,17 +2,20 @@
 
 Logic offers no menu entry to move a plug-in. A move copies the plug-in's setting,
 inserts the same plug-in at the target, pastes, compares every parameter the Controls
-view shows and only then removes the original. Automation and anything Logic does not
-put into a setting stays behind with the original.
+view shows, hands the original's automation points to the copy's event channel and only
+then removes the original; Logic would delete them with it. Anything Logic does not put
+into a setting stays behind.
 """
 
+import re
 import threading
 import time
 
+from . import logic_automation
 from . import logic_live as live
 from .logic_live import attr, kids, label, walk
 from .logic_write import (NothingWritten, _append_slot, _entry, _find_strip, _open, _plugin_window, _popup,
-                          _prepare, _press, _string, close_windows, effect, rows, strip)
+                          _prepare, _press, _string, close_windows, effect, parameter, rows, strip)
 
 
 def _close_menus(app):
@@ -238,6 +241,58 @@ def _sidechain(window):
     return None
 
 
+def _channel(app, project, number, name, slot, plugin, lanes):
+    """The event channel of the plug-in in this slot, as Logic itself names it: one
+    parameter is nudged and put back, then the track header shows "<n> <plug-in>: …"."""
+    window = _open_slot(app, _state(app, project, number, name), slot, plugin, name)
+    # The last number: writing an automated parameter moves the point under the playhead,
+    # and automation usually sits on a plug-in's first, main controls.
+    entry = next((e for e, _ in reversed(list(rows(window))) if e["type"] == "number"
+                  and e["enabled"] and e["raw_min"] < e["raw_max"]), None)
+    if entry is None:
+        close_windows()
+        raise live.LogicError("no_parameter_to_identify_the_slot")
+    raw = entry["raw"]
+    parameter(name, plugin, entry["id"], raw + (1 if raw < entry["raw_max"] else -1), True)
+    time.sleep(0.8)
+    shown = lanes.shown()
+    parameter(name, plugin, entry["id"], raw, True)
+    close_windows()
+    found = re.match(r"(\d+) (.+?):", shown or "")
+    if not found or found.group(2) != plugin:
+        raise live.LogicError("automation_lane_not_identified")
+    return int(found.group(1)) + 1
+
+
+def _carry_automation(app, project, number, name, plugin, old, position, automated):
+    """Hand the original's points to the copy; Logic deletes them with the original.
+    Returns the points as they must read afterwards and how many changed hands."""
+    with logic_automation.AutoSelect(app, project, number, name) as lanes:
+        source = _channel(app, project, number, name, old, plugin, lanes)
+        target = _channel(app, project, number, name, position, plugin, lanes)
+    current = logic_automation.plugin_points(project, number, name)
+    # Inserting above renumbers channels but keeps their order.
+    renumbered = dict(zip(sorted({p["channel"] for p in automated}),
+                          sorted({p["channel"] for p in current})))
+    if source == target or len(current) != len(automated):
+        raise live.LogicError("automation_lane_not_identified")
+    wanted, carried = [], 0
+    for point in automated:
+        channel = renumbered[point["channel"]]
+        carried += channel == source
+        wanted.append((target if channel == source else channel, point["parameter"],
+                       point["position"], point["value"]))
+    if carried:
+        logic_automation.rechannel(project, number, name, source, target)
+    # Identifying the slots touched a control, which rounds a point under the playhead.
+    logic_automation.restore_values(project, number, name, wanted)
+    return sorted(wanted), carried
+
+
+def _tuples(points):
+    return sorted((p["channel"], p["parameter"], p["position"], p["value"]) for p in points)
+
+
 def move(number, name, slot, plugin, to, apply=False, project=None):
     _prepare()
     app = live.logic()
@@ -258,6 +313,9 @@ def move(number, name, slot, plugin, to, apply=False, project=None):
     if not values:
         close_windows()
         raise NothingWritten("settings_not_verifiable")
+    close_windows()
+    automated = logic_automation.plugin_points(project, number, name)
+    window = _open_slot(app, _state(app, project, number, name), slot, plugin, name)
     _command(app, window, plugin, "Kopieren")
     close_windows()
     wanted = list(before)
@@ -272,7 +330,14 @@ def move(number, name, slot, plugin, to, apply=False, project=None):
         raise live.LogicError("copy_not_inserted")
     copy = _open_slot(app, _state(app, project, number, name), position, plugin, name)
     _command(app, copy, plugin, "Einsetzen")
-    carried = _values(_plugin_window(app, name, plugin))
+    for attempt in range(10):  # the window is briefly gone while the setting loads
+        try:
+            carried = _values(_plugin_window(app, name, plugin))
+            break
+        except live.LogicError:
+            if attempt == 9:
+                raise
+            time.sleep(0.5)
     close_windows()
     if carried != values:
         different = sorted(k for k in values if carried.get(k) != values[k])
@@ -282,7 +347,26 @@ def move(number, name, slot, plugin, to, apply=False, project=None):
     old = slot if to > slot else slot + 1
     if source["bypassed"]:
         strip(number, name, f"bypass:{position}", 1, True, project, plugin)
+    expected, handed = None, 0
+    if automated:
+        try:
+            expected, handed = _carry_automation(app, project, number, name, plugin, old,
+                                                 position, automated)
+        except live.LogicError as error:
+            result.update(after=_chain(app, project, number, name), reached=False,
+                          original_kept=True, automation=str(error))
+            return result
+        if _tuples(logic_automation.plugin_points(project, number, name)) != expected:
+            result.update(after=_chain(app, project, number, name), reached=False,
+                          original_kept=True, automation="points_not_handed_over")
+            return result
     effect(number, name, "remove", old, True, project, plugin)
     after = _await_chain(app, project, number, name, wanted)
     result.update(after=after, reached=after == wanted, parameters_compared=len(values))
+    if automated:
+        left = logic_automation.plugin_points(project, number, name)
+        kept = _tuples(left) == expected
+        result.update(automation={"plugin_points": len(automated), "handed_over": handed,
+                                  "kept": kept})
+        result["reached"] = result["reached"] and kept
     return result

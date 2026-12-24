@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 7,
+ "version": 8,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -1578,6 +1578,174 @@
      }
     }
    ]
+  },
+  {
+   "id": "dialogs",
+   "title": "Offene Dialoge von Logic lesen",
+   "effect": "read",
+   "capability": "dialog.list",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "dialogs",
+     "params": {}
+    }
+   ],
+   "params": {}
+  },
+  {
+   "id": "answer_dialog",
+   "title": "Eine benannte Taste eines Dialogs drücken",
+   "effect": "destructive",
+   "capability": "dialog.answer",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "answer_dialog",
+     "params": {
+      "title": "{title}",
+      "button": "{button}"
+     }
+    }
+   ],
+   "params": {
+    "title": {
+     "type": "text"
+    },
+    "button": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "export_midi",
+   "title": "Alle MIDI-Spuren als MIDI-Datei sichern",
+   "effect": "write",
+   "capability": "file.export.midi",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "export_midi",
+     "params": {
+      "project": "{project}",
+      "file_name": "{file_name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "file_name": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "export_track",
+   "title": "Eine Spur als Audiodatei exportieren",
+   "effect": "write",
+   "capability": "file.export.audio",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "export_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "bounce_project",
+   "title": "Mix bis zu einem Takt als WAV bouncen",
+   "effect": "write",
+   "capability": "file.bounce.mix",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "bounce_project",
+     "params": {
+      "project": "{project}",
+      "file_name": "{file_name}",
+      "end_bar": "{end_bar}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "file_name": {
+     "type": "text"
+    },
+    "end_bar": {
+     "type": "integer",
+     "min": 2,
+     "max": 2000
+    }
+   }
+  },
+  {
+   "id": "bounce_track",
+   "title": "Spur an gleicher Stelle bouncen, Original bleibt",
+   "effect": "write",
+   "capability": "track.bounce.in_place",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "bounce_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "new_name": "{new_name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   }
   }
  ]
 }

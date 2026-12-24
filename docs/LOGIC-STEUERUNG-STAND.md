@@ -88,3 +88,31 @@ set_playhead, set_cycle, set_playback. Trimmen ist Teilen plus Löschen.
 - Die Abnahme spielt stumm (Stereo Out) und hebt die Stummschaltung erst nach bestätigtem Stopp auf.
 - Offen: Marker umbenennen, Cycle-Bereich setzen, Tempo/Taktart, Piano Roll, Event-/Notations-/Audioeditor,
   Rückfrage beim Teilen überlappender Noten (wird gemeldet, nicht beantwortet).
+
+## Plug-in-Automation beim Verschieben, Aux-Rückmeldung, Export (24.12.2026)
+
+- Eventliste: Kanal = Zahl im Spurkopf-Parameter („2 Compressor: Threshold“ → Kanal 3); Kanal 1 ist der
+  Kanalzug. Logic führt die Punkte beim Einfügen darüber selbst nach und **löscht** sie beim Entfernen
+  des Plug-ins. `move_effect` hängt sie deshalb vor dem Entfernen auf den Kanal der Kopie um, schreibt
+  die Werte zurück (ein Antippen bei stehendem Zeiger rundet den Punkt darunter) und vergleicht alle
+  Punkte. Belegt: hin und zurück, nach Speichern/Neuöffnen gleich. `replace_effect` und
+  `remove_effect` löschen die Automation des ersetzten Plug-ins weiterhin mit.
+- Nach einem Plug-in-Fenster kommt Logics Kurzbefehl für die Automations-Eventliste nicht an; Öffnen und
+  Schließen der normalen Event-Liste über das Menü stellt ihn wieder her.
+- Spurauswahl: Bei mehreren markierten Spuren schaltet `AXSelectedChildren` die übergebene Spur nur um.
+- Pegel/Pan folgen der Abspielposition: `mixer` meldet sie mit; verglichen wird an gleicher Position.
+- `add_send`/`set_output` auf einen Bus melden die Kanäle mit diesem Eingang (`receivers`).
+- Projekt-Bounce und Spurexport rendern offline in den Projektordner (im Dialog aus den zuletzt benutzten
+  Ordnern gewählt). Der Spurexport benennt nach der Spur mit laufender Nummer und brauchte für 640 s
+  Audio rund zehn Minuten; Logic schreibt den WAV-Kopf vorab, fertig ist erst die vollständige Datei.
+- Offen: Freeze/Unfreeze (nur als konfigurierbare Spurkopf-Taste), Stems aller Spuren, AAF/FCPXML,
+  „Und alle Spuren ersetzen“, Lizenz-/Intel-/Startdialoge (nur allgemein über `dialogs`/`answer_dialog`,
+  nicht einzeln belegt).
+
+### Wiedergabe mit Bluetooth-Headset (Audio-Setup, getrennt bewertet)
+
+Mit einem Bluetooth-Headset als Ein- und Ausgabe (16 kHz) meldete Logic beim Abspielen „Fehler beim
+Synchronisieren von Audio und MIDI. Abtastrate 17.425 erkannt.“ Das ist eine Eigenheit des
+Audio-Setups, kein nachgewiesener Logic-, Karten- oder Exportfehler (Bewertung Daniel, 24.12.2026).
+Ein dadurch nicht durchführbarer Wiedergabetest (`set_playback`) gilt als **nicht belegt**, nicht als
+Fehlschlag der übrigen Aktionen. Audioeinstellungen werden nicht geändert.
