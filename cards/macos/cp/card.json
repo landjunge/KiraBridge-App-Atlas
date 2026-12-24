@@ -1,0 +1,207 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.cp",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.cp",
+    "name": "cp (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "copy-file",
+      "title": "Datei kopieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overwrite-file",
+      "title": "Vorhandene Datei durch Kopie ersetzen",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-f",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-keep-existing",
+      "title": "Datei kopieren ohne zu ersetzen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-n",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-preserving-times",
+      "title": "Datei mit Zeitstempel kopieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-p",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clone-file",
+      "title": "Datei als APFS-Klon kopieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-c",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-link-file",
+      "title": "Harten Link auf eine Datei anlegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-l",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-directory",
+      "title": "Ordner samt Inhalt kopieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "cp",
+          "args": [
+            "-R",
+            "{source}",
+            "{target}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man cp(1)"
+    ]
+  }
+}

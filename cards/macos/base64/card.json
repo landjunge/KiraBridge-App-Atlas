@@ -1,0 +1,164 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.base64",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.base64",
+    "name": "base64 (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "encode",
+      "title": "Datei als Base64 kodieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "base64",
+          "args": [
+            "-i",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "encode-wrapped",
+      "title": "Base64 mit Zeilenumbruch kodieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "base64",
+          "args": [
+            "-b",
+            "64",
+            "-i",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "decode",
+      "title": "Base64-Datei dekodieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "base64",
+          "args": [
+            "-d",
+            "-i",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "encode-to-file",
+      "title": "Base64 in Datei schreiben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "base64",
+          "args": [
+            "-i",
+            "{source}",
+            "-o",
+            "{target}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decode-to-file",
+      "title": "Base64 in Datei dekodieren",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "base64",
+          "args": [
+            "-d",
+            "-i",
+            "{source}",
+            "-o",
+            "{target}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man base64(1)"
+    ]
+  }
+}

@@ -1,0 +1,751 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.plutil",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.plutil",
+    "name": "plutil (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "to-xml",
+      "title": "Property List nach XML wandeln",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "xml1",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-binary",
+      "title": "Property List ins Binaerformat wandeln",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "binary1",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-json",
+      "title": "Property List nach JSON wandeln",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "json",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-json-readable",
+      "title": "Property List als lesbares JSON schreiben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "json",
+            "-r",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-swift",
+      "title": "Property List als Swift-Literal schreiben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "swift",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-objc",
+      "title": "Property List als Objective-C-Literal schreiben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "objc",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-string",
+      "title": "Wert vom Typ string einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-string",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-integer",
+      "title": "Wert vom Typ integer einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-integer",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-float",
+      "title": "Wert vom Typ float einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-float",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-bool",
+      "title": "Wert vom Typ bool einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-bool",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-array",
+      "title": "Leeren Container (array) einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-array",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-dictionary",
+      "title": "Leeren Container (dictionary) einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-dictionary",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-json",
+      "title": "JSON-Wert einfuegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-json",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "append-string",
+      "title": "Text an eine Liste anhaengen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-insert",
+            "{key}",
+            "-string",
+            "{value}",
+            "-append",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replace-string",
+      "title": "Textwert ersetzen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        },
+        "value": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-replace",
+            "{key}",
+            "-string",
+            "{value}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remove-key",
+      "title": "Eintrag entfernen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-remove",
+            "{key}",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extract-xml",
+      "title": "Teilbaum als XML herausloesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-extract",
+            "{key}",
+            "xml1",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extract-json",
+      "title": "Teilbaum als JSON herausloesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-extract",
+            "{key}",
+            "json",
+            "-o",
+            "{target}",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-value",
+      "title": "Einzelnen Wert auslesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-extract",
+            "{key}",
+            "raw",
+            "-o",
+            "-",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "read-type",
+      "title": "Typ eines Werts auslesen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        },
+        "key": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-type",
+            "{key}",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "Property List lesbar ausgeben",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-p",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "lint",
+      "title": "Property List auf Fehler pruefen",
+      "effect": "read",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-lint",
+            "{source}"
+          ],
+          "stdout": "{target}"
+        }
+      ]
+    },
+    {
+      "id": "convert-in-place",
+      "title": "Property List an Ort und Stelle nach XML wandeln",
+      "effect": "destructive",
+      "params": {
+        "source": {
+          "type": "input_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-convert",
+            "xml1",
+            "{source}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create-empty",
+      "title": "Leere Property List anlegen",
+      "effect": "write",
+      "params": {
+        "target": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "plutil",
+          "args": [
+            "-create",
+            "xml1",
+            "{target}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man plutil(1)"
+    ]
+  }
+}

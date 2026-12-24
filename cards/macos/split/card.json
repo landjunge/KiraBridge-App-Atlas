@@ -1,0 +1,231 @@
+{
+  "format": "kb-appcard/1",
+  "id": "macos.split",
+  "version": 1,
+  "platform": "macos",
+  "app": {
+    "id": "com.apple.split",
+    "name": "split (Systemwerkzeug)"
+  },
+  "compat": {
+    "builds": [
+      {
+        "version": "15.7.4",
+        "build": "24G517"
+      }
+    ],
+    "archs": [
+      "x86_64"
+    ],
+    "locales": [
+      "de"
+    ]
+  },
+  "layers": [],
+  "actions": [
+    {
+      "id": "by-lines",
+      "title": "Datei nach Zeilenzahl teilen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-l",
+            "{count}",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "by-bytes",
+      "title": "Datei nach Bytezahl teilen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-b",
+            "{count}",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "into-chunks",
+      "title": "Datei in gleich grosse Teile teilen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-n",
+            "{count}",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-pattern",
+      "title": "Datei an passenden Zeilen teilen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        },
+        "pattern": {
+          "type": "text"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-p",
+            "{pattern}",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbered",
+      "title": "Datei in nummerierte Teile teilen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-d",
+            "-l",
+            "3",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-suffix",
+      "title": "Teile mit dreistelliger Endung anlegen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-a",
+            "3",
+            "-l",
+            "3",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-existing",
+      "title": "Datei teilen ohne Teile zu ersetzen",
+      "effect": "write",
+      "params": {
+        "source": {
+          "type": "input_file"
+        },
+        "prefix": {
+          "type": "output_file"
+        }
+      },
+      "routes": [
+        {
+          "id": "cli",
+          "kind": "cli",
+          "tool": "split",
+          "args": [
+            "-c",
+            "-l",
+            "3",
+            "{source}",
+            "{prefix}"
+          ]
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "author": "KiraBridge App Atlas",
+    "sources": [
+      "man split(1)"
+    ]
+  }
+}
