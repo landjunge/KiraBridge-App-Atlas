@@ -1,8 +1,9 @@
-# Entwurf: Fotos über PhotoKit
+# Fotos über PhotoKit
 
-Ungeprüft. Keine native Ausführung, keine Belege, nicht in `dist/`.
+Einmal geprüft am 24.12.2026 (ein Lauf je Route, alle zwölf bestanden) mit
+`scripts/photokit_check.py` und Adapterbibliothek 0.5.0, an zwei synthetischen Testbildern in
+eigenen Testalben. Paket: `dist/macos/macos.com.apple.photos.photokit-1.kbcard`.
 
-Vor einem Lauf nötig: Hilfs-App mit Adapterbibliothek 0.5.0 bauen und signieren
-(`python -m kirabridge_app_adapters.adapters.photos <ordner> "<Identität>"`), Zustimmung des
-Nutzers zu den schreibenden Schritten in seiner Mediathek, und ein Prüfszenario im Roboter mit
-ausschließlich eigenen Testbildern. Löschen zeigt jedes Mal einen Systemdialog.
+Der Ausführer braucht die signierte Hilfs-App (`APPATLAS_PHOTOS_HELPER`) mit Fotos-Freigabe.
+Jedes Löschen zeigt einen Systemdialog, den nur ein Mensch bestätigen kann.
+Importierende Programme müssen die Routenart `adapter` kennen.
