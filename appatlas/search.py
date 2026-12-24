@@ -149,6 +149,22 @@ LABELS = {  # parameter name: (German, English); property names fall back to PRO
 GERMAN_APPS = {"Contacts": "Kontakte", "Calendar": "Kalender", "Notes": "Notizen",
                "Reminders": "Erinnerungen", "Photos": "Fotos", "Shortcuts": "Kurzbefehle",
                "System Settings": "Systemeinstellungen", "Music": "Musik"}
+# Card titles written without umlauts. The cards stay as released; only the words shown here
+# are corrected. Listed one by one: "neue", "Dauer" or "Quelle" must not change.
+UMLAUTS = dict(pair.split(":") for pair in (
+    "Aenderungszeit:Änderungszeit Ausfuehrliche:Ausführliche Binaerformat:Binärformat "
+    "Binaermodus:Binärmodus Bloecken:Blöcken Dateigroesse:Dateigröße "
+    "Einrueckung:Einrückung Gross:Groß Groesse:Größe Groessen:Größen Laenge:Länge "
+    "Pruefsumme:Prüfsumme Woerter:Wörter anhaengen:anhängen einfuegen:einfügen "
+    "einruecken:einrücken ergaenzen:ergänzen grosse:große herausloesen:herauslösen "
+    "laengsten:längsten pruefen:prüfen regulaeren:regulären ueber:über "
+    "vollstaendig:vollständig zaehlen:zählen zusammenfuegen:zusammenfügen").split())
+
+
+def german(text_):
+    return re.sub(r"[A-Za-z]+", lambda m: UMLAUTS.get(m[0], m[0]), text_)
+
+
 BY_NAME_APPS = ("com.apple.imageevents", "com.apple.QuickTimePlayerX", "com.apple.TextEdit",
                 "com.apple.dt.Xcode", "com.apple.shortcuts")
 PATH_APPS = ("com.apple.finder", "com.apple.systemevents")
@@ -242,10 +258,13 @@ def texts(card, action, route):
     else:
         tool = route["tool"]
         plain = action["id"].replace("-", " ").replace("_", " ")
-        title = {"de": action["title"], "en": f"{plain[0].upper()}{plain[1:]} ({tool})"}
-        lead = {"de": f"{action['title']} mit dem Werkzeug {tool}.",
+        shown = german(action["title"])
+        title = {"de": shown, "en": f"{plain[0].upper()}{plain[1:]} ({tool})"}
+        lead = {"de": f"{shown} mit dem Werkzeug {tool}.",
                 "en": f"Runs {tool}: {plain}."}
-        keys = {"de": words(re.findall(r"[\w-]{3,}", action["title"]), [tool]),
+        # Both spellings, so that a search typed without umlauts still finds it.
+        keys = {"de": words(re.findall(r"[\w-]{3,}", shown),
+                            re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
     description = {lang: lead[lang] + needs[lang] + writes[lang] for lang in ("de", "en")}
     return title, description, keys

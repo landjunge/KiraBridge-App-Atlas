@@ -34,3 +34,5 @@ class SearchFileTests(unittest.TestCase):
                     self.assertEqual(receipts[action["id"]]["plan_sha256"],
                                      example["plan_sha256"])
         self.assertEqual(len(titles), len(set(titles)))
+        shown = {w for language, title in titles if language == "de" for w in title.split()}
+        self.assertFalse(shown & set(search.UMLAUTS))
