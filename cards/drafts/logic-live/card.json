@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 3,
+ "version": 4,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",
@@ -605,6 +605,131 @@
       "project": "{project}",
       "track": "{track}",
       "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_window",
+   "title": "Instrumentenfenster eines Kanals in der Regleransicht öffnen",
+   "effect": "write",
+   "capability": "plugin.window.open",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_window",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "save_project",
+   "title": "Offenes Projekt sichern",
+   "effect": "write",
+   "capability": "project.save",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "save_project",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "save_project_as",
+   "title": "Offenes Projekt unter neuem Namen sichern",
+   "effect": "write",
+   "capability": "project.save_as",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "save_project_as",
+     "params": {
+      "project": "{project}",
+      "new_name": "{new_name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "close_project",
+   "title": "Offenes Projekt schließen",
+   "effect": "write",
+   "capability": "project.close",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "close_project",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_project",
+   "title": "Logic-Projekt öffnen",
+   "effect": "write",
+   "capability": "project.open",
+   "params": {
+    "path": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_project",
+     "params": {
+      "path": "{path}"
      }
     }
    ]

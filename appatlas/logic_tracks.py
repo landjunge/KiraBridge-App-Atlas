@@ -49,16 +49,21 @@ def _focus(app, project, number, name):
         raise NothingWritten("track_does_not_match")
     _true(app, "AXFrontmost")
     time.sleep(0.8)
-    button = live._child(found[0], {"Hat Fokus"})
-    if button is None:
-        raise NothingWritten("track_not_focusable")
-    _press(button)
-    time.sleep(0.6)
+    # Pressing "Hat Fokus" does nothing for a track that is not selected (12.2);
+    # setting the selection of the header column does.
+    group = next(e for e in walk(_window(app, project)) if label(e) == "Spuren Titel")
+    live._cf.CFArrayCreate.restype = ctypes.c_void_p
+    live._cf.CFArrayCreate.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p),
+                                       ctypes.c_long, ctypes.c_void_p]
+    selection = live._cf.CFArrayCreate(None, (ctypes.c_void_p * 1)(found[0]), 1, None)
+    live._ax.AXUIElementSetAttributeValue(group, _string("AXSelectedChildren"), selection)
+    time.sleep(0.8)
     areas = _group(_window(app, project), "Spuren enthält")
     index = [n for n, _, _ in headers].index(number)
     if index < len(areas):
         _true(areas[index], "AXFocused")
-    if not live.switched(live._child(found[0], {"Hat Fokus"})):
+    selected = [n for n, _, h in _headers(app, project) if attr(h, "AXSelected")]
+    if selected != [number]:
         raise NothingWritten("track_not_focused")
 
 
@@ -127,7 +132,8 @@ def rename_track(project, number, name, new_name, apply=False):
     time.sleep(0.5)
     others = [h for n, _, h in _headers(app, project) if n != number]
     if others:  # Return alone did not close the field
-        _press(live._child(others[0], {"Hat Fokus"}))
+        other = next((n, t) for n, t, _ in _headers(app, project) if n != number)
+        _focus(app, project, *other)
     time.sleep(1)
     after = [t for n, t, _ in _headers(app, project) if n == number]
     result.update(after=after[0] if after else None, reached=after == [new_name])

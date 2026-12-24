@@ -8,7 +8,7 @@ An error after writing began raises Uncertain: observe, do not repeat.
 import time
 from pathlib import Path
 
-from . import logic_automation, logic_live, logic_tracks, logic_write
+from . import logic_automation, logic_live, logic_project, logic_tracks, logic_write
 from .jxa import Blocked
 from .schema import digest
 
@@ -21,7 +21,8 @@ class Uncertain(RuntimeError):
 
 def fingerprint():
     files = [Path(__file__)] + [Path(m.__file__) for m in
-                                (logic_live, logic_write, logic_tracks, logic_automation)]
+                                (logic_live, logic_write, logic_tracks, logic_automation,
+                                 logic_project)]
     return digest(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files))
 
 
@@ -55,6 +56,18 @@ OPERATIONS = {
                       lambda v, apply: logic_write.effect(
                           v["strip"], v["name"], "remove", v["slot"], apply, v["project"],
                           v["plugin"])),
+    "open_window": (True, ("project", "strip", "name"),
+                    lambda v, apply: logic_write.open_window(
+                        v["strip"], v["name"], apply, v["project"])),
+    "save_project": (True, ("project",),
+                     lambda v, apply: logic_project.save(v["project"], apply)),
+    "save_project_as": (True, ("project", "new_name"),
+                        lambda v, apply: logic_project.save_as(
+                            v["project"], v["new_name"], apply)),
+    "close_project": (True, ("project",),
+                      lambda v, apply: logic_project.close(v["project"], apply)),
+    "open_project": (True, ("path",),
+                     lambda v, apply: logic_project.open_project(v["path"], apply)),
     "add_track": (True, ("project",),
                   lambda v, apply: logic_tracks.add_track(v["project"], apply)),
     "rename_track": (True, ("project", "track", "name", "new_name"),

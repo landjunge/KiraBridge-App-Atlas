@@ -29,6 +29,12 @@ class LiveAdapter(unittest.TestCase):
         with self.assertRaises(logic_adapter.Uncertain):
             self.run_with([{}, logic_live.LogicError("mixer_not_open")])
 
+    def test_muted_and_soloed_headers_are_tracks(self):
+        for text, name in (("Spur 10 „Studio Trumpet 1“, stumm", "Studio Trumpet 1"),
+                           ("Spur 2 „A“, B“, stumm, Solo", "A“, B"),
+                           ("Spur 3 „Kick“", "Kick")):
+            self.assertEqual(logic_live.HEADER.fullmatch(text).group(2), name)
+
     def test_other_parameters_are_refused(self):
         with self.assertRaises(Blocked):
             logic_adapter.run({**ROUTE, "params": {"project": None}}, VALUES)

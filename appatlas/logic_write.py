@@ -51,7 +51,7 @@ def _write(element, raw):
     return live._ax.AXUIElementSetAttributeValue(element, _string("AXValue"), ref) == 0
 
 
-def move(slider, target):
+def move(slider, target, still=lambda: True):
     """Logic moves one step per write, so write until the raw value arrives."""
     current = attr(slider, "AXValue")
     low, high = attr(slider, "AXMinValue"), attr(slider, "AXMaxValue")
@@ -60,6 +60,8 @@ def move(slider, target):
     if not low <= target <= high:
         raise LogicError("value_out_of_range")
     for _ in range(int(high - low) + 2):
+        if not still():  # a linked plug-in window follows the track selection
+            raise LogicError("window_changed_target")
         if current == target:
             break
         _write(slider, current + (1 if target > current else -1))
@@ -79,6 +81,19 @@ def _plugin_window(app, title, plugin):
     if len(found) != 1:
         raise LogicError("plugin_window_not_open" if not found else "plugin_window_ambiguous")
     return found[0]
+
+
+def _channels_named(app, name):
+    """Strips of this name in an open mixer; 0 when no mixer is open to tell."""
+    found = [e for w in attr(app, "AXWindows") or [] for e in walk(w)
+             if attr(e, "AXRole") == "AXLayoutArea" and label(e) == "Mixer" and len(kids(e)) > 2]
+    if not found:
+        return 0
+    return [label(s) for s in kids(max(found, key=lambda a: len(kids(a))))].count(name)
+
+
+class NothingWritten(LogicError):
+    """The way to the control failed; the project is as it was."""
 
 
 def rows(window):
@@ -124,7 +139,10 @@ def parameters(window_title, plugin):
 
 def parameter(window_title, plugin, identifier, raw, apply=False):
     _prepare()
-    window = _plugin_window(live.logic(), window_title, plugin)
+    app = live.logic()
+    window = _plugin_window(app, window_title, plugin)
+    if _channels_named(app, window_title) > 1:
+        raise NothingWritten("channel_name_not_unique")
     for entry, element in rows(window):
         if entry["id"] != identifier:
             continue
@@ -135,7 +153,7 @@ def parameter(window_title, plugin, identifier, raw, apply=False):
         result = {"id": identifier, "before": {"raw": entry["raw"], "shown": entry["shown"]},
                   "wanted_raw": raw, "applied": bool(apply)}
         if apply:
-            move(element, raw)
+            move(element, raw, lambda: attr(window, "AXTitle") == window_title)
             time.sleep(0.2)
             after = next(e for e, _ in rows(window) if e["id"] == identifier)
             result["after"] = {"raw": after["raw"], "shown": after["shown"]}
@@ -180,10 +198,6 @@ def strip(number, name, control, value, apply=False, project=None, plugin=None):
         result["after"] = read()
         result["reached"] = result["after"] == wanted_value
     return result
-
-
-class NothingWritten(LogicError):
-    """The way to the control failed; the project is as it was."""
 
 
 def _popup(app, depth=0):
@@ -283,15 +297,87 @@ def effect(number, name, change, what, apply=False, project=None, plugin=None):
     # Loading a plug-in opens its window and only then returns.
     threading.Thread(target=_press, args=(item,), daemon=True).start()
     expected = len(before) + (1 if change == "insert" else -1)
+    after = before
     for _ in range(30):
         time.sleep(0.4)
-        after = _plugins(_find_strip(app, project, number, name))
+        try:  # Logic may show no window at all while a plug-in loads
+            after = _plugins(_find_strip(app, project, number, name))
+        except LogicError:
+            continue
         if len(after) == expected:
             break
     result["after"] = after
     wanted = (before if change == "insert" else
               before[:int(what) - 1] + before[int(what):])
     result["reached"] = len(after) == expected and after[:len(wanted)] == wanted
+    return result
+
+
+def _windows(app, title):
+    return [w for w in attr(app, "AXWindows") or []
+            if attr(w, "AXSubrole") == "AXDialog" and attr(w, "AXTitle") == title]
+
+
+def close_windows():
+    """Close every open plug-in window."""
+    _prepare()
+    for window in attr(live.logic(), "AXWindows") or []:
+        if attr(window, "AXSubrole") == "AXDialog":
+            button = live._child(window, {"Schließen"})
+            if button:
+                _press(button)
+    time.sleep(1)
+
+
+def open_window(number, name, apply=False, project=None):
+    """Open the instrument window of one strip, in Controls view.
+
+    A plug-in window is only titled like its channel. With two channels of one name,
+    or another plug-in window of that title, the window could not be told apart."""
+    _prepare()
+    app = live.logic()
+    target = _find_strip(app, project, number, name)
+    _, window = live.project_window(app, project)
+    names = [label(s) for a in walk(window)
+             if attr(a, "AXRole") == "AXLayoutArea" and label(a) == "Mixer" and len(kids(a)) > 2
+             for s in kids(a)]
+    if names.count(name) != 1:
+        raise NothingWritten("channel_name_not_unique")
+    if _windows(app, name):
+        raise NothingWritten("window_of_that_title_already_open")
+    state = live._strip(target, True)
+    if "instrument" not in state:
+        raise NothingWritten("strip_has_no_instrument")
+    result = {"strip": number, "name": name, "plugin": state["instrument"],
+              "applied": bool(apply)}
+    if not apply:
+        return result
+    siblings = kids(target)
+    midi = next(i for i, c in enumerate(siblings) if label(c) in live.MIDI_SLOT)
+    group = [c for c in siblings[:midi] if attr(c, "AXRole") == "AXGroup"
+             and live._child(c, {"Umgehen"}) is not None][-1]
+    button = [c for c in kids(group) if attr(c, "AXRole") == "AXButton" and label(c) != "Liste"]
+    threading.Thread(target=_press, args=(button[0],), daemon=True).start()
+    for _ in range(30):
+        time.sleep(0.4)
+        found = _windows(app, name)
+        if found:
+            break
+    else:
+        result["reached"] = False
+        return result
+    views = [c for c in kids(found[0]) if attr(c, "AXRole") == "AXMenuButton"]
+    if views and attr(views[0], "AXTitle") != "Regler":
+        threading.Thread(target=_press, args=(views[0],), daemon=True).start()
+        time.sleep(1)
+        items = [e for e in walk(views[0]) if attr(e, "AXRole") == "AXMenuItem"
+                 and attr(e, "AXTitle") == "Regler"]
+        if items:
+            threading.Thread(target=_press, args=(items[0],), daemon=True).start()
+            time.sleep(1.5)
+    links = [c for c in kids(_windows(app, name)[0]) if label(c) == "Link"]
+    result.update(reached=True, linked=live.switched(links[0]) if links else None,
+                  controls_view=any(attr(e, "AXRole") == "AXRow" for e in walk(found[0])))
     return result
 
 

@@ -1,9 +1,10 @@
 # Logic-Steuerung: Stand der Abnahme (24.12.2026, Logic Pro 12.2, deutsch, Intel)
 
-Geprüft an einem gespeicherten Projekt. 17 Aktionen (`cards/drafts/logic-live`, Belege in
+Geprüft an einem gespeicherten Projekt. 22 Aktionen (`cards/drafts/logic-live`, Belege in
 `evidence/`, Lauf `scripts/logic_live_check.py`) sind über den Adapter `macos.logic.live` ausführbar:
 tracks, mixer, transport, parameters, set_parameter, set_strip, set_bypass, insert_effect, remove_effect, add/rename/delete_track, automation_points, create/set/move/clear
-(siehe Karte). Abnahme 17 von 17, Projekt danach unverändert. KiraBridge braucht dafür den
+(siehe Karte). dazu open_window, save_project, save_project_as, close_project,
+open_project. Abnahme 22 von 22 auf einer Testkopie, Kanäle danach unverändert. KiraBridge braucht dafür den
 Zweig `feat/logic-live-adapter`; installiert ist er nicht. Ob der installierte KiraBridge-Dienst die
 Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem Terminal).
 
@@ -22,10 +23,26 @@ Bedienungshilfen-Freigabe dafür hat, ist ungeprüft (getestet wurde aus einem T
 | Automationspunkte lesen, anlegen (Volume/Pan/Sends), Wert, Position, Leeren | `logic_automation` (Eventliste, Ctrl-Cmd-E) | belegt ohne Wiedergabe an Testspur; Plug-in-Parameter, einzelner Punkt löschen/anlegen, Kurven, Regionsautomation, Read/Touch/Latch/Write fehlen |
 | Instrument laden | `logic_controls.py` (Kanalmenü) | belegt, ersetzt das Instrument des Testkanals |
 
-Noch nicht begonnen: Projekt-Lebenszyklus, Spuren verschieben/duplizieren/Stacks, Presets,
+Noch nicht begonnen: Neues Projekt/Vorlage/MIDI-Import, Spuren verschieben/duplizieren/Stacks, Presets,
 Sends/Returns/I-O, Effekte verschieben/ersetzen, Regionen und Editoren,
-Freeze/Bounce/Export, Dialogbehandlung. Speichern und Neuöffnen der gesetzten Werte ist ungeprüft.
+Freeze/Bounce/Export, Dialogbehandlung. 
 
 Grenzen: Omnisphere, Trilian, Keyscape melden Platzhalternamen. Hörprobe: keine.
 
 Ein Absturz eines Testskripts hinterlässt eine Systemmeldung, die Logics Menüs sperrt, bis sie geschlossen ist.
+
+## Speichern und Neuöffnen (Testkopie, 24.12.2026)
+
+Nach Sichern, Schließen und Neuöffnen gleich: Spuren, Retro-Synth-Cutoff, Mute, Effektkette,
+Automationspunkte. Volume und Pan bleiben auf einem Kanal ohne Controllerdaten erhalten; hat die Spur
+Volume-/Pan-Daten in den Regionen, setzt Logic den Regler beim Laden wieder auf diese Werte.
+
+## Zielidentität
+
+- Gleichnamige Kanäle: Fenster öffnen und Parameter setzen lehnen ab (`channel_name_not_unique`), solange
+  der Mixer offen ist. Bei geschlossenem Mixer ist das nicht prüfbar.
+- Plug-in-Fenster mit „Link“ folgt der Spurauswahl (Titel wechselt); der Titel wird vor jeder Stufe geprüft.
+- Spuren wählen über die Auswahl der Spurspalte. Der Knopf „Hat Fokus“ wirkt nicht auf andere Spuren;
+  KiraBridges `select_track` nutzt diesen Knopf (nicht geändert, zu prüfen).
+- Stumme oder soloierte Spuren tragen den Zusatz „, stumm“ in der Beschriftung.
+- Spur löschen mit Regionen: Logic fragt nach; die Frage wird gemeldet, nicht beantwortet.

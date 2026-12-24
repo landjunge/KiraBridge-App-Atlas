@@ -11,12 +11,14 @@ The second reader is Logic itself in another place: track headers against mixer 
 import json
 import platform
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from appatlas import discover, execpath, logic_adapter, package, robot, schema  # noqa: E402
+from appatlas import (discover, execpath, logic_adapter, logic_project,  # noqa: E402
+                      logic_write, package, robot, schema)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
 ABSENT = "Atlas-gibt-es-nicht"
@@ -45,6 +47,8 @@ def main(project, window, plugin, out):
     number = names.index(window) + 1
     strip = before[number - 1]
     target = {"project": project, "strip": number, "name": window}
+    logic_write.close_windows()
+    run_operation("open_window", {"project": project, "strip": number, "name": window})
     parameter = next(p for p in run_operation("parameters", {"window": window, "plugin": plugin})
                      ["value"]["parameters"]
                      if p["type"] == "number" and p["enabled"] and p["raw_max"] - p["raw_min"] > 20)
@@ -124,6 +128,45 @@ def main(project, window, plugin, out):
         others_now = [s for s in state(project) if s["name"] in names]
         return good, not refused["accepted"], others_now == before, reply["metrics"]["ms"]
 
+    def document():
+        return Path(logic_project.current(project)["path"])
+
+    def project_check(name):
+        if name == "open_window":
+            values = {"project": project, "strip": number, "name": window}
+            logic_write.close_windows()
+            reply = run_operation(name, values)
+            good = bool(reply["accepted"] and reply["value"]["controls_view"])
+            refused = run_operation(name, {**values, "name": ABSENT})
+        elif name == "save_project":
+            reply = run_operation(name, {"project": project})
+            good = reply["accepted"]
+            refused = run_operation(name, {"project": ABSENT})
+        elif name == "save_project_as":
+            original = document()
+            copy = original.parent / f"Atlas-Abnahme-{int(time.time())}.logicx"
+            stamp = logic_project._stamp(original)
+            reply = run_operation(name, {"project": project, "new_name": copy.stem})
+            good = bool(reply["accepted"] and copy.is_dir()
+                        and logic_project._stamp(original) == stamp)
+            refused = run_operation(name, {"project": copy.name, "new_name": copy.stem})
+            test["copy"] = copy
+        elif name == "close_project":
+            refused = run_operation(name, {"project": ABSENT})
+            reply = run_operation(name, {"project": test["copy"].name})
+            good = reply["accepted"]
+        else:  # open_project
+            refused = run_operation(name, {"path": str(test["copy"].parent / ABSENT)})
+            reply = run_operation(name, {"path": str(test["copy"])})
+            time.sleep(30)
+            same = run_operation("mixer", {"project": test["copy"].name})["value"]["strips"]
+            good = bool(reply["accepted"] and same == before)
+        if name in ("open_window", "save_project"):
+            unchanged = state(project) == before
+        else:
+            unchanged = True  # compared as a whole after reopening
+        return good, not refused["accepted"], unchanged, reply["metrics"]["ms"]
+
     def check(name):
         """(positive passed, negative refused, neighbours unchanged and target restored, ms)"""
         if name in ("tracks", "mixer", "transport"):
@@ -190,7 +233,9 @@ def main(project, window, plugin, out):
 
     for action in card["actions"]:
         route, name = action["routes"][0], action["id"]
-        runner = track_check if "automation" in name or name.endswith("_track") else check
+        runner = (track_check if "automation" in name or name.endswith("_track")
+                  else project_check if name.endswith(("_project", "_project_as", "_window"))
+                  else check)
         positive, negative, unchanged, ms = runner(name)
         cases = {"positive": "pass" if positive else "fail",
                  "negative": "pass" if negative else "fail",
@@ -217,8 +262,9 @@ def main(project, window, plugin, out):
         out.mkdir(parents=True, exist_ok=True)
         robot.checkpoint(out, kept, receipts)
         (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
+    now = test["copy"].name if "copy" in test else project
     print("verified", len(done), "of", len(card["actions"]),
-          "| project as before:", state(project) == before)
+          "| project as before:", state(now) == before)
 
 
 if __name__ == "__main__":

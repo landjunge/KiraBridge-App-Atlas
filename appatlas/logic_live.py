@@ -20,7 +20,8 @@ from ctypes import byref, c_char_p, c_double, c_int32, c_long, c_void_p
 
 _cf = _ax = None
 UTF8 = 0x08000100
-HEADER = re.compile(r"Spur (\d+) „(.*)“", re.S)
+# A muted or soloed track carries a suffix: 'Spur 10 „Name“, stumm'.
+HEADER = re.compile(r"Spur (\d+) „(.*)“(?:, [^“”]*)?", re.S)
 # Logic answers with English identifiers instead of labels while it is playing.
 MUTE, SOLO = {"Ton aus", "mute"}, {"Solo", "solo"}
 VOLUME, PAN = {"Lautstärkeregler", "volumeFader"}, {"Balance", "pan"}
