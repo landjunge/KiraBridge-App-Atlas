@@ -39,6 +39,9 @@ def fingerprint(kind, app_id=None):
     patterns = FILES.get(kind, ("runners.py",))
     if (kind, app_id) == ("adapter", "macos.logic"):
         patterns = ("logic.py",)
+    if kind == "adapter" and str(app_id).startswith("windows."):
+        patterns = ("winapps/__init__.py", "winapps/common.ps1",
+                    f"winapps/{app_id.split('.')[1]}.ps1")
     if kind == "cli":
         from .tools.inspect import TOOLS as later
 
