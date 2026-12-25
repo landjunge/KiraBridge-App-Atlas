@@ -96,6 +96,14 @@ class RunTests(unittest.TestCase):
         self.assertEqual(sum(c == "set" for c, _ in sent), 1)  # never repeated
 
 
+    def test_a_change_never_picks_its_own_object(self):
+        action = next(a["id"] for a in NOTES["actions"]
+                      if a["routes"][0].get("command") == "delete"
+                      and a["routes"][0]["class"] == "note")
+        done, sent = self.walk(action, {}, [])
+        self.assertEqual((done["ok"], done["step"], sent), (False, 3, []))
+
+
 class CardRuleTests(unittest.TestCase):
     def test_no_card_in_dist_gains_an_unrecorded_gap(self):
         """A new or changed card either completes the path or its gap is written down."""

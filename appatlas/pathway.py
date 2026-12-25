@@ -78,6 +78,17 @@ def find_action(items, intent):
     return only(2, list(top.values()), "", lambda found: sorted(a["id"] for _, a in found))
 
 
+def may_omit(action, name):
+    """Only where a wrong guess cannot change an existing object: where something new is put,
+    or what a read looks at. A write or delete always needs its object named."""
+    route = action["routes"][0]
+    if route["kind"] != "apple_event" or action["params"][name]["type"] != "app_object":
+        return False
+    if name == "container" and route.get("command") == "make":
+        return True
+    return name == "object" and action.get("effect") == "read"
+
+
 def kind_of(route, name):
     """Class of the object a parameter names."""
     cls = route.get("class")
@@ -260,6 +271,8 @@ def run(cards, host, app, intent, given, runner, call_for, dictionary_for):
         values = dict(given)
         for name, spec in action["params"].items():
             if spec["type"] == "app_object":
+                if name not in given and not may_omit(action, name):
+                    raise Stop(3, f"{name}: Ziel muss genannt werden")
                 values[name] = resolve(done["app"], route, name, given.get(name),
                                        call_for(done["app"]), dictionary_for(done["app"]))
             elif name not in values:
