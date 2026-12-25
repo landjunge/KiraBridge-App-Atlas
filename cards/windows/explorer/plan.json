@@ -1,0 +1,574 @@
+{
+ "folder.create": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "target": "einfach"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "target": "ziel/mit Leerzeichen Ümlaut ß"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "target": "(Kopie) 'x' & y"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "target": "ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "target": "komma, und [klammer] #1"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "target": "ziel"
+   }
+  }
+ },
+ "file.copy": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "einfach.txt",
+     "target": "ziel/einfach.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.txt",
+     "target": "ziel/mit Leerzeichen Ümlaut ß.txt"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.txt",
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.txt",
+     "target": "ziel/(Kopie) 'x' & y.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt",
+     "target": "ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.txt",
+     "target": "ziel/komma, und [klammer] #1.txt"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "source": "da.txt",
+    "target": "ziel/da.txt"
+   }
+  }
+ },
+ "file.move": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "einfach.txt",
+     "target": "ziel/einfach.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.txt",
+     "target": "ziel/mit Leerzeichen Ümlaut ß.txt"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.txt",
+     "Kontrolle.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.txt",
+     "target": "ziel/(Kopie) 'x' & y.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt",
+     "target": "ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.txt",
+     "ziel"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.txt",
+     "target": "ziel/komma, und [klammer] #1.txt"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "source": "da.txt",
+    "target": "ziel/da.txt"
+   }
+  }
+ },
+ "file.rename": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "alt.txt"
+    ],
+    "values": {
+     "file": "alt.txt",
+     "name": "einfach.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "alt.txt"
+    ],
+    "values": {
+     "file": "alt.txt",
+     "name": "mit Leerzeichen Ümlaut ß.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "alt.txt"
+    ],
+    "values": {
+     "file": "alt.txt",
+     "name": "(Kopie) 'x' & y.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "alt.txt"
+    ],
+    "values": {
+     "file": "alt.txt",
+     "name": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "alt.txt"
+    ],
+    "values": {
+     "file": "alt.txt",
+     "name": "komma, und [klammer] #1.txt"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "file": "da.txt",
+    "name": "Kontrolle.txt"
+   }
+  }
+ },
+ "file.recycle": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach 19b22b.txt"
+    ],
+    "values": {
+     "file": "einfach 19b22b.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß b6b13c.txt"
+    ],
+    "values": {
+     "file": "mit Leerzeichen Ümlaut ß b6b13c.txt"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y f701ac.txt",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "file": "(Kopie) 'x' & y f701ac.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x' a10b4d.txt"
+    ],
+    "values": {
+     "file": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x' a10b4d.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1 82db26.txt"
+    ],
+    "values": {
+     "file": "komma, und [klammer] #1 82db26.txt"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "file": "fehlt.txt"
+   }
+  }
+ },
+ "folder.list": {
+  "positive": [
+   {
+    "files": [
+     "o"
+    ],
+    "values": {
+     "folder": "o"
+    }
+   },
+   {
+    "files": [
+     "o",
+     "o/a.txt"
+    ],
+    "values": {
+     "folder": "o"
+    }
+   },
+   {
+    "files": [
+     "o",
+     "o/a.txt",
+     "o/b.txt",
+     "o/unter"
+    ],
+    "values": {
+     "folder": "o"
+    }
+   },
+   {
+    "files": [
+     "o",
+     "o/(Kopie) 'x' & y.txt",
+     "o/einfach.txt",
+     "o/komma, und [klammer] #1.txt",
+     "o/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt",
+     "o/mit Leerzeichen Ümlaut ß.txt"
+    ],
+    "values": {
+     "folder": "o"
+    }
+   },
+   {
+    "files": [
+     "o",
+     "o/Datei 00.txt",
+     "o/Datei 01.txt",
+     "o/Datei 02.txt",
+     "o/Datei 03.txt",
+     "o/Datei 04.txt",
+     "o/Datei 05.txt",
+     "o/Datei 06.txt",
+     "o/Datei 07.txt",
+     "o/Datei 08.txt",
+     "o/Datei 09.txt",
+     "o/Datei 10.txt",
+     "o/Datei 11.txt",
+     "o/Datei 12.txt",
+     "o/Datei 13.txt",
+     "o/Datei 14.txt",
+     "o/Datei 15.txt",
+     "o/Datei 16.txt",
+     "o/Datei 17.txt",
+     "o/Datei 18.txt",
+     "o/Datei 19.txt",
+     "o/Datei 20.txt",
+     "o/Datei 21.txt",
+     "o/Datei 22.txt",
+     "o/Datei 23.txt",
+     "o/Datei 24.txt",
+     "o/Datei 25.txt",
+     "o/Datei 26.txt",
+     "o/Datei 27.txt",
+     "o/Datei 28.txt",
+     "o/Datei 29.txt",
+     "o/Datei 30.txt",
+     "o/Datei 31.txt",
+     "o/Datei 32.txt",
+     "o/Datei 33.txt",
+     "o/Datei 34.txt",
+     "o/Datei 35.txt",
+     "o/Datei 36.txt",
+     "o/Datei 37.txt",
+     "o/Datei 38.txt",
+     "o/Datei 39.txt",
+     "o/Datei 40.txt",
+     "o/Datei 41.txt",
+     "o/Datei 42.txt",
+     "o/Datei 43.txt",
+     "o/Datei 44.txt",
+     "o/Datei 45.txt",
+     "o/Datei 46.txt",
+     "o/Datei 47.txt",
+     "o/Datei 48.txt",
+     "o/Datei 49.txt",
+     "o/Datei 50.txt",
+     "o/Datei 51.txt",
+     "o/Datei 52.txt",
+     "o/Datei 53.txt",
+     "o/Datei 54.txt",
+     "o/Datei 55.txt",
+     "o/Datei 56.txt",
+     "o/Datei 57.txt",
+     "o/Datei 58.txt",
+     "o/Datei 59.txt"
+    ],
+    "values": {
+     "folder": "o"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "folder": "fehlt"
+   }
+  }
+ },
+ "folder.open": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach"
+    ],
+    "values": {
+     "folder": "einfach"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß"
+    ],
+    "values": {
+     "folder": "mit Leerzeichen Ümlaut ß"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "folder": "(Kopie) 'x' & y"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'"
+    ],
+    "values": {
+     "folder": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1"
+    ],
+    "values": {
+     "folder": "komma, und [klammer] #1"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "folder": "fehlt"
+   }
+  }
+ },
+ "file.reveal": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.txt"
+    ],
+    "values": {
+     "file": "einfach.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.txt"
+    ],
+    "values": {
+     "file": "mit Leerzeichen Ümlaut ß.txt"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.txt",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "file": "(Kopie) 'x' & y.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt"
+    ],
+    "values": {
+     "file": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.txt"
+    ],
+    "values": {
+     "file": "komma, und [klammer] #1.txt"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "da.txt",
+    "ziel",
+    "ziel/da.txt"
+   ],
+   "values": {
+    "file": "fehlt.txt"
+   }
+  }
+ }
+}

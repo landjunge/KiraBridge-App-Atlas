@@ -42,6 +42,9 @@ def fingerprint(kind, app_id=None):
     if kind == "adapter" and str(app_id).startswith("windows."):
         patterns = ("winapps/__init__.py", "winapps/common.ps1",
                     f"winapps/{app_id.split('.')[1]}.ps1")
+    if kind == "adapter" and app_id in ("windows.explorer", "windows.paint"):
+        patterns = ("winapps/__init__.py", "winapps/files.py", "winapps/common.ps1",
+                    f"winapps/{app_id.split('.')[1]}.ps1")
     if kind == "cli":
         from .tools.inspect import TOOLS as later
 

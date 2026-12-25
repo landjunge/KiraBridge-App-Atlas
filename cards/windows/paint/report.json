@@ -1,0 +1,139 @@
+{
+ "host": {
+  "platform": "windows",
+  "os": "Windows 10.0.26300.10251",
+  "arch": "x86_64",
+  "locale": "de",
+  "version": "11.2609.441.0",
+  "build": "26300.10251"
+ },
+ "actions": {
+  "image.rotate_right": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 14.6,
+    "p95_ms": 17.3,
+    "cold_ms": 11.8
+   },
+   "notes": [
+    "pass {'source': 'einfach.png', 'target': 'neu einfach.png'} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.png', 'target': 'neu mit Leerzeichen Ümlaut ß.png'} ",
+    "pass {'source': \"(Kopie) 'x' & y.png\", 'target': \"neu (Kopie) 'x' & y.png\"} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'target': \"neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\"} ",
+    "pass {'source': 'komma, und [klammer] #1.png', 'target': 'neu komma, und [klammer] #1.png'} ",
+    "pass {'source': 'a.png', 'target': 'da.png'} target already exists"
+   ]
+  },
+  "image.flip_horizontal": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 10.7,
+    "p95_ms": 14,
+    "cold_ms": 10.3
+   },
+   "notes": [
+    "pass {'source': 'einfach.png', 'target': 'neu einfach.png'} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.png', 'target': 'neu mit Leerzeichen Ümlaut ß.png'} ",
+    "pass {'source': \"(Kopie) 'x' & y.png\", 'target': \"neu (Kopie) 'x' & y.png\"} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'target': \"neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\"} ",
+    "pass {'source': 'komma, und [klammer] #1.png', 'target': 'neu komma, und [klammer] #1.png'} ",
+    "pass {'source': 'a.png', 'target': 'da.png'} target already exists"
+   ]
+  },
+  "image.resize": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 17.2,
+    "p95_ms": 48.7,
+    "cold_ms": 11.9
+   },
+   "notes": [
+    "pass {'source': 'einfach.png', 'target': 'neu einfach.png', 'width': 32, 'height': 32} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.png', 'target': 'neu mit Leerzeichen Ümlaut ß.png', 'width': 128, 'height': 64} ",
+    "pass {'source': \"(Kopie) 'x' & y.png\", 'target': \"neu (Kopie) 'x' & y.png\", 'width': 400, 'height': 400} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'target': \"neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'width': 64, 'height': 256} ",
+    "pass {'source': 'komma, und [klammer] #1.png', 'target': 'neu komma, und [klammer] #1.png', 'width': 800, 'height': 600} ",
+    "pass {'source': 'a.png', 'target': 'da.png', 'width': 8, 'height': 8} target already exists"
+   ]
+  },
+  "image.crop": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 15.8,
+    "p95_ms": 38.6,
+    "cold_ms": 10.8
+   },
+   "notes": [
+    "pass {'source': 'einfach.png', 'target': 'neu einfach.png', 'x': 1, 'y': 0, 'width': 2, 'height': 2} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.png', 'target': 'neu mit Leerzeichen Ümlaut ß.png', 'x': 0, 'y': 0, 'width': 64, 'height': 48} ",
+    "pass {'source': \"(Kopie) 'x' & y.png\", 'target': \"neu (Kopie) 'x' & y.png\", 'x': 99, 'y': 0, 'width': 1, 'height': 1} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'target': \"neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'x': 5, 'y': 7, 'width': 10, 'height': 20} ",
+    "pass {'source': 'komma, und [klammer] #1.png', 'target': 'neu komma, und [klammer] #1.png', 'x': 50, 'y': 25, 'width': 100, 'height': 100} ",
+    "pass {'source': 'a.png', 'target': 'neu.png', 'x': 2, 'y': 2, 'width': 3, 'height': 3} area lies outside the image"
+   ]
+  },
+  "image.convert": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 13.4,
+    "p95_ms": 14.7,
+    "cold_ms": 35.4
+   },
+   "notes": [
+    "pass {'source': 'einfach.png', 'target': 'neu einfach.bmp'} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.bmp', 'target': 'neu mit Leerzeichen Ümlaut ß.png'} ",
+    "pass {'source': \"(Kopie) 'x' & y.png\", 'target': \"neu (Kopie) 'x' & y.jpg\"} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\", 'target': \"neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.bmp\"} ",
+    "pass {'source': 'komma, und [klammer] #1.png', 'target': 'neu komma, und [klammer] #1.jpg'} ",
+    "pass {'source': 'a.png', 'target': 'da.png'} target already exists"
+   ]
+  },
+  "image.open": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1449.6,
+    "p95_ms": 2592.2,
+    "cold_ms": 1765.8
+   },
+   "notes": [
+    "pass {'file': 'einfach.png'} ",
+    "pass {'file': 'mit Leerzeichen Ümlaut ß.png'} ",
+    "pass {'file': \"(Kopie) 'x' & y.png\"} ",
+    "pass {'file': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png\"} ",
+    "pass {'file': 'komma, und [klammer] #1.png'} ",
+    "pass {'file': 'fehlt.png'} file does not exist"
+   ]
+  }
+ }
+}
