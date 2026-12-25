@@ -60,6 +60,10 @@ const NEAR = 5 // so many notes are read one by one, more through one read of th
 const known = {} // note id -> folder id, a hint that is always checked by using it
 
 // The text pieces of a body, decoded. Notes writes entities without their semicolon.
+// Words that say nothing about which note is meant.
+const FILLER = new Set(('notiz notizen note notes der die das den dem ein eine einen einer mein meine meinen ' +
+  'meiner über von vom zu zum zur im in am an mit für und oder the my an of on about for to with and or').split(' '))
+
 function decode(html) {
   return html.replace(/&(amp|lt|gt|quot|nbsp|#\d+);?/g, (all, name) =>
     ({amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' '})[name] ||
@@ -155,7 +159,18 @@ function handle(q) {
       const lists = N.folders.notes.id()
       return all.filter(r => ids.has(lists[r.k][r.i]))
     }
-    const words = text => fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1)
+    // Without accents, so that "zurich" finds "Zürich".
+    const bare = text => fold(text).normalize('NFD').replace(/\p{M}/gu, '')
+    const words = text => {
+      const all = fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1)
+      const telling = all.filter(w => !FILLER.has(w))
+      return telling.length ? telling : all
+    }
+    // Does the title hold the word, or one that begins alike (Woche, Wochen)?
+    const alike = (title, word) => {
+      const stem = bare(word)
+      return bare(title).includes(stem.length > 5 ? stem.slice(0, -2) : stem)
+    }
     // Rows whose title is the text, and else rows whose title holds it.
     const titled = (all, text) => {
       const low = fold(text)
@@ -178,7 +193,7 @@ function handle(q) {
     // Titles that share words with a text no title holds.
     const similar = (all, text) => {
       const wanted = words(text)
-      return all.map(r => [r, wanted.filter(w => fold(r.title).includes(w)).length])
+      return all.map(r => [r, wanted.filter(w => alike(r.title, w)).length])
         .filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, NEAR).map(([r]) => r)
     }
     // The note an id or (part of a) title names, or the refusal to report. A change
@@ -280,13 +295,25 @@ function handle(q) {
       // Every title that holds the text, not only the one that is it.
       rows = rows.exact ? all.filter(r => fold(r.title).includes(fold(text)) ||
                                           rows.rows.includes(r)) : rows.rows
-      if (!rows.length && many.length > 1) {
-        rows = all.filter(r => many.every(w => fold(r.title).includes(w)))
+      if (!rows.length) {
+        rows = all.filter(r => many.every(w => bare(r.title).includes(bare(w))))
       }
       if (!rows.length) { // the slower search through the texts, only when no title fits
         where = 'text'
         rows = holding(all, [text])
-        if (!rows.length && many.length > 1) rows = holding(all, many)
+        if (!rows.length && (many.length > 1 || many[0] !== fold(text))) rows = holding(all, many)
+      }
+      if (!rows.length) { // nothing holds all of it: say so, and show what comes closest
+        let near = similar(all, text)
+        if (!near.length) {
+          const long = many.filter(w => w.length > 3).sort((a, b) => b.length - a.length)
+          for (const w of long.slice(0, 3)) {
+            near = holding(all, [w]).slice(0, NEAR)
+            if (near.length) break
+          }
+        }
+        return done({where: 'nowhere', total: 0, notes: [],
+                     similar: notes(near, NEAR).map(brief)})
       }
       const shown = notes(rows, q.limit).slice(0, q.limit).map(brief)
       return done({where: where, total: rows.length, notes: shown})
