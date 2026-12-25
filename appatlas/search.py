@@ -106,6 +106,20 @@ COMMANDS = {
     "export": ("exportieren", "export", ["ausgeben", "speichern"], ["save"]),
 }
 ADAPTER = {  # operation: (German title, English title, German keywords, English keywords)
+    "tabs": ("Offene Tabs mit Titel und Adresse auflisten", "List open tabs with title and address",
+             ["Tabliste", "Reiter", "offen", "anzeigen"], ["tab list", "show", "browser"]),
+    "find": ("Tab nach Titel oder Adresse finden", "Find a tab by title or address",
+             ["suchen", "Reiter", "Seite"], ["search", "locate", "page"]),
+    "open": ("Adresse in neuem Tab öffnen", "Open an address in a new tab",
+             ["neuer", "Webseite", "Seite", "Website", "aufrufen", "URL", "Link"],
+             ["web page", "website", "url", "link", "visit"]),
+    "navigate": ("Tab auf eine Adresse setzen", "Point a tab at an address",
+                 ["navigieren", "Webseite", "laden", "wechseln", "URL"], ["go to", "load", "url"]),
+    "read": ("Titel, Adresse und Text eines Tabs lesen", "Read title, address and text of a tab",
+             ["Seite", "Seitentext", "Inhalt", "Webseite", "URL"], ["page", "content", "url"]),
+    "select": ("Tab nach vorn holen", "Switch to a tab",
+               ["wechseln", "anzeigen", "auswählen", "aktivieren"], ["select", "show", "activate"]),
+    "close": ("Tab schließen", "Close a tab", ["Reiter", "zumachen", "beenden"], ["remove"]),
     "status": ("Fotos-Berechtigung prüfen", "Check Photos permission", ["Zugriff"], ["access"]),
     "album_assets": ("Fotos eines Albums auflisten", "List photos of an album",
                      ["Bilder", "Albuminhalt"], ["pictures", "album contents"]),
@@ -246,6 +260,8 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
         ["Audio"], ["audio"]),
 }
 BACKEND = {  # adapter: (how, German and English; app words; permissions)
+    "macos.safari": ({"de": "über Apple Events", "en": "using Apple events"},
+                     {"de": "Safari", "en": "Safari"}, ["automation"]),
     "macos.photos": ({"de": "über PhotoKit", "en": "using PhotoKit"},
                      {"de": "Fotos", "en": "Photos"}, ["photos"]),
     "macos.logic": ({"de": "aus den Projektdateien, ohne Logic zu öffnen",
@@ -274,6 +290,8 @@ LIVE_LABELS = {
     "preset": ("Preset", "preset"), "project": ("Logic-Projekt", "Logic project"),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
+    "query": ("Suchtext", "search text"),
+    "tab": ("Tab (front, Kennung, Titel oder Adresse)", "tab (front, reference, title or address)"),
     "address": ("E-Mail-Adresse", "email address"),
     "album": ("Album", "album"), "attribute": ("Attributname", "attribute name"),
     "bitrate": ("Bitrate", "bitrate"), "calendar": ("Kalendername", "calendar name"),

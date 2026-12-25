@@ -208,11 +208,16 @@ def written(action, values, before):
     return True
 
 
+# Adapters that read the result of every change back themselves and report "verification".
+SELF_CONFIRMING = ("macos.safari",)
+
+
 def checkable(card, action):
     if action.get("effect") == "read":
         return True
     return bool(writes_file(action)
-                or any(companion(card, route) for route in action["routes"]))
+                or any(companion(card, route) for route in action["routes"])
+                or all(r.get("adapter") in SELF_CONFIRMING for r in action["routes"]))
 
 
 def resolvable(card, action):

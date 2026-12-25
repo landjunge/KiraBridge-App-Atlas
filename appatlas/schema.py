@@ -32,7 +32,11 @@ APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write
 TERM = re.compile(r"[a-zA-Z][a-zA-Z0-9 ]{0,60}")  # "band 1"
 # Operations of shared library adapters a card may name, with their effect. Asking for a
 # permission is never a card action.
-ADAPTER_OPS = {"macos.photos": {
+ADAPTER_OPS = {
+    # Safari tabs (appatlas/safari_adapter.py).
+    "macos.safari": {"tabs": "read", "find": "read", "read": "read", "open": "write",
+                     "navigate": "write", "select": "write", "close": "destructive"},
+    "macos.photos": {
     "status": "read", "album_assets": "read", "asset": "read",
     "export": "write", "album_create": "write", "album_add": "write", "import": "write",
     "set_favorite": "write", "edit": "write",
