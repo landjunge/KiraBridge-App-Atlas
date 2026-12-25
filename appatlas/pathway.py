@@ -75,6 +75,10 @@ def find_action(items, intent):
                 scored.append(((len(words & said), -len(said - words)), item, action))
     if not scored:
         raise Stop(2, "keine Funktion zu dieser Absicht")
+    # An action that takes names beats one that needs ids from elsewhere.
+    named = [row for row in scored
+             if row[2]["routes"][0].get("adapter") in SELF_CONFIRMING]
+    scored = named or scored
     best = max(score for score, _, _ in scored)
     top = {a["id"]: (i, a) for score, i, a in scored if score == best}
     return only(2, list(top.values()), "", lambda found: sorted(a["id"] for _, a in found))
