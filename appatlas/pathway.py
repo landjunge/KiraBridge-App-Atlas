@@ -78,10 +78,9 @@ def find_action(items, intent):
     return only(2, list(top.values()), "", lambda found: sorted(a["id"] for _, a in found))
 
 
-def may_omit(action, name):
+def may_omit(action, name, route):
     """Only where a wrong guess cannot change an existing object: where something new is put,
-    or what a read looks at. A write or delete always needs its object named."""
-    route = action["routes"][0]
+    or what a read looks at. A write or delete always needs its object named. ``route`` is the one that runs."""
     if route["kind"] != "apple_event" or action["params"][name]["type"] != "app_object":
         return False
     if name == "container" and route.get("command") == "make":
@@ -140,26 +139,33 @@ def default(cls, call, known, name):
     return only(3, found, f"{name}: kein Standard und kein Objekt {cls!r}", lambda values: values)
 
 
+def proven(card, action, receipts, host):
+    """{route id: row} for the routes proven on this host."""
+    return {r["route"]: r for r in status.rank(card, action, receipts, host)
+            if r["status"] in PROVEN}
+
+
 def choose(card, action, receipts, host):
     """The fastest route proven on this host."""
-    rows = [r for r in status.rank(card, action, receipts, host) if r["status"] in PROVEN]
+    rows = list(proven(card, action, receipts, host).values())
     if not rows:
         raise Stop(4, "keine hier geprüfte Route")
     best = min(rows, key=lambda r: r.get("p95_ms", float("inf")))
     return next(r for r in action["routes"] if r["id"] == best["route"]), best["status"]
 
 
-def companion(card, action):
-    """The card's own read action that shows the effect of a change, or None."""
-    route = action["routes"][0]
+def companion(card, route):
+    """(read action, its route) that shows the effect of a change made by ``route``, or None.
+
+    The read addresses the same class of object the same way the change did."""
     command, cls = route.get("command"), route.get("class")
-    reads = [a for a in card["actions"] if a.get("effect") == "read"
-             and a["routes"][0].get("class") == cls]
+    reads = [(a, r) for a in card["actions"] if a.get("effect") == "read"
+             for r in a["routes"] if r["kind"] == route["kind"] and r.get("class") == cls]
 
     def pick(*commands, prop=None):
-        return next((a for wanted in commands for a in reads
-                     if a["routes"][0].get("command") == wanted
-                     and (prop is None or a["routes"][0].get("property") == prop)), None)
+        return next(((a, r) for wanted in commands for a, r in reads
+                     if r.get("command") == wanted
+                     and (prop is None or r.get("property") == prop)), None)
 
     if command == "set":
         return pick("get", prop=route.get("property"))
@@ -172,10 +178,39 @@ def writes_file(action):
     return next((n for n, p in action["params"].items() if p["type"] == "output_file"), None)
 
 
+def stamp(path):
+    """What is at a path right now, or None."""
+    try:
+        found = Path(path).stat()
+    except OSError:
+        return None
+    return found.st_ino, found.st_size, found.st_mtime_ns
+
+
+def stamps(action, values):
+    """Taken before the change: the state of every file it is to write."""
+    return {name: stamp(values[name]) for name, spec in action["params"].items()
+            if spec["type"] == "output_file" and name in values}
+
+
+def written(action, values, before):
+    """Every output file is there, not empty, and not what was there before the change."""
+    for name, spec in action["params"].items():
+        if spec["type"] != "output_file":
+            continue
+        if before is None or name not in before:
+            return False  # without the earlier state an old file looks like a result
+        path, now = Path(values[name]), stamp(values[name])
+        if now is None or now == before[name] or (not path.is_dir() and now[1] == 0):
+            return False
+    return True
+
+
 def checkable(card, action):
     if action.get("effect") == "read":
         return True
-    return bool(writes_file(action) or companion(card, action))
+    return bool(writes_file(action)
+                or any(companion(card, route) for route in action["routes"]))
 
 
 def resolvable(card, action):
@@ -222,29 +257,37 @@ def same(expected, got):
     return expected == got
 
 
-def verify(card, action, values, reply, execute):
-    """(how it was checked, matches). ``execute(action, values)`` runs one companion read."""
-    route = action["routes"][0]
-    target = writes_file(action)
-    if target:
-        path = Path(values[target])
-        return "output_file", path.exists() and (path.is_dir() or path.stat().st_size > 0)
+def verify(card, action, route, values, reply, execute, before=None):
+    """(how it was checked, matches).
+
+    ``route`` is the one that ran, ``before`` the result of :func:`stamps` taken ahead of it,
+    ``execute(action, route, values)`` runs one companion read."""
+    if writes_file(action):
+        return "output_file", written(action, values, before)
     if action.get("effect") == "read":
-        again = execute(action, values)
+        again = execute(action, route, values)
         return "reread", again["accepted"] and again.get("value") == reply.get("value")
-    reader = companion(card, action)
-    if reader is None:
+    found = companion(card, route)
+    if found is None:
         return "none", False
+    reader, way = found
     subject = reply.get("value") if route["command"] == "make" else values.get("object")
+    method = {"set": "readback", "delete": "absent"}.get(route["command"], "exists")
+    if route["command"] == "make" and subject is None:
+        return method, False  # the app named nothing that could be looked at
     params = {k: values[k] for k in reader["params"] if k in values}  # e.g. an event's calendar
     if "object" in reader["params"]:
         params["object"] = subject
-    seen = execute(reader, params)
-    if route["command"] == "set":
-        return "readback", seen["accepted"] and same(values["value"], seen.get("value"))
-    if route["command"] == "delete":
-        return "absent", seen["accepted"] and seen.get("value") is False
-    return "exists", seen["accepted"] and seen.get("value") is not False
+    seen = execute(reader, way, params)
+    if not seen["accepted"]:
+        return method, False
+    value = seen.get("value")
+    if method == "readback":
+        return method, same(values["value"], value)
+    if method == "absent":
+        return method, value is False
+    # An existence question is answered by True alone, any other read by an actual value.
+    return method, value is True if way.get("command") == "exists" else value is not None
 
 
 def run(cards, host, app, intent, given, runner, call_for, dictionary_for):
@@ -271,24 +314,27 @@ def run(cards, host, app, intent, given, runner, call_for, dictionary_for):
         values = dict(given)
         for name, spec in action["params"].items():
             if spec["type"] == "app_object":
-                if name not in given and not may_omit(action, name):
+                if name not in given and not may_omit(action, name, route):
                     raise Stop(3, f"{name}: Ziel muss genannt werden")
                 values[name] = resolve(done["app"], route, name, given.get(name),
                                        call_for(done["app"]), dictionary_for(done["app"]))
             elif name not in values:
                 raise Stop(3, f"{name}: Angabe fehlt")
 
-        def execute(which, params):
-            chosen = choose(card, which, item["receipts"], host)[0]
-            return runner(card, chosen, params)
+        def execute(which, way, params):
+            if way["id"] not in proven(card, which, item["receipts"], host):
+                return {"accepted": False, "value": None}  # an unproven read confirms nothing
+            return runner(card, way, params)
 
+        before = stamps(action, values)
         acted = True
         reply = runner(card, route, values)
         if not reply["accepted"]:
             raise Stop(4, reply.get("error") or "von der App abgelehnt")
         confirmed = True
         done["value"] = reply.get("value")
-        done["verified"], matches = verify(card, action, values, reply, execute)
+        done["verified"], matches = verify(card, action, route, values, reply,
+                                          execute, before)
         if not matches:
             raise Stop(5, "keine unabhängige Prüfung möglich" if done["verified"] == "none"
                        else "Ergebnis nicht bestätigt; nicht wiederholen")

@@ -1,6 +1,7 @@
 """The five steps with stand-ins for the app, and the rule for cards in dist/."""
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -78,7 +79,11 @@ class RunTests(unittest.TestCase):
         def choose(card, action, receipts, host):
             return action["routes"][0], "tested_once"
 
-        with mock.patch.object(pathway, "choose", choose):
+        def proven(card, action, receipts, host):
+            return {route["id"]: {} for route in action["routes"]}
+
+        with mock.patch.object(pathway, "choose", choose), \
+                mock.patch.object(pathway, "proven", proven):
             done = pathway.run(ITEMS, {}, "Notizen", intent, given, runner,
                                lambda app: None, lambda app: {})
         return done, sent
@@ -102,6 +107,63 @@ class RunTests(unittest.TestCase):
                       and a["routes"][0]["class"] == "note")
         done, sent = self.walk(action, {}, [])
         self.assertEqual((done["ok"], done["step"], sent), (False, 3, []))
+
+
+class ConfirmationTests(unittest.TestCase):
+    """What counts as proof that a change happened."""
+
+    def test_an_old_output_file_is_no_proof(self):
+        action = {"effect": "write", "params": {"out": {"type": "output_file"}}}
+        with tempfile.TemporaryDirectory() as folder:
+            values = {"out": str(Path(folder, "a.txt"))}
+
+            def check(before):
+                return pathway.verify({}, action, {}, values, {}, None, before)
+
+            missing = pathway.stamps(action, values)
+            self.assertEqual(check(missing), ("output_file", False))
+            Path(values["out"]).write_text("alt")
+            self.assertEqual(check(missing), ("output_file", True))
+            old = pathway.stamps(action, values)
+            self.assertEqual(check(old), ("output_file", False))  # nothing was written
+            self.assertEqual(check(None), ("output_file", False))
+            Path(values["out"]).write_text("neuer Inhalt")
+            self.assertEqual(check(old), ("output_file", True))
+
+    def test_a_new_object_needs_an_actual_answer(self):
+        make = {"kind": "apple_event", "command": "make", "class": "note"}
+        for command, rejected, accepted in (("exists", (None, False, "false"), True),
+                                            ("get", (None,), False)):
+            read = {"id": "r", "effect": "read", "params": {"object": {}},
+                    "routes": [{"id": "j", "kind": "apple_event", "command": command,
+                                "class": "note"}]}
+            card = {"actions": [read]}
+
+            def check(value, subject="N1"):
+                return pathway.verify(card, {"effect": "write", "params": {}}, make, {},
+                                      {"value": subject},
+                                      lambda *_: {"accepted": True, "value": value})[1]
+
+            for value in rejected:
+                self.assertFalse(check(value), (command, value))
+            self.assertTrue(check(accepted), command)
+            self.assertFalse(check(accepted, subject=None))
+
+    def test_the_route_that_ran_decides_how_the_target_is_checked(self):
+        def read(name, cls):
+            return {"id": name, "effect": "read", "params": {"object": {}},
+                    "routes": [{"id": cls, "kind": "apple_event", "command": "exists",
+                                "class": cls}]}
+
+        card = {"actions": [read("a", "note"), read("b", "folder")]}
+        first = {"kind": "apple_event", "command": "make", "class": "note"}
+        second = {"kind": "apple_event", "command": "make", "class": "folder"}
+        self.assertEqual(pathway.companion(card, first)[0]["id"], "a")
+        self.assertEqual(pathway.companion(card, second)[0]["id"], "b")
+        action = {"effect": "write", "params": {"container": {"type": "app_object"}},
+                  "routes": [{"kind": "cli"}, first]}
+        self.assertTrue(pathway.may_omit(action, "container", first))
+        self.assertFalse(pathway.may_omit(action, "container", action["routes"][0]))
 
 
 class CardRuleTests(unittest.TestCase):
