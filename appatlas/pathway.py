@@ -209,7 +209,7 @@ def written(action, values, before):
 
 
 # Adapters that read the result of every change back themselves and report "verification".
-SELF_CONFIRMING = ("macos.safari",)
+SELF_CONFIRMING = ("macos.safari", "macos.notes")
 
 
 def checkable(card, action):

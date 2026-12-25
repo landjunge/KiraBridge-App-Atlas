@@ -261,7 +261,34 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
     "bounce_track": ("Spur in Audio umwandeln (Bounce in Place)", "Bounce a track in place",
         ["Audio"], ["audio"]),
 }
+# Adapters whose operation and parameter names also mean something else.
+OWN_TEXTS = {"macos.notes": {
+    "folders": ("Notizordner mit Anzahl auflisten", "List note folders with counts",
+                ["Ordner", "anzeigen", "alle", "welche"], ["folder", "show", "all"]),
+    "find": ("Notiz nach Titel oder Text suchen", "Search notes by title or text",
+             ["Notizen", "suchen", "suche", "finden", "durchsuchen"],
+             ["find", "note", "look for"]),
+    "read": ("Notiz lesen", "Read a note",
+             ["Inhalt", "Text", "anzeigen", "vorlesen", "der", "die", "Notizinhalt"],
+             ["content", "text", "show", "open"]),
+    "create": ("Neue Notiz anlegen", "Create a new note",
+               ["erstellen", "schreiben", "neuen", "neues", "eine", "Notizen", "machen"],
+               ["add", "make", "write"]),
+    "create_in": ("Neue Notiz in einem Ordner anlegen", "Create a new note in a folder",
+                  ["erstellen", "schreiben", "Ordner", "im", "eine"], ["add", "make", "folder"]),
+    "append": ("Text an eine Notiz anhängen", "Append text to a note",
+               ["anfügen", "ergänzen", "hinzufügen", "erweitern", "hänge", "zur", "zu", "Notiz"],
+               ["add to", "extend", "text"]),
+    "delete": ("Notiz löschen", "Delete a note", ["entfernen", "lösche", "die", "Papierkorb"],
+               ["remove", "trash"]),
+}}
+OWN_LABELS = {"macos.notes": {
+    "note": ("Notiz (Titel, Teil davon oder Kennung)", "note (title, part of it, or id)"),
+    "text": ("Text", "text"), "query": ("Suchtext", "search text"),
+    "folder": ("Ordner", "folder")}}
 BACKEND = {  # adapter: (how, German and English; app words; permissions)
+    "macos.notes": ({"de": "über Apple Events", "en": "using Apple events"},
+                    {"de": "Notizen", "en": "Notes"}, ["automation"]),
     "macos.safari": ({"de": "über Apple Events", "en": "using Apple events"},
                      {"de": "Safari", "en": "Safari"}, ["automation"]),
     "macos.photos": ({"de": "über PhotoKit", "en": "using PhotoKit"},
@@ -437,7 +464,7 @@ def texts(card, action, route):
                             [GERMAN_APPS.get(short, short), short]),
                 "en": words([en_cls, en_prop, en_verb], en_more, [short])}
     elif route["kind"] == "adapter":
-        de, en, de_more, en_more = ADAPTER[route["operation"]]
+        de, en, de_more, en_more = OWN_TEXTS.get(route["adapter"], ADAPTER)[route["operation"]]
         title = {"de": de, "en": en}
         how, name, _ = BACKEND[route["adapter"]]
         lead = {"de": f"{de} {how['de']}.", "en": f"{en} {how['en']}."}
@@ -459,6 +486,8 @@ def texts(card, action, route):
 
 
 def label(name, route=None):
+    if route and name in OWN_LABELS.get(route.get("adapter"), {}):
+        return OWN_LABELS[route["adapter"]][name]
     if route and route.get("adapter") == "macos.logic.live" and name in LIVE_LABELS:
         return LIVE_LABELS[name]
     if name in LABELS:

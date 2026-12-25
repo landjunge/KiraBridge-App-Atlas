@@ -39,7 +39,11 @@ class StepTests(unittest.TestCase):
 
     def test_unclear_intent_lists_the_candidates(self):
         with self.assertRaises(pathway.Stop) as stop:
-            pathway.find_action(pathway.find_app(ITEMS, "Notizen"), "lesen")
+            # The card by name (macos.com.apple.notes.text) has one plain "read"; the
+            # dictionary card alone has many.
+            cards = [i for i in pathway.find_app(ITEMS, "Notizen")
+                     if i["card"]["id"] == "macos.com.apple.notes"]
+            pathway.find_action(cards, "lesen")
         self.assertEqual(stop.exception.step, 2)
 
     def test_target_from_default_name_or_id(self):
