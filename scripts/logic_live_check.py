@@ -1,6 +1,9 @@
 """One run of the seven live Logic routes against the OPEN project.
 
-usage: python -B scripts/logic_live_check.py <project> <window> <plugin> <out>
+usage: python -B scripts/logic_live_check.py <project> <window> <plugin> <out> [a,b,c prior.json]
+
+With a list of actions only those are checked, plus the steps they need as setup; receipts
+of the other actions are carried over from prior.json if the adapter is still the same.
 
 Needs: Logic Pro with <project> open, the mixer open and the Controls view of <plugin>
 open in the window titled <window>. Writes go to one channel and are put back; nothing
@@ -10,8 +13,10 @@ The second reader is Logic itself in another place: track headers against mixer 
 
 import json
 import platform
+import signal
 import sys
 import time
+import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,13 +36,30 @@ def state(project):
     return reply["value"]["strips"]
 
 
+# what a selected action needs done first, and what tidies up after it
+SETUP = {"clear_automation": ("add_track", "rename_track", "create_automation", "delete_track"),
+         "set_send_mode": ("add_send", "remove_send"), "set_input": ("add_send", "remove_send"),
+         "add_send": ("remove_send",)}
+
+
+class TooLong(Exception):
+    pass
+
+
+def _alarm(*_):
+    raise TooLong("action took more than 10 minutes")
+
+
 def run_operation(operation, values):
     route = {"adapter": logic_adapter.ADAPTER, "operation": operation,
              "params": {name: "{%s}" % name for name in logic_adapter.OPERATIONS[operation][1]}}
-    return logic_adapter.run(route, values)
+    reply = logic_adapter.run(route, values)
+    if not reply["accepted"]:  # refusals of the negative cases show up here too
+        print("  reply", operation, reply["error"], flush=True)
+    return reply
 
 
-def main(project, window, plugin, out):
+def main(project, window, plugin, out, only="", prior=""):
     out = Path(out)
     card = json.loads(DRAFT.read_text("utf-8"))
     host = discover.host()
@@ -195,10 +217,11 @@ def main(project, window, plugin, out):
         if name == "add_send":
             channels = [s["name"] for s in state(project)]
             reply = run_operation(name, {**target, "bus": SEND})
-            good = ([s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == [SEND]
-                    and len(reply["value"]["receivers"]) == 1)
-            refused = run_operation(name, {**target, "name": ABSENT, "bus": SEND})
             routing["aux"] = [s["name"] for s in state(project) if s["name"] not in channels]
+            print("  add_send value", reply["value"], "new", routing["aux"], flush=True)
+            good = ([s["bus"] for s in mine()["sends"]][len(strip["sends"]):] == [SEND]
+                    and len((reply["value"] or {}).get("receivers", [])) == 1)
+            refused = run_operation(name, {**target, "name": ABSENT, "bus": SEND})
         elif name == "set_send_level":
             reply = run_operation(name, {**send, "level_db": "-12"})
             good = mine()["sends"][-1]["level_db"] == -12
@@ -320,7 +343,12 @@ def main(project, window, plugin, out):
         one = {**here, "track": heard["number"], "name": heard["name"]}
         if name == "dialogs":
             reply = run_operation(name, {})
-            refused = run_operation(name, {"title": ABSENT})
+            try:  # the operation takes nothing: a route that passes a value is no route
+                logic_adapter.run({"adapter": logic_adapter.ADAPTER, "operation": name,
+                                   "params": {"title": "{title}"}}, {"title": ABSENT})
+                refused = {"accepted": True}
+            except logic_adapter.Blocked:
+                refused = {"accepted": False}
             good = reply["value"] == {"dialogs": []}
         elif name == "answer_dialog":
             logic_render._front(logic_live.logic(), project)
@@ -551,7 +579,12 @@ def main(project, window, plugin, out):
             run_operation(name, {**values, "bypassed": slot["bypassed"]})
         return good, not refused["accepted"], state(project) == before, reply["metrics"]["ms"]
 
+    wanted = [a for a in only.split(",") if a]
+    needed = set(wanted).union(*(SETUP.get(a, ()) for a in wanted))
+    signal.signal(signal.SIGALRM, _alarm)
     for action in card["actions"]:
+        if wanted and action["id"] not in needed:
+            continue
         route, name = action["routes"][0], action["id"]
         if name == SENDS[0] and "copy" in test:  # the open project is now the copy
             project = test["copy"].name
@@ -567,10 +600,14 @@ def main(project, window, plugin, out):
                   else project_check if name.endswith(("_project", "_project_as", "_window"))
                   else check)
         try:
+            signal.alarm(600)
             positive, negative, unchanged, ms = runner(name)
         except Exception as error:  # one broken action must not lose all other results
+            traceback.print_exc(limit=-6, file=sys.stdout)
             print("  abgebrochen:", type(error).__name__, str(error)[:120], flush=True)
             positive, negative, unchanged, ms = False, False, False, 0
+        finally:
+            signal.alarm(0)
         try:  # which channel changed; the project may be gone after an abort
             if not unchanged:
                 was = {s["name"]: s for s in before}
@@ -584,6 +621,8 @@ def main(project, window, plugin, out):
                  "negative": "pass" if negative else "fail",
                  "control_unchanged": "pass" if unchanged else "fail"}
         print(name, cases, round(ms), "ms", flush=True)
+        if wanted and name not in wanted:
+            continue  # setup only: its earlier receipt stands
         if set(cases.values()) != {"pass"}:
             continue
         ms = round(ms, 2)
@@ -600,6 +639,14 @@ def main(project, window, plugin, out):
             "adapter": {"library": "app-atlas", "adapter": logic_adapter.ADAPTER,
                         "sha256": logic_adapter.fingerprint()}})
         done.append(name)
+    fresh = len(done)
+    if prior:
+        old = json.loads(Path(prior).read_text("utf-8"))["receipts"]
+        same = [r for r in old if r["action"] not in done
+                and r["adapter"]["sha256"] == logic_adapter.fingerprint()]
+        receipts = same + receipts
+        done += [r["action"] for r in same]
+        print("carried", len(same), "new", fresh, flush=True)
     if done:
         kept = {**card, "actions": [a for a in card["actions"] if a["id"] in done]}
         out.mkdir(parents=True, exist_ok=True)
@@ -612,4 +659,4 @@ def main(project, window, plugin, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:7])

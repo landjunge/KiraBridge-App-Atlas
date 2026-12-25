@@ -117,12 +117,17 @@ Audio-Setups, kein nachgewiesener Logic-, Karten- oder Exportfehler (Bewertung D
 Ein dadurch nicht durchführbarer Wiedergabetest (`set_playback`) gilt als **nicht belegt**, nicht als
 Fehlschlag der übrigen Aktionen. Audioeinstellungen werden nicht geändert.
 
-## Abnahme 25.12.2026: 43 von 51 belegt (Adapter b647e6db1e2e)
+## Abnahme 25.12.2026: 48 von 51 belegt (Adapter b647e6db1e2e)
 
-Offen: clear_automation, add_send, set_send_mode, set_input, dialogs, export_track, bounce_project,
-bounce_track. Während des Laufs wurde in Logic ein anderes Projekt geöffnet; alles nach dem Spurexport
-brach deshalb ab.
+43 Belege aus dem Gesamtlauf, 5 aus einem Teillauf nur mit den offenen Aktionen
+(clear_automation, add_send, set_send_mode, set_input, dialogs). Das Prüfskript kann dafür eine
+Liste von Aktionen prüfen und die übrigen Belege desselben Adapters übernehmen.
+Die Negativprobe von `dialogs` ist eine Route mit einem Parameter, den die Operation nicht kennt.
 
-Bekannter Fehler in `export_track` (noch nicht behoben, weil jede Änderung am Adapter alle Belege
-ungültig macht): Es merkt sich die erste neue WAV-Datei. Verschwindet diese wieder, wartet der Aufruf
-30 Minuten und endet mit „No such file“, obwohl der Export unter seinem Endnamen fertig vorliegt.
+Offen:
+
+- `export_track`: Die Datei entsteht vollständig, der Adapter meldet es aber nicht. Er merkt sich die
+  erste neue WAV-Datei; verschwindet diese wieder, wartet er bis zu 30 Minuten (im Teillauf nach
+  10 Minuten abgebrochen). Die Behebung ändert den Adapter und macht damit alle Belege ungültig.
+- `bounce_project`, `bounce_track`: noch nicht gelaufen. Logic muss dafür auf dem sichtbaren
+  Space bleiben; liegt es auf einem anderen, meldet der Adapter `project_not_open`.
