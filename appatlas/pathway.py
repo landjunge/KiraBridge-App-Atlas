@@ -87,6 +87,8 @@ def find_action(items, intent):
 def may_omit(action, name, route):
     """Only where a wrong guess cannot change an existing object: where something new is put,
     or what a read looks at. A write or delete always needs its object named. ``route`` is the one that runs."""
+    if route.get("adapter") == "macos.notes" and name == "formatting":
+        return True  # consent to losing formatting: without it nothing is written
     if route["kind"] != "apple_event" or action["params"][name]["type"] != "app_object":
         return False
     if name == "container" and route.get("command") == "make":
