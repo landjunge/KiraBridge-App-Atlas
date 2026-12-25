@@ -166,10 +166,12 @@ function handle(q) {
       const telling = all.filter(w => !FILLER.has(w))
       return telling.length ? telling : all
     }
-    // Does the title hold the word, or one that begins alike (Woche, Wochen)?
+    // Does the title hold the word, one that begins alike (Woche, Wochen) or a long part of
+    // it (Zahnarzt for Zahnarzttermin)?
     const alike = (title, word) => {
-      const stem = bare(word)
-      return bare(title).includes(stem.length > 5 ? stem.slice(0, -2) : stem)
+      const stem = bare(word), low = bare(title)
+      return low.includes(stem.length > 5 ? stem.slice(0, -2) : stem) ||
+        (stem.length > 8 && low.split(/[^\p{L}\p{N}]+/u).some(t => t.length > 4 && stem.includes(t)))
     }
     // Rows whose title is the text, and else rows whose title holds it.
     const titled = (all, text) => {
@@ -301,6 +303,10 @@ function handle(q) {
       if (!rows.length) { // the slower search through the texts, only when no title fits
         where = 'text'
         rows = holding(all, [text])
+        if (!rows.length && many.length > 1) {
+          rows = all.filter(r => many.every(w => alike(r.title, w)))
+          if (rows.length) where = 'title'
+        }
         if (!rows.length && (many.length > 1 || many[0] !== fold(text))) rows = holding(all, many)
       }
       if (!rows.length) { // nothing holds all of it: say so, and show what comes closest
