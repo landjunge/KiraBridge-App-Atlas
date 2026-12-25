@@ -92,7 +92,7 @@
    ]
   },
   "view-programmer": {
-   "live_status": "observed 5/5, start states unclean (live-first-run.json)",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -134,7 +134,7 @@
    ]
   },
   "calculate": {
-   "live_status": "observed 4/5, fifth expectation corrected afterwards (live-first-run.json)",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -186,7 +186,7 @@
    ]
   },
   "clear-all": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",

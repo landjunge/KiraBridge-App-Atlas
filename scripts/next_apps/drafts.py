@@ -13,10 +13,22 @@ OUT = Path("drafts/macos")
 GUIDE = "https://support.apple.com/guide/"
 TEXT = {"type": "text"}
 # Observed on 24.12.2026, macOS 15.7.4. Observations are not release receipts.
-OBSERVED = {("calculator", "view-basic"): "observed 5/5 (live.json)",
+OBSERVED = {
+            ("calculator", "view-basic"): "observed 5/5 (live.json)",
             ("calculator", "view-scientific"): "observed 5/5 (live.json)",
-            ("calculator", "view-programmer"): "observed 5/5, start states unclean (live-first-run.json)",
-            ("calculator", "calculate"): "observed 4/5, fifth expectation corrected afterwards (live-first-run.json)"}
+            ("calculator", "view-programmer"): "observed 5/5 (live.json)",
+            ("calculator", "calculate"): "observed 5/5 (live.json)",
+            ("calculator", "clear-all"): "observed 5/5 (live.json)",
+            ("clock", "show-world-clock"): "observed 5/5 (live.json)",
+            ("clock", "show-alarms"): "observed 5/5 (live.json)",
+            ("clock", "show-stopwatch"): "observed 5/5 (live.json)",
+            ("clock", "show-timers"): "observed 5/5 (live.json)",
+            ("books", "contents-show"): "observed 5/5 (live.json)",
+            ("books", "page-next"): "unclear 4/5, readback includes cached pages (live.json)",
+            ("books", "page-previous"): "unclear 4/5, readback includes cached pages (live.json)",
+            ("books", "chapter-next"): "unclear 1/5, readback includes cached pages (live.json)",
+            ("books", "bookmark-toggle"): "observed 1/1, other four not run (live.json)",
+}
 OUTF = {"type": "output_file", "kind": "file"}
 
 

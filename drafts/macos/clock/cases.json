@@ -1,6 +1,6 @@
 {
  "status": "unverified",
- "not_live_tested": true,
+ "not_live_tested": false,
  "open": [
   "Apple dokumentiert keine Tastenkurzbefehle.",
   "Timer starten/abbrechen, Wecker anlegen/löschen, Stadt hinzufügen, Stoppuhr: laut Handbuch nur über Tasten im Fenster. Kennungen erst live ermittelbar, deshalb noch keine Karte.",
@@ -8,7 +8,7 @@
  ],
  "actions": {
   "show-world-clock": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
    "needs": [
     "Bildschirmfokus",
@@ -50,7 +50,7 @@
    ]
   },
   "show-alarms": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
    "needs": [
     "Bildschirmfokus",
@@ -92,7 +92,7 @@
    ]
   },
   "show-stopwatch": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
    "needs": [
     "Bildschirmfokus",
@@ -134,7 +134,7 @@
    ]
   },
   "show-timers": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "Apple-Handbuch (View-Menü), deutsche Titel aus der App; Menüpfad ungeprüft",
    "needs": [
     "Bildschirmfokus",

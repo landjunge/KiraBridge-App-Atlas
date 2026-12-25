@@ -1,6 +1,6 @@
 """Draft runner for routes that act on an app's window: hotkey, menu, url and shortcut.
 
-DRAFT. Only the Calculator hotkeys have been observed live (drafts/macos/calculator/live*.json).
+DRAFT. Observed live so far: Calculator, Clock, parts of Books (drafts/macos/*/live*.json).
 It is not wired into runners.py, so neither Atlas nor KiraBridge executes it.
 ``steps`` turns a route into plain steps and has no effect. ``run`` executes them only when
 APPATLAS_GUI_LIVE=1 is set, and never while Logic Pro is in front.

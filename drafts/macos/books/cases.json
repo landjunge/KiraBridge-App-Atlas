@@ -1,13 +1,13 @@
 {
  "status": "unverified",
- "not_live_tested": true,
+ "not_live_tested": false,
  "open": [
   "Cmd-Plus hängt am Tastaturlayout; live auf deutschem Layout prüfen.",
   "App-Intents (z. B. Open Book, Set Audiobook Sleep Timer) brauchen je einen Kurzbefehl."
  ],
  "actions": {
   "page-next": {
-   "live_status": "not_run",
+   "live_status": "unclear 4/5, readback includes cached pages (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -50,7 +50,7 @@
    ]
   },
   "page-previous": {
-   "live_status": "not_run",
+   "live_status": "unclear 4/5, readback includes cached pages (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -93,7 +93,7 @@
    ]
   },
   "chapter-next": {
-   "live_status": "not_run",
+   "live_status": "unclear 1/5, readback includes cached pages (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -136,7 +136,7 @@
    ]
   },
   "contents-show": {
-   "live_status": "not_run",
+   "live_status": "observed 5/5 (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",
@@ -179,7 +179,7 @@
    ]
   },
   "bookmark-toggle": {
-   "live_status": "not_run",
+   "live_status": "observed 1/1, other four not run (live.json)",
    "route_source": "guide",
    "needs": [
     "Bildschirmfokus",

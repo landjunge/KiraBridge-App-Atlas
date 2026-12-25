@@ -1,20 +1,30 @@
 # Entwürfe für Apps, die den Bildschirm brauchen
 
 Rechner, Uhr, Bücher, Karten, Sprachmemos. Status aller Funktionen bleibt `unverified`: keine
-Standard-Belege, keine Pakete in `dist/`, kein Runner in Atlas oder KiraBridge. **Uhr, Bücher,
-Karten und Sprachmemos wurden nie ausgeführt.**
+Standard-Belege, keine Pakete in `dist/`, kein Runner in Atlas oder KiraBridge. **Karten und
+Sprachmemos wurden nie ausgeführt.**
 
-## Beobachtet beim Rechner (24.12.2026, macOS 15.7.4)
+## Beobachtet (25.12.2026, macOS 15.7.4)
 
-| Funktion | Ergebnis |
-|---|---|
-| Standard, Wissenschaftlich | 5 von 5 mit sauberer Ausgangslage |
-| Programmieren | 5 von 5, Ausgangslagen im ersten Lauf unsauber |
-| Ausrechnen | 4 von 5; `1234567+1` erscheint als `1234568` ohne Tausenderpunkt, Erwartung korrigiert, nicht wiederholt |
-| Alles löschen | Option-Esc: 0 von 5, keine Wirkung. Mit Esc neu entworfen, **noch nicht geprüft** |
+| App | Funktion | Ergebnis |
+|---|---|---|
+| Rechner | Standard, Wissenschaftlich, Programmieren, Ausrechnen, Alles löschen (Esc) | je 5 von 5 |
+| Uhr | Weltuhr, Wecker, Stoppuhr, Timer zeigen | je 5 von 5 |
+| Bücher | Inhaltsverzeichnis zeigen | 5 von 5 |
+| Bücher | Lesezeichen setzen | 1 von 1, vier Fälle nicht gelaufen |
+| Bücher | Seite vor, Seite zurück, nächstes Kapitel | **unklar** (4/5, 4/5, 1/5) |
+| Bücher | Schrift vergrößern | nicht gelaufen |
 
-Der zweite Lauf brach ab, als Logic nach vorn kam (Schutz des Adapters). Wiederholen:
-`APPATLAS_GUI_LIVE=1 python3 scripts/next_apps/live_calculator.py`
+- Option-Esc hatte im Rechner keine Wirkung (`calculator/live-first-run.json`); Esc wirkt.
+- `1234567+1` erscheint als `1234568` ohne Tausenderpunkt.
+- Bücher: Nach Kapitelsprüngen liefern die Bedienungshilfen auch nicht sichtbare Seiten. Die
+  Seitenfälle brauchen erst eine Sichtbarkeitsprüfung; die Abweichungen belegen keinen App-Fehler.
+- Der Bücher-Lauf brach ab, als eine andere App nach vorn kam. Das Buch „Atlas Testbuch“ liegt
+  noch in der Mediathek und ist zu entfernen.
+- Die Uhr beherrscht den Ansichtswechsel über das Menü; Wecker wurden nicht verändert.
+
+Wiederholen: `APPATLAS_GUI_LIVE=1 python3 scripts/next_apps/live_<calculator|clock|books>.py`
+(Bücher vorher: `test_epub.py Datei.epub` erzeugen und in Bücher öffnen).
 
 - `macos/<app>/card.json`: Kartenvorlage nach `kb-appcard/2`.
 - `macos/<app>/cases.json`: je Funktion fünf verschiedene Fälle mit Ausgangslage, Werten,
@@ -22,7 +32,7 @@ Der zweite Lauf brach ab, als Logic nach vorn kam (Schutz des Adapters). Wiederh
 - Neu erzeugen: `python3 scripts/next_apps/drafts.py`
 - `appatlas/gui.py`: Entwurfs-Adapter für `hotkey`, `menu`, `url`, `shortcut`. Er führt nur mit
   `APPATLAS_GUI_LIVE=1` etwas aus und bricht ab, wenn Logic oder eine andere App vorn ist. Live
-  beobachtet sind nur die Rechner-Kurzbefehle. Zurücklesen: `scripts/next_apps/ax.swift`.
+  beobachtet: Rechner, Uhr, Teile von Bücher. Zurücklesen: `scripts/next_apps/ax.swift`.
 
 ## Woher die Bedienwege stammen
 
