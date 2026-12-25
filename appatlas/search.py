@@ -279,11 +279,19 @@ OWN_TEXTS = {"macos.notes": {
     "append": ("Text an eine Notiz anhängen", "Append text to a note",
                ["anfügen", "ergänzen", "hinzufügen", "erweitern", "hänge", "zur", "zu", "Notiz"],
                ["add to", "extend", "text"]),
+    "replace": ("Text einer Notiz ersetzen", "Replace the text of a note",
+                ["Notiztext", "überschreiben", "neu", "schreiben"], ["overwrite", "body"]),
+    "rename": ("Notiz umbenennen", "Rename a note",
+               ["Titel", "ändern", "die"], ["title", "change"]),
+    "move": ("Notiz in einen Ordner verschieben", "Move a note to a folder",
+             ["verschiebe", "Ordner", "die", "ablegen"], ["folder", "file"]),
     "delete": ("Notiz löschen", "Delete a note", ["entfernen", "lösche", "die", "Papierkorb"],
                ["remove", "trash"]),
 }}
 OWN_LABELS = {"macos.notes": {
-    "note": ("Notiz (Titel, Teil davon oder Kennung)", "note (title, part of it, or id)"),
+    "note": ("Notiz (Titel oder Kennung; beim Lesen auch ein Teil)",
+             "note (title or id; part of a title for reading)"),
+    "title": ("neuer Titel", "new title"),
     "text": ("Text", "text"), "query": ("Suchtext", "search text"),
     "folder": ("Ordner", "folder")}}
 BACKEND = {  # adapter: (how, German and English; app words; permissions)

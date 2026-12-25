@@ -24,7 +24,8 @@ TITLES = ("eins", "Ümläute ß 🎹", "mit 'Apostroph' & <Winkeln>", "lang " + 
 BODIES = ("eine Zeile", "zwei\nZeilen", "  eingerückt\n    tiefer", "a  b   c\n\nnach Leerzeile",
           "\"Zitat\" \\ /pfad & <tag> &amp;")
 PARAMS = {"folders": (), "find": ("query",), "read": ("note",), "create": ("text",),
-          "create_in": ("folder", "text"), "append": ("note", "text"), "delete": ("note",)}
+          "create_in": ("folder", "text"), "append": ("note", "text"),
+          "replace": ("note", "text"), "rename": ("note", "title"), "move": ("note", "folder"), "delete": ("note",)}
 
 
 def card():
@@ -51,6 +52,9 @@ def card():
             action("create", "write", "Neue Notiz anlegen", "note.create"),
             action("create_in", "write", "Neue Notiz in einem Ordner anlegen", "note.create_in"),
             action("append", "destructive", "Text an eine Notiz anhängen", "note.append"),
+            action("replace", "destructive", "Text einer Notiz ersetzen", "note.replace"),
+            action("rename", "destructive", "Notiz umbenennen", "note.rename"),
+            action("move", "write", "Notiz in einen Ordner verschieben", "note.move"),
             action("delete", "destructive", "Notiz löschen", "note.delete"),
         ],
     }
@@ -81,6 +85,9 @@ def main(out):
     folder = RUN + " Testordner"
     script("const N=Application('Notes'); const f=N.Folder({name: %s}); "
            "N.defaultAccount.folders.push(f); '0'" % json.dumps(folder))
+    other = RUN + " Zielordner"
+    script("const N=Application('Notes'); const f=N.Folder({name: %s}); "
+           "N.defaultAccount.folders.push(f); '0'" % json.dumps(other))
     count = 0
 
     def run(name, **values):
@@ -127,7 +134,10 @@ def main(out):
                 and shown(reply["value"]["note"]) == plain(text)
             return ok, reply["metrics"]["ms"]
         note, title, text = fresh(number)
-        target = [note, title, title.upper(), title.removeprefix(RUN + " "), note][number]
+        part = title.removeprefix(RUN + " ")
+        # Reading takes part of a title, a change the whole one or the id.
+        target = [note, title, title.upper(),
+                  part if name in ("folders", "find", "read") else title, note][number]
         if name == "folders":
             reply = run("folders")
             return any(f["name"] == folder and f["notes"] >= 1 for f in reply["value"]), \
@@ -149,6 +159,23 @@ def main(out):
             reply = run("append", note=target, text=more)
             return reply["accepted"] and reply.get("verification") == "readback" \
                 and shown(note) == plain(text + "\n" + more), reply["metrics"]["ms"]
+        if name == "replace":
+            new = f"{RUN} ersetzt {count} {TITLES[number]}\n{BODIES[(number + 1) % 5]}"
+            reply = run("replace", note=target, text=new)
+            return reply["accepted"] and reply.get("verification") == "readback" \
+                and shown(note) == plain(new), reply["metrics"]["ms"]
+        if name == "rename":
+            new = f"{RUN} neuer Titel {count} {TITLES[(number + 1) % 5]}"
+            reply = run("rename", note=target, title=new)
+            return reply["accepted"] and reply.get("verification") == "readback" \
+                and shown(note) == plain(new + "\n" + text.split("\n", 1)[1]), \
+                reply["metrics"]["ms"]
+        if name == "move":
+            reply = run("move", note=target, folder=other)
+            there = run("find", query=title)["value"]["notes"]
+            return reply["accepted"] and reply.get("verification") == "readback" \
+                and [n["folder"] for n in there] == [other] and shown(note) == plain(text), \
+                reply["metrics"]["ms"]
         reply = run("delete", note=target)
         return reply["accepted"] and reply.get("verification") == "absent" \
             and refused("read", note=note), reply["metrics"]["ms"]
@@ -165,8 +192,13 @@ def main(out):
         elif name == "create_in":
             ok = refused("create_in", folder=missing, text="x")
         else:  # several notes of this run match, or none: nothing may happen
-            more = {"text": "x"} if name == "append" else {}
+            more = {"append": {"text": "x"}, "replace": {"text": "x"}, "rename": {"title": "x"},
+                    "move": {"folder": other}}.get(name, {})
             ok = refused(name, note=RUN, **more) and refused(name, note=missing, **more)
+            if name != "read":  # one note only, but just a part of its title
+                only = fresh(0)[1].removeprefix(RUN + " ").removesuffix(" eins")
+                held = snapshot()
+                ok = ok and refused(name, note=only, **more)
         return ok and snapshot() == held
 
     receipts, done = [], []
@@ -206,13 +238,14 @@ def main(out):
     finally:
         left = script(
             "const N=Application('Notes'); const own=%s; let n=0; "
-            "const f=N.folders.byName(%s); "
+            "const f=N.folders.byName(%s); const g=N.folders.byName(%s); "
             "own.forEach(i=>{try{const c=N.notes.byId(i).container(); "
             "if(!['Recently Deleted','Zuletzt gelöscht'].includes(c.name())){"
             "N.delete(c.notes.byId(i)); n++}}catch(e){}}); "
             "if(f.exists() && f.notes.length===0) N.delete(f); "
+            "if(g.exists() && g.notes.length===0) N.delete(g); "
             "JSON.stringify({removed:n, folder:f.exists()})"
-            % (json.dumps(sorted(own)), json.dumps(folder)))
+            % (json.dumps(sorted(own)), json.dumps(folder), json.dumps(other)))
         print("cleanup", left, "own notes made", len(own), flush=True)
     if done:
         value = {**value, "actions": [a for a in value["actions"] if a["id"] in done]}
@@ -220,7 +253,7 @@ def main(out):
         robot.checkpoint(out, value, receipts)
         (out / f"{value['id']}-{value['version']}.kbcard").write_bytes(
             package.build(value, receipts))
-    print("verified", len(done), "of 7")
+    print("verified", len(done), "of 10")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Notes through one fixed Apple events script: names instead of ids, one call per action.
 
-Adapter ``macos.notes``. A note is named by its id, its title or a part of the title; several
-matches change nothing. Folders for new notes default to the default folder of Notes.
+Adapter ``macos.notes``. A note is read by its id, its title or a part of the title and changed
+only by its id or whole title; several matches change nothing. Folders for new notes default to the default folder of Notes.
 """
 
 import json
@@ -21,6 +21,9 @@ OPERATIONS = {
     "create": (True, ("text",)),
     "create_in": (True, ("folder", "text")),
     "append": (True, ("note", "text")),
+    "replace": (True, ("note", "text")),
+    "rename": (True, ("note", "title")),
+    "move": (True, ("note", "folder")),
     "delete": (True, ("note",)),
 }
 FOUND_LIMIT = 25
@@ -43,7 +46,7 @@ def fingerprint():
 def check(name, value):
     longest, breaks = (20000, "\n\t") if name == "text" else (500, "")
     if not isinstance(value, str) or not value.strip() or len(value) > longest:
-        raise Blocked(f"{name} must be a text of at most {longest} characters")
+        raise Blocked(f"{name} is empty or longer than {longest} characters")
     if any((ord(c) < 32 and c not in breaks) or ord(c) == 127 for c in value):
         raise Blocked(f"{name} must not contain control characters")
 
