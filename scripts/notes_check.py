@@ -158,9 +158,17 @@ def main(out):
             if number == 4:  # found through the text alone
                 run("append", note=note, text=word)
             reply = run("find", query=word)
-            return [n["note"] for n in reply["value"]["notes"]] == [note] \
-                and reply["value"]["where"] == ("text" if number == 4 else "title"), \
-                reply["metrics"]["ms"]
+            value = reply["value"]
+            ok = [n["note"] for n in value["notes"]] == [note] \
+                and value["where"] == ("text" if number == 4 else "title")
+            if number == 4:  # a title that holds it too must not hide the text
+                named = run("create", text=f"{RUN} {word}")["value"]["note"]
+                own.add(named)
+                value = run("find", query=word)["value"]
+                ok = ok and value["total"] == 2 and value["where"] == "title and text" \
+                    and [(n["note"], n["where"]) for n in value["notes"]] == [
+                        (named, "title"), (note, "text")]
+            return ok, reply["metrics"]["ms"]
         if name == "read":
             reply = run("read", note=target)
             return reply["accepted"] and plain(reply["value"]["text"]) == plain(text), \

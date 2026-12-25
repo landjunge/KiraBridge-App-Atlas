@@ -199,6 +199,7 @@ function handle(q) {
     const textOf = r => texts()[r.k][r.i] || ''
     // Without accents, so that "zurich" finds "Zürich".
     const bare = text => fold(text).normalize('NFD').replace(/\p{M}/gu, '')
+      .replace(/ß/g, 'ss')
     // Best match first, unlike notes(), which puts the newest first.
     const inOrder = rows => rows.slice(0, NEAR).map(r => notes([r], 1)[0])
     const words = text => {
@@ -206,7 +207,24 @@ function handle(q) {
       const telling = all.filter(w => !FILLER.has(w))
       return telling.length ? telling : all
     }
-    const parts = text => new Set(bare(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean))
+    const parts = low => new Set(low.split(/[^\p{L}\p{N}]+/u).filter(Boolean))
+    // Title and text of a note without accents and case, and their words, worked out once.
+    const lowered = r => {
+      if (!r.low) {
+        const text = textOf(r)
+        const title = bare(r.title.endsWith('…') ? text.split('\n')[0] : r.title)
+        r.low = {title: title, text: bare(text), inTitle: parts(title)}
+        r.low.inText = parts(r.low.text)
+      }
+      return r.low
+    }
+    // slip() for the same two words is asked for in many notes: answer it once.
+    const slips = {}
+    const slipped = (word, t) => {
+      const seen = slips[word] || (slips[word] = new Map())
+      if (!seen.has(t)) seen.set(t, slip(word, t))
+      return seen.get(t)
+    }
     // How well a text holds a word: 2 as written, 1 in another form (Woche, Wochen), with a slip
     // of the pen or, in a title, as its larger part (Zahnarzt for Zahnarzttermin), 0 not at all.
     const holds = (low, tokens, word, compound) => {
@@ -214,7 +232,7 @@ function handle(q) {
       if (word.length > 5 && low.includes(word.slice(0, -2))) return 1
       for (const t of tokens) {
         if ((compound && t.length > 5 && t.length * 2 >= word.length && word.includes(t)) ||
-            slip(word, t)) return 1
+            slipped(word, t)) return 1
       }
       return 0
     }
@@ -222,8 +240,7 @@ function handle(q) {
     // hold it ("Dachrinne" says more than "alles"), and in a title more than in a text.
     const ranked = (all, wanted) => {
       const table = all.map(r => {
-        const title = bare(r.title), text = bare(textOf(r))
-        const inTitle = parts(title), inText = parts(text)
+        const {title, text, inTitle, inText} = lowered(r)
         return wanted.map(w => {
           const a = holds(title, inTitle, w, true)
           return Math.max(a * 2, a === 2 ? 0 : holds(text, inText, w, false) * 1.5)
@@ -241,34 +258,65 @@ function handle(q) {
     // Half of what counts, or one word that says nearly all of it.
     const meant = x => x.share >= (x.found > 1 ? 0.5 : 0.65)
     // The notes a text means: as written, then by its words, then allowing slips.
+    // Is the word written there? As a word, the beginning of one (Auto, Autohaus) or, when long
+    // enough to mean something, inside one (Kellerregal). "Mai" is not written in "E-Mail".
+    const written = (low, tokens, word) => tokens.has(word) ||
+      (word.length > 4 && low.includes(word)) ||
+      (word.length === 4 && [...tokens].some(t => t.startsWith(word)))
+    // Every note a text means, as {where, rows, near}: all that hold it in the title or in the
+    // text, titles first. What only resembles it is near; it counts when nothing holds the text.
     const search = (all, text) => {
-      const low = fold(text), many = words(text).map(bare)
-      const holding = all.filter(r => fold(r.title).includes(low))
-      if (holding.length) return {where: 'title', rows: holding}
-      let rows = many.length ? all.filter(r => many.every(w => bare(r.title).includes(w))) : []
-      if (rows.length) return {where: 'title', rows: rows}
-      rows = all.filter(r => fold(textOf(r)).includes(low))
-      if (rows.length) return {where: 'text', rows: rows}
-      rows = many.length ? all.filter(r => {
-        const t = bare(textOf(r)); return many.every(w => t.includes(w))
-      }) : []
-      if (rows.length) return {where: 'text', rows: rows}
-      const near = ranked(all, many), full = near.filter(x => x.found === many.length)
+      const low = bare(text), many = words(text).map(bare)
+      const phrase = /[^\p{L}\p{N}]/u.test(low) // more than one plain word
+      const inTitle = [], inText = [], inside = []
+      const hold = (body, tokens) => {
+        if (phrase && body.includes(low)) return true
+        return many.length > 0 && many.every(w => body.includes(w)) && many.every(w => written(body, tokens, w))
+      }
+      for (const r of all) {
+        const {title: title, text: body} = lowered(r) // the text begins with the title
+        if (hold(title, r.low.inTitle)) inTitle.push(r)
+        else if (hold(body, r.low.inText)) inText.push(r)
+        else if (many.length ? many.every(w => body.includes(w)) : body.includes(low)) {
+          inside.push(r)
+        }
+      }
+      const rows = inTitle.concat(inText)
+      const like = many.some(w => w.length > 3) ? ranked(all, many) : []
+      const full = like.filter(x => x.found === many.length)
+      if (rows.length) {
+        const have = new Set(rows.concat(inside))
+        return {where: !inText.length ? 'title' : inTitle.length ? 'title and text' : 'text',
+                titles: inTitle.length, rows: rows,
+                near: inside.concat(full.map(x => x.row).filter(r => !have.has(r)))}
+      }
+      if (inside.length) return {where: 'similar', titles: 0, rows: inside, near: []}
       if (full.length) {
         // Of notes that hold every word somehow, those clearly behind the best are chance.
         // One that lacks a word but fits better still counts: long texts hold much by chance.
         const best = full[0].score
-        const good = near.filter(x => x.found === many.length ? x.score >= best * 0.75
-          : meant(x) && x.score >= best).sort((a, b) => b.score - a.score)
-        return {where: 'similar', rows: good.map(x => x.row),
-                near: near.filter(x => !good.includes(x)).slice(0, 3).map(x => x.row)}
+        const good = like.filter(x => x.found === many.length ? x.score >= best * 0.75
+          : meant(x) && x.score >= best)
+        return {where: 'similar', titles: 0, rows: good.map(x => x.row),
+                near: like.filter(x => !good.includes(x)).slice(0, 3).map(x => x.row)}
       }
       // Most of what counts, and clearly ahead of every other note: that one is meant.
-      if (near.length && meant(near[0]) &&
-          (near.length === 1 || near[0].score >= near[1].score * 1.25)) {
-        return {where: 'similar', rows: [near[0].row], near: near.slice(1, 4).map(x => x.row)}
+      if (like.length && meant(like[0]) &&
+          (like.length === 1 || like[0].score >= like[1].score * 1.25)) {
+        return {where: 'similar', titles: 0, rows: [like[0].row],
+                near: like.slice(1, 4).map(x => x.row)}
       }
-      return {where: 'nowhere', rows: [], near: near.slice(0, NEAR).map(x => x.row)}
+      return {where: 'nowhere', titles: 0, rows: [], near: like.slice(0, NEAR).map(x => x.row)}
+    }
+    // The place in the text that was found, so that the hit explains itself.
+    const passage = (r, text) => {
+      const flat = textOf(r).replace(/\s+/g, ' ').trim(), low = bare(flat)
+      const at = [bare(text), ...words(text).map(bare).sort((a, b) => b.length - a.length)]
+        .map(w => low.indexOf(w)).find(k => k >= 0)
+      if (at === undefined) return {}
+      const from = Math.max(0, at - 40)
+      return {passage: (from ? '…' : '') + flat.slice(from, at + 80) +
+                       (at + 80 < flat.length ? '…' : '')}
     }
     // Rows whose title is the text, and else rows whose title holds it.
     const titled = (all, text) => {
@@ -306,11 +354,11 @@ function handle(q) {
       const all = titles(), hits = titled(all, text)
       if (!hits.rows.length) {
         const found = search(all, text), rows = found.rows.length ? found.rows : found.near
-        if (change || found.where !== 'title' || found.rows.length !== 1) {
+        if (change || found.titles !== 1) {
           return {refusal: refuse('target_missing', rows.length
             ? {choices: inOrder(rows.slice(0, NEAR)).map(brief)} : {})}
         }
-        hits.rows = rows // reading the one note that is meant changes nothing
+        hits.rows = rows.slice(0, 1) // reading the one note that is meant changes nothing
       }
       if (hits.rows.length > 1) {
         return {refusal: refuse('ambiguous_target', {choices: notes(hits.rows, 20).map(brief)})}
@@ -385,18 +433,37 @@ function handle(q) {
       return done({total: all.length, notes: notes(all, q.limit).slice(0, q.limit).map(brief)})
     }
     if (q.operation === 'find') {
-      const all = titles(), hits = titled(all, v.query)
-      let found = search(all, v.query)
-      // A long title is cut short in the list; titled() knows the whole of it.
-      if (found.where !== 'title' && hits.rows.length) found = {where: 'title', rows: hits.rows}
+      const found = search(titles(), v.query), ids = N.folders.notes.id()
       if (found.where === 'nowhere') { // say so, and show what comes closest
         return done({where: 'nowhere', total: 0, notes: [], similar: inOrder(found.near).map(brief)})
       }
-      const rows = found.rows
-      const shown = found.where === 'similar' ? inOrder(rows) : notes(rows, q.limit)
-      const result = {where: found.where, total: rows.length,
-                      notes: shown.slice(0, q.limit).map(brief)}
-      if (found.near && found.near.length) result.similar = inOrder(found.near).map(brief)
+      const dates = N.folders.notes.modificationDate()
+      const line = (r, where) => {
+        if (ids[r.k].length !== sizes[r.k] || dates[r.k].length !== sizes[r.k]) {
+          throw new Error('the list of notes changed while read')
+        }
+        const id = ids[r.k][r.i]
+        known[id] = list[r.k].id
+        return Object.assign({note: id, title: r.title.slice(0, 200), folder: list[r.k].name,
+          modified: dates[r.k][r.i], row: r}, where ? {where: where} : {})
+      }
+      const told = n => {
+        const place = passage(n.row, v.query)
+        delete n.row
+        return Object.assign(n, {modified: stamp(n.modified)}, place)
+      }
+      const of = (rows, where) => newest(rows.map(r => line(r, where)))
+      const hits = found.where === 'similar' ? found.rows.map(r => line(r, 'similar'))
+        : of(found.rows.slice(0, found.titles), 'title').concat(
+          of(found.rows.slice(found.titles), 'text'))
+      const result = {where: found.where, total: hits.length, notes: hits.slice(0, q.limit).map(told)}
+      if (hits.length > q.limit) { // the rest, short, so that none is left out unseen
+        result.more = hits.slice(q.limit, q.limit + 100).map(n => ({note: n.note, title: n.title.slice(0, 80)}))
+      }
+      if (found.near.length) {
+        result.similar_total = found.near.length
+        result.similar = found.near.slice(0, NEAR).map(r => told(line(r)))
+      }
       return done(result)
     }
     if (q.operation === 'create') {
