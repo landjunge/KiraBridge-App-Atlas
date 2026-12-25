@@ -49,6 +49,13 @@ function plain(text) {
     .split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, '')
 }
 
+// Notes types curly quotes and long dashes by itself; a caller usually sends the plain ones.
+function fold(text) {
+  return text.normalize('NFC').replace(/[\u2018\u2019\u201a\u2032\u00b4`]/g, "'")
+    .replace(/[\u201c\u201d\u201e\u00ab\u00bb]/g, '"').replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\u2026/g, '...').replace(/\s+/g, ' ').trim().toLowerCase()
+}
+
 function handle(q) {
   const reply = v => JSON.stringify(v)
   const refuse = (error, more) => reply(Object.assign({accepted: false, error: error}, more || {}))
@@ -82,6 +89,8 @@ function handle(q) {
       })
       return found.sort((a, b) => b.modified - a.modified)
     }
+    const held = text => text.length > 2000 ? {text: text.slice(0, 2000), truncated: true}
+      : {text: text, truncated: false}
     const brief = n => ({note: n.note, title: n.title.slice(0, 200), folder: n.folder,
                          modified: n.modified.toISOString().slice(0, 19) + 'Z'})
     // The few notes whose name holds the text, without reading the whole list: Notes filters
@@ -97,25 +106,26 @@ function handle(q) {
         .sort((a, b) => b.modified - a.modified)
     }
     const titled = (all, text) => {
-      const low = text.toLowerCase()
-      const exact = all.filter(n => n.title === text)
-      const hits = exact.length ? exact : all.filter(n => n.title.toLowerCase().includes(low))
+      const low = fold(text)
+      const same = all.filter(n => n.title === text)
+      const exact = same.length ? same : all.filter(n => fold(n.title) === low)
+      const hits = exact.length ? exact : all.filter(n => fold(n.title).includes(low))
       if (hits.length) return hits
       // Notes cuts long titles short: compare with the whole first line of the text.
-      const matching = N.notes.whose({plaintext: {_contains: text}})
+      const matching = N.notes.whose({plaintext: {_contains: text.trim().normalize('NFC')}})
       if (!matching.id().length) return []
       const ids = matching.id(), texts = matching.plaintext()
       const first = new Set(ids.filter((id, i) =>
-        texts[i].split('\n')[0].toLowerCase().includes(low)))
+        fold(texts[i].split('\n')[0]).includes(low)))
       return all.filter(n => first.has(n.note))
     }
     // Addressed through its folder, a note answers several times faster than through the app.
     const at = (folder, id) => N.folders.byId(folder).notes.byId(id)
     // Is this the whole title? Notes cuts long ones short, so the first line counts too.
     const whole = (n, text) => {
-      const low = text.toLowerCase()
-      return n.title.toLowerCase() === low ||
-        at(n.folder_id, n.note).plaintext().split('\n')[0].trim().toLowerCase() === low
+      const low = fold(text)
+      return fold(n.title) === low ||
+        fold(at(n.folder_id, n.note).plaintext().split('\n')[0]) === low
     }
     // The note an id or (part of a) title names, or the refusal to report. A change
     // needs the id or the whole title: part of one may name another note.
@@ -129,7 +139,11 @@ function handle(q) {
         hits = [{note: text, title: object.name(), folder: list[k].name, folder_id: list[k].id,
                  modified: object.modificationDate()}]
       } else {
-        hits = titled(named(text) || notes(), text)
+        // Notes' own filter compares characters strictly: without a whole title among its
+        // hits, the whole list decides.
+        const quick = named(text.trim().normalize('NFC'))
+        hits = quick && quick.some(n => fold(n.title) === fold(text))
+          ? titled(quick, text) : titled(notes(), text)
       }
       if (!hits.length) return {refusal: refuse('target_missing')}
       if (hits.length > 1) {
@@ -149,9 +163,9 @@ function handle(q) {
       folder.notes.push(made)
       const id = made.id()
       const object = folder.notes.byId(id) // only found if it really is in this folder
-      const ok = plain(object.plaintext()) === plain(text)
-      return done({note: id, title: object.name(), folder: folderName},
-                  ok ? 'readback' : 'not_confirmed')
+      const now = object.plaintext(), ok = plain(now) === plain(text)
+      return done(Object.assign({note: id, title: object.name(), folder: folderName},
+                                held(now)), ok ? 'readback' : 'not_confirmed')
     }
 
     const v = q.values
@@ -185,11 +199,20 @@ function handle(q) {
     const folderNamed = text => {
       const list = folders().filter(f => !f.trash)
       let hits = list.filter(f => f.id === text || f.name === text)
+      if (!hits.length) hits = list.filter(f => fold(f.name) === fold(text))
       if (!hits.length) { // "account/folder" for names that several accounts have
         hits = list.filter(f =>
           N.folders.byId(f.id).container().name() + '/' + f.name === text)
       }
-      if (!hits.length) return {refusal: refuse('folder_missing')}
+      // What a German Mac shows as "Notizen" is called "Notes" here: the default folder.
+      if (!hits.length && fold(text) === 'notizen') {
+        const id = N.defaultAccount.defaultFolder.id()
+        hits = list.filter(f => f.id === id)
+      }
+      if (!hits.length) {
+        return {refusal: refuse('folder_missing', {choices: list.slice(0, 20).map(f =>
+          ({folder: f.id, name: f.name}))})}
+      }
       if (hits.length > 1) {
         return {refusal: refuse('ambiguous_target', {choices: hits.map(f =>
           ({folder: f.id, name: N.folders.byId(f.id).container().name() + '/' + f.name}))})}
@@ -217,10 +240,11 @@ function handle(q) {
       const before = plain(note.plaintext()), body = note.body()
       changing = true
       note.body = keepSpaces(body) + html(v.text)
-      const after = plain(note.plaintext())
+      const now = note.plaintext(), after = plain(now)
       const ok = after.startsWith(before) && after.endsWith(plain(v.text)) &&
         after.length >= before.length + plain(v.text).length
-      return done(brief(t.found), ok ? 'readback' : 'not_confirmed')
+      return done(Object.assign(brief(t.found), {modified: note.modificationDate().toISOString()
+        .slice(0, 19) + 'Z'}, held(now)), ok ? 'readback' : 'not_confirmed')
     }
     if (q.operation === 'replace') {
       const why = unsafe(note)
@@ -228,9 +252,10 @@ function handle(q) {
       changing = true
       note.body = html(v.text)
       note.name = v.text.split('\n')[0]
-      const ok = plain(note.plaintext()) === plain(v.text)
-      return done({note: t.found.note, title: note.name(), folder: t.found.folder},
-                  ok ? 'readback' : 'not_confirmed')
+      const now = note.plaintext(), ok = plain(now) === plain(v.text)
+      return done(Object.assign({note: t.found.note, title: note.name(),
+        previous_title: t.found.title, folder: t.found.folder}, held(now)),
+        ok ? 'readback' : 'not_confirmed')
     }
     if (q.operation === 'rename') {
       const why = unsafe(note)
@@ -245,26 +270,30 @@ function handle(q) {
       const after = plain(note.plaintext()).split('\n'), old = before.split('\n')
       const ok = after[0] === plain(v.title) &&
         after.slice(1).join('\n') === old.slice(1).join('\n')
-      return done({note: t.found.note, title: note.name(), folder: t.found.folder},
-                  ok ? 'readback' : 'not_confirmed')
+      return done({note: t.found.note, title: note.name(), previous_title: t.found.title,
+        folder: t.found.folder}, ok ? 'readback' : 'not_confirmed')
     }
     if (q.operation === 'move') {
       const f = folderNamed(v.folder)
       if (f.refusal) return f.refusal
       const to = f.found
-      if (to.id === t.found.folder_id) return done(brief(t.found), 'readback')
+      if (to.id === t.found.folder_id) {
+        return done(Object.assign(brief(t.found), {previous_folder: t.found.folder}), 'readback')
+      }
       changing = true
       N.move(note, {to: N.folders.byId(to.id)})
       const ok = N.folders.byId(to.id).notes.id().includes(t.found.note) &&
         !N.folders.byId(t.found.folder_id).notes.id().includes(t.found.note)
-      return done({note: t.found.note, title: t.found.title.slice(0, 200), folder: to.name},
+      return done({note: t.found.note, title: t.found.title.slice(0, 200), folder: to.name,
+        previous_folder: t.found.folder},
                   ok ? 'readback' : 'not_confirmed')
     }
     if (q.operation === 'delete') {
       changing = true
       N.delete(note) // Notes keeps it under "Recently Deleted"
       const gone = !N.folders.byId(t.found.folder_id).notes.id().includes(t.found.note)
-      return done({deleted: brief(t.found)}, gone ? 'absent' : 'not_confirmed')
+      return done({deleted: brief(t.found), recoverable_in: 'Recently Deleted'},
+                  gone ? 'absent' : 'not_confirmed')
     }
     return refuse('unknown_operation')
   } catch (e) {

@@ -19,6 +19,7 @@ from pathlib import Path
 from appatlas import discover, execpath, notes_adapter as notes, package, robot, schema
 
 RUN = "atlas-" + uuid.uuid4().hex[:8]
+CURLY = str.maketrans({"'": "\u2019"})
 TITLES = ("eins", "Ümläute ß 🎹", "mit 'Apostroph' & <Winkeln>", "lang " + "x" * 80,
           "[Klammer], #1")
 BODIES = ("eine Zeile", "zwei\nZeilen", "  eingerückt\n    tiefer", "a  b   c\n\nnach Leerzeile",
@@ -101,7 +102,7 @@ def main(out):
         """A new note of this run: (id, title, text)."""
         nonlocal count
         count += 1
-        title = f"{RUN} {count} {TITLES[number]}"
+        title = f"{RUN} {count} {TITLES[number]}".translate(CURLY)
         text = f"{title}\n{BODIES[number]}"
         reply = run("create_in", folder=folder, text=text)
         assert reply["accepted"], reply
@@ -136,8 +137,9 @@ def main(out):
             return ok, reply["metrics"]["ms"]
         note, title, text = fresh(number)
         part = title.removeprefix(RUN + " ")
+        plain_title = title.replace("\u2019", "'")
         # Reading takes part of a title, a change the whole one or the id.
-        target = [note, title, title.upper(),
+        target = [note, f"  {plain_title} ", title.upper(),
                   part if name in ("folders", "find", "read") else title, note][number]
         if name == "folders":
             reply = run("folders")
