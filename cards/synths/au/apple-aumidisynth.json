@@ -1,0 +1,57 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Apple: AUMIDISynth",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "msyn",
+  "manufacturer": "appl",
+  "version": "1.0.0"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 4,
+ "named_parameter_count": 4,
+ "parameters": [
+  {
+   "au_id": 900,
+   "name": "Gain",
+   "unit": "dB",
+   "min": -96.0,
+   "max": 12.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 901,
+   "name": "Coarse Tuning",
+   "unit": "semitones",
+   "min": -24.0,
+   "max": 24.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 902,
+   "name": "Fine Tuning",
+   "unit": "cents",
+   "min": -99.0,
+   "max": 99.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 903,
+   "name": "Stereo Pan",
+   "unit": "pan",
+   "min": -100.0,
+   "max": 100.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}

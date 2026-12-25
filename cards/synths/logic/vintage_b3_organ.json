@@ -1,0 +1,1577 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Vintage B3 Organ",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Vintage Keys",
+  "Vintage B3 Organ"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 137,
+ "write_verified_count": 83,
+ "parameters": [
+  {
+   "id": "um_cancel",
+   "name": "UM Cancel",
+   "section": "Preset",
+   "type": "option",
+   "choices": [
+    "--",
+    "Cancel"
+   ],
+   "value": "--",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "um_preset",
+   "name": "UM Preset",
+   "section": "Preset",
+   "type": "choice",
+   "value": "B",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lm_cancel",
+   "name": "LM Cancel",
+   "section": "Preset",
+   "type": "option",
+   "choices": [
+    "--",
+    "Cancel"
+   ],
+   "value": "--",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lm_preset",
+   "name": "LM Preset",
+   "section": "Preset",
+   "type": "choice",
+   "value": "B",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "morph_range",
+   "name": "Morph Range",
+   "section": "Preset",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "morph_cc",
+   "name": "Morph #CC",
+   "section": "Preset",
+   "type": "choice",
+   "value": "1 Mod Wheel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "morph_mode",
+   "name": "Morph Mode",
+   "section": "Preset",
+   "type": "option",
+   "choices": [
+    "Step",
+    "Linear"
+   ],
+   "value": "Linear",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "save_morph_to",
+   "name": "Save Morph To",
+   "section": "Preset",
+   "type": "choice",
+   "value": "None",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "morph",
+   "name": "Morph",
+   "section": "Preset",
+   "type": "number",
+   "value": "0.000000",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 2047.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1_um_16",
+   "name": "1 UM 16'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "8",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "2_um_5",
+   "name": "2 UM 5⅓'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "5",
+   "raw": 3.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "3_um_8",
+   "name": "3 UM 8'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "8",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "4_um_4",
+   "name": "4 UM 4'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "6",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "5_um_2",
+   "name": "5 UM 2⅔'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "6_um_2",
+   "name": "6 UM 2'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "2",
+   "raw": 6.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "7_um_1",
+   "name": "7 UM 1⅗'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "8_um_1",
+   "name": "8 UM 1⅓'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "9_um_1",
+   "name": "9 UM 1'",
+   "section": "Upper Drawbars",
+   "type": "number",
+   "value": "3",
+   "raw": 5.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1_lm_16",
+   "name": "1 LM 16'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "8",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "2_lm_5",
+   "name": "2 LM 5⅓'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "2",
+   "raw": 6.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "3_lm_8",
+   "name": "3 LM 8'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "8",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "4_lm_4",
+   "name": "4 LM 4'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "1",
+   "raw": 7.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "5_lm_2",
+   "name": "5 LM 2⅔'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "6_lm_2",
+   "name": "6 LM 2'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "7_lm_1",
+   "name": "7 LM 1⅗'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "8_lm_1",
+   "name": "8 LM 1⅓'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "9_lm_1",
+   "name": "9 LM 1'",
+   "section": "Lower Drawbars",
+   "type": "number",
+   "value": "0",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "1_pedal_16",
+   "name": "1 Pedal 16'",
+   "section": "Pedal Drawbars",
+   "type": "number",
+   "value": "8",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "2_pedal_8",
+   "name": "2 Pedal 8'",
+   "section": "Pedal Drawbars",
+   "type": "number",
+   "value": "2",
+   "raw": 6.0,
+   "raw_min": 0.0,
+   "raw_max": 8.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "bass_filter",
+   "name": "Bass Filter",
+   "section": "Pedal Drawbars",
+   "type": "number",
+   "value": "150",
+   "raw": 39.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "vibrato_upper",
+   "name": "Vibrato Upper",
+   "section": "Vibrato",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_lower",
+   "name": "Vibrato Lower",
+   "section": "Vibrato",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato",
+   "name": "Vibrato",
+   "section": "Vibrato",
+   "type": "choice",
+   "value": "C3",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "chorus_int",
+   "name": "Chorus Int",
+   "section": "Vibrato",
+   "type": "number",
+   "value": "-0.50",
+   "raw": 25.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "vibrato_rate",
+   "name": "Vibrato Rate",
+   "section": "Vibrato",
+   "type": "number",
+   "value": "6.85",
+   "raw": 117.0,
+   "raw_min": 0.0,
+   "raw_max": 140.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "um_sustain",
+   "name": "UM Sustain",
+   "section": "Envelope",
+   "type": "number",
+   "value": "Click",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lm_sustain",
+   "name": "LM Sustain",
+   "section": "Envelope",
+   "type": "number",
+   "value": "Click",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pedal_sustain",
+   "name": "Pedal Sustain",
+   "section": "Envelope",
+   "type": "number",
+   "value": "10.0 ms",
+   "raw": 10.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sustain_mode",
+   "name": "Sustain Mode",
+   "section": "Envelope",
+   "type": "option",
+   "choices": [
+    "Normal",
+    "Smart"
+   ],
+   "value": "Smart",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "percussion",
+   "name": "Percussion",
+   "section": "Percussion",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "percussion_mode",
+   "name": "Percussion Mode",
+   "section": "Percussion",
+   "type": "option",
+   "choices": [
+    "Only B",
+    "Always"
+   ],
+   "value": "Only B",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "upperlevel",
+   "name": "UpperLevel",
+   "section": "Percussion",
+   "type": "number",
+   "value": "0.000 dB",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_harmonic",
+   "name": "Perc Harmonic",
+   "section": "Percussion",
+   "type": "option",
+   "choices": [
+    "2nd",
+    "3rd"
+   ],
+   "value": "3rd",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "perc_time",
+   "name": "Perc Time",
+   "section": "Percussion",
+   "type": "number",
+   "value": "150 ms",
+   "raw": 15.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_level",
+   "name": "Perc Level",
+   "section": "Percussion",
+   "type": "number",
+   "value": "1.010",
+   "raw": 45.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_velocity",
+   "name": "Perc Velocity",
+   "section": "Percussion",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq_low",
+   "name": "EQ Low",
+   "section": "Equalizer",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 18.0,
+   "raw_min": 0.0,
+   "raw_max": 36.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq_mid",
+   "name": "EQ Mid",
+   "section": "Equalizer",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 18.0,
+   "raw_min": 0.0,
+   "raw_max": 36.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq_high",
+   "name": "EQ High",
+   "section": "Equalizer",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 18.0,
+   "raw_min": 0.0,
+   "raw_max": 36.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "eq_level",
+   "name": "EQ Level",
+   "section": "Equalizer",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 18.0,
+   "raw_min": 0.0,
+   "raw_max": 36.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "wah_mode",
+   "name": "Wah Mode",
+   "section": "Wah",
+   "type": "choice",
+   "value": "Peak",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_range",
+   "name": "Wah Range",
+   "section": "Wah",
+   "type": "number",
+   "value": "1.0",
+   "raw": 9.0,
+   "raw_min": 0.0,
+   "raw_max": 39.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "bite",
+   "name": "Bite",
+   "section": "Wah",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "wah_controller",
+   "name": "Wah Controller",
+   "section": "Wah",
+   "type": "choice",
+   "value": "12",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_pedal_angle",
+   "name": "Wah Pedal Angle",
+   "section": "Wah",
+   "type": "number",
+   "value": "0.500",
+   "raw": 1024.0,
+   "raw_min": 0.0,
+   "raw_max": 2047.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "dist_type",
+   "name": "Dist Type",
+   "section": "Distortion",
+   "type": "choice",
+   "value": "Class AB₁ Soft",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "dist_drive",
+   "name": "Dist Drive",
+   "section": "Distortion",
+   "type": "number",
+   "value": "0.11",
+   "raw": 11.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "dist_tone",
+   "name": "Dist Tone",
+   "section": "Distortion",
+   "type": "number",
+   "value": "0.00 dB",
+   "raw": 40.0,
+   "raw_min": 0.0,
+   "raw_max": 80.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "fx_chain",
+   "name": "FX Chain",
+   "section": "Effects",
+   "type": "choice",
+   "value": "EQ-Wah-Dist",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "effect_bypass",
+   "name": "Effect Bypass",
+   "section": "Effects",
+   "type": "option",
+   "choices": [
+    "Pedal",
+    "None"
+   ],
+   "value": "None",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "reverb",
+   "name": "Reverb",
+   "section": "Effects",
+   "type": "number",
+   "value": "38 %",
+   "raw": 38.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "reverb_mode",
+   "name": "Reverb Mode",
+   "section": "Effects",
+   "type": "choice",
+   "value": "Air",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "cabinet",
+   "name": "Cabinet",
+   "section": "Rotor Cabinet",
+   "type": "choice",
+   "value": "Real Cabinet",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "rotor_speed",
+   "name": "Rotor Speed",
+   "section": "Rotor Cabinet",
+   "type": "choice",
+   "value": "Slow",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "speed_control",
+   "name": "Speed Control",
+   "section": "Rotor Cabinet",
+   "type": "choice",
+   "value": "Sustain Pedal Temp",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "rotor_fast_rate",
+   "name": "Rotor Fast Rate",
+   "section": "Rotor Cabinet",
+   "type": "number",
+   "value": "6.20",
+   "raw": 124.0,
+   "raw_min": 0.0,
+   "raw_max": 160.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "acc_dec_scale",
+   "name": "Acc/Dec Scale",
+   "section": "Rotor Cabinet",
+   "type": "number",
+   "value": "1.00",
+   "raw": 20.0,
+   "raw_min": 0.0,
+   "raw_max": 80.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "horn_deflector",
+   "name": "Horn Deflector",
+   "section": "Rotor Cabinet",
+   "type": "number",
+   "value": "On",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mic_distance",
+   "name": "Mic Distance",
+   "section": "Rotor Cabinet",
+   "type": "number",
+   "value": "0.50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mic_angle",
+   "name": "Mic Angle",
+   "section": "Rotor Cabinet",
+   "type": "number",
+   "value": "120",
+   "raw": 12.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "motor_control",
+   "name": "Motor Control",
+   "section": "Rotor Cabinet",
+   "type": "choice",
+   "value": "normal",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "drawbar_leak",
+   "name": "Drawbar Leak",
+   "section": "Organ",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "leakage",
+   "name": "Leakage",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.29",
+   "raw": 29.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "crosstalk",
+   "name": "Crosstalk",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.084100",
+   "raw": 290.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tonal_balance",
+   "name": "Tonal Balance",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_age",
+   "name": "Filter Age",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "upper_stretch",
+   "name": "Upper stretch",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lower_stretch",
+   "name": "Lower stretch",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "warmth",
+   "name": "Warmth",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "shape",
+   "name": "Shape",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "randomfm",
+   "name": "RandomFM",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.32",
+   "raw": 32.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "click_on",
+   "name": "Click On",
+   "section": "Organ",
+   "type": "number",
+   "value": "3.8",
+   "raw": 38.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "click_off",
+   "name": "Click Off",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.096",
+   "raw": 31.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "click_min",
+   "name": "Click Min",
+   "section": "Organ",
+   "type": "number",
+   "value": "13.400 ms",
+   "raw": 67.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "click_max",
+   "name": "Click Max",
+   "section": "Organ",
+   "type": "number",
+   "value": "20.000 ms",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "click_color",
+   "name": "Click Color",
+   "section": "Organ",
+   "type": "number",
+   "value": "1800 Hz",
+   "raw": 47.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pedal_click",
+   "name": "Pedal Click",
+   "section": "Organ",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "basic_upper_midi_ch",
+   "name": "Basic/Upper MIDI Ch",
+   "section": "General",
+   "type": "number",
+   "value": "1",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 15.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "General",
+   "type": "number",
+   "value": "0 c",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "max_wheels",
+   "name": "max. Wheels",
+   "section": "General",
+   "type": "number",
+   "value": "91",
+   "raw": 90.0,
+   "raw_min": 0.0,
+   "raw_max": 90.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "expression",
+   "name": "Expression",
+   "section": "General",
+   "type": "number",
+   "value": "1.000000",
+   "raw": 2047.0,
+   "raw_min": 0.0,
+   "raw_max": 2047.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "General",
+   "type": "number",
+   "value": "-5 dB",
+   "raw": 95.0,
+   "raw_min": 0.0,
+   "raw_max": 120.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lower_volume",
+   "name": "Lower Volume",
+   "section": "General",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 40.0,
+   "raw_min": 0.0,
+   "raw_max": 80.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pedal_volume",
+   "name": "Pedal Volume",
+   "section": "General",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 40.0,
+   "raw_min": 0.0,
+   "raw_max": 80.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitchbend_up",
+   "name": "Pitchbend Up",
+   "section": "General",
+   "type": "number",
+   "value": "2",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitchbend_down",
+   "name": "Pitchbend Down",
+   "section": "General",
+   "type": "choice",
+   "value": "Brake",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "extended_bass",
+   "name": "Extended Bass",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "On",
+    "Off"
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "midi_mode",
+   "name": "MIDI Mode",
+   "section": "General",
+   "type": "choice",
+   "value": "Roland VK",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "keyboard_mode",
+   "name": "Keyboard Mode",
+   "section": "General",
+   "type": "choice",
+   "value": "Single",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "set_ped_lm_split",
+   "name": "Set Ped/LM Split",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "--",
+    "Set"
+   ],
+   "value": "--",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "set_lm_um_split",
+   "name": "Set LM/UM Split",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "--",
+    "Set"
+   ],
+   "value": "--",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "split_point_pd_lm",
+   "name": "Split Point Pd/LM",
+   "section": "General",
+   "type": "choice",
+   "value": "C 1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "split_point_lm_um",
+   "name": "Split Point LM/UM",
+   "section": "General",
+   "type": "choice",
+   "value": "C 3",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "transpose_um",
+   "name": "Transpose UM",
+   "section": "General",
+   "type": "number",
+   "value": "0 Oct",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 4.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "transpose_lm",
+   "name": "Transpose LM",
+   "section": "General",
+   "type": "number",
+   "value": "+1 Oct",
+   "raw": 3.0,
+   "raw_min": 0.0,
+   "raw_max": 4.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "transpose_pedal",
+   "name": "Transpose Pedal",
+   "section": "General",
+   "type": "number",
+   "value": "0 Oct",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 4.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "midi_to_preset_keys",
+   "name": "MIDI to Preset Keys",
+   "section": "General",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "rotor_cabinet",
+   "name": "Rotor Cabinet",
+   "section": "General",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "dry_level",
+   "name": "Dry Level",
+   "section": "General",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 10.0,
+   "raw_min": 0.0,
+   "raw_max": 20.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "brake",
+   "name": "Brake",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Dry",
+    "Rotor"
+   ],
+   "value": "Rotor",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "horn_brake_pos",
+   "name": "Horn Brake Pos",
+   "section": "General",
+   "type": "number",
+   "value": "Free",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "drum_brake_pos",
+   "name": "Drum Brake Pos",
+   "section": "General",
+   "type": "number",
+   "value": "Free",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "reverb_2",
+   "name": "Reverb",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Pre",
+    "Post"
+   ],
+   "value": "Post",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "velo_to_click",
+   "name": "Velo to Click",
+   "section": "General",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "ultra_bass",
+   "name": "Ultra Bass",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "On",
+    "Off"
+   ],
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "drawbar_affects",
+   "name": "Drawbar Affects",
+   "section": "General",
+   "type": "choice",
+   "value": "Current Presetkey",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "percussion_polyphonic",
+   "name": "Percussion Polyphonic",
+   "section": "General",
+   "type": "choice",
+   "value": "Mono",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mic_position",
+   "name": "Mic Position",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Front",
+    "Rear"
+   ],
+   "value": "Front",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "horn_mic",
+   "name": "Horn Mic",
+   "section": "General",
+   "type": "choice",
+   "value": "Dynamic",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "horn_width",
+   "name": "Horn Width",
+   "section": "General",
+   "type": "number",
+   "value": "1.000",
+   "raw": 200.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "drum_mic",
+   "name": "Drum Mic",
+   "section": "General",
+   "type": "choice",
+   "value": "Dynamic",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "drum_width",
+   "name": "Drum Width",
+   "section": "General",
+   "type": "number",
+   "value": "0.900",
+   "raw": 180.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "balance",
+   "name": "Balance",
+   "section": "General",
+   "type": "number",
+   "value": "40 %",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_decay",
+   "name": "Perc Decay",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Slow",
+    "Fast"
+   ],
+   "value": "Fast",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "perc_fast",
+   "name": "Perc Fast",
+   "section": "General",
+   "type": "number",
+   "value": "150 ms",
+   "raw": 15.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_slow",
+   "name": "Perc Slow",
+   "section": "General",
+   "type": "number",
+   "value": "500 ms",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_volume",
+   "name": "Perc Volume",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Normal",
+    "Soft"
+   ],
+   "value": "Soft",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "perc_soft",
+   "name": "Perc Soft",
+   "section": "General",
+   "type": "number",
+   "value": "1.010",
+   "raw": 45.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "perc_normal",
+   "name": "Perc Normal",
+   "section": "General",
+   "type": "number",
+   "value": "2.960",
+   "raw": 77.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "master_fx",
+   "name": "Master FX",
+   "section": "General",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "equalizer",
+   "name": "Equalizer",
+   "section": "General",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "distortion",
+   "name": "Distortion",
+   "section": "General",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "reverb_3",
+   "name": "Reverb",
+   "section": "General",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wah_wah",
+   "name": "Wah Wah",
+   "section": "General",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lower_midi_ch",
+   "name": "Lower MIDI Ch",
+   "section": "General",
+   "type": "number",
+   "value": "2",
+   "raw": 1.0,
+   "raw_min": 0.0,
+   "raw_max": 15.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pedal_midi_ch",
+   "name": "Pedal MIDI Ch",
+   "section": "General",
+   "type": "number",
+   "value": "3",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 15.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "scanner_mode",
+   "name": "Scanner Mode",
+   "section": "General",
+   "type": "option",
+   "choices": [
+    "Model",
+    "Real"
+   ],
+   "value": "Model",
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}

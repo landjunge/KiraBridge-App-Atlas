@@ -1,0 +1,20 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Plugin Boutique: Scaler 2",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "Scl2",
+  "manufacturer": "eMai",
+  "version": "2.4.1"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 0,
+ "named_parameter_count": 0,
+ "parameters": []
+}

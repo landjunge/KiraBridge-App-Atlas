@@ -1,0 +1,20 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Akai Professional: MPC Beats",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "MpcB",
+  "manufacturer": "AKai",
+  "version": "2.12.1"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 0,
+ "named_parameter_count": 0,
+ "parameters": []
+}

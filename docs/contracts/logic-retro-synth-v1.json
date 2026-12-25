@@ -1,0 +1,2344 @@
+{
+ "schema": "kb-logicsynth/1",
+ "app": {
+  "bundle_id": "com.apple.logic10",
+  "version": "12.2",
+  "arch": "x86_64",
+  "ui_language": "de"
+ },
+ "instrument": "Retro Synth",
+ "call": {
+  "script": "scripts/logic_synth.py",
+  "commands": [
+   "list",
+   "get <id>",
+   "set <id> <value>"
+  ],
+  "requires": [
+   "Logic open with the Retro Synth plug-in window in Controls view (Regler)",
+   "Accessibility permission for the calling program",
+   "project name starting with Atlas- for set (or --project)"
+  ],
+  "number_values": "displayed unit; times in ms; values shown as note lengths (sync on) are refused"
+ },
+ "mcu": {
+  "evidence_mode": "Sync",
+  "paging": "cursor left/right (notes 98/99), four pages of eight",
+  "port_identity": "fixed CoreMIDI unique ID; device recognised once again after a Logic restart, existing MCU Pro entry kept"
+ },
+ "limits": [
+  "menu choices can be read but not set; their option lists are not exposed",
+  "oscillator type is a menu; it changes with the preset buttons of the plug-in window",
+  "MCU pages reach 32 parameters; cutoff and resonance are not among them",
+  "ranges measured once per parameter in one preset; no MIDI Learn assignment created"
+ ],
+ "parameters": [
+  {
+   "id": "polyphony",
+   "name": "Polyphony",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "unison",
+   "name": "Unison",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "transpose",
+   "name": "Transpose",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-50 c",
+    "at_slider_end": "50 c"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "output_volume",
+   "name": "Output Volume",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-84.0 dB",
+    "at_slider_end": "12.0 dB"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 8,
+    "label": "OutVol",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "midi_mono_mode",
+   "name": "MIDI Mono Mode",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 7,
+    "label": "MID Md",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "pitch_bend_range",
+   "name": "Pitch Bend Range",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 6,
+    "label": "PiBeRa",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "mono_mode_bend_range",
+   "name": "Mono Mode Bend Range",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0 semi",
+    "at_slider_end": "96 semi"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 8,
+    "label": "MMBRan",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "stereo_spread",
+   "name": "Stereo Spread",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "voice_detune",
+   "name": "Voice Detune",
+   "section": "Global",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "velocity_to",
+   "name": "Velocity To",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "velocity_mod_amount",
+   "name": "Velocity Mod Amount",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 1,
+    "label": "VeMoAm",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "mod_wheel_to",
+   "name": "Mod Wheel To",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 2,
+    "label": "MoWhTo",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "mod_wheel_mod_amount",
+   "name": "Mod Wheel Mod Amount",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 3,
+    "label": "MWMAmt",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "aftertouch_to",
+   "name": "Aftertouch To",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 4,
+    "label": "AT To",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "aftertouch_mod_amount",
+   "name": "Aftertouch Mod Amount",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 5,
+    "label": "ATMAmt",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "ctrl_x_source",
+   "name": "Ctrl X Source",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "ctrl_x_to",
+   "name": "Ctrl X To",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "ctrl_x_mod_amount",
+   "name": "Ctrl X Mod Amount",
+   "section": "Controller Modulation",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_type",
+   "name": "Oscillator Type",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_depth",
+   "name": "Vibrato Depth",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 semi",
+    "at_slider_end": "36.0 semi"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 6,
+    "label": "VibDep",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "glide_autobend",
+   "name": "Glide/Autobend",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "switch",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "verified_round_trip",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 7,
+    "label": "Gld/Au",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "glide_ab_type",
+   "name": "Glide/AB Type",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "option",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Glide",
+    "Autobend"
+   ],
+   "write": "untested",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "glide_ab_mode",
+   "name": "Glide/AB Mode",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "glide_ab_time",
+   "name": "Glide/AB Time",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 ms",
+    "at_slider_end": "5000 ms"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_shape_by_lfo_env",
+   "name": "Oscillator Shape by LFO/Env",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 2,
+    "vpot": 8,
+    "label": "OSByO/",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_mix",
+   "name": "Oscillator Mix",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "sine_level",
+   "name": "Sine Level",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_1_waveform",
+   "name": "Oscillator 1 Waveform",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_1_pulse_width",
+   "name": "Oscillator 1 Pulse Width",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": false
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "50.0 %",
+    "at_slider_end": "0.0 %"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_waveform",
+   "name": "Oscillator 2 Waveform",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Sawtooth",
+    "Square"
+   ],
+   "write": "verified_round_trip",
+   "write_note": "only where the mode shows buttons, not a menu",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_pulse_width",
+   "name": "Oscillator 2 Pulse Width",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "50.0 %",
+    "at_slider_end": "0.0 %"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_sync",
+   "name": "Oscillator 2 Sync",
+   "section": "Oscillators",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "untested",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_state",
+   "name": "Filter State",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "option",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Bypass",
+    "Active"
+   ],
+   "write": "verified_round_trip",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 2,
+    "label": "FilStt",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_type",
+   "name": "Filter Type",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 3,
+    "label": "FilTyp",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "resonance",
+   "name": "Resonance",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_keyscale",
+   "name": "Filter Keyscale",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.0",
+    "at_slider_end": "1.0"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "cutoff_by_lfo",
+   "name": "Cutoff by LFO",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "cutoff_by_env",
+   "name": "Cutoff by Env",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_fm_drive",
+   "name": "Filter FM/Drive",
+   "section": "Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-1.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 1,
+    "label": "FilM/D",
+    "evidence": "knob turned, window readback"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "effect_state",
+   "name": "Effect State",
+   "section": "FX",
+   "modes": {
+    "Sync": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "option",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Bypass",
+    "Active"
+   ],
+   "write": "untested",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 4,
+    "label": "FxStat",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "effect_type",
+   "name": "Effect Type",
+   "section": "FX",
+   "modes": {
+    "Sync": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "option",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Chorus",
+    "Flanger"
+   ],
+   "write": "verified_round_trip",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 5,
+    "label": "FxType",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "effect_intensity",
+   "name": "Effect Intensity",
+   "section": "FX",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 6,
+    "label": "FxIntn",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "effect_rate",
+   "name": "Effect Rate",
+   "section": "FX",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.05 Hz",
+    "at_slider_end": "10.0 Hz"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 1,
+    "vpot": 7,
+    "label": "FxRate",
+    "evidence": "knob turned, window readback"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "lfo_waveform",
+   "name": "LFO Waveform",
+   "section": "LFO",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "lfo_sync",
+   "name": "LFO Sync",
+   "section": "LFO",
+   "modes": {
+    "Sync": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "switch",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "verified_round_trip",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "lfo_rate",
+   "name": "LFO Rate",
+   "section": "LFO",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "16 Bars",
+    "at_slider_end": "1/64t"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "lfo_via_source",
+   "name": "LFO Via Source",
+   "section": "LFO",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "lfo_via_amount",
+   "name": "LFO Via Amount",
+   "section": "LFO",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_waveform",
+   "name": "Vibrato Waveform",
+   "section": "Vibrato",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 1,
+    "label": "VibtWf",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_sync",
+   "name": "Vibrato Sync",
+   "section": "Vibrato",
+   "modes": {
+    "Sync": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "switch",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "switch",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "untested",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 2,
+    "label": "VibSyn",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_rate",
+   "name": "Vibrato Rate",
+   "section": "Vibrato",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.01 Hz",
+    "at_slider_end": "200 Hz"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 3,
+    "label": "VibRat",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_via_source",
+   "name": "Vibrato Via Source",
+   "section": "Vibrato",
+   "modes": {
+    "Sync": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 4,
+    "label": "ViViaS",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "vibrato_via_amount",
+   "name": "Vibrato Via Amount",
+   "section": "Vibrato",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 5,
+    "label": "ViViAm",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_env_attack",
+   "name": "Filter Env Attack",
+   "section": " ADSR - Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 6,
+    "label": "FiEnvA",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_env_decay",
+   "name": "Filter Env Decay",
+   "section": " ADSR - Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 7,
+    "label": "FiEnvD",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_env_sustain",
+   "name": "Filter Env Sustain",
+   "section": " ADSR - Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 3,
+    "vpot": 8,
+    "label": "FiEnSu",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_env_release",
+   "name": "Filter Env Release",
+   "section": " ADSR - Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "1.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "filter_env_velocity",
+   "name": "Filter Env Velocity",
+   "section": " ADSR - Filter",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "amp_env_attack",
+   "name": "Amp Env Attack",
+   "section": "ADSR - Amp",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 1,
+    "label": "AmEnvA",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "amp_env_decay",
+   "name": "Amp Env Decay",
+   "section": "ADSR - Amp",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 2,
+    "label": "AmEnvD",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "amp_env_sustain",
+   "name": "Amp Env Sustain",
+   "section": "ADSR - Amp",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 3,
+    "label": "AmEnSu",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "amp_env_release",
+   "name": "Amp Env Release",
+   "section": "ADSR - Amp",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "1.00 ms",
+    "at_slider_end": "10.0 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 4,
+    "label": "AmEnRe",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "amp_env_velocity",
+   "name": "Amp Env Velocity",
+   "section": "ADSR - Amp",
+   "modes": {
+    "Sync": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.00",
+    "at_slider_end": "1.00"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": {
+    "page": 4,
+    "vpot": 5,
+    "label": "AmEnVe",
+    "evidence": "label and value matched the window"
+   },
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_semitone",
+   "name": "Oscillator 2 Semitone",
+   "section": "Oscillators",
+   "modes": {
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-24 s",
+    "at_slider_end": "24 s"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_detune",
+   "name": "Oscillator 2 Detune",
+   "section": "Oscillators",
+   "modes": {
+    "Analog": {
+     "type": "number",
+     "enabled_in_sample": true
+    },
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-50 c",
+    "at_slider_end": "50 c"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_1_shape",
+   "name": "Oscillator 1 Shape",
+   "section": "Oscillators",
+   "modes": {
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "oscillator_2_shape",
+   "name": "Oscillator 2 Shape",
+   "section": "Oscillators",
+   "modes": {
+    "Table": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "osc_env_lfo_target",
+   "name": "Osc Env/LFO Target",
+   "section": "Oscillators",
+   "modes": {
+    "Table": {
+     "type": "option",
+     "enabled_in_sample": true
+    },
+    "FM": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "choices": [
+    "Shape",
+    "Formant"
+   ],
+   "write": "untested",
+   "write_note": "only where the mode shows buttons, not a menu",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "wavetables",
+   "name": "Wavetables",
+   "section": "Wavetable",
+   "modes": {
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "wavetable_action",
+   "name": "Wavetable Action",
+   "section": "Wavetable",
+   "modes": {
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "audio_file_analysis",
+   "name": "Audio File Analysis",
+   "section": "Wavetable",
+   "modes": {
+    "Table": {
+     "type": "choice",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "not_possible_menu_not_exposed",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "reverse_wavetable_order",
+   "name": "Reverse Wavetable Order",
+   "section": "Wavetable",
+   "modes": {
+    "Table": {
+     "type": "switch",
+     "enabled_in_sample": true
+    }
+   },
+   "write": "untested",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "autobend_depth",
+   "name": "Autobend Depth",
+   "section": "Oscillators",
+   "modes": {
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "-36.0 semi",
+    "at_slider_end": "36.0 semi"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "fm_intensity",
+   "name": "FM Intensity",
+   "section": "Oscillators",
+   "modes": {
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "fm_harmonic",
+   "name": "FM Harmonic",
+   "section": "Oscillators",
+   "modes": {
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "fm_inharmonic",
+   "name": "FM Inharmonic",
+   "section": "Oscillators",
+   "modes": {
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  },
+  {
+   "id": "fm_shape",
+   "name": "FM Shape",
+   "section": "Oscillators",
+   "modes": {
+    "FM": {
+     "type": "number",
+     "enabled_in_sample": true
+    }
+   },
+   "range": {
+    "at_slider_start": "0.000",
+    "at_slider_end": "1.000"
+   },
+   "write": "verified_all_limits_and_restore",
+   "read": "verified",
+   "mcu": null,
+   "midi_learn": "not_set_up"
+  }
+ ]
+}

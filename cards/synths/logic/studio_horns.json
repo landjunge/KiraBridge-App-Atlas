@@ -1,0 +1,195 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Studio Horns",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Studio Instruments",
+  "Studio Horns"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 17,
+ "write_verified_count": 7,
+ "parameters": [
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "section": "",
+   "type": "choice",
+   "value": "Trumpet 1",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "last_played_articulation",
+   "name": "Last Played Articulation",
+   "section": "",
+   "type": "number",
+   "value": "Expressive Medium",
+   "raw": 4.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "monophonic",
+   "name": "Monophonic",
+   "section": "",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_controller",
+   "name": "Vibrato Controller",
+   "section": "",
+   "type": "choice",
+   "value": "1 - Modulation",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "manual_vibrato_mode",
+   "name": "Manual Vibrato Mode",
+   "section": "",
+   "type": "choice",
+   "value": "Normal",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "auto_vibrato",
+   "name": "Auto Vibrato",
+   "section": "",
+   "type": "number",
+   "value": "55 %",
+   "raw": 55.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "dynamics_via_ctrl",
+   "name": "Dynamics via Ctrl",
+   "section": "",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "dynamic_controller",
+   "name": "Dynamic Controller",
+   "section": "",
+   "type": "choice",
+   "value": "1 - Modulation",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "dynamic_controller_mode",
+   "name": "Dynamic Controller Mode",
+   "section": "",
+   "type": "choice",
+   "value": "Controller (Absolute)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "humanize",
+   "name": "Humanize",
+   "section": "",
+   "type": "number",
+   "value": "20 %",
+   "raw": 20.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack",
+   "name": "Attack",
+   "section": "",
+   "type": "number",
+   "value": "0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release",
+   "name": "Release",
+   "section": "",
+   "type": "number",
+   "value": "0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "-10 dB",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 60.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "legato_transitions",
+   "name": "Legato Transitions",
+   "section": "",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "release_samples",
+   "name": "Release Samples",
+   "section": "",
+   "type": "number",
+   "value": "70 %",
+   "raw": 70.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitch_bend_range",
+   "name": "Pitch Bend Range",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "extended_keyrange",
+   "name": "Extended Keyrange",
+   "section": "",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}

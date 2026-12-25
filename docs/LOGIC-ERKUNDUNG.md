@@ -116,3 +116,145 @@ Andere Projekte lesen Lautstärke und Panorama live über die Bedienungshilfen, 
 `MongLong0214/logic-pro-mcp` (MIT; laut README an Logic 13.0 qualifiziert). Nicht
 installiert und nicht erprobt. Die Dateistruktur beschreibt ebenso
 <https://miyagawa.co/blog/logic-projectdata> (Logic 12.4).
+
+## Steuerwege: virtueller Mackie Control (24.12.2026, je einmal)
+
+`scripts/logic_mcu_probe.py` legt per CoreMIDI zwei virtuelle Ports („Atlas MCU“) an; Transport
+und Aufnahme sind darin gesperrt. Logic 12.2 erkannte das Gerät selbst und legte es als
+„Mackie Control“ an. An einer eigenen Kopie der Vorlage „Songwriter“, nichts abgespielt.
+
+| Funktion | Erste Rückmeldung | Rücklesen |
+| --- | --- | --- |
+| Spurnamen (gekürzt auf 6 Zeichen) und Fader aller 8 Kanäle | sofort | Anzeige |
+| Fader setzen (Kanal 2) | 48 ms | Echo 9990 bei 10000, −5,8 dB; Fader in der Anzeige bewegt |
+| Pan per V-Pot | 3 bis 8 ms | LCD +3 und −4; Regler in der Anzeige gedreht |
+| Mute, Solo, Auswahl | 24 bis 26 ms | LEDs und Anzeige |
+| Ansicht Pan / Spur / Instrument | 21 bis 33 ms | LCD; Instrumentansicht nennt `DrmKit`, `Piano` |
+| Kanalfenster um eins verschieben | 26 bis 34 ms | LCD |
+
+Die Zeiten sind die erste MIDI-Antwort nach dem Senden, nicht die Bestätigung des Werts.
+
+Zu beachten: Ein bereits eingerichtetes Gerät (hier „MCU Pro“) verschiebt das neue um 8 Kanäle
+(Faderbank-Versatz, von Hand auf 0 gestellt). Befehle wirken je nach gewählter Ansicht
+anders (ein V-Pot-Befehl blieb wirkungslos), deshalb vorher das LCD lesen. Die
+Einstellungsdatei `com.apple.logic.pro.cs` wurde vorher gesichert und nach dem Beenden
+byte-gleich wiederhergestellt.
+
+**Vergleich Bedienungshilfen:** Spurköpfe und Regler sind sichtbar, Pan und Lautstärke lassen
+sich laut KiraBridge (`logic_control.py`) nur schrittweise ändern; Menüs gingen, Aufklappmenüs
+und das Tippen im Speicherdialog nicht. Latenz hier nicht messbar.
+
+**Vorhandene Route:** KiraBridge hat denselben Weg bereits (`mcu.py`, `midi_mcu_bank.py`,
+Portpaare „KiraBridge MCU“, XT 1–3); dort weiterbauen, nicht in Atlas doppeln.
+
+**Netzwerk:** Logic hört auf UDP 7000 und einem TCP-Port. Nicht erprobt; ein dokumentiertes
+offenes Protokoll wurde nicht gefunden (TouchOSC und Logic Remote richten sich selbst ein).
+
+**Offen:** Instrument wechseln, Spur anlegen/umbenennen, 16 und mehr Kanäle (XT oder
+Bankwechsel um 8), Plug-in-Parameter, Editor, OSC.
+
+### Mehr als 8 Kanäle (Kopie „Hip Hop“, 34 Spuren laut Datei)
+
+- Mit Versatz 8 zeigte das Gerät die Kanäle ab 9; „Bank rechts“ rückte nur um 2 weiter, weil
+  dort mit `Output` und `Master` das Ende erreicht war; „Bank links“ ging zurück (26 bis 36 ms).
+  Kanäle deshalb über den LCD-Namen zuordnen, nicht durch Rechnen mit der Bankgröße.
+- Fader auf Kanal 2 des verschobenen Fensters: 52 ms, −7,6 dB; nach „Bank links“ steht derselbe
+  Wert auf dem erwarteten Kanal. Nicht am Bildschirm gegengelesen.
+- Ein zweites Drücken von „Spur“ zeigt den Kanalzug eines einzelnen Kanals mit Volume, Pan,
+  Instrument (`DMD`) und Inserts (`Comprs`, `Ovrdrv`).
+- Die Ansicht endete vor 34 Spuren, weil der Stapel „Trap Heat“ eingeklappt war (siehe unten).
+
+### Restliche Funktionen (24.12.2026, je einmal, an eigenen Kopien)
+
+| Funktion | Weg | Ergebnis | Rücklesen |
+| --- | --- | --- | --- |
+| Spur duplizieren/anlegen | Menü `Spur > Neue Spur für Software-Instrument` | ging | Anzeige, LCD (`Inst 3`), Projektdatei |
+| Spur umbenennen | Menü `Spur > Spur umbenennen`, Feld über Bedienungshilfen, dann andere Spur anklicken | ging; Return allein schloss das Feld nicht | Anzeige, LCD, Projektdatei |
+| Instrument wechseln | MCU Instrumentansicht: V-Pot drehen, V-Pot drücken | `Piano` → `Bass` | Kanalzug am Bildschirm |
+| Plug-in-Parameter | MCU nach dem Laden: V-Pot drehen (`Tone` 100 → 90 %), 5 ms | ging | nur LCD |
+| EQ-Ansicht | MCU | zeigt Frequenzen | nur LCD |
+| Editor ein-/ausblenden | Menü `Ansicht > Editor` | ging | Anzeige |
+| Spurstapel erzeugen | Menü und Dialog | **nicht belegt**: Dialog bestätigt, kein Stapel sichtbar | Anzeige |
+
+**Eingeklappte Stapel:** Am Bildschirm standen Spur 1 und 27 bis 34. `track_list` lieferte alle
+34 mit denselben Nummern. MCU zeigt nur die sichtbaren Spuren (plus Aux, Output, Master).
+Für die vollständige Liste ist die Projektdatei der richtige Weg.
+
+**Start:** Ein Hinweisfenster (nicht verfügbares Plug-in, geänderte MIDI-Ports) kann beim Öffnen
+alle Menübefehle sperren; erst „Weiter“, dann arbeiten. Das Setup-Fenster öffnet sich bei einem
+neuen Gerät von selbst.
+
+**OSC:** Nicht erprobt. Apples Seite „OSC message paths“ ließ sich nicht laden (nur
+Inhaltsverzeichnis); ein offenes Protokoll ohne Registrierung ist damit unbelegt.
+
+**Offen:** OSC, Spurstapel, ausgeblendete Spuren, Regionen im Editor bearbeiten, mehr als ein
+MCU-Gerät (XT).
+
+### Zweite Runde (24.12.2026): 16 Kanäle, ausgeblendete Spuren, Stapel
+
+Maschinenlesbar in `docs/contracts/logic-control-routes-v1.json` (`kb-logicroutes/1`).
+
+- MCU und Extender (`logic_mcu_probe.py <ordner> 2`) erkannte Logic selbst. Mit Versatz 0 (XT)
+  und 8 (MCU) standen 16 aufeinanderfolgende Kanäle gleichzeitig da. Fader auf beiden (42 bis
+  57 ms) und Pan auf dem XT (12 ms); XT am Bildschirm gegengelesen.
+- `Spur > Spurstapel reduzieren` **löst den Stapel auf** (34 → 33 Spuren in der Datei), es
+  klappt ihn nicht ein. Ein oben beschriebener Versuch mit diesem Titel ist so zu lesen.
+- Ausgeblendete Spuren verschwinden vom Controller; die Datei enthält sie mit den Nummern, die
+  Logic anzeigt. Nach „Alle Spuren einblenden“ waren sie wieder da.
+- Der Editor-Reiter „Notation“ ließ sich über die Bedienungshilfen wählen.
+- Testvorlage „Hip Hop“: ohne `ChromaGlow`, das auf Intel den M1-Hinweis auslöst (den bringt
+  „Songwriter“ mit).
+
+### Automation (24.12.2026, abgebrochen)
+
+An einer eigenen Kopie von „05 Multi-Track Stereo Production“ (25 Audiospuren, keine Regionen
+sichtbar): `Mix > Automation einblenden` ging; je Spur standen Modus `Read`, Parameter
+`Main: 7 = Volume` und `+0,0 dB` da. `Mix > Spurautomation erstellen > 1 Automationspunkt für
+sichtbaren Parameter erstellen` war im Hintergrund gesperrt (Ursache nicht geklärt). Vor dem
+Test der Ereignisliste (Ctrl-Cmd-E) meldete das Werkzeug einen offenen Systemdialog mit
+Nutzereingabe, danach war Logic beendet. Nichts wurde angelegt oder gespeichert.
+
+### Automation (24.12.2026, zweiter Lauf, je einmal)
+
+Eigene Kopie von „05 Multi-Track Stereo Production“, nichts abgespielt, keine Noten.
+
+- `Mix > Automation einblenden`, dann `… > 1 Automationspunkt für sichtbaren Parameter erstellen`:
+  ein Volume-Punkt auf Spur 1 bei `1 1 1 1`, Wert 90 (0,0 dB).
+- Ctrl-Cmd-E öffnet die Ereignisliste: Position, Nummer (7 Volume, 10 Pan), Wert, Name.
+- Jedes Drücken auf einen Regler der Zeile ändert das Feld um 1. So auf `5 1 1 1` und 87 gebracht.
+- Speichern, Beenden, Neuöffnen: Volume-Punkt unverändert. Danach Nummer auf 10 (Pan),
+  erneut gespeichert und neu geöffnet: unverändert.
+- Nicht erreicht: ein zweiter Punkt, Plug-in-Parameter, Schreibmodi (bräuchten Wiedergabe).
+
+## Retro Synth: Parameter per Skript
+
+Vertrag `docs/contracts/logic-retro-synth-v1.json`, Aufruf `scripts/logic_synth.py` (`list`, `get`, `set`).
+Voraussetzungen: Retro-Synth-Fenster in der Ansicht „Regler“ offen, Bedienungshilfen-Zugriff
+für das aufrufende Programm, Projektname beginnt mit `Atlas-` (sonst `--project NAME`).
+
+- Je Modus gelesen: Sync 65, FM 66, Analog 66, Table 69 Parameter (79 verschiedene), etwa 1,5 s.
+- 47 Zahlenregler: beide Grenzwerte angefahren, alter Wert wiederhergestellt.
+- Ein geschriebener Reglerwert bewegt nur einen Rastschritt; das Skript läuft schrittweise.
+- Pulsbreiten laufen rückwärts, Zeiten wechseln in der Anzeige zwischen ms und s.
+- Auswahlmenüs (auch der Oszillator-Typ) sind lesbar, aber nicht setzbar.
+- Der virtuelle Mackie-Controller erreicht 32 Parameter; Cutoff und Resonance fehlen dort.
+- Feste CoreMIDI-Kennung: nach Logic-Neustart einmal wiedererkannt. Zwei gleichzeitig
+  laufende Controller erzeugen dagegen ein zweites Gerät.
+
+## Leere Mehrspur-Vorlage
+
+Datei `templates/logic/atlas-multitrack-empty.mid`, erzeugt von `scripts/logic_midi_template.py`.
+Sieben Spuren (Bass, Akkorde, Pad, Lead, Arp, Pluck, FX), keine Noten.
+
+- Ohne jedes Ereignis importiert Logic keine Spur; daher je Spur Controller 119 = 0.
+- Richtiger Weg: Logic starten, leeres Projekt mit Instrumentenspur laden, warten bis die Spur da ist,
+  dann Ablage > Importieren > MIDI-Datei. Voraussetzungen stehen in den Routen `project_start`, `midi_import`.
+- Ergebnis am 24.12.: 7 neue Spuren; umbenannt nach Rolle, Retro Synth im Mixer für alle sieben
+  markierten Kanäle geladen, leere Startspur entfernt.
+- Gespeichert als `~/Music/Logic/Atlas-Mehrspur-RetroSynth.logicx`. Frisch geöffnet: 46 s bis alle
+  Spurköpfe da sind; Dateiadapter liest 120 BPM, 4/4, 7 Spuren (Bass, Akkorde, Pad, Lead, Arp, Pluck, FX),
+  keine fehlenden Dateien.
+- Zu beachten: die Effekte der von Logic geladenen Patches bleiben auf den Kanälen.
+- Apple-Doku (ältere Fassung 9.1.6/10.2.1) nennt für den Import ins offene Projekt nur Bereiche;
+  Logic 12.2 legte hier Spuren an.
+- Tastenfolgen nie tippen, bevor das Namensfeld sichtbar ist: die Buchstaben laufen sonst als Befehle.

@@ -1,0 +1,204 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "ES E (Ensemble Synth)",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Synthesizer",
+  "ES E (Ensemble Synth)"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 16,
+ "write_verified_count": 14,
+ "parameters": [
+  {
+   "id": "octave",
+   "name": "Octave",
+   "section": "",
+   "type": "choice",
+   "value": "8'",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "wave",
+   "name": "Wave",
+   "section": "",
+   "type": "number",
+   "value": "Saw",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 101.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "section": "",
+   "type": "number",
+   "value": "35.433 %",
+   "raw": 45.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "resonance",
+   "name": "Resonance",
+   "section": "",
+   "type": "number",
+   "value": "6.299 %",
+   "raw": 8.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_depth",
+   "name": "Filter Env Depth",
+   "section": "",
+   "type": "number",
+   "value": "24 %",
+   "raw": 62.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_vel",
+   "name": "Filter Vel",
+   "section": "",
+   "type": "number",
+   "value": "53 %",
+   "raw": 53.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume_vel",
+   "name": "Volume Vel",
+   "section": "",
+   "type": "number",
+   "value": "10 %",
+   "raw": 10.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack",
+   "name": "Attack",
+   "section": "",
+   "type": "number",
+   "value": "240.000 ms",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release",
+   "name": "Release",
+   "section": "",
+   "type": "number",
+   "value": "1280.000 ms",
+   "raw": 76.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "modulation",
+   "name": "Modulation",
+   "section": "",
+   "type": "choice",
+   "value": "Chorus I",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "-0.800 dB",
+   "raw": 96.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo_speed",
+   "name": "LFO Speed",
+   "section": "",
+   "type": "number",
+   "value": "1.000 Hz",
+   "raw": 57.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "vib_pwm",
+   "name": "Vib / PWM",
+   "section": "",
+   "type": "number",
+   "value": "6 %",
+   "raw": 6.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "bend_up",
+   "name": "Bend Up",
+   "section": "",
+   "type": "number",
+   "value": "12",
+   "raw": 12.0,
+   "raw_min": 0.0,
+   "raw_max": 24.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "bend_down",
+   "name": "Bend Down",
+   "section": "",
+   "type": "number",
+   "value": "Linked",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 25.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "",
+   "type": "number",
+   "value": "0.000 ct",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  }
+ ]
+}

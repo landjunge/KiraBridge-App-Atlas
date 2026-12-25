@@ -1,0 +1,426 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "reFX: Nexus",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "NEXU",
+  "manufacturer": "reFX",
+  "version": "5.2.3"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 45,
+ "named_parameter_count": 45,
+ "parameters": [
+  {
+   "au_id": 0,
+   "name": "main filter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1,
+   "name": "main cutoff",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 2,
+   "name": "main resonance",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 3,
+   "name": "delay mix",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.19,
+   "writable": true
+  },
+  {
+   "au_id": 4,
+   "name": "delay modulation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.04,
+   "writable": true
+  },
+  {
+   "au_id": 5,
+   "name": "delay feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.53,
+   "writable": true
+  },
+  {
+   "au_id": 6,
+   "name": "delay low-cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.38,
+   "writable": true
+  },
+  {
+   "au_id": 7,
+   "name": "delay high-cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.85,
+   "writable": true
+  },
+  {
+   "au_id": 8,
+   "name": "reverb mix",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.13,
+   "writable": true
+  },
+  {
+   "au_id": 9,
+   "name": "reverb modulation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.32,
+   "writable": true
+  },
+  {
+   "au_id": 10,
+   "name": "reverb decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.61,
+   "writable": true
+  },
+  {
+   "au_id": 11,
+   "name": "reverb low-cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "writable": true
+  },
+  {
+   "au_id": 12,
+   "name": "reverb high-cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.86,
+   "writable": true
+  },
+  {
+   "au_id": 13,
+   "name": "output",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 14,
+   "name": "flt-mod envelope",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 15,
+   "name": "flt-mod cutoff",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 16,
+   "name": "flt-mod resonance",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 17,
+   "name": "flt-mod attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 18,
+   "name": "flt-mod decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 19,
+   "name": "flt-mod sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 20,
+   "name": "flt-mod release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 21,
+   "name": "amp-mod pan",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 22,
+   "name": "amp-mod spike",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 23,
+   "name": "amp-mod spread",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 24,
+   "name": "amp-mod attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 25,
+   "name": "amp-mod decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 26,
+   "name": "amp-mod sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 27,
+   "name": "amp-mod release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 28,
+   "name": "automation source 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 29,
+   "name": "automation source 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 30,
+   "name": "automation source 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 31,
+   "name": "automation source 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 32,
+   "name": "automation source 5",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 33,
+   "name": "automation source 6",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 34,
+   "name": "automation source 7",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 35,
+   "name": "automation source 8",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 36,
+   "name": "macro 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 37,
+   "name": "macro 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 38,
+   "name": "macro 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 39,
+   "name": "macro 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 40,
+   "name": "flt-mod velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 41,
+   "name": "amp-mod drive",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 42,
+   "name": "pitchbend wheel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 43,
+   "name": "mod wheel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 44,
+   "name": "aftertouch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}
