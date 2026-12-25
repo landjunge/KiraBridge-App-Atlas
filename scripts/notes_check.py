@@ -23,7 +23,7 @@ TITLES = ("eins", "Ümläute ß 🎹", "mit 'Apostroph' & <Winkeln>", "lang " + 
           "[Klammer], #1")
 BODIES = ("eine Zeile", "zwei\nZeilen", "  eingerückt\n    tiefer", "a  b   c\n\nnach Leerzeile",
           "\"Zitat\" \\ /pfad & <tag> &amp;")
-PARAMS = {"folders": (), "find": ("query",), "read": ("note",), "create": ("text",),
+PARAMS = {"folders": (), "list": (), "find": ("query",), "read": ("note",), "create": ("text",),
           "create_in": ("folder", "text"), "append": ("note", "text"),
           "replace": ("note", "text"), "rename": ("note", "title"), "move": ("note", "folder"), "delete": ("note",)}
 
@@ -47,6 +47,7 @@ def card():
                                  "sources": ["Notes-Skriptwörterbuch, gemessen 25.12.2026"]},
         "actions": [
             action("folders", "read", "Notizordner mit Anzahl auflisten", "folders.list"),
+            action("list", "read", "Notizen auflisten, neueste zuerst", "notes.list"),
             action("find", "read", "Notiz nach Titel oder Text suchen", "notes.find"),
             action("read", "read", "Notiz lesen", "note.read"),
             action("create", "write", "Neue Notiz anlegen", "note.create"),
@@ -142,6 +143,11 @@ def main(out):
             reply = run("folders")
             return any(f["name"] == folder and f["notes"] >= 1 for f in reply["value"]), \
                 reply["metrics"]["ms"]
+        if name == "list":
+            reply = run("list")
+            listed = reply["value"]["notes"]
+            return listed[0]["note"] == note and reply["value"]["total"] >= len(listed), \
+                reply["metrics"]["ms"]
         if name == "find":
             word = title if number < 4 else f"nurimtext{count}{RUN}"
             if number == 4:  # found through the text alone
@@ -185,6 +191,8 @@ def main(out):
         held = snapshot()
         if name == "folders":
             ok = refused("find", query=" ")
+        elif name == "list":
+            ok = len(run("list")["value"]["notes"]) <= 25
         elif name == "find":
             ok = run("find", query=missing)["value"]["total"] == 0
         elif name == "create":
@@ -253,7 +261,7 @@ def main(out):
         robot.checkpoint(out, value, receipts)
         (out / f"{value['id']}-{value['version']}.kbcard").write_bytes(
             package.build(value, receipts))
-    print("verified", len(done), "of 10")
+    print("verified", len(done), "of 11")
 
 
 if __name__ == "__main__":

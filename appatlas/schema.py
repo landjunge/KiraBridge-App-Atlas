@@ -34,7 +34,7 @@ TERM = re.compile(r"[a-zA-Z][a-zA-Z0-9 ]{0,60}")  # "band 1"
 # permission is never a card action.
 ADAPTER_OPS = {
     # Notes by name (appatlas/notes_adapter.py). Appending rewrites the whole note.
-    "macos.notes": {"folders": "read", "find": "read", "read": "read", "create": "write",
+    "macos.notes": {"folders": "read", "list": "read", "find": "read", "read": "read", "create": "write",
                     "create_in": "write", "append": "destructive", "rename": "destructive", "move": "write",
                     "replace": "destructive",
                     "delete": "destructive"},

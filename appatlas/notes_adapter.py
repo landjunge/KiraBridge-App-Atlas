@@ -16,6 +16,7 @@ DRIVER = Path(__file__).with_name("notes_driver.js")
 # operation -> (changes something, parameters)
 OPERATIONS = {
     "folders": (False, ()),
+    "list": (False, ()),
     "find": (False, ("query",)),
     "read": (False, ("note",)),
     "create": (True, ("text",)),

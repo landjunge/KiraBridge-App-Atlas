@@ -164,6 +164,10 @@ function handle(q) {
         .filter(f => !f.trash).map(f => ({folder: f.folder, name: f.name, account: f.account,
                                           notes: f.notes})))
     }
+    if (q.operation === 'list') {
+      const all = notes()
+      return done({total: all.length, notes: all.slice(0, q.limit).map(brief)})
+    }
     if (q.operation === 'find') {
       const all = notes()
       let hits = titled(all, v.query), where = 'title'
