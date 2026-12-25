@@ -22,11 +22,15 @@ OPERATIONS = {
     "create": (True, ("text",)),
     "create_in": (True, ("folder", "text")),
     "append": (True, ("note", "text")),
+    "edit": (True, ("note", "old", "new")),
     "replace": (True, ("note", "text")),
     "rename": (True, ("note", "title")),
     "move": (True, ("note", "folder")),
     "delete": (True, ("note",)),
 }
+# Operations that write a body back; "may_change" accepts losing what Notes does not hand out:
+# link addresses, numbering and the ticks of checklists.
+FORMATTING = ("append", "edit", "rename")
 FOUND_LIMIT = 25
 TEXT_LIMIT = 50000
 
@@ -45,8 +49,9 @@ def fingerprint():
 
 
 def check(name, value):
-    longest, breaks = (20000, "\n\t") if name == "text" else (500, "")
-    if not isinstance(value, str) or not value.strip() or len(value) > longest:
+    longest, breaks = (20000, "\n\t") if name in ("text", "old", "new") else (500, "")
+    empty = isinstance(value, str) and not value.strip() and name != "new"
+    if not isinstance(value, str) or empty or len(value) > longest:
         raise Blocked(f"{name} is empty or longer than {longest} characters")
     if any((ord(c) < 32 and c not in breaks) or ord(c) == 127 for c in value):
         raise Blocked(f"{name} must not contain control characters")
@@ -58,14 +63,19 @@ DRIVE = script_host.Driver(DRIVER, timeout=60)
 def run(route, values, send=DRIVE):
     begun = time.perf_counter()
     spec = OPERATIONS.get(route.get("operation"))
-    if route.get("adapter") != ADAPTER or not spec or set(route["params"]) != set(spec[1]):
+    extra = {"formatting"} if route.get("operation") in FORMATTING else set()
+    if route.get("adapter") != ADAPTER or not spec or set(route["params"]) - extra != set(spec[1]):
         raise Blocked("not a Notes route")
     changes, names = spec
     wanted = {name: values[name] for name in names}
-    if isinstance(wanted.get("text"), str):
-        wanted["text"] = wanted["text"].replace("\r\n", "\n")
     for name, value in wanted.items():
-        check(name, value)
+        if isinstance(value, str):
+            wanted[name] = value.replace("\r\n", "\n")
+        check(name, wanted[name])
+    if extra and values.get("formatting") is not None:
+        if values["formatting"] != "may_change":
+            raise Blocked("formatting takes only may_change")
+        wanted["formatting"] = "may_change"
     request = {"operation": route["operation"], "values": wanted, "limit": FOUND_LIMIT,
                "text_limit": TEXT_LIMIT}
     try:

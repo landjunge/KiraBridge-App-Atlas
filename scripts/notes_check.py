@@ -9,6 +9,7 @@ whose every case passed. Deleted test notes stay in "Recently Deleted" of Notes.
 
 import json
 import platform
+import signal
 import statistics
 import subprocess
 import sys
@@ -25,8 +26,9 @@ TITLES = ("eins", "Ümläute ß 🎹", "mit 'Apostroph' & <Winkeln>", "lang " + 
 BODIES = ("eine Zeile", "zwei\nZeilen", "  eingerückt\n    tiefer", "a  b   c\n\nnach Leerzeile",
           "\"Zitat\" \\ /pfad & <tag> &amp;")
 PARAMS = {"folders": (), "list": (), "find": ("query",), "read": ("note",), "create": ("text",),
-          "create_in": ("folder", "text"), "append": ("note", "text"),
-          "replace": ("note", "text"), "rename": ("note", "title"), "move": ("note", "folder"), "delete": ("note",)}
+          "create_in": ("folder", "text"), "append": ("note", "text", "formatting"),
+          "edit": ("note", "old", "new", "formatting"),
+          "replace": ("note", "text"), "rename": ("note", "title", "formatting"), "move": ("note", "folder"), "delete": ("note",)}
 
 
 def card():
@@ -54,6 +56,7 @@ def card():
             action("create", "write", "Neue Notiz anlegen", "note.create"),
             action("create_in", "write", "Neue Notiz in einem Ordner anlegen", "note.create_in"),
             action("append", "destructive", "Text an eine Notiz anhängen", "note.append"),
+            action("edit", "destructive", "Textstelle in einer Notiz ändern", "note.edit"),
             action("replace", "destructive", "Text einer Notiz ersetzen", "note.replace"),
             action("rename", "destructive", "Notiz umbenennen", "note.rename"),
             action("move", "write", "Notiz in einen Ordner verschieben", "note.move"),
@@ -167,6 +170,12 @@ def main(out):
             reply = run("append", note=target, text=more)
             return reply["accepted"] and reply.get("verification") == "readback" \
                 and shown(note) == plain(text + "\n" + more), reply["metrics"]["ms"]
+        if name == "edit":
+            old = BODIES[number].split("\n")[-1].strip()
+            fresh_part = ["neu & <x>", "", "a  b", "zwei\nZeilen", "€ 🎹"][number]
+            reply = run("edit", note=target, old=old, new=fresh_part)
+            return reply["accepted"] and reply.get("verification") == "readback" \
+                and shown(note) == plain(text.replace(old, fresh_part)), reply["metrics"]["ms"]
         if name == "replace":
             new = f"{RUN} ersetzt {count} {TITLES[number]}\n{BODIES[(number + 1) % 5]}"
             reply = run("replace", note=target, text=new)
@@ -202,13 +211,24 @@ def main(out):
         elif name == "create_in":
             ok = refused("create_in", folder=missing, text="x")
         else:  # several notes of this run match, or none: nothing may happen
-            more = {"append": {"text": "x"}, "replace": {"text": "x"}, "rename": {"title": "x"},
+            more = {"append": {"text": "x"}, "edit": {"old": "eine", "new": "x"}, "replace": {"text": "x"}, "rename": {"title": "x"},
                     "move": {"folder": other}}.get(name, {})
             ok = refused(name, note=RUN, **more) and refused(name, note=missing, **more)
             if name != "read":  # one note only, but just a part of its title
                 only = fresh(0)[1].removeprefix(RUN + " ").removesuffix(" eins")
                 held = snapshot()
                 ok = ok and refused(name, note=only, **more)
+            if name in notes.FORMATTING:  # a list may be a checklist: only with consent
+                title = f"{RUN} liste {name}"
+                made = script(
+                    "const f=Application('Notes').folders.byName(%s); "
+                    "const n=Application('Notes').Note({body:'<div>'+%s+'</div><ul><li>eine</li>"
+                    "</ul>'}); f.notes.push(n); JSON.stringify(n.id())"
+                    % (json.dumps(folder), json.dumps(title)))
+                own.add(made)
+                held = snapshot()
+                ok = ok and refused(name, note=made, **more) and snapshot() == held
+                return ok and run(name, note=made, formatting="may_change", **more)["accepted"]
         return ok and snapshot() == held
 
     receipts, done = [], []
@@ -249,9 +269,10 @@ def main(out):
         left = script(
             "const N=Application('Notes'); const own=%s; let n=0; "
             "const f=N.folders.byName(%s); const g=N.folders.byName(%s); "
-            "own.forEach(i=>{try{const c=N.notes.byId(i).container(); "
-            "if(!['Recently Deleted','Zuletzt gelöscht'].includes(c.name())){"
-            "N.delete(c.notes.byId(i)); n++}}catch(e){}}); "
+            "const names=N.folders.name(), fids=N.folders.id(), all=N.folders.notes.id(); "
+            "all.forEach((ids,k)=>{if(['Recently Deleted','Zuletzt gelöscht'].includes(names[k]))"
+            "return; ids.filter(i=>own.includes(i)).forEach(i=>{"
+            "N.delete(N.folders.byId(fids[k]).notes.byId(i)); n++})}); "
             "if(f.exists() && f.notes.length===0) N.delete(f); "
             "if(g.exists() && g.notes.length===0) N.delete(g); "
             "JSON.stringify({removed:n, folder:f.exists()})"
@@ -263,8 +284,9 @@ def main(out):
         robot.checkpoint(out, value, receipts)
         (out / f"{value['id']}-{value['version']}.kbcard").write_bytes(
             package.build(value, receipts))
-    print("verified", len(done), "of 11")
+    print("verified", len(done), "of 12")
 
 
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("stopped"))  # still cleans up
     main(sys.argv[1])

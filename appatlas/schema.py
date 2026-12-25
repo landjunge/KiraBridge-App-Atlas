@@ -36,7 +36,7 @@ ADAPTER_OPS = {
     # Notes by name (appatlas/notes_adapter.py). Appending rewrites the whole note.
     "macos.notes": {"folders": "read", "list": "read", "find": "read", "read": "read", "create": "write",
                     "create_in": "write", "append": "destructive", "rename": "destructive", "move": "write",
-                    "replace": "destructive",
+                    "replace": "destructive", "edit": "destructive",
                     "delete": "destructive"},
     # Safari tabs (appatlas/safari_adapter.py).
     "macos.safari": {"tabs": "read", "find": "read", "read": "read", "open": "write",
