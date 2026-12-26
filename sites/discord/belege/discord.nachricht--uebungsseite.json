@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.nachricht",
+ "digest": "12b0bc8ae658ef0ae61cf378e65147025380fbc04d216a89fd6678bcb5468383",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T22:33:02+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 60d69b18",
+ "beobachtet": "Test: Text unverändert in einer Nebenablage zurückgelesen, langer Text in passenden Teilen, nie als gesendet gemeldet. In Discord nichts eingefügt."
+}

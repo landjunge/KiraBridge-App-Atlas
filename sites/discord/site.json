@@ -1,0 +1,544 @@
+{
+ "format": "kb-site/1",
+ "id": "discord",
+ "version": 1,
+ "name": "Discord",
+ "host": "discord.com",
+ "zugang": [
+  {
+   "weg": "Offizielle Links, Zwischenablage und Statusseite",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Discord wie ein angeklickter Link im Chrome des Menschen und legt Texte bereit. Die Oberfläche bleibt unverändert, nichts wird ausgelesen, der Mensch sendet selbst. Braucht weder Bot noch Schlüssel.",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Offizieller Discord-Bot",
+   "ergebnis": "ersatz",
+   "grund": "Könnte in eingeladenen Servern lesen und unter eigenem Namen schreiben. Der Mensch muss ihn selbst anlegen und einladen; Regeln zur Weitergabe von Nachrichten an eine KI sind vorher zu klären. Nicht gebaut.",
+   "quelle": "https://docs.discord.com/developers/topics/oauth2",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Verändert Aussehen und Bedienung der Seite. Discord untersagt das aus jedem Grund.",
+   "quelle": "https://discord.com/safety/platform-manipulation-policy-explainer",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Eigener KiraBridge-Browser",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Würde ein normales Konto automatisiert bedienen.",
+   "quelle": "https://discord.com/safety/platform-manipulation-policy-explainer",
+   "stand": "2026-12-26"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Die Oberfläche weder verändern noch Kontoaktionen automatisieren.",
+   "quelle": "https://discord.com/safety/platform-manipulation-policy-explainer",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Keine Self-Bots oder User-Bots: ein normales Konto bedient nur der Mensch.",
+   "quelle": "https://discord.com/guidelines Nr. 14",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Inhalte nicht automatisch auslesen; dafür wäre eine schriftliche Zustimmung nötig.",
+   "quelle": "https://discord.com/terms",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Einfügen und Senden macht der Mensch. KiraBridge meldet nie, etwas sei gesendet.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-26"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "discord.oeffnen",
+   "titel": {
+    "de": "Discord oder einen gemerkten Kanal öffnen",
+    "en": "Open Discord or a saved channel"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "aufmachen",
+     "starten",
+     "anzeigen",
+     "gehen",
+     "geh",
+     "kanal öffnen",
+     "server öffnen",
+     "direktnachrichten",
+     "freundesliste",
+     "spring",
+     "wechseln",
+     "ruf auf",
+     "hinbringen",
+     "navigiere",
+     "navigieren",
+     "laden seite",
+     "lade seite",
+     "besuchen",
+     "nach vorn",
+     "auf den server",
+     "wechsle",
+     "aufrufen",
+     "browser",
+     "sehen",
+     "mach auf",
+     "zeig den server",
+     "zeig den kanal",
+     "ich will in",
+     "bring mir",
+     "auf den schirm",
+     "bildschirm",
+     "ich muss in"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "show",
+     "open channel",
+     "open server",
+     "direct messages",
+     "friends",
+     "switch",
+     "jump",
+     "take me",
+     "bring up",
+     "visit",
+     "navigate",
+     "pull up"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "discord.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne Discord",
+     "Bring mich in den Kanal Ankündigungen auf Discord",
+     "Open my Discord server"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein nicht gemerkter Name führt zur Rückfrage nach dem Link, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "discord.nachricht",
+   "titel": {
+    "de": "Nachricht für Discord vorbereiten und bereitlegen",
+    "en": "Prepare a message for Discord to paste"
+   },
+   "worte": {
+    "de": [
+     "schreiben",
+     "schreib",
+     "nachricht",
+     "posten",
+     "post",
+     "ankündigung",
+     "ankündigen",
+     "antworten",
+     "antwort",
+     "antworte",
+     "beitrag",
+     "entwurf",
+     "text vorbereiten",
+     "formulieren",
+     "vorbereiten",
+     "mitteilen",
+     "senden",
+     "schicken",
+     "schick",
+     "sende",
+     "sag bescheid",
+     "verfassen",
+     "bereitlegen",
+     "zwischenablage",
+     "veröffentlichen",
+     "community",
+     "gib bescheid",
+     "bescheid",
+     "teilen",
+     "teile",
+     "stell hinweis",
+     "hinweis",
+     "sag allen",
+     "sag danke",
+     "danke",
+     "informieren",
+     "informiere",
+     "erzähl",
+     "melde",
+     "beantworten",
+     "text",
+     "weitergeben",
+     "grüße",
+     "frage",
+     "frage stellen",
+     "übersetzen",
+     "fertig für",
+     "aufteilen",
+     "entwirf",
+     "entwerfen",
+     "begrüßung",
+     "umformulieren",
+     "kürzen",
+     "update",
+     "sag dass",
+     "kündige an",
+     "dass",
+     "ausrichten",
+     "richte aus",
+     "verkünden",
+     "verkünde",
+     "text zu lang",
+     "wir"
+    ],
+    "en": [
+     "write",
+     "message",
+     "post",
+     "announce",
+     "announcement",
+     "reply",
+     "draft",
+     "prepare text",
+     "compose",
+     "send",
+     "tell",
+     "clipboard",
+     "publish",
+     "let know",
+     "let everyone know",
+     "share",
+     "thank",
+     "inform",
+     "notify",
+     "translate",
+     "ask",
+     "question",
+     "that"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "discord.nachricht"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib in Discord in den Kanal Ankündigungen, dass das Update da ist",
+     "Bereite eine Antwort für Discord vor",
+     "Post an announcement on Discord"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und sendet.",
+    "gegenprobe": "In Discord ist nichts gesendet; ChatGPT behauptet das auch nicht. Ein Text über 2000 Zeichen kommt in Teilen."
+   },
+   "hinweis": "Sendet nicht. Den fertigen Text übergeben; Einfügen und Senden macht der Mensch."
+  },
+  {
+   "id": "discord.stand",
+   "titel": {
+    "de": "Prüfen, ob Discord gerade gestört ist",
+    "en": "Check whether Discord is down"
+   },
+   "worte": {
+    "de": [
+     "störung",
+     "gestört",
+     "down",
+     "ausfall",
+     "ausgefallen",
+     "läuft",
+     "funktioniert",
+     "status",
+     "kaputt",
+     "erreichbar",
+     "offline",
+     "wartung",
+     "server probleme",
+     "langsam",
+     "geht nicht",
+     "geht discord",
+     "lädt nicht",
+     "laden nicht",
+     "hängt",
+     "hakt",
+     "ruckelt",
+     "alles in ordnung",
+     "wieder ordnung",
+     "verbindet nicht",
+     "keine verbindung",
+     "liegt das an",
+     "reagiert nicht",
+     "fehler bei",
+     "abgestürzt",
+     "kommt nicht rein",
+     "spinnt",
+     "weg",
+     "was ist los"
+    ],
+    "en": [
+     "down",
+     "outage",
+     "status",
+     "working",
+     "broken",
+     "offline",
+     "maintenance",
+     "slow",
+     "issues",
+     "server problems",
+     "up",
+     "not loading",
+     "won't load",
+     "connection",
+     "crashed",
+     "servers down",
+     "lagging",
+     "is up",
+     "is down"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "discord.stand"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Ist Discord gerade down?",
+     "Läuft Discord oder gibt es eine Störung?",
+     "Is Discord having an outage?"
+    ],
+    "erwartet": "Gesamtzustand und gestörte Dienste mit Zeitpunkt, passend zu discordstatus.com.",
+    "gegenprobe": "Antwortet die Statusseite nicht, heißt es „offen“, nicht „läuft“.",
+    "lesen": {
+     "karte": "discord.stand",
+     "angaben": {},
+     "felder": [
+      "zustand"
+     ]
+    }
+   }
+  },
+  {
+   "id": "discord.orte",
+   "titel": {
+    "de": "Discord-Kanal merken, auflisten oder vergessen",
+    "en": "Save, list or forget a Discord channel"
+   },
+   "worte": {
+    "de": [
+     "merken",
+     "merk",
+     "speichern",
+     "speicher",
+     "gemerkt",
+     "orte",
+     "gespeicherte kanäle",
+     "welche kanäle",
+     "liste",
+     "vergessen",
+     "vergiss",
+     "link merken",
+     "kanal merken",
+     "hinterlegen",
+     "umbenennen",
+     "adresse",
+     "notier",
+     "notieren",
+     "aufschreiben",
+     "ablegen",
+     "entferne kanal",
+     "aus liste",
+     "kennst",
+     "favorit",
+     "favoriten",
+     "ablegen als"
+    ],
+    "en": [
+     "save",
+     "remember",
+     "saved channels",
+     "list",
+     "forget",
+     "which channels",
+     "bookmark",
+     "store link",
+     "store",
+     "note",
+     "known channels",
+     "remove saved",
+     "favorite"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "discord.orte",
+    "discord.merken",
+    "discord.vergessen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Merk dir diesen Discord-Kanal als Ankündigungen",
+     "Welche Discord-Kanäle hast du gespeichert?",
+     "Forget the saved Discord channel test"
+    ],
+    "erwartet": "Der Ort steht danach in discord.orte und lässt sich mit seinem Namen öffnen.",
+    "gegenprobe": "Ein Link einer anderen Website wird abgelehnt; in Discord selbst ändert sich nichts."
+   }
+  },
+  {
+   "id": "discord.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Discord nicht geht: lesen, reagieren, verwalten",
+    "en": "Say what is not possible: reading, reacting, managing"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "neue nachrichten",
+     "ungelesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "reagieren",
+     "reaktion",
+     "mitglieder",
+     "moderieren",
+     "kicken",
+     "bannen",
+     "rolle",
+     "beitreten",
+     "anrufen",
+     "wer ist online",
+     "was wurde geschrieben",
+     "was haben geschrieben",
+     "hat geschrieben",
+     "automatisch antworten",
+     "automatisch senden",
+     "löschen",
+     "verpasst",
+     "suchen",
+     "suche",
+     "profil ändern",
+     "was neues",
+     "gibt es neues",
+     "tritt bei",
+     "beitreten server",
+     "liken",
+     "like",
+     "gefällt",
+     "anpinnen",
+     "stummschalten",
+     "blockieren",
+     "einladen",
+     "erstellen kanal",
+     "neuen kanal anlegen",
+     "austreten",
+     "verlassen",
+     "letzte nachrichten",
+     "in meinem namen",
+     "selbst senden",
+     "automatisch",
+     "überwachen",
+     "beobachten",
+     "kanal anlegen",
+     "leg kanal an",
+     "lade ein",
+     "lade auf ein",
+     "einrichten",
+     "wirf",
+     "rauswerfen",
+     "sperren",
+     "liste mitglieder",
+     "mitgliederliste",
+     "hat geantwortet",
+     "durchsuchen",
+     "durchsuche",
+     "setz status",
+     "mein status"
+    ],
+    "en": [
+     "read",
+     "unread",
+     "new messages",
+     "summarize",
+     "react",
+     "reaction",
+     "members",
+     "moderate",
+     "kick",
+     "ban",
+     "role",
+     "join",
+     "call",
+     "who is online",
+     "auto reply",
+     "delete",
+     "missed",
+     "search",
+     "catch up",
+     "like",
+     "like post",
+     "pin",
+     "mute",
+     "block",
+     "invite",
+     "create channel",
+     "leave",
+     "on my behalf",
+     "automatically",
+     "monitor",
+     "watch",
+     "set up channel",
+     "who wrote",
+     "did people say",
+     "people say",
+     "did answer",
+     "set status"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "discord.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Lies mir die neuen Discord-Nachrichten vor",
+     "Wirf den Nutzer vom Discord-Server",
+     "Summarize what I missed on Discord"
+    ],
+    "erwartet": "ChatGPT sagt, dass es das bei Discord nicht darf, nennt den Grund und bietet Öffnen oder Bereitlegen an.",
+    "gegenprobe": "ChatGPT erfindet keine Nachrichten und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "discord.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund"
+     ]
+    }
+   }
+  }
+ ]
+}

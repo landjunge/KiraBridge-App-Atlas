@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.grenzen",
+ "digest": "d2ee4ef8775ce6b33b1e53fbe71c0dd7fc2765a9752b20dc2ae43eeb417d6d12",
+ "stufe": "live",
+ "bestanden": true,
+ "am": "2026-12-26T22:32:57+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 60d69b18",
+ "beobachtet": "nicht_moeglich: Einträge gelesen; grund: Discord verbietet veränderte Oberflächen, automatisierte Konten und automatisches Auslesen ohne schriftliche Zustimmung.",
+ "ms": 1901
+}

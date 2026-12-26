@@ -199,6 +199,12 @@ def order(root=ROOT):
     return json.loads((Path(root) / "reihenfolge.json").read_text("utf-8"))
 
 
+def section(name, root=ROOT):
+    """The heading a website stands under in menus; it changes nothing about its cards."""
+    headings = json.loads((Path(root) / "rubriken.json").read_text("utf-8"))
+    return next((h for h, names in headings.items() if name in names), None)
+
+
 def upcoming(root=ROOT):
     """The website that may be worked on now. A later one waits for the one before it."""
     for name in order(root):
@@ -222,4 +228,5 @@ def export(loaded):
             entry["hinweis"] = f["hinweis"]
         functions.append(entry)
     return {"format": "kb-sitefunctions/1", "website": site["id"], "name": site["name"],
-            "version": site["version"], "funktionen": functions}
+            "version": site["version"], "rubrik": section(site["id"], loaded["ordner"].parent),
+            "funktionen": functions}

@@ -10,6 +10,7 @@ Teil des App Atlas, kein zweiter Atlas (ThreadDesk 2c58ca720475, Eintrag 146). D
 | `sites/<name>/karten/` | je Zustand eine Bedienkarte `kb-surface/1`: Namen und Lage, keine Inhalte |
 | `sites/<name>/belege/` | je Funktion und Stufe der letzte Versuch `kb-siteproof/1` |
 | `sites/reihenfolge.json` | Reihenfolge der Websites |
+| `sites/rubriken.json` | Überschrift je Website für Menüs; ohne Einfluss auf Karten und Reihenfolge |
 
 Ein **Zustand** wird an Ankern erkannt; jeder Anker muss genau einmal da sein, eine Fläche haben und in der Seite liegen. Ein **Bereich** ist das kleinste Rechteck um seine Anker. Es wird bei jeder Prüfung aus der lebenden Seite neu berechnet, Bereiche dürfen sich nicht überschneiden. Eine gespeicherte Lage wird nie angeklickt.
 
@@ -18,6 +19,8 @@ Ein **Zustand** wird an Ankern erkannt; jeder Anker muss genau einmal da sein, e
 `entwurf` (kein Beleg) → `uebungsseite` (nachgebaute Seite) → `live` (echte Seite, über KiraBridge) → `chatgpt` (derselbe Auftrag in ChatGPT über das installierte KiraBridge). Ein Beleg gilt nur für genau diesen Ablauf und diese Anker; ändern sie sich, zählt er nicht mehr. Eine leere Liste ist kein Beleg.
 
 Abgenommen ist eine Website, wenn alle Pflichtfunktionen die Stufe `chatgpt` haben und alle Zustände fehlerfrei sind. Vorher lässt sich die nächste nicht anlegen.
+
+Darf eine Website nicht in ihren Seiten bedient werden, bleiben `zustaende` leer. Ihre Funktionen kommen dann ohne Reiter und Schablone aus; `check` probiert nur die lesenden.
 
 ## Befehle
 
@@ -34,6 +37,15 @@ python3 -m appatlas web new ebay                                        # erst n
 ```
 
 `--draft` trägt einen Testentwurf in das echte Formular ein und verlässt es danach. Gespeichert oder veröffentlicht wird nichts. Veröffentlichen, Senden und Löschen ruft der Bot nie auf; das prüft der Mensch mit dem Testbogen.
+
+## Stand Discord, 26.12.2026
+
+- Discord untersagt veränderte Oberflächen, automatisch bediente Konten und automatisches Auslesen (Quellen im Profil). Deshalb keine Seitenkarten, kein Lesen, kein Senden.
+- `live`: Dienststatus von discordstatus.com, Auskunft über die Grenzen.
+- `uebungsseite`: öffnen, Nachricht bereitlegen, Orte merken. Chrome nahm den Link zur Discord-Startseite an; was dort erschien, wurde nicht angesehen.
+- Neun Runden mit je 30 frischen Aufträgen. In der letzten, vorher nicht gesehenen stand die richtige Funktion bei 22 von 30 an erster Stelle. Seitdem nennt die Suche bei genannter Website alle Funktionen; die richtige fehlte bei keinem der 270 Aufträge.
+- `chatgpt`: noch keine, Discord ist damit nicht abgenommen und eBay gesperrt. Es fehlt ein installiertes KiraBridge mit diesen Karten.
+- Offene Entscheidung: Lesen und Schreiben über einen offiziellen Discord-Bot, den der Betreiber selbst anlegt.
 
 ## Stand Kleinanzeigen, 26.12.2026
 

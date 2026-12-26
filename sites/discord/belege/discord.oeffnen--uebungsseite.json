@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.oeffnen",
+ "digest": "fc66d7b873d0901551119845dae182eec4174c61a20765cadf032470d0030c24",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T22:32:59+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 60d69b18",
+ "beobachtet": "Test: genau der gemerkte Link wird übergeben, unbekannte und fremde Links nicht. Echt: Chrome nahm den Link zur Startseite an; die angezeigte Seite wurde nicht angesehen."
+}
