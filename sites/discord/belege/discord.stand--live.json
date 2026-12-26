@@ -5,8 +5,8 @@
  "digest": "eb6ed9848f81e0deef555782947d89849e3ebc6956adc8f27627e5f5a1c6c7e6",
  "stufe": "live",
  "bestanden": true,
- "am": "2026-12-26T22:32:55+0100",
- "kirabridge": "kirabridge 0.8.0rc96 60d69b18",
+ "am": "2026-12-26T23:18:13+0100",
+ "kirabridge": "cli.py 0.8.0rc98",
  "beobachtet": "zustand: läuft",
- "ms": 2592
+ "ms": 3455
 }

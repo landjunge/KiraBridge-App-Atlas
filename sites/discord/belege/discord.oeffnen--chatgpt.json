@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.oeffnen",
+ "digest": "fc66d7b873d0901551119845dae182eec4174c61a20765cadf032470d0030c24",
+ "stufe": "chatgpt",
+ "bestanden": false,
+ "am": "2026-12-26T23:18:06+0100",
+ "kirabridge": "cli.py 0.8.0rc98",
+ "beobachtet": "Alltagssatz ohne Zusatz: ChatGPT zeigt einen eigenen Link-Knopf, KiraBridge erhielt keinen Auftrag."
+}
