@@ -4,8 +4,8 @@
  "funktion": "discord.stand",
  "digest": "eb6ed9848f81e0deef555782947d89849e3ebc6956adc8f27627e5f5a1c6c7e6",
  "stufe": "chatgpt",
- "bestanden": false,
- "am": "2026-12-26T23:18:03+0100",
+ "bestanden": true,
+ "am": "2026-12-27T00:08:34+0100",
  "kirabridge": "cli.py 0.8.0rc98",
- "beobachtet": "Alltagssatz ohne Zusatz: ChatGPT antwortet per Websuche; mit Zusatz KiraBridge eigener Terminalbefehl statt Karte. Gespeicherte Werkzeugliste in ChatGPT veraltet, Discord-Hinweis und tool_search fehlen."
+ "beobachtet": "„Schau über KiraBridge nach, ob Discord gerade down ist“: Karte selbst gefunden, Zustand und Uhrzeit richtig genannt. Ohne das Wort KiraBridge antwortet ChatGPT richtig aus der eigenen Websuche."
 }

@@ -44,7 +44,8 @@ python3 -m appatlas web new ebay                                        # erst n
 - `live`: Dienststatus von discordstatus.com, Auskunft über die Grenzen.
 - `uebungsseite`: öffnen, Nachricht bereitlegen, Orte merken. Chrome nahm den Link zur Discord-Startseite an; was dort erschien, wurde nicht angesehen.
 - Neun Runden mit je 30 frischen Aufträgen. In der letzten, vorher nicht gesehenen stand die richtige Funktion bei 22 von 30 an erster Stelle. Seitdem nennt die Suche bei genannter Website alle Funktionen; die richtige fehlte bei keinem der 270 Aufträge.
-- `chatgpt`: noch keine, Discord ist damit nicht abgenommen und eBay gesperrt. Es fehlt ein installiertes KiraBridge mit diesen Karten.
+- `chatgpt`: alle fünf Pflichtfunktionen, geprüft am 26. und 27.12.2026 mit KiraBridge 0.8.0rc98 und rc99. Discord ist damit abgenommen.
+- Nach der Installation einmal in ChatGPT unter Einstellungen → Plugins → KiraBridge „Tools aktualisieren“; ChatGPT arbeitet sonst mit der alten Werkzeugliste. Fragen nach dem Dienststatus ohne das Wort KiraBridge beantwortet es aus der eigenen Websuche.
 - Offene Entscheidung: Lesen und Schreiben über einen offiziellen Discord-Bot, den der Betreiber selbst anlegt.
 
 ## Stand Kleinanzeigen, 26.12.2026
