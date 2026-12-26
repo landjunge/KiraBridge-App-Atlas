@@ -227,6 +227,7 @@ class Bot(unittest.TestCase):
     def test_next_website_waits_for_acceptance(self):
         with workspace() as root:
             (root / "reihenfolge.json").write_text(f'["{REFERENCE}", "ebay", "quoka"]', "utf-8")
+            shutil.rmtree(root / "ebay")  # as before its profile was begun
             with self.assertRaises(CardError):
                 webbot.begin("ebay", root)
             loaded = site.load(REFERENCE, root)
@@ -252,6 +253,12 @@ class Bot(unittest.TestCase):
                 proof.unlink()
             with self.assertRaisesRegex(CardError, "zuerst discord"):
                 webbot.begin("ebay", root)
+
+    def test_ebay_never_offers_a_real_bid_or_purchase(self):
+        profile = site.load("ebay")["site"]
+        self.assertEqual(site.export(site.load("ebay"))["rubrik"], "Marktplätze")
+        self.assertNotIn("freigabe", {f["wirkung"] for f in profile["funktionen"]})
+        self.assertEqual(profile["zustaende"], [])
 
     def test_a_website_without_page_states_is_checked_without_a_tab(self):
         with workspace() as root:

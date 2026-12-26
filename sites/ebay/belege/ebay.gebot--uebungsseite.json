@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.gebot",
+ "digest": "a36050dac0d2ec3a7327c3bab94154a9bebff1e9045ba90a83ee993baa0592b9",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T00:40:37+0100",
+ "kirabridge": "/Users/landjunge/KiraBridge/.venv/bin/python: No module name",
+ "beobachtet": "Erinnerung geplant, geändert, gestoppt und zum Zeitpunkt ausgelöst; kein Gebot abgegeben"
+}

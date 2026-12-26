@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.uebung",
+ "digest": "26630ab848f4316497ad8c60d6ec3b3e205cf5ea24f5eba5ab521851894c81fb",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T00:40:38+0100",
+ "kirabridge": "/Users/landjunge/KiraBridge/.venv/bin/python: No module name",
+ "beobachtet": "Erfundene Auktion mit eigenem Zeitgeber-Prozess: ein Gebot, gewonnen; Gegner über Limit: überboten"
+}
