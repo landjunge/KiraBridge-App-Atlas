@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeige.ausfuellen",
+ "digest": "b7fea882cd4705925f1bf5147f6a8f58638b083fd2bbe00ebbe1de7990426856",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:01+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Alle Felder und Fotos in richtiger Reihenfolge zurückgelesen"
+}

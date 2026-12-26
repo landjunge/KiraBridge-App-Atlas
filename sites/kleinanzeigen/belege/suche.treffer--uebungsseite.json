@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "suche.treffer",
+ "digest": "a36b5e5a119caf74f799a90b044efbd1248bf5681d4de571083c7c19c94d5365",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:56+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Treffer aus einer Mail bewertet, Dubletten nur einmal"
+}

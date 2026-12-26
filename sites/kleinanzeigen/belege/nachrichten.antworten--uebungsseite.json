@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "nachrichten.antworten",
+ "digest": "c1a4dba1da574c81a8dd88bf608774afb65ca501b506e1d3ee7436d94eeab589",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:50+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Antwort erst nach dem Klick in der Unterhaltung"
+}

@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "schablone.karte",
+ "digest": "b4d6f130996baad321e778f3087438f68b5fc78c16ded5f6a47134ce06a81879",
+ "stufe": "live",
+ "bestanden": true,
+ "am": "2026-12-26T03:00:42+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "karte: start; uebereinstimmung: 1.0",
+ "ms": 2778
+}

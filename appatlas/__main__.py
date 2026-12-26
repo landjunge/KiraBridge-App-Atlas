@@ -7,7 +7,20 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import catalog, discover, frameworks, inventory, jxa, package, release, robot, runners, schema, status
+from . import (
+    catalog,
+    discover,
+    frameworks,
+    inventory,
+    jxa,
+    package,
+    release,
+    robot,
+    runners,
+    schema,
+    status,
+    webbot,
+)
 from .library import Library
 from .verify import verify
 
@@ -74,6 +87,7 @@ def parser():
     s.add_argument("--signers", required=True)
     s.add_argument("--identity", required=True)
     s.add_argument("--app-id", action="append", default=[])
+    webbot.arguments(sub)
     return p
 
 
@@ -114,6 +128,8 @@ def run_action(library, host, args):
 
 
 def execute(args):
+    if args.command == "web":
+        return webbot.execute(args, lambda t: print(t, file=sys.stderr, flush=True))
     library = Library(args.library)
     host = discover.host()
     if args.command == "inventory":
@@ -194,7 +210,7 @@ def main(argv=None):
             subprocess.SubprocessError, runners.Blocked, runners.Uncertain, RuntimeError) as exc:
         print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
         return 1
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if ok else 1
 
 

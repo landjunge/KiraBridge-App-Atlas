@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "schablone.stand",
+ "digest": "2d884a2fccbeea7bec6dcdebabeee1044cd3100676aab21e648a836418f575de",
+ "stufe": "live",
+ "bestanden": true,
+ "am": "2026-12-26T03:03:53+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "bedienbar: True",
+ "ms": 3001
+}

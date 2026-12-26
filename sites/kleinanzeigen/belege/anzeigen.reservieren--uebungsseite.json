@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeigen.reservieren",
+ "digest": "5ec15928b9b4e383c8a5d58b48cbd5a99154adc5a9dace67cc44fd848512e644",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:24+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Zustand nach dem Klick auf der Übungsseite zurückgelesen"
+}

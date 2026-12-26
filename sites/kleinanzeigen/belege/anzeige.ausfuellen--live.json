@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeige.ausfuellen",
+ "digest": "b7fea882cd4705925f1bf5147f6a8f58638b083fd2bbe00ebbe1de7990426856",
+ "stufe": "live",
+ "bestanden": true,
+ "am": "2026-12-26T02:59:33+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Testanzeige eingetragen und Feld für Feld zurückgelesen; nicht gespeichert, nicht veröffentlicht",
+ "ms": 61630
+}

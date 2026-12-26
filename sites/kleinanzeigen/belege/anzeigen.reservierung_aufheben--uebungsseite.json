@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeigen.reservierung_aufheben",
+ "digest": "9422f646341290de6edf28214e38860229ff0a85d2173f52631cd4ad119b2e25",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:30+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Zustand nach dem Klick auf der Übungsseite zurückgelesen"
+}

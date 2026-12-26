@@ -1,0 +1,994 @@
+{
+ "format": "kb-surface/1",
+ "id": "p-anzeige-aufgeben-schritt2",
+ "version": 2,
+ "flaeche": {
+  "art": "website",
+  "id": "www.kleinanzeigen.de",
+  "name": "Kleinanzeigen"
+ },
+ "zustand": "p-anzeige-aufgeben-schritt2",
+ "darstellung": {
+  "breite": 2560,
+  "hoehe": 1416,
+  "dpr": 2,
+  "zoom": 1,
+  "bildschirm": null
+ },
+ "erfasst": "2026-12-26T01:45:54+0100",
+ "elemente": [
+  {
+   "id": "link.logo-kleinanzeigen",
+   "art": "link",
+   "name": "Logo Kleinanzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3076,
+    0.0169,
+    0.0932,
+    0.0282
+   ]
+  },
+  {
+   "id": "link.ausloggen",
+   "art": "link",
+   "name": "Ausloggen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6432,
+    0.0261,
+    0.0277,
+    0.0129
+   ]
+  },
+  {
+   "id": "link.mitteilungen",
+   "art": "link",
+   "name": "Mitteilungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6771,
+    0.0241,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.inserieren",
+   "art": "link",
+   "name": "Inserieren",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.6261,
+    0.0679,
+    0.0354,
+    0.0537
+   ],
+   "html": "nav-menu-item-post-ad"
+  },
+  {
+   "id": "knopf.meins",
+   "art": "knopf",
+   "name": "Meins",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6615,
+    0.0679,
+    0.0251,
+    0.0537
+   ],
+   "html": "nav-menu-item-my-ads"
+  },
+  {
+   "id": "auswahl.ich-biete",
+   "art": "auswahl",
+   "name": "Ich biete",
+   "funktion": "Anzeige: art",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.1963,
+    0.0311,
+    0.0339
+   ],
+   "html": "ad-type-OFFER"
+  },
+  {
+   "id": "auswahl.ich-suche",
+   "art": "auswahl",
+   "name": "Ich suche",
+   "funktion": "Anzeige: art",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4231,
+    0.1963,
+    0.0338,
+    0.0339
+   ],
+   "html": "ad-type-WANTED"
+  },
+  {
+   "id": "knopf.bilder-hinzufuegen",
+   "art": "knopf",
+   "name": "Bilder hinzufügen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3861,
+    0.2394,
+    0.0344,
+    0.0621
+   ]
+  },
+  {
+   "id": "datei.ohne-namen",
+   "art": "datei",
+   "name": "",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "knopf.fototipps",
+   "art": "knopf",
+   "name": "Fototipps",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5901,
+    0.2661,
+    0.0199,
+    0.011
+   ]
+  },
+  {
+   "id": "feld.titel-erforderlich",
+   "art": "feld",
+   "name": "Titel* Erforderlich",
+   "funktion": "Anzeige: titel",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3892,
+    0.3461,
+    0.1788,
+    0.024
+   ],
+   "html": "ad-title"
+  },
+  {
+   "id": "link.kategorie-aendern",
+   "art": "link",
+   "name": "Kategorie ändern",
+   "funktion": "Anzeige: kategorie",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4607,
+    0.3905,
+    0.0421,
+    0.0129
+   ]
+  },
+  {
+   "id": "auswahl.vasen",
+   "art": "auswahl",
+   "name": "Vasen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.4203,
+    0.096,
+    0.0311
+   ],
+   "html": "dekoration.art"
+  },
+  {
+   "id": "knopf.zustand-auswaehlen-gut",
+   "art": "knopf",
+   "name": "Zustand auswählen Gut",
+   "funktion": "Anzeige: zustand",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.4684,
+    0.096,
+    0.0312
+   ]
+  },
+  {
+   "id": "auswahl.bitte-waehlen",
+   "art": "auswahl",
+   "name": "Bitte wählen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.5165,
+    0.096,
+    0.0311
+   ],
+   "html": "dekoration.material"
+  },
+  {
+   "id": "auswahl.bitte-waehlen.eigenschaften-und-versand",
+   "art": "auswahl",
+   "name": "Bitte wählen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.5646,
+    0.096,
+    0.0311
+   ],
+   "html": "dekoration.color"
+  },
+  {
+   "id": "auswahl.bitte-waehlen.eigenschaften-und-versand-2",
+   "art": "auswahl",
+   "name": "Bitte wählen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.6126,
+    0.096,
+    0.0311
+   ],
+   "html": "dekoration.stil"
+  },
+  {
+   "id": "auswahl.bitte-waehlen.eigenschaften-und-versand-3",
+   "art": "auswahl",
+   "name": "Bitte wählen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.6606,
+    0.096,
+    0.0311
+   ],
+   "html": "dekoration.marke"
+  },
+  {
+   "id": "feld.beschreibung-erforderlich",
+   "art": "feld",
+   "name": "Beschreibung* Erforderlich",
+   "funktion": "Anzeige: beschreibung",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.7086,
+    0.1921,
+    0.0713
+   ],
+   "html": "ad-description"
+  },
+  {
+   "id": "auswahl.versand-moeglich",
+   "art": "auswahl",
+   "name": "Versand möglich",
+   "funktion": "Anzeige: versand",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.8164,
+    0.0508,
+    0.0129
+   ],
+   "html": "ad-shipping-enabled-yes"
+  },
+  {
+   "id": "auswahl.nur-abholung",
+   "art": "auswahl",
+   "name": "Nur Abholung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4427,
+    0.8164,
+    0.0439,
+    0.0129
+   ],
+   "html": "ad-shipping-enabled-no"
+  },
+  {
+   "id": "feld.preis",
+   "art": "feld",
+   "name": "Preis",
+   "funktion": "Anzeige: preis",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3892,
+    0.8526,
+    0.0191,
+    0.024
+   ],
+   "html": "ad-price-amount"
+  },
+  {
+   "id": "auswahl.vb-preistyp",
+   "art": "auswahl",
+   "name": "VB Preistyp",
+   "funktion": "Anzeige: preisart",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4466,
+    0.849,
+    0.1281,
+    0.0312
+   ],
+   "html": "ad-price-type"
+  },
+  {
+   "id": "feld.plz-erforderlich",
+   "art": "feld",
+   "name": "PLZ* Erforderlich",
+   "funktion": "Anzeige: plz",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3892,
+    0.9557,
+    0.0191,
+    0.024
+   ],
+   "html": "ad-zip-code"
+  },
+  {
+   "id": "feld.ort",
+   "art": "feld",
+   "name": "Ort",
+   "funktion": "Anzeige: ort",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4295,
+    0.9677,
+    0.1386,
+    0.012
+   ],
+   "html": "ad-city"
+  },
+  {
+   "id": "auswahl.vollstaendige-adresse-anzeigen",
+   "art": "auswahl",
+   "name": "Vollständige Adresse anzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3826,
+    0.9832,
+    0.0845,
+    0.0339
+   ],
+   "html": "ad-address-visibility"
+  },
+  {
+   "id": "feld.strasse-nr",
+   "art": "feld",
+   "name": "Straße/Nr.",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3892,
+    1.0206,
+    0.1788,
+    0.024
+   ],
+   "html": "ad-street"
+  },
+  {
+   "id": "feld.name-erforderlich",
+   "art": "feld",
+   "name": "Name* Erforderlich",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3892,
+    1.1236,
+    0.1788,
+    0.024
+   ],
+   "html": "ad-name"
+  },
+  {
+   "id": "link.hilfebereich",
+   "art": "link",
+   "name": "Hilfebereich",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6094,
+    1.1918,
+    0.0248,
+    0.011
+   ]
+  },
+  {
+   "id": "auswahl.highlight-bis-2x-mehr-sichtbarkeit",
+   "art": "auswahl",
+   "name": "Highlight bis 2x mehr Sichtbarkeit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3291,
+    1.267,
+    0.2081,
+    0.0129
+   ],
+   "html": ":r8Raja6h:-control"
+  },
+  {
+   "id": "knopf.weitere-informationen-zum-artikel-highlight",
+   "art": "knopf",
+   "name": "Weitere Informationen zum Artikel Highlight",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.5587,
+    1.2649,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "auswahl.wiederholtes-hochschieben-bis-5x-mehr-sichtbarke",
+   "art": "auswahl",
+   "name": "Wiederholtes Hochschieben bis 5x mehr Sichtbarkeit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3291,
+    1.3177,
+    0.2081,
+    0.0129
+   ],
+   "html": ":r8Rija6h:-control"
+  },
+  {
+   "id": "knopf.weitere-informationen-zum-artikel-wiederholtes-h",
+   "art": "knopf",
+   "name": "Weitere Informationen zum Artikel Wiederholtes Hochschieben",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.5587,
+    1.3156,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "auswahl.top-anzeige-tipp-bis-10x-mehr-sichtbarkeit",
+   "art": "auswahl",
+   "name": "Top-Anzeige Tipp bis 10x mehr Sichtbarkeit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3291,
+    1.3684,
+    0.2051,
+    0.0129
+   ],
+   "html": ":r8Rqja6h:-control"
+  },
+  {
+   "id": "knopf.weitere-informationen-zum-artikel-top-anzeige",
+   "art": "knopf",
+   "name": "Weitere Informationen zum Artikel Top-Anzeige",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5587,
+    1.3663,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "auswahl.galerie-bis-15x-mehr-sichtbarkeit",
+   "art": "auswahl",
+   "name": "Galerie bis 15x mehr Sichtbarkeit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3291,
+    1.4191,
+    0.2051,
+    0.0129
+   ],
+   "html": ":r8R12ja6h:-control"
+  },
+  {
+   "id": "knopf.weitere-informationen-zum-artikel-galerie",
+   "art": "knopf",
+   "name": "Weitere Informationen zum Artikel Galerie",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.5587,
+    1.4171,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.nutzungsbedingungen",
+   "art": "link",
+   "name": "Nutzungsbedingungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3543,
+    1.5304,
+    0.0553,
+    0.0148
+   ]
+  },
+  {
+   "id": "link.datenschutzerklaerung",
+   "art": "link",
+   "name": "Datenschutzerklärung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5735,
+    1.5304,
+    0.0534,
+    0.0148
+   ]
+  },
+  {
+   "id": "knopf.vorschau",
+   "art": "knopf",
+   "name": "Vorschau",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3123,
+    1.5622,
+    0.0384,
+    0.0311
+   ]
+  },
+  {
+   "id": "knopf.entwurf-speichern",
+   "art": "knopf",
+   "name": "Entwurf speichern",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.3554,
+    1.5622,
+    0.0618,
+    0.0311
+   ]
+  },
+  {
+   "id": "knopf.anzeige-aufgeben",
+   "art": "knopf",
+   "name": "Anzeige aufgeben",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.4218,
+    1.5622,
+    0.0608,
+    0.0311
+   ]
+  },
+  {
+   "id": "link.ueber-uns",
+   "art": "link",
+   "name": "Über uns",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.6435,
+    0.0223,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.karriere",
+   "art": "link",
+   "name": "Karriere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.6605,
+    0.019,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.presse",
+   "art": "link",
+   "name": "Presse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.6774,
+    0.0166,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kleinanzeigen-magazin",
+   "art": "link",
+   "name": "Kleinanzeigen Magazin",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.6944,
+    0.0561,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.engagement",
+   "art": "link",
+   "name": "Engagement",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.7113,
+    0.0309,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.mobile-apps",
+   "art": "link",
+   "name": "Mobile Apps",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    1.7283,
+    0.0308,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.hilfe",
+   "art": "link",
+   "name": "Hilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.6435,
+    0.0109,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.tipps-fuer-deine-sicherheit",
+   "art": "link",
+   "name": "Tipps für deine Sicherheit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.6605,
+    0.0624,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.sicherheitsluecken-melden",
+   "art": "link",
+   "name": "Sicherheitslücken melden",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.3865,
+    1.6774,
+    0.0627,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.vertrag-widerrufen",
+   "art": "link",
+   "name": "Vertrag Widerrufen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.6944,
+    0.0457,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kinder-und-jugendschutz",
+   "art": "link",
+   "name": "Kinder- und Jugendschutz",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.7113,
+    0.0644,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.barrierefreiheitserklaerung",
+   "art": "link",
+   "name": "Barrierefreiheitserklärung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.7283,
+    0.0611,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.datenschutzerklaerung-2",
+   "art": "link",
+   "name": "Datenschutzerklärung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.7452,
+    0.0534,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.datenschutzeinstellungen",
+   "art": "link",
+   "name": "Datenschutzeinstellungen",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.3865,
+    1.7622,
+    0.0628,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.nutzungsbedingungen-2",
+   "art": "link",
+   "name": "Nutzungsbedingungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.7791,
+    0.0553,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.impressum",
+   "art": "link",
+   "name": "Impressum",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    1.7961,
+    0.0272,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kleinanzeigen-immobilien",
+   "art": "link",
+   "name": "Kleinanzeigen Immobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    1.6435,
+    0.0622,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pro-infopoint",
+   "art": "link",
+   "name": "PRO Infopoint",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    1.6605,
+    0.0345,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pro-pakete-fuer-unternehmen",
+   "art": "link",
+   "name": "PRO Pakete für Unternehmen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    1.6774,
+    0.0695,
+    0.0257
+   ]
+  },
+  {
+   "id": "link.werben-auf-kleinanzeigen",
+   "art": "link",
+   "name": "Werben auf Kleinanzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    1.7032,
+    0.0633,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.facebook",
+   "art": "link",
+   "name": "Facebook",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.6435,
+    0.0243,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.youtube",
+   "art": "link",
+   "name": "YouTube",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.6605,
+    0.021,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.instagram",
+   "art": "link",
+   "name": "Instagram",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.6774,
+    0.0244,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.threads",
+   "art": "link",
+   "name": "Threads",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.6944,
+    0.0198,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pinterest",
+   "art": "link",
+   "name": "Pinterest",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.7113,
+    0.0216,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.tiktok",
+   "art": "link",
+   "name": "TikTok",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    1.7283,
+    0.0157,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.beliebte-suchen",
+   "art": "link",
+   "name": "Beliebte Suchen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    1.6435,
+    0.04,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.anzeigen-uebersicht",
+   "art": "link",
+   "name": "Anzeigen Übersicht",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    1.6605,
+    0.0476,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.uebersicht-der-unternehmensseiten",
+   "art": "link",
+   "name": "Übersicht der Unternehmensseiten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    1.6774,
+    0.0695,
+    0.0257
+   ]
+  },
+  {
+   "id": "link.autobewertung",
+   "art": "link",
+   "name": "Autobewertung",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.6139,
+    1.7032,
+    0.0375,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.automarken-und-modelle",
+   "art": "link",
+   "name": "Automarken und Modelle",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    1.7201,
+    0.0615,
+    0.0169
+   ]
+  }
+ ]
+}

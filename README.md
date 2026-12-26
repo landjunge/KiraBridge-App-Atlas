@@ -53,3 +53,5 @@ python3 -m unittest discover -s tests
 ```
 
 `publish` und `update` verwalten signierte Kataloge (`--help`). Format und Importvertrag: [docs/IMPORT-INTERFACE.md](docs/IMPORT-INTERFACE.md). Was belegt und was offen ist: [docs/STAND.md](docs/STAND.md).
+
+Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.md).
