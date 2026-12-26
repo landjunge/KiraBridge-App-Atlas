@@ -44,3 +44,9 @@ python3 -m appatlas web new ebay                                        # erst n
 - `chatgpt`: noch keine. Dafür muss KiraBridge mit den Browser-Karten installiert sein.
 - Die Proben sind beim Entwickeln verwendet worden. Mit 12 frischen Sätzen fand die Suche 9 sofort und 11 unter den ersten drei.
 - Offizielle Schnittstelle: in der Websuche keine gefunden, bei Kleinanzeigen nicht nachgefragt.
+
+## One tab per run
+
+`check` and `learn` open pages, so they work in exactly one browser tab. With several switched on
+they stop and ask for `--tab N` (numbers from `schablone.stand`). A closed tab or an answer from
+another one ends the run.

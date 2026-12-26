@@ -164,6 +164,31 @@ class Bot(unittest.TestCase):
                     webbot.check(loaded, bridge)
                 self.assertEqual(sum(c == "browser.oeffnen" for c, _ in bridge.asked), 1)
 
+    def test_a_run_stays_in_one_tab(self):
+        def tabs(*states):
+            return {"ok": True, "bedienbar": True, "tabs": [
+                {"tab": n, "seite": "Start", "schablone": s} for n, s in enumerate(states, 1)]}
+
+        with workspace() as root:
+            loaded = site.load(REFERENCE, root)
+            # Two are on: none is guessed, no page is opened.
+            fake = Fake(loaded, **{"schablone.stand": tabs("an", "an")})
+            with self.assertRaisesRegex(webbot.Stopped, "--tab"):
+                webbot.check(loaded, fake)
+            self.assertEqual([c for c, _ in fake.asked], ["schablone.stand"])
+            with self.assertRaisesRegex(webbot.Stopped, "Reiter 3"):
+                webbot.check(loaded, fake, tab=3)
+            fake = Fake(loaded, **{"schablone.stand": tabs("aus", "an", "an"),
+                                   "browser.reiter": {"ok": True}})
+            self.assertTrue(webbot.check(loaded, fake, tab=3)["zustaende"])
+            self.assertIn(("browser.reiter", {"reiter": 3}), fake.asked)
+            # An answer from elsewhere and a closed tab both end the run at once.
+            for answer in ({"ok": True, "im_reiter": 2}, {"ok": False, "fehler": "reiter_weg"}):
+                fake = Fake(loaded, **{"schablone.stand": tabs("an"), "browser.oeffnen": answer})
+                with self.assertRaisesRegex(webbot.Stopped, "reiter"):
+                    webbot.check(loaded, fake)
+                self.assertEqual(len(fake.asked), 2)
+
     def test_a_changed_flow_voids_its_proof(self):
         with workspace() as root:
             loaded = site.load(REFERENCE, root)

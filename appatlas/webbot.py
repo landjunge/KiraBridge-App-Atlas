@@ -20,7 +20,7 @@ from .schema import CardError, need
 
 LIMIT = 100  # seconds for one card; filling a form with photos takes about 30
 STOPS = ("anmeldung_noetig", "seite_sperrt", "schablone_aus", "pausiert", "kein_tab",
-         "chrome_antwortet_nicht", "browser_zu")
+         "chrome_antwortet_nicht", "browser_zu", "reiter_weg")
 
 
 class Stopped(RuntimeError):
@@ -62,6 +62,40 @@ def halt(answer):
     reason = answer.get("wartet_auf") or answer.get("fehler")
     if reason in STOPS:
         raise Stopped(f"{reason}: {answer.get('hinweis', '')}")
+
+
+class OneTab:
+    """A bridge that stays in one tab: an answer from another one ends the run."""
+
+    def __init__(self, bridge, tab):
+        self.bridge, self.tab = bridge, tab
+
+    def call(self, card, params=None):
+        answer = self.bridge.call(card, params)
+        other = answer.get("im_reiter", self.tab)
+        if other != self.tab:
+            raise Stopped(f"anderer_reiter: begonnen in Reiter {self.tab}, Antwort aus {other}")
+        return answer
+
+
+def settle_tab(bridge, wanted=None):
+    """The one tab a run works in. The run opens pages there, so among several it is not guessed."""
+    ready = bridge.call("schablone.stand")
+    halt(ready)
+    on = [t for t in ready.get("tabs", []) if t.get("schablone") in ("an", "arbeitet")]
+    if wanted is None and len(on) > 1:
+        raise Stopped("mehrere_reiter: --tab angeben, eingeschaltet sind "
+                      + ", ".join(f"{t['tab']} ({t['seite'][:40]})" for t in on))
+    if wanted is not None:
+        if wanted not in [t["tab"] for t in on]:
+            raise Stopped(f"Reiter {wanted} ist nicht da oder nicht eingeschaltet")
+        chosen = bridge.call("browser.reiter", {"reiter": wanted})
+        halt(chosen)
+        need(chosen.get("ok"), f"tab not chosen: {chosen.get('hinweis', '')}")
+        return OneTab(bridge, wanted)
+    if not ready.get("bedienbar"):
+        raise Stopped(f"Schablone nicht bereit: {ready.get('hinweis', '')}")
+    return OneTab(bridge, on[0]["tab"]) if on else bridge
 
 
 def see(bridge, state):
@@ -123,14 +157,11 @@ def keep(loaded, entry):
     loaded["belege"].append(entry)
 
 
-def check(loaded, bridge, draft=None, log=lambda _: None, only=()):
+def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
     """One pass over the website, or over the states in `only`. Reading functions are tried,
     nothing is changed there."""
     site, version, seen, reading = loaded["site"], bridge.version(), {}, []
-    ready = bridge.call("schablone.stand")
-    halt(ready)
-    if not ready.get("bedienbar"):
-        raise Stopped(f"Schablone nicht bereit: {ready.get('hinweis', '')}")
+    bridge = settle_tab(bridge, tab)
 
     def read(function):
         probe = function["probe"]["lesen"]
@@ -193,10 +224,11 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=()):
             and all(r["bestanden"] is not False for r in reading)}
 
 
-def learn(loaded, bridge, log=lambda _: None):
+def learn(loaded, bridge, log=lambda _: None, tab=None):
     """Fetch the maps of all states that open without filling anything in."""
     folder, result = loaded["ordner"] / "karten", []
     folder.mkdir(exist_ok=True)
+    bridge = settle_tab(bridge, tab)
     for state in loaded["site"]["zustaende"]:
         if state["erreichen"].get("vorher"):
             continue
@@ -302,6 +334,8 @@ def arguments(sub):
         s.add_argument("site")
         if name in ("check", "learn", "find", "record"):
             s.add_argument("--kirabridge", default="kirabridge", help="program to use")
+        if name in ("check", "learn"):
+            s.add_argument("--tab", type=int, help="number of the browser tab to work in")
         if name == "check":
             s.add_argument("--draft", help="id of a test draft: also fills the form, saves nothing")
             s.add_argument("--state", action="append", default=[], help="only this page state")
@@ -338,7 +372,7 @@ def execute(args, log):
         result = finding(loaded, bridge)
         return result, result["sofort"] == result["auftraege"]
     if args.web == "learn":
-        result = learn(loaded, bridge, log)
+        result = learn(loaded, bridge, log, args.tab)
         return result, not any(r["fehler"] for r in result)
-    result = check(loaded, bridge, args.draft, log, args.state)
+    result = check(loaded, bridge, args.draft, log, args.state, args.tab)
     return result, result["bestanden"]
