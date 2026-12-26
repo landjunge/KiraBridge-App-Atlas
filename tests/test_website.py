@@ -2,6 +2,7 @@ import contextlib
 import copy
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -113,6 +114,26 @@ class Profile(unittest.TestCase):
             seen = site.inspect(state, narrow)
             self.assertEqual(seen["fehler"], [])
             self.assertNotEqual(seen["bereiche"], site.inspect(state, rows)["bereiche"])
+
+
+class Line(unittest.TestCase):
+    def test_every_letter_reaches_kirabridge_and_comes_back(self):
+        with tempfile.TemporaryDirectory() as folder:
+            answer = Path(folder) / "echo.py"
+            answer.write_text(
+                "import json, sys\nsaid = json.loads(sys.stdin.buffer.read().decode('utf-8'))\n"
+                "out = json.dumps({'ok': True, 'karte': sys.argv[2], 'zurueck': said},"
+                " ensure_ascii=False)\nsys.stdout.buffer.write(out.encode('utf-8'))\n", "utf-8")
+            if sys.platform == "win32":
+                program = Path(folder) / "kira bridge.cmd"
+                program.write_text(f'@"{sys.executable}" "{answer}" %*\r\n', "utf-8")
+            else:
+                program = Path(folder) / "kira bridge"
+                program.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{answer}" "$@"\n', "utf-8")
+                program.chmod(0o755)
+            words = {"titel": 'Größe 38 % & "neu" – Łódź 😀'}
+            back = webbot.Bridge(program).call("entwurf.anlegen", words)
+            self.assertEqual((back["karte"], back["zurueck"]), ("entwurf.anlegen", words))
 
 
 class Bot(unittest.TestCase):

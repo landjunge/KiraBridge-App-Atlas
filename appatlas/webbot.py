@@ -31,26 +31,30 @@ class Bridge:
     """KiraBridge as it is started from a command line."""
 
     def __init__(self, program="kirabridge"):
-        self.program = str(program)
+        # On Windows a name without its ending finds an .exe only, not a start file.
+        self.program = shutil.which(str(program)) or str(program)
 
     def call(self, card, params=None):
         done = subprocess.run(
-            [self.program, "browser", card, json.dumps(params or {}, ensure_ascii=False)],
-            capture_output=True, text=True, timeout=LIMIT, check=False)
+            [self.program, "browser", card, "-"],
+            # Through the input: a Windows start file would trip over quotes and percent signs.
+            input=json.dumps(params or {}, ensure_ascii=False).encode(),
+            capture_output=True, timeout=LIMIT, check=False)
         try:
-            return json.loads(done.stdout)
+            return json.loads(done.stdout.decode("utf-8"))
         except ValueError:
-            raise CardError(f"KiraBridge gave no answer to {card}: "
-                            f"{(done.stderr or done.stdout)[-200:]}") from None
+            said = (done.stderr or done.stdout).decode("utf-8", "replace")
+            raise CardError(f"KiraBridge gave no answer to {card}: {said[-200:]}") from None
 
     def version(self):
         done = subprocess.run([self.program, "--version"], capture_output=True, text=True,
-                              timeout=30, check=False)
+                              encoding="utf-8", errors="replace", timeout=30, check=False)
         name = (done.stdout or done.stderr).strip()[:60] or "unbekannt"
         # A development copy carries the number of the last release; the commit tells them apart.
         folder = Path(shutil.which(self.program) or self.program).resolve().parent
         commit = subprocess.run(["git", "-C", str(folder), "rev-parse", "--short=8", "HEAD"],
-                                capture_output=True, text=True, timeout=30, check=False)
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace", timeout=30, check=False)
         return f"{name} {commit.stdout.strip()}".strip() if commit.returncode == 0 else name
 
 
