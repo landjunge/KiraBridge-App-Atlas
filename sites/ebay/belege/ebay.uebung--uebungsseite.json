@@ -6,6 +6,6 @@
  "stufe": "uebungsseite",
  "bestanden": true,
  "am": "2026-12-27T00:40:38+0100",
- "kirabridge": "/Users/landjunge/KiraBridge/.venv/bin/python: No module name",
+ "kirabridge": "Quellstand c900d2bd, nicht installiert",
  "beobachtet": "Erfundene Auktion mit eigenem Zeitgeber-Prozess: ein Gebot, gewonnen; Gegner über Limit: überboten"
 }

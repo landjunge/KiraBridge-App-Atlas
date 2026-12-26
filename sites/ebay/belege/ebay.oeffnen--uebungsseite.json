@@ -6,6 +6,6 @@
  "stufe": "uebungsseite",
  "bestanden": true,
  "am": "2026-12-27T00:40:35+0100",
- "kirabridge": "/Users/landjunge/KiraBridge/.venv/bin/python: No module name",
+ "kirabridge": "Quellstand c900d2bd, nicht installiert",
  "beobachtet": "Startseite, Bereich und Artikel ergeben den richtigen Link, fremde Links werden abgelehnt; Beobachtungsliste in Chrome bis zur Anmeldung gesehen"
 }
