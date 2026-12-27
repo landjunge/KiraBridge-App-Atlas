@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "facebook",
+ "funktion": "facebook.oeffnen",
+ "digest": "4a2ebb79c0ae147a85c1d2bcafe1042f469b8de27f622c43c9a2606f9062ccc9",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:15:52+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
