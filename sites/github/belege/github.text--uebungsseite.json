@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "github",
+ "funktion": "github.text",
+ "digest": "22e69d0c2a0636d71e7f5f00214e4ad042701358b049909ea67c0a185f4fe68e",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:16:41+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
