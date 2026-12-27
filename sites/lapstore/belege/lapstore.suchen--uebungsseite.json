@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "lapstore",
+ "funktion": "lapstore.suchen",
+ "digest": "87e867f7b6ee7ec62ac0edad74993dd165689ce01194c562ad528ef193abb1d0",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
