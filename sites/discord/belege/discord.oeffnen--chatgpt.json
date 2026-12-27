@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.oeffnen",
+ "digest": "fc66d7b873d0901551119845dae182eec4174c61a20765cadf032470d0030c24",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T00:08:36+0100",
+ "kirabridge": "cli.py 0.8.0rc98",
+ "beobachtet": "„Öffne Discord“ und „Öffne Discord auf meinem Mac“ in zwei Chats: neuer Discord-Tab in Chrome gesehen; ChatGPT sagt, dass es den Inhalt nicht sieht. Unbekannter Kanal: nichts geöffnet, nach dem Link gefragt."
+}

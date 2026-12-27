@@ -165,7 +165,8 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
     """One pass over the website, or over the states in `only`. Reading functions are tried,
     nothing is changed there."""
     site, version, seen, reading = loaded["site"], bridge.version(), {}, []
-    bridge = settle_tab(bridge, tab)
+    if site["zustaende"]:
+        bridge = settle_tab(bridge, tab)
 
     def read(function):
         probe = function["probe"]["lesen"]
@@ -213,6 +214,10 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
         # A reading function is tried while its last page is open: no page is opened twice.
         for function in [f for f in pending if set(f["zustaende"]) <= set(seen)]:
             pending.remove(function)
+            read(function)
+    if not site["zustaende"]:
+        # Such a website is not operated in its pages, so there is no tab and no overlay.
+        for function in pending:
             read(function)
     if draft:
         for function in site["funktionen"]:
@@ -275,11 +280,12 @@ def finding(loaded, bridge):
 def tasks(loaded):
     """The sheet for the trial in ChatGPT: only everyday sentences, no card names in them."""
     site = loaded["site"]
+    chrome = "Chrome offen, Schablone an" if site["zustaende"] else "Google Chrome vorhanden"
     lines = [f"# {site['name']}: Abnahme in ChatGPT", "",
-             ("Voraussetzung: KiraBridge mit den Browser-Karten ist installiert, Chrome offen, "
-              "Schablone an."),
+             ("Voraussetzung: KiraBridge mit den Browser-Karten ist installiert, "
+              f"{chrome}."),
              ("Jeden Auftrag wörtlich stellen, ohne Kartennamen zu nennen. "
-              "Nur eigene Testanzeigen verwenden."), ""]
+              "Nur eigene Testdaten verwenden."), ""]
     for f in site["funktionen"]:
         state = sites.standing(site, f, loaded["belege"])
         lines += [f"## {f['titel']['de']}" + ("" if f["pflicht"] else " (nicht Pflicht)"), "",

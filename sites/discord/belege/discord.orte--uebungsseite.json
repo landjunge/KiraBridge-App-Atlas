@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.orte",
+ "digest": "157212571b391c40c3372be6885d68cf50444d7b861fa91e24b0098ea9cc539c",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T22:33:04+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 60d69b18",
+ "beobachtet": "Test: Ort gemerkt, mit Namen geöffnet und vergessen; fremde und doppelte Angaben abgelehnt."
+}

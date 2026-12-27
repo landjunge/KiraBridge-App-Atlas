@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.nachricht",
+ "digest": "12b0bc8ae658ef0ae61cf378e65147025380fbc04d216a89fd6678bcb5468383",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T00:08:39+0100",
+ "kirabridge": "cli.py 0.8.0rc98",
+ "beobachtet": "Kurze Nachricht für den Testkanal: Text in der Zwischenablage, richtiger Link in Chrome offen, ChatGPT sagt klar, dass nichts gesendet wurde."
+}

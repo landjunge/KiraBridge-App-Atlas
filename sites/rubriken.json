@@ -1,0 +1,7 @@
+{
+ "Social Media": ["facebook", "instagram", "tiktok", "reddit", "linkedin"],
+ "Kommunikation": ["discord", "telegram"],
+ "Marktplätze": ["kleinanzeigen", "ebay", "quoka", "reverb"],
+ "Kreativ & Medien": ["youtube", "suno"],
+ "KI & Entwicklung": ["openrouter", "github"]
+}

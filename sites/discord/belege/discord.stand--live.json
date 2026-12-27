@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "discord",
+ "funktion": "discord.stand",
+ "digest": "eb6ed9848f81e0deef555782947d89849e3ebc6956adc8f27627e5f5a1c6c7e6",
+ "stufe": "live",
+ "bestanden": true,
+ "am": "2026-12-26T23:18:13+0100",
+ "kirabridge": "cli.py 0.8.0rc98",
+ "beobachtet": "zustand: läuft",
+ "ms": 3455
+}

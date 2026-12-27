@@ -226,6 +226,7 @@ class Bot(unittest.TestCase):
 
     def test_next_website_waits_for_acceptance(self):
         with workspace() as root:
+            (root / "reihenfolge.json").write_text(f'["{REFERENCE}", "ebay", "quoka"]', "utf-8")
             with self.assertRaises(CardError):
                 webbot.begin("ebay", root)
             loaded = site.load(REFERENCE, root)
@@ -238,6 +239,33 @@ class Bot(unittest.TestCase):
             # A later failure takes the acceptance back.
             webbot.record(loaded, "anzeigen.liste", "chatgpt", False, "Anzahl stimmte nicht", "x")
             self.assertEqual(site.upcoming(root)["website"], REFERENCE)
+
+    def test_discord_comes_first_and_holds_back_the_others(self):
+        self.assertEqual(site.order()[:14], [
+            "discord", "ebay", "quoka", "reverb", "suno", "openrouter", "youtube", "telegram",
+            "facebook", "tiktok", "instagram", "github", "reddit", "linkedin"])
+        self.assertTrue(all(site.section(n) for n in site.order()[:15]))
+        self.assertEqual(site.export(site.load("discord"))["rubrik"], "Kommunikation")
+        with workspace() as root:
+            loaded = site.load("discord", root)
+            for proof in (loaded["ordner"] / "belege").glob("*--chatgpt.json"):
+                proof.unlink()
+            with self.assertRaisesRegex(CardError, "zuerst discord"):
+                webbot.begin("ebay", root)
+
+    def test_a_website_without_page_states_is_checked_without_a_tab(self):
+        with workspace() as root:
+            loaded = site.load("discord", root)
+            fake = Fake(loaded, **{
+                "discord.stand": {"ok": True, "zustand": "läuft"},
+                "discord.grenzen": {"ok": True, "nicht_moeglich": ["lesen"], "grund": "Regeln"}})
+            result = webbot.check(loaded, fake)
+            self.assertTrue(result["bestanden"], result)
+            self.assertEqual([c for c, _ in fake.asked], ["discord.stand", "discord.grenzen"])
+            down = Fake(loaded, **{**fake.changed, "discord.stand": {
+                "ok": False, "fehler": "status_unbekannt", "hinweis": "antwortet nicht"}})
+            self.assertFalse(webbot.check(loaded, down)["bestanden"])
+            self.assertNotIn("Schablone an", webbot.tasks(loaded))
 
     def test_proofs_hold_nothing_personal(self):
         with workspace() as root:
