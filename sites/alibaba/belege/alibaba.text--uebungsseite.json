@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "alibaba",
+ "funktion": "alibaba.text",
+ "digest": "c8cef90d873560e2ada2971c9c2928571e8293cd99ca1ab8a24076fb3ff12b4c",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
