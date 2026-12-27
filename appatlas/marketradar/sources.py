@@ -77,7 +77,27 @@ def sources(query=""):
         if source in FUNCTIONS:
             c = contract(source, FUNCTIONS[source])
             row.update(c)
-            if source != "kleinanzeigen":
+            if source == "lapstore":
+                # The existing Atlas proof is for opening a search only, not for
+                # the new structured KiraBridge card or its import adapter.
+                row.update(
+                    mode="Strukturierte Angebotsantwort",
+                    function="angebote.suchen",
+                    steps=["angebote.suchen"],
+                    opening_contract=c,
+                    digest=None,
+                    stufe="entwurf",
+                    gescheitert=[],
+                    ms=None,
+                    live_results="source_contract_not_live",
+                    evaluation="evaluate_bridge",
+                )
+                if query.strip() and len(query) <= 120:
+                    row["draft"] = {
+                        "card": "angebote.suchen",
+                        "params": {"suche": query, "quellen": "lapstore", "marktradar": "ja"},
+                    }
+            elif source != "kleinanzeigen":
                 row["mode"] = "Suche öffnen"
                 if query.strip() and len(query) <= 300:
                     row["draft"] = {"card": c["function"], "params": {"suche": query}}

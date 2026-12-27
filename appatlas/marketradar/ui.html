@@ -107,7 +107,7 @@ function guides(list){
 }
 function hit(r){
  return '<button class="hit" data-id="'+r.id+'"><div><strong>'+(r.signals.length?'⚠ Prüfen · ':'')+title(r)+'</strong><small>'+specs(r)+'</small></div><div class="amount"><b>'+money(r.total)+'</b><small>gesamt</small></div>'+
- '<div><span class="tag '+(r.defect?'warning':'')+'">'+h(r.grade)+'</span> '+h(r.source)+' · '+h(r.seller)+'</div><div class="amount plus">'+(r.advantage==null?'Kein Vergleich':money(r.advantage)+' Vorteil')+'</div><small>'+money(r.price)+(r.ends?' Gebotsstand':' Angebot')+' · '+(r.age_days?'vor '+r.age_days+' Tagen':'heute')+(r.baseline?' · beobachtet':'')+'</small></button>'
+ '<div><span class="tag '+(r.defect?'warning':'')+'">'+h(r.grade)+'</span> '+h(r.source)+' · '+h(r.seller)+'</div><div class="amount plus">'+(r.advantage==null?'Kein Vergleich':money(r.advantage)+' Vorteil')+'</div><small>'+money(r.price)+(r.ends?' Gebotsstand':' Angebot')+' · '+(r.age_days?'vor '+r.age_days+' Tagen':'heute')+(r.baseline?' · beobachtet':'')+(r.requirements_verified===false?' · Funktionsprüfung offen':'')+'</small></button>'
 }
 function trends(list){
  return list.map(g=>{const ms=g.months,max=Math.max(...ms.map(m=>m.high));
@@ -140,6 +140,7 @@ async function detail(id){
  tbl([['Preis',money(r.price)],['Versand und Gebühren',r.cost_incomplete?"offen":money(r.shipping+r.fees)],['Zubehör · '+(r.missing||'kein Fehlteil gemeldet'),money(r.missing?r.accessory_cost:0)],['Reparatur inkl. Risiko',money(r.repair)]])+
  '<p class="muted">Rückgabe · '+h(r.returns||'unbekannt')+' / Garantie · '+h(r.warranty||'unbekannt')+'</p>'+
  '<p class="warning">'+h(r.flags.join(' · '))+'</p>'+
+ (r.requirements_verified===false?'<p class="warning">Suchkriterien nicht vollständig bestätigt · '+h((r.open_details||[]).join(' · '))+'</p>':'')+
  (r.signals.length?'<p class="warning">Prüfen · '+h(r.signals.join(' · '))+'<br>Hinweise können harmlose Gründe haben. Fehlende Angaben bleiben unbekannt.</p>':'')+
  (r.evidence?'<small>'+(String(r.evidence).startsWith('https://')?link(r.evidence,'Versandbedingungen'):h(r.evidence))+'</small>':'')+
  (d.device?box('Technik und Reparatur · '+d.device.device_id,profile(d.device)):'')+guides(d.knowledge)+repair(r)+auction(r)+

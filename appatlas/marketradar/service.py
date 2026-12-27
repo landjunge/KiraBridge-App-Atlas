@@ -1,6 +1,6 @@
 """One local service for the CLI and the German browser view."""
 
-from . import catalog, knowledge
+from . import bridge, catalog, knowledge
 from .sources import contract, handoff, sources
 from .store import DAY, amount
 
@@ -11,6 +11,7 @@ CARD = {
     "unit": "cent",
     "handoff": "preview_only",
     "parameters": {
+        "evaluate_bridge": ["response"],
         "devices": ["q", "offset", "limit"],
         "compare": ["ids"],
         "search": [
@@ -38,6 +39,7 @@ CARD = {
         "sources": ["q"],
     },
     "actions": {
+        "evaluate_bridge": "KiraBridge-Angebote ohne Import bewerten",
         "devices": "Gerätekatalog",
         "compare": "Preis und CPU-Leistung",
         "search": "Suche & Filter",
@@ -92,6 +94,8 @@ def quote(row, *, limit, risk, discount):
 
 
 def service(radar, action, **params):
+    if action == "evaluate_bridge":
+        return bridge.evaluate(radar, **params)
     if action == "devices":
         return catalog.devices(radar, **params)
     if action == "compare":
