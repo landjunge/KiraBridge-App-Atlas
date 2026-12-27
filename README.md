@@ -38,6 +38,8 @@ Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, 12 Aktionen) u
 
 Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
 
+`dist/windows/` enthält separat die vier [Windows-Pakete](docs/WINDOWS.md) für Rechner, Editor, Explorer und Paint samt eigenen Prüfsummen. Diese Pakete gehören ausschließlich in den Windows-Katalog.
+
 Selbstständiger Lauf für alle unterstützten Apps (macOS, derzeit Finder und Notizen). Er legt eigene Testordner und Testnotizen an und entfernt sie wieder:
 
 ```sh

@@ -1,0 +1,300 @@
+{
+ "format": "kb-appcard/2",
+ "id": "windows.microsoft.windows.explorer",
+ "version": 1,
+ "platform": "windows",
+ "app": {
+  "id": "Microsoft.Windows.Explorer",
+  "name": "Windows Explorer"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.0.26100.1421",
+    "build": "26300.10251"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "folder.create",
+   "title": "Ordner anlegen",
+   "capability": "folder.create",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Ordner erstellen"
+    ],
+    "en": [
+     "create folder"
+    ]
+   },
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "create_folder",
+     "params": {
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "file.copy",
+   "title": "Datei kopieren",
+   "capability": "file.copy",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "kopieren"
+    ],
+    "en": [
+     "copy file"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "copy",
+     "params": {
+      "source": "{source}",
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "file.move",
+   "title": "Datei verschieben",
+   "capability": "file.move",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "verschieben"
+    ],
+    "en": [
+     "move file"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "move",
+     "params": {
+      "source": "{source}",
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "file.rename",
+   "title": "Datei umbenennen",
+   "capability": "file.rename",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "umbenennen"
+    ],
+    "en": [
+     "rename file"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "rename",
+     "params": {
+      "file": "{file}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "file.recycle",
+   "title": "Datei in den Papierkorb legen",
+   "capability": "file.recycle",
+   "effect": "destructive",
+   "intents": {
+    "de": [
+     "löschen",
+     "Papierkorb"
+    ],
+    "en": [
+     "recycle file"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "recycle",
+     "params": {
+      "file": "{file}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "folder.list",
+   "title": "Ordnerinhalt auflisten",
+   "capability": "folder.list",
+   "effect": "read",
+   "intents": {
+    "de": [
+     "Dateien anzeigen"
+    ],
+    "en": [
+     "list folder"
+    ]
+   },
+   "params": {
+    "folder": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "list",
+     "params": {
+      "folder": "{folder}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "folder.open",
+   "title": "Ordner im Explorer zeigen",
+   "capability": "folder.open",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Ordner öffnen"
+    ],
+    "en": [
+     "open folder"
+    ]
+   },
+   "params": {
+    "folder": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "open_folder",
+     "params": {
+      "folder": "{folder}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "file.reveal",
+   "title": "Datei im Explorer markieren",
+   "capability": "file.reveal",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Datei zeigen"
+    ],
+    "en": [
+     "reveal file"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.explorer",
+     "operation": "reveal",
+     "params": {
+      "file": "{file}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Microsoft Learn: System.IO https://learn.microsoft.com/en-us/dotnet/api/system.io.file",
+   "Microsoft Learn: Shell objects https://learn.microsoft.com/en-us/windows/win32/shell/shell"
+  ]
+ }
+}

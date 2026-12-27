@@ -1,0 +1,60 @@
+{
+ "host": {
+  "platform": "windows",
+  "os": "Windows 10.0.26300.10251",
+  "arch": "x86_64",
+  "locale": "de",
+  "version": "11.2609.11.0",
+  "build": "26300.10251"
+ },
+ "actions": {
+  "file.read_text": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 2509.4,
+    "p95_ms": 3036.1,
+    "cold_ms": 2658.9
+   },
+   "notes": [
+    "pass atlas-einfach: ok",
+    "pass atlas mit Leerzeichen Ümlaut: ok",
+    "pass atlas-viele-zeilen: ok",
+    "pass atlas-utf16: ok",
+    "pass atlas lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x': ok",
+    "pass refused: file does not exist"
+   ]
+  },
+  "file.write_text": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 4169.6,
+    "p95_ms": 4525.3,
+    "cold_ms": 4859.6
+   },
+   "notes": [
+    "pass atlas-einfach: ok",
+    "pass atlas mit Leerzeichen Ümlaut: ok",
+    "pass atlas-viele-zeilen: ok",
+    "pass atlas-utf16: ok",
+    "pass atlas lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x': ok",
+    "pass refused: file does not exist"
+   ]
+  }
+ }
+}

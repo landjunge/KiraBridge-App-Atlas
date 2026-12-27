@@ -1,0 +1,264 @@
+{
+ "format": "kb-appcard/2",
+ "id": "windows.microsoft.windowscalculator",
+ "version": 1,
+ "platform": "windows",
+ "app": {
+  "id": "Microsoft.WindowsCalculator",
+  "name": "Windows Calculator"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.2607.0.0",
+    "build": "26300.10251"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "math.add",
+   "title": "Zwei Zahlen addieren",
+   "capability": "math.add",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "addieren",
+     "plus"
+    ],
+    "en": [
+     "add"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    },
+    "b": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "add",
+     "params": {
+      "a": "{a}",
+      "b": "{b}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.subtract",
+   "title": "Zahl subtrahieren",
+   "capability": "math.subtract",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "subtrahieren",
+     "minus"
+    ],
+    "en": [
+     "subtract"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    },
+    "b": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "subtract",
+     "params": {
+      "a": "{a}",
+      "b": "{b}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.multiply",
+   "title": "Zwei Zahlen multiplizieren",
+   "capability": "math.multiply",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "multiplizieren",
+     "mal"
+    ],
+    "en": [
+     "multiply"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    },
+    "b": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "multiply",
+     "params": {
+      "a": "{a}",
+      "b": "{b}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.divide",
+   "title": "Zahl dividieren",
+   "capability": "math.divide",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "dividieren",
+     "geteilt"
+    ],
+    "en": [
+     "divide"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    },
+    "b": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "divide",
+     "params": {
+      "a": "{a}",
+      "b": "{b}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.square_root",
+   "title": "Quadratwurzel ziehen",
+   "capability": "math.square_root",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Wurzel"
+    ],
+    "en": [
+     "square root"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "square_root",
+     "params": {
+      "a": "{a}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.square",
+   "title": "Zahl quadrieren",
+   "capability": "math.square",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Quadrat"
+    ],
+    "en": [
+     "square"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "square",
+     "params": {
+      "a": "{a}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "math.reciprocal",
+   "title": "Kehrwert bilden",
+   "capability": "math.reciprocal",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Kehrwert"
+    ],
+    "en": [
+     "reciprocal"
+    ]
+   },
+   "params": {
+    "a": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.calculator",
+     "operation": "reciprocal",
+     "params": {
+      "a": "{a}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Microsoft Support: Calculator keyboard shortcuts and modes https://support.microsoft.com/help/13805",
+   "Microsoft Learn: UI Automation control patterns https://learn.microsoft.com/en-us/windows/win32/WinAuto/uiauto-controlpatternsoverview"
+  ]
+ }
+}

@@ -75,7 +75,16 @@ ADAPTER_OPS = {
                          "create_automation": "write", "set_automation_value": "write",
                          "move_automation_point": "write", "clear_automation": "destructive"},
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
-                    "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"}}
+                    "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"},
+    # Fixed UI Automation scripts (appatlas/winapps). The calculator overwrites its display.
+    "windows.calculator": {op: "write" for op in ("add", "subtract", "multiply", "divide",
+                                                  "square_root", "square", "reciprocal")},
+    "windows.notepad": {"read_text": "read", "write_text": "write"},
+    "windows.explorer": {"create_folder": "write", "copy": "write", "move": "write",
+                         "rename": "write", "recycle": "destructive", "list": "read",
+                         "open_folder": "write", "reveal": "write"},
+    "windows.paint": {**{op: "write" for op in ("rotate_right", "flip_horizontal", "resize",
+                                               "crop", "convert")}, "open": "write"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")
 ID = re.compile(r"[a-z0-9](?:[a-z0-9_-]|\.(?!\.)){0,126}[a-z0-9]|[a-z0-9]", re.I)
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
