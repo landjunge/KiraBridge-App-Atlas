@@ -1,7 +1,7 @@
 {
  "format": "kb-site/1",
  "id": "lapstore",
- "version": 1,
+ "version": 2,
  "name": "LapStore",
  "host": "www.lapstore.de",
  "zugang": [
@@ -12,10 +12,10 @@
    "stand": "2026-12-27"
   },
   {
-   "weg": "Bedien-Schablone in Chrome",
-   "ergebnis": "nicht_geeignet",
-   "grund": "Die AGB nennen weder Bots noch KI. Eine Erlaubnis zum Auslesen ist das nicht; bis zur Klärung liest KiraBridge dort nichts.",
-   "quelle": "https://www.lapstore.de/doc.php/shop/lapstore/lang/de/i/agbs/",
+   "weg": "Öffentliche Such- und Artikelseiten lesen",
+   "ergebnis": "ersatz",
+   "grund": "robots.txt gibt Such- und Artikelseiten für Programme frei, die AGB nennen keine Regel dagegen. KiraBridge liest dort nur auf Wunsch, höchstens zehn Artikelseiten je Suche, und prüft robots.txt mit. Zusätzlich in Gebrauch über angebote.suchen.",
+   "quelle": "https://www.lapstore.de/robots.txt",
    "stand": "2026-12-27"
   },
   {
@@ -27,8 +27,8 @@
  ],
  "regeln": [
   {
-   "regel": "Die AGB nennen weder Bots noch KI. Eine Erlaubnis zum Auslesen ist das nicht; bis zur Klärung liest KiraBridge dort nichts.",
-   "quelle": "https://www.lapstore.de/doc.php/shop/lapstore/lang/de/i/agbs/",
+   "regel": "robots.txt gibt Such- und Artikelseiten für Programme frei, die AGB nennen keine Regel dagegen. KiraBridge liest dort nur auf Wunsch, höchstens zehn Artikelseiten je Suche, und prüft robots.txt mit.",
+   "quelle": "https://www.lapstore.de/robots.txt",
    "stand": "2026-12-27"
   },
   {
@@ -115,8 +115,8 @@
   {
    "id": "lapstore.suchen",
    "titel": {
-    "de": "Auf LapStore suchen",
-    "en": "Search LapStore"
+    "de": "Angebote bei LapStore finden oder die Suche öffnen",
+    "en": "Find offers at LapStore or open its search"
    },
    "worte": {
     "de": [
@@ -172,6 +172,7 @@
    },
    "wirkung": "bedienen",
    "ablauf": [
+    "angebote.suchen",
     "lapstore.suchen"
    ],
    "zustaende": [],
@@ -180,9 +181,10 @@
     "auftraege": [
      "Such bei LapStore ein ThinkPad T14"
     ],
-    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
-    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
-   }
+    "erwartet": "ChatGPT nennt Angebote mit Zustand, Mängeln, Preis samt Versand und Link aus angebote.suchen.",
+    "gegenprobe": "ChatGPT erfindet keine Treffer und nennt offene Angaben."
+   },
+   "hinweis": "angebote.suchen mit quellen=LapStore liefert die Angebote. lapstore.suchen nur, wenn der Mensch die Suche selbst sehen will."
   },
   {
    "id": "lapstore.text",

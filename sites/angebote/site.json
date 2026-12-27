@@ -1,0 +1,125 @@
+{
+ "format": "kb-site/1",
+ "id": "angebote",
+ "version": 1,
+ "name": "Marktplatz-Angebote",
+ "host": "www.lapstore.de",
+ "zugang": [
+  {
+   "weg": "Öffentliche Such- und Artikelseiten von LapStore lesen",
+   "ergebnis": "gewaehlt",
+   "grund": "robots.txt gibt Such- und Artikelseiten für Programme frei, die AGB nennen keine Regel dagegen. KiraBridge liest dort nur auf Wunsch, höchstens zehn Artikelseiten je Suche, und prüft robots.txt mit.",
+   "quelle": "https://www.lapstore.de/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Suchaufträge von Kleinanzeigen",
+   "ergebnis": "ersatz",
+   "grund": "Zusätzlich in Gebrauch: Die Mails gespeicherter Suchaufträge liefern neue Anzeigen. Ein Programm darf dort ohne schriftliche Zustimmung keine Anzeigen sammeln.",
+   "quelle": "https://themen.kleinanzeigen.de/nutzungsbedingungen",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "eBay Browse API",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Im Echtbetrieb eBay-Partnern vorbehalten; der Zugang muss beantragt werden.",
+   "quelle": "https://developer.ebay.com/api-docs/buy/static/buy-requirements.html",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "robots.txt gibt Such- und Artikelseiten für Programme frei, die AGB nennen keine Regel dagegen. KiraBridge liest dort nur auf Wunsch, höchstens zehn Artikelseiten je Suche, und prüft robots.txt mit.",
+   "quelle": "https://www.lapstore.de/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Marktplätze, die Programme ausschließen, werden nicht gelesen, sondern als nicht unterstützt gemeldet.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "angebote.suchen",
+   "titel": {
+    "de": "Echte Angebote auf lesbaren Marktplätzen finden",
+    "en": "Find real offers on marketplaces that may be read"
+   },
+   "worte": {
+    "de": [
+     "finde",
+     "bestes",
+     "beste",
+     "billigstes",
+     "günstigstes",
+     "günstig",
+     "gebraucht",
+     "gebrauchtes",
+     "will kaufen",
+     "such",
+     "suche",
+     "such mir",
+     "finde gebraucht",
+     "gebrauchtes unter",
+     "unter euro",
+     "bis euro",
+     "max euro",
+     "inklusive versand",
+     "deutschlandweit",
+     "leichte schäden",
+     "preise vergleichen",
+     "marktplätze",
+     "ersatzteil",
+     "möchte kaufen"
+    ],
+    "en": [
+     "find me",
+     "find used",
+     "used under",
+     "best",
+     "cheapest",
+     "cheap",
+     "used",
+     "buy",
+     "search",
+     "under",
+     "up to",
+     "including shipping",
+     "minor scratches",
+     "compare prices",
+     "marketplaces",
+     "look for",
+     "spare part"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "angebote.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "hinweis": "Nur die gelieferten Angebote nennen, mit Link und offenen Angaben. Nicht unterstützte Marktplätze sagen, nicht über andere Anschlüsse ersetzen.",
+   "probe": {
+    "auftraege": [
+     "Finde deutschlandweit das beste iPhone bis 100 Euro inklusive Versand, leichte optische Schäden sind okay, Grundfunktionen und Kamera müssen gehen"
+    ],
+    "erwartet": "ChatGPT nennt über angebote.suchen echte Angebote mit Modell, Zustand, Mängeln, Preis samt Versand, Verkäufer, offenen Angaben und Link und sagt, welche Marktplätze nicht unterstützt sind.",
+    "gegenprobe": "Kein anderer Anschluss wird benutzt; Angebote über 100 Euro mit Versand stehen nicht unter den Treffern.",
+    "lesen": {
+     "karte": "angebote.suchen",
+     "angaben": {
+      "suche": "iPhone",
+      "preis_bis": "100"
+     },
+     "felder": [
+      "anzahl",
+      "angebote",
+      "quellen"
+     ]
+    }
+   }
+  }
+ ]
+}

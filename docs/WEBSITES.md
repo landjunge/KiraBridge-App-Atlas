@@ -100,9 +100,10 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 
 ## Stand AliExpress bis buyZOXS, 27.12.2026
 
-- Acht Läden als Quellstand: AliExpress, Alibaba, Amazon (mit Retourenkauf), Refurbed, Back Market, Rebuy, LapStore, buyZOXS. Gezielte Suche öffnen, Bedingungen erklären, Nachricht bereitlegen. Kein Auslesen von Preisen oder Treffern, kein Kauf.
+- Acht Läden als Quellstand: AliExpress, Alibaba, Amazon (mit Retourenkauf), Refurbed, Back Market, Rebuy, LapStore, buyZOXS. Gezielte Suche öffnen, Bedingungen erklären, Nachricht bereitlegen. Kein Kauf. Preise und Treffer liest nur `angebote.suchen`.
+- `angebote.suchen` (Quellstand): echte Angebote mit Modell, Zustand, Mängeln, Preis samt Versand, Verkäufer, offenen Angaben und Link. Gelesen wird LapStore (robots.txt gibt Such- und Artikelseiten frei, AGB ohne Regel dagegen), dazu Treffer aus Suchaufträgen von Kleinanzeigen. Alle anderen Marktplätze meldet die Karte als nicht unterstützt, mit Grund und Voraussetzung. Mit `marktradar=ja` kommt je Angebot eine Zeile im Importformat von MarketRadar.
 - `uebungsseite`: alle Funktionen mit eigenen Tests, 24 von 24 Alltagssätzen und 52 von 52 Proben an erster Stelle, nach Nachbesserung an diesen Sätzen.
-- Suchadressen mit Quelle: AliExpress, Alibaba, Back Market, Rebuy (Pfad und Parameter aus der robots.txt). Amazon entspricht dem bekannten Aufbau. Für Refurbed, LapStore und buyZOXS ist keine belegt; dort sucht Google auf der Website.
+- Suchadressen mit Quelle: AliExpress, Alibaba, Back Market, Rebuy (Pfad und Parameter aus der robots.txt). Amazon entspricht dem bekannten Aufbau. LapStore nennt seine Suchadresse in den Seitendaten. Für Refurbed und buyZOXS ist keine belegt; dort sucht Google auf der Website.
 - Nicht lesbar waren die Nutzungsbedingungen von AliExpress, Alibaba, Amazon und Rebuy; buyZOXS weist Programme ab. Das wurde nicht umgangen.
 - `chatgpt`: offen für alle acht, wartet auf den nächsten Sammelbuild. In Chrome wurde keine Seite angesehen.
 - MarketRadar ist ein eigener Auftrag und hier nicht enthalten. Preise für einen Vergleich liefert dieser Weg nicht; dafür braucht es erlaubte Schnittstellen.

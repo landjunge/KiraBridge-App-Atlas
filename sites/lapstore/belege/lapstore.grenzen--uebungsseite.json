@@ -5,7 +5,7 @@
  "digest": "249cb038a50a9701e122fafb5cf397c7cf882298ece85260e32927a0b582b212",
  "stufe": "uebungsseite",
  "bestanden": true,
- "am": "2026-12-27T04:25:17+0100",
+ "am": "2026-12-27T04:53:43+0100",
  "kirabridge": "cli.py 0.8.0rc101",
  "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
 }
