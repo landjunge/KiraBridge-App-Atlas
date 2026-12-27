@@ -6,7 +6,7 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from . import catalog, knowledge
+from . import bridge, catalog, knowledge
 from .demo import examples, guide
 from .service import service
 from .store import Radar
@@ -89,6 +89,8 @@ def main():
     mode.add_argument("--demo", action="store_true")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--import-jsonl", type=Path)
+    action.add_argument("--import-bridge", type=Path, help="Freigegebene angebote.suchen-JSON-Antwort")
+    action.add_argument("--evaluate-bridge", type=Path, help="Angebotsantwort ohne Import bewerten")
     action.add_argument("--devices", type=Path)
     action.add_argument("--knowledge", type=Path)
     action.add_argument("--request", help="JSON")
@@ -96,7 +98,7 @@ def main():
     parser.add_argument("--cursor")
     parser.add_argument("--expected")
     args = parser.parse_args()
-    if not args.db and (args.devices or args.knowledge or args.import_jsonl or args.seed_apple):
+    if not args.db and (args.devices or args.knowledge or args.import_jsonl or args.import_bridge or args.seed_apple):
         parser.error("Dauerhafte Importe nur mit --db")
     with closing(Radar(args.db or ":memory:")) as radar:
         if args.apple or args.seed_apple:
@@ -116,6 +118,16 @@ def main():
                         expected=args.expected,
                     )
                 )
+        elif args.import_bridge or args.evaluate_bridge:
+            if args.source or args.cursor or args.expected:
+                parser.error("KiraBridge übernimmt die Quellenzuordnung aus der Antwort")
+            path = args.import_bridge or args.evaluate_bridge
+            if path.stat().st_size > 2_000_000:
+                parser.error("KiraBridge-Antwort zu groß")
+            with path.open(encoding="utf-8") as file:
+                response = json.load(file)
+            operation = bridge.ingest if args.import_bridge else bridge.evaluate
+            print(json.dumps(operation(radar, response), ensure_ascii=False))
         elif args.devices:
             print(catalog.add(radar, catalog.lines(args.devices)))
         elif args.knowledge:
