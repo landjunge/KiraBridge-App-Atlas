@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "backmarket",
+ "funktion": "backmarket.suchen",
+ "digest": "8629122a2d016dbe256df1969aa1328f4168fa39e5606031a1c8cd0f8e813962",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

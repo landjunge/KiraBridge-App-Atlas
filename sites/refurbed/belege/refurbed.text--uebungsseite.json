@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "refurbed",
+ "funktion": "refurbed.text",
+ "digest": "477babaa214d470111c89432ace99ed7c406b6f854c47f689dc6367a693e20e7",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

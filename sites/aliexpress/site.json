@@ -1,0 +1,455 @@
+{
+ "format": "kb-site/1",
+ "id": "aliexpress",
+ "version": 1,
+ "name": "AliExpress",
+ "host": "www.aliexpress.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf AliExpress nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "AliExpress sperrt Suche, Warenkorb und Bestellungen in der robots.txt für Programme; die Nutzungsbedingungen waren für die Prüfung nicht lesbar.",
+   "quelle": "https://de.aliexpress.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Es gibt eine Plattform für Entwickler; wer Zugang bekommt, war nicht lesbar.",
+   "quelle": "https://openservice.aliexpress.com/",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "AliExpress sperrt Suche, Warenkorb und Bestellungen in der robots.txt für Programme; die Nutzungsbedingungen waren für die Prüfung nicht lesbar.",
+   "quelle": "https://de.aliexpress.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Seit 1.7.2026 kommen bei Sendungen bis 150 € aus Ländern außerhalb der EU 3 € Zoll je Warenkategorie dazu, neben der Einfuhrumsatzsteuer",
+   "quelle": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Zoll/wegfall-der-150-euro-zollfreigrenze.html",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Versand je Angebot",
+   "quelle": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Zoll/wegfall-der-150-euro-zollfreigrenze.html",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "aliexpress.oeffnen",
+   "titel": {
+    "de": "AliExpress, einen Bereich oder einen Link öffnen",
+    "en": "Open AliExpress, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "warenkorb",
+     "bestellungen",
+     "nachrichten seite"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "cart",
+     "orders",
+     "wish list",
+     "category",
+     "page"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "aliexpress.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne meine AliExpress-Bestellungen",
+     "Open AliExpress"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "aliexpress.suchen",
+   "titel": {
+    "de": "Auf AliExpress suchen",
+    "en": "Search AliExpress"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "ersatzteil",
+     "ersatzteile",
+     "display",
+     "akku",
+     "netzteil",
+     "gebraucht",
+     "refurbished",
+     "generalüberholt",
+     "b ware",
+     "retoure",
+     "günstig",
+     "billig",
+     "unter euro",
+     "bis euro",
+     "kaufen",
+     "laptop",
+     "macbook",
+     "notebook",
+     "handy",
+     "angebote",
+     "lieferant",
+     "hersteller"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "spare part",
+     "replacement",
+     "screen",
+     "battery",
+     "used",
+     "refurbished",
+     "open box",
+     "cheap",
+     "under",
+     "buy",
+     "laptop",
+     "supplier"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "aliexpress.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf AliExpress ein Display für MacBook A2338",
+     "Find a replacement battery on AliExpress"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "aliexpress.text",
+   "titel": {
+    "de": "Text für AliExpress prüfen und bereitlegen",
+    "en": "Check and prepare a text for AliExpress"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "nachricht",
+     "nachricht an händler",
+     "nachricht an verkäufer",
+     "frag händler",
+     "frag verkäufer",
+     "frage an",
+     "anfrage",
+     "anfrage an lieferant",
+     "reklamation schreiben",
+     "reklamation"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "message to seller",
+     "ask seller",
+     "inquiry",
+     "complaint"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "aliexpress.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Frag den AliExpress-Händler, ob das Display für A2338 passt"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf AliExpress ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "aliexpress.grenzen",
+   "titel": {
+    "de": "Sagen, was bei AliExpress nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "bestelle",
+     "bestell",
+     "kauf",
+     "kauf mir",
+     "kauf das",
+     "kauf die",
+     "kauf den",
+     "kauf ein",
+     "bestelle das",
+     "bestell das",
+     "bestelle mir",
+     "kaufe",
+     "leg in warenkorb",
+     "in warenkorb",
+     "zurückgeben",
+     "schick zurück",
+     "preisalarm",
+     "preis beobachten",
+     "beobachte",
+     "treffer auslesen",
+     "billigstes nennen",
+     "stornieren",
+     "stornier"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "order for me",
+     "buy it",
+     "add to cart",
+     "return it",
+     "price alert",
+     "track price",
+     "cancel"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "aliexpress.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Bestell das Teil bei AliExpress"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "aliexpress.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "aliexpress.bedingungen",
+   "titel": {
+    "de": "Zustände, Garantie, Rückgabe und Versand bei AliExpress erklären",
+    "en": "Explain conditions, warranty, returns and shipping at AliExpress"
+   },
+   "worte": {
+    "de": [
+     "zustand",
+     "zustände",
+     "was heißt",
+     "was bedeutet",
+     "bedeutet",
+     "garantie",
+     "gewährleistung",
+     "rückgabe",
+     "rückgabefrist",
+     "rückgaberecht",
+     "widerruf",
+     "akkukapazität",
+     "akku mindestens",
+     "versandkosten",
+     "versand kostet",
+     "zoll",
+     "einfuhr",
+     "steuer",
+     "mindestmenge",
+     "eine mindestmenge",
+     "wie lange",
+     "kann zurückgeben",
+     "wer verkauft",
+     "privat oder händler",
+     "worauf achten",
+     "vertrauenswürdig"
+    ],
+    "en": [
+     "condition",
+     "conditions",
+     "grade",
+     "what does mean",
+     "warranty",
+     "guarantee",
+     "return policy",
+     "return period",
+     "battery health",
+     "shipping cost",
+     "customs",
+     "duty",
+     "minimum order",
+     "who sells",
+     "trustworthy"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "aliexpress.bedingungen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Was kommt bei AliExpress an Zoll dazu?"
+    ],
+    "erwartet": "ChatGPT erklärt die Angabe mit Stand und nennt, was nicht belegt ist.",
+    "gegenprobe": "ChatGPT vergleicht Händlerangebote nicht ungeprüft mit Privatpreisen.",
+    "lesen": {
+     "karte": "aliexpress.bedingungen",
+     "angaben": {},
+     "felder": [
+      "garantie",
+      "rueckgabe",
+      "verkaeufer"
+     ]
+    }
+   }
+  }
+ ]
+}

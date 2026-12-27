@@ -1,0 +1,458 @@
+{
+ "format": "kb-site/1",
+ "id": "backmarket",
+ "version": 1,
+ "name": "Back Market",
+ "host": "www.backmarket.de",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf Back Market nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Back Market untersagt in den Nutzungsbedingungen, Artikel 4.4, Roboter und automatisches Auslesen; die robots.txt sperrt die Suche für Programme.",
+   "quelle": "https://www.backmarket.fr/de-de/terms/use",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "nicht_gefunden",
+   "grund": "Auf den gelesenen Seiten keine Schnittstelle und keinen Datenabruf für Käufer gefunden.",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Back Market untersagt in den Nutzungsbedingungen, Artikel 4.4, Roboter und automatisches Auslesen; die robots.txt sperrt die Suche für Programme.",
+   "quelle": "https://www.backmarket.fr/de-de/terms/use",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Versand und mögliche Zusatzkosten zeigt Back Market vor dem Kauf",
+   "quelle": "https://www.backmarket.de/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "backmarket.oeffnen",
+   "titel": {
+    "de": "Back Market, einen Bereich oder einen Link öffnen",
+    "en": "Open Back Market, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "laptops seite",
+     "notebooks seite",
+     "macbooks seite",
+     "rubrik",
+     "kategorie",
+     "warenkorb",
+     "wunschliste",
+     "bestellungen",
+     "ankauf seite",
+     "verkaufen seite",
+     "lieferstatus",
+     "ersatzteile seite"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "cart",
+     "orders",
+     "wish list",
+     "category",
+     "page"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "backmarket.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne die Ankauf-Seite von Back Market",
+     "Open Back Market"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "backmarket.suchen",
+   "titel": {
+    "de": "Auf Back Market suchen",
+    "en": "Search Back Market"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "ersatzteil",
+     "ersatzteile",
+     "display",
+     "akku",
+     "netzteil",
+     "gebraucht",
+     "refurbished",
+     "generalüberholt",
+     "b ware",
+     "retoure",
+     "günstig",
+     "billig",
+     "unter euro",
+     "bis euro",
+     "kaufen",
+     "laptop",
+     "macbook",
+     "notebook",
+     "handy",
+     "angebote",
+     "lieferant",
+     "hersteller"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "spare part",
+     "replacement",
+     "screen",
+     "battery",
+     "used",
+     "refurbished",
+     "open box",
+     "cheap",
+     "under",
+     "buy",
+     "laptop",
+     "supplier"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "backmarket.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such bei Back Market ein MacBook Pro M1",
+     "Find a used iPhone on Back Market"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "backmarket.text",
+   "titel": {
+    "de": "Text für Back Market prüfen und bereitlegen",
+    "en": "Check and prepare a text for Back Market"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "nachricht",
+     "nachricht an händler",
+     "nachricht an verkäufer",
+     "frag händler",
+     "frag verkäufer",
+     "frage an",
+     "anfrage",
+     "anfrage an lieferant",
+     "reklamation schreiben",
+     "reklamation"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "message to seller",
+     "ask seller",
+     "inquiry",
+     "complaint"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "backmarket.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib eine Reklamation an den Back-Market-Händler"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf Back Market ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "backmarket.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Back Market nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "bestelle",
+     "bestell",
+     "kauf",
+     "kauf mir",
+     "kauf das",
+     "kauf die",
+     "kauf den",
+     "kauf ein",
+     "bestelle das",
+     "bestell das",
+     "bestelle mir",
+     "kaufe",
+     "leg in warenkorb",
+     "in warenkorb",
+     "zurückgeben",
+     "schick zurück",
+     "preisalarm",
+     "preis beobachten",
+     "beobachte",
+     "treffer auslesen",
+     "billigstes nennen",
+     "stornieren",
+     "stornier"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "order for me",
+     "buy it",
+     "add to cart",
+     "return it",
+     "price alert",
+     "track price",
+     "cancel"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "backmarket.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Beobachte den Preis bei Back Market"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "backmarket.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "backmarket.bedingungen",
+   "titel": {
+    "de": "Zustände, Garantie, Rückgabe und Versand bei Back Market erklären",
+    "en": "Explain conditions, warranty, returns and shipping at Back Market"
+   },
+   "worte": {
+    "de": [
+     "zustand",
+     "zustände",
+     "was heißt",
+     "was bedeutet",
+     "bedeutet",
+     "garantie",
+     "gewährleistung",
+     "rückgabe",
+     "rückgabefrist",
+     "rückgaberecht",
+     "widerruf",
+     "akkukapazität",
+     "akku mindestens",
+     "versandkosten",
+     "versand kostet",
+     "zoll",
+     "einfuhr",
+     "steuer",
+     "mindestmenge",
+     "eine mindestmenge",
+     "wie lange",
+     "kann zurückgeben",
+     "wer verkauft",
+     "privat oder händler",
+     "worauf achten",
+     "vertrauenswürdig"
+    ],
+    "en": [
+     "condition",
+     "conditions",
+     "grade",
+     "what does mean",
+     "warranty",
+     "guarantee",
+     "return policy",
+     "return period",
+     "battery health",
+     "shipping cost",
+     "customs",
+     "duty",
+     "minimum order",
+     "who sells",
+     "trustworthy"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "backmarket.bedingungen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Welche Akkukapazität garantiert Back Market?"
+    ],
+    "erwartet": "ChatGPT erklärt die Angabe mit Stand und nennt, was nicht belegt ist.",
+    "gegenprobe": "ChatGPT vergleicht Händlerangebote nicht ungeprüft mit Privatpreisen.",
+    "lesen": {
+     "karte": "backmarket.bedingungen",
+     "angaben": {},
+     "felder": [
+      "garantie",
+      "rueckgabe",
+      "verkaeufer"
+     ]
+    }
+   }
+  }
+ ]
+}
