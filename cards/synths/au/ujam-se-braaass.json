@@ -1,0 +1,300 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "UJAM: SE-BRAAASS",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "SEBR",
+  "manufacturer": "UJAM",
+  "version": "1.1.1"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 21,
+ "named_parameter_count": 21,
+ "parameters": [
+  {
+   "au_id": 48,
+   "name": "Sync",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 2.0,
+   "default": 0.0,
+   "writable": true,
+   "choices": [
+    "Note",
+    "Beat",
+    "Bar"
+   ]
+  },
+  {
+   "au_id": 49,
+   "name": "Latch",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true,
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "au_id": 50,
+   "name": "Swing",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Speed",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1.0,
+   "writable": true,
+   "choices": [
+    "Half",
+    "Normal",
+    "Double"
+   ]
+  },
+  {
+   "au_id": 52,
+   "name": "Key",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 12.0,
+   "default": 0.0,
+   "writable": true,
+   "choices": [
+    "—",
+    "C maj   (A min)",
+    "C# maj  (Bb min)",
+    "D maj   (B min)",
+    "Eb maj  (C min)",
+    "E maj   (C# min)",
+    "F maj   (D min)",
+    "F# maj  (Eb min)",
+    "G maj   (E min)",
+    "Ab maj  (F min)",
+    "A maj   (F# min)",
+    "Bb maj  (G min)",
+    "B maj   (Ab min)"
+   ]
+  },
+  {
+   "au_id": 53,
+   "name": "Low Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "High Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Low Layer Active",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true,
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "au_id": 56,
+   "name": "Low Character FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "Low Motion FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1567,
+   "name": "Low Focus EQ",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1568,
+   "name": "High Layer Active",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true,
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "au_id": 1569,
+   "name": "High Character FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1570,
+   "name": "High Motion FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1571,
+   "name": "High Focus EQ",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1572,
+   "name": "Highlighter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1573,
+   "name": "Crossfade",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1574,
+   "name": "Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1575,
+   "name": "Finisher Mode",
+   "unit": "indexed",
+   "min": 0.0,
+   "max": 50.0,
+   "default": 0.0,
+   "writable": true,
+   "choices": [
+    "MASTER: Clean Me Up",
+    "MASTER: A Bit More",
+    "MASTER: Smoothener",
+    "MASTER: Dynamic Squeeze",
+    "MASTER: Punch",
+    "MASTER: Warm Drive",
+    "MASTER: Treble Fuzz",
+    "MASTER: Widener",
+    "MASTER: Tape",
+    "MOVE: HPF Motions",
+    "MOVE: Reversinator Short",
+    "MOVE: Reversinator Medium",
+    "MOVE: Reversinator Long",
+    "MOVE: Percussionizer",
+    "MOVE: Industrial Delay",
+    "MOVE: Pan Sequencer",
+    "MOVE: Terminator Bend",
+    "MOVE: Tape Stopper",
+    "MOVE: Ducker Straight",
+    "MOVE: Ducker Complex",
+    "MOVE: PolyMod",
+    "MOVE: Drama Swell",
+    "MOVE: Long Term Modulator",
+    "TONE: Fat And Dirty",
+    "TONE: Way Too Old",
+    "TONE: Schizophrenic",
+    "TONE: Monster Bass",
+    "TONE: Smooth Lowpass",
+    "TONE: Munch Filter",
+    "TONE: Organ-izer",
+    "TONE: Historic",
+    "TONE: Iron Octave",
+    "TONE: Damperesque",
+    "TONE: Pimp My Brahms",
+    "TONE: Stairwell Arpeggio",
+    "TONE: Take The Fifth",
+    "GLITCH: Big Groover",
+    "GLITCH: Chop Chop",
+    "GLITCH: Second Shadow",
+    "GLITCH: R2 Flange2",
+    "GLITCH: Retro Gamer",
+    "GLITCH: Percussive Resonances",
+    "GLITCH: Hardcastle Cutter",
+    "BEYOND: Time Warp",
+    "BEYOND: Time Is Fleeting",
+    "BEYOND: Sea Of Resonances",
+    "BEYOND: Synthesize",
+    "BEYOND: Drones",
+    "BEYOND: Flutizer",
+    "BEYOND: Electro Cluster",
+    "BEYOND: Evolving Freeze"
+   ]
+  },
+  {
+   "au_id": 1576,
+   "name": "Finisher",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1598,
+   "name": "Ambience",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}

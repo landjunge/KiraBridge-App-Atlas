@@ -1,0 +1,147 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Vintage Mellotron",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Vintage Keys",
+  "Vintage Mellotron"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 12,
+ "write_verified_count": 7,
+ "parameters": [
+  {
+   "id": "layer_1",
+   "name": "Layer 1",
+   "section": "",
+   "type": "choice",
+   "value": "3 Violins",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "layer_2",
+   "name": "Layer 2",
+   "section": "",
+   "type": "choice",
+   "value": "Boys Choir",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "layer_blend",
+   "name": "Layer Blend",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "transpose_layer_1",
+   "name": "Transpose Layer 1",
+   "section": "",
+   "type": "choice",
+   "value": "0",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "transpose_layer_2",
+   "name": "Transpose Layer 2",
+   "section": "",
+   "type": "choice",
+   "value": "0",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "tape_speed",
+   "name": "Tape Speed",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 6.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tone",
+   "name": "Tone",
+   "section": "",
+   "type": "number",
+   "value": "44",
+   "raw": 44.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "-12 dB",
+   "raw": 48.0,
+   "raw_min": 0.0,
+   "raw_max": 60.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "attack",
+   "name": "Attack",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release",
+   "name": "Release",
+   "section": "",
+   "type": "number",
+   "value": "20",
+   "raw": 20.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitch_bend_range",
+   "name": "Pitch Bend Range",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "fixed_velocity",
+   "name": "Fixed Velocity",
+   "section": "",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}

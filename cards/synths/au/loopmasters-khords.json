@@ -1,0 +1,831 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Loopmasters: Khords",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "KRDS",
+  "manufacturer": "LOMA",
+  "version": "1.0.4"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 90,
+ "named_parameter_count": 90,
+ "parameters": [
+  {
+   "au_id": 48,
+   "name": "Global Transpose",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "Chd Sample Start",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "Chd Sample",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Chd Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "Chd Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "Chd Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "Chd Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Chd Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.139157,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "Nt Sample Start",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "Nt Sample",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1567,
+   "name": "Nt Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1568,
+   "name": "Nt Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1569,
+   "name": "Nt Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1570,
+   "name": "Nt Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1571,
+   "name": "Nt Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.139157,
+   "writable": true
+  },
+  {
+   "au_id": 1572,
+   "name": "Chd Stretch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1573,
+   "name": "Chd Str Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.497487,
+   "writable": true
+  },
+  {
+   "au_id": 1574,
+   "name": "Chd Str Formant",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1575,
+   "name": "Nt Stretch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1576,
+   "name": "Nt Str Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.497487,
+   "writable": true
+  },
+  {
+   "au_id": 1598,
+   "name": "Nt Str Formant",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1599,
+   "name": "Chd Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1600,
+   "name": "Nt Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1601,
+   "name": "Chd Filt Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1602,
+   "name": "Chd Filt Keytrack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1603,
+   "name": "Chd Filt Pre Drive",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1604,
+   "name": "Chd Filt Cutoff",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1605,
+   "name": "Chd Filt Res",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1606,
+   "name": "Chd Filt Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1607,
+   "name": "Chd Filt Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1629,
+   "name": "Chd Filt Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1630,
+   "name": "Chd Filt Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.433329,
+   "writable": true
+  },
+  {
+   "au_id": 1631,
+   "name": "Chd Filt Env Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1632,
+   "name": "Chd Filt LFO Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1633,
+   "name": "Chd Filt LFO Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.540691,
+   "writable": true
+  },
+  {
+   "au_id": 1634,
+   "name": "Chd Filt LFO Rate Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1635,
+   "name": "Chd Filt LFO Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1636,
+   "name": "Chd Filt LFO Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1637,
+   "name": "Chd Filt LFO Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1638,
+   "name": "Chd Filt LFO Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1660,
+   "name": "Nt Filt Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1661,
+   "name": "Nt Filt Keytrack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1662,
+   "name": "Nt Filt Pre Drive",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1663,
+   "name": "Nt Filt Cutoff",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1664,
+   "name": "Nt Filt Res",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1665,
+   "name": "Nt Filt Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1666,
+   "name": "Nt Filt Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1667,
+   "name": "Nt Filt Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1668,
+   "name": "Nt Filt Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.433329,
+   "writable": true
+  },
+  {
+   "au_id": 1669,
+   "name": "Nt Filt Env Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1691,
+   "name": "Nt Filt LFO Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1692,
+   "name": "Nt Filt LFO Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.540691,
+   "writable": true
+  },
+  {
+   "au_id": 1693,
+   "name": "Nt Filt LFO Rate Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1694,
+   "name": "Nt Filt LFO Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1695,
+   "name": "Nt Filt LFO Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1696,
+   "name": "Nt Filt LFO Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1697,
+   "name": "Nt Filt LFO Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1698,
+   "name": "Glide Time",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1699,
+   "name": "Glide Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1700,
+   "name": "Pitchbend Range",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1722,
+   "name": "Mod 1 Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1723,
+   "name": "Mod 2 Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1724,
+   "name": "Mod 3 Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1725,
+   "name": "Mod 4 Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1726,
+   "name": "Mod 1 Destination",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1727,
+   "name": "Mod 2 Destination",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1728,
+   "name": "Mod 3 Destination",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1729,
+   "name": "Mod 4 Destination",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1730,
+   "name": "FX Routing",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1731,
+   "name": "Chorus Active",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1753,
+   "name": "Chorus Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1754,
+   "name": "Chorus Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1755,
+   "name": "Chorus Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.562324,
+   "writable": true
+  },
+  {
+   "au_id": 1756,
+   "name": "Delay Active",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1757,
+   "name": "Delay Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1758,
+   "name": "Delay Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1759,
+   "name": "Delay Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1760,
+   "name": "Delay Rate Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1761,
+   "name": "Delay Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1762,
+   "name": "Delay Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1784,
+   "name": "Reverb Active",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1785,
+   "name": "Reverb Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1786,
+   "name": "Reverb Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1787,
+   "name": "Reverb Predelay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1788,
+   "name": "Reverb Size",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1789,
+   "name": "Freq Boost Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1790,
+   "name": "Freq Boost Top",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1791,
+   "name": "Freq Boost Middle",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1792,
+   "name": "Freq Boost Bottom",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1793,
+   "name": "Master Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.794329,
+   "writable": true
+  }
+ ]
+}

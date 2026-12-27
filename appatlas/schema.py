@@ -32,12 +32,47 @@ APPLE_EFFECTS = {"get": "read", "exists": "read", "set": "write", "make": "write
 TERM = re.compile(r"[a-zA-Z][a-zA-Z0-9 ]{0,60}")  # "band 1"
 # Operations of shared library adapters a card may name, with their effect. Asking for a
 # permission is never a card action.
-ADAPTER_OPS = {"macos.photos": {
+ADAPTER_OPS = {
+    # Notes by name (appatlas/notes_adapter.py). Appending rewrites the whole note.
+    "macos.notes": {"folders": "read", "list": "read", "find": "read", "read": "read", "create": "write",
+                    "create_in": "write", "append": "destructive", "rename": "destructive", "move": "write",
+                    "replace": "destructive", "edit": "destructive",
+                    "delete": "destructive"},
+    # Safari tabs (appatlas/safari_adapter.py).
+    "macos.safari": {"tabs": "read", "find": "read", "read": "read", "open": "write",
+                     "navigate": "write", "select": "write", "close": "destructive"},
+    "macos.photos": {
     "status": "read", "album_assets": "read", "asset": "read",
     "export": "write", "album_create": "write", "album_add": "write", "import": "write",
     "set_favorite": "write", "edit": "write",
     "revert": "destructive", "delete_assets": "destructive", "delete_album": "destructive"},
     # Project files only (appatlas/logic.py).
+    # The open project through Accessibility (appatlas/logic_adapter.py).
+    "macos.logic.live": {"tracks": "read", "mixer": "read", "transport": "read",
+                         "parameters": "read", "set_parameter": "write", "set_strip": "write",
+                         "set_bypass": "write", "insert_effect": "write",
+                         "remove_effect": "destructive",
+                         "regions": "read", "split_region": "write", "move_region": "write",
+                         "delete_region": "destructive", "markers": "read",
+                         "create_marker": "write", "delete_marker": "destructive",
+                         "set_playhead": "write", "set_cycle": "write",
+                         "set_playback": "write",
+                         "dialogs": "read", "answer_dialog": "destructive",
+                         "export_midi": "write", "export_track": "write",
+                         "bounce_project": "write", "bounce_track": "write",
+                         "insert_effect_at": "write", "replace_effect": "destructive",
+                         "move_effect": "destructive", "open_effect_window": "write",
+                         "presets": "read", "load_preset": "write",
+                         "add_send": "write", "remove_send": "destructive",
+                         "set_send_level": "write", "set_send_bypass": "write",
+                         "set_send_mode": "write", "set_output": "write",
+                         "set_input": "write",
+                         "open_window": "write", "save_project": "write",
+                         "save_project_as": "write", "close_project": "write",
+                         "open_project": "write", "add_track": "write", "rename_track": "write",
+                         "delete_track": "destructive", "automation_points": "read",
+                         "create_automation": "write", "set_automation_value": "write",
+                         "move_automation_point": "write", "clear_automation": "destructive"},
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
                     "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"}}
 PARAM_TYPES = ("input_file", "output_file", "text", "integer", "boolean", "choice", "app_object")

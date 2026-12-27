@@ -1,0 +1,2851 @@
+[
+ {
+  "bundle": "com.apple.AccessibilityInspector",
+  "name": "Accessibility Inspector",
+  "version": "5.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {},
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.airport.airportutility",
+  "name": "AirPort-Dienstprogramm",
+  "version": "6.3.9",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (apconfig:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "apconfig",
+    "apupdate"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.stocks",
+  "name": "Aktien",
+  "version": "7.4",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (stocks:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "stocks"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.ActivityMonitor",
+  "name": "Aktivitätsanzeige",
+  "version": "10.14",
+  "card": "bereit (PR 11)",
+  "actions": 3,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1,
+   "blocked": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.AppStore",
+  "name": "App Store",
+  "version": "3.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (1 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 1,
+   "schemes": [
+    "itms-apps",
+    "itms-appss",
+    "macappstore",
+    "macappstores"
+   ]
+  },
+  "catalog": {
+   "resources": 1,
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.DiagnosticsModeAssistant",
+  "name": "Apple Diagnose",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.archiveutility",
+  "name": "Archivierungsprogramm",
+  "version": "10.15",
+  "card": "bereit (PR 11)",
+  "actions": 5,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.audio.AudioMIDISetup",
+  "name": "Audio-MIDI-Setup",
+  "version": "3.6",
+  "card": "bereit (PR 11)",
+  "actions": 1,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.Automator",
+  "name": "Automator",
+  "version": "2.10",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.AVB-Audio-Configuration",
+  "name": "AVB-Konfiguration",
+  "version": "1320.3",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Batteries",
+  "name": "Batterien",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.screenshot.launcher",
+  "name": "Bildschirmfoto",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.ScreenTimeWidgetApplication",
+  "name": "Bildschirmzeit",
+  "version": "3.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.ScreenSharing",
+  "name": "Bildschirmfreigabe",
+  "version": "5.3",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "vnc"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.BluetoothSetupAssistant",
+  "name": "Bluetooth-Assistent",
+  "version": "9.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.BluetoothFileExchange",
+  "name": "Bluetooth-Datenaustausch",
+  "version": "9.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.bootcampassistant",
+  "name": "Boot Camp-Assistent",
+  "version": "6.1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.iBooksX",
+  "name": "Bücher",
+  "version": "7.6",
+  "card": "Entwurf (PR 11)",
+  "actions": 0,
+  "status": "Entwurf",
+  "missing": [
+   {
+    "step": 4,
+    "what": "kein Beleg nach Kartenstandard"
+   },
+   {
+    "step": 5,
+    "what": "Rückleseweg nicht in der Karte"
+   }
+  ],
+  "best": "Kurzbefehl, Menü oder Adresse laut Entwurf",
+  "facts": {
+   "sdef": false,
+   "intents": 27,
+   "schemes": [
+    "ibooks",
+    "itms-books",
+    "itms-bookss"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.ColorSyncUtility",
+  "name": "ColorSync-Dienstprogramm",
+  "version": "12.1.0",
+  "card": "bereit (PR 11)",
+  "actions": 3,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.CreateML",
+  "name": "Create ML",
+  "version": "6.0 Beta",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {},
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.wifi.diagnostics",
+  "name": "Diagnose für drahtlose Umgebungen",
+  "version": "11.0",
+  "card": "bereit (PR 11)",
+  "actions": 1,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.ExpansionSlotUtility",
+  "name": "Dienstprogramm für Erweiterungssteckplätze",
+  "version": "2.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.DigitalColorMeter",
+  "name": "Digital Color Meter",
+  "version": "5.26",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Image_Capture",
+  "name": "Digitale Bilder",
+  "version": "8.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.printcenter",
+  "name": "Druckzentrale",
+  "version": "1.0",
+  "card": "bereit (PR 11)",
+  "actions": 1,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 1,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.DVDPlayer",
+  "name": "DVD-Player",
+  "version": "6.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.reminders",
+  "name": "Erinnerungen",
+  "version": "7.0",
+  "card": "installiert",
+  "actions": 36,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: Listen-ID nötig, keine Auflistung"
+   },
+   {
+    "step": 3,
+    "what": "1 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "1 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "Liste oder Standardliste auflösen → anlegen oder abfragen → ID und Zustand",
+  "facts": {
+   "sdef": true,
+   "intents": 1,
+   "schemes": [
+    "x-apple-reminderkit"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "Listen-ID nötig, keine Auflistung",
+   "best": "Liste oder Standardliste auflösen → anlegen oder abfragen → ID und Zustand"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.EnhancedLogging",
+  "name": "Erweiterte Protokollierung",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (diagnostics:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "diagnostics",
+    "diags"
+   ]
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.FaceTime",
+  "name": "FaceTime",
+  "version": "36",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (facetime:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "facetime",
+    "facetime-audio",
+    "facetime-group",
+    "facetime-open-link",
+    "system-call-controls",
+    "tel"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.PeopleMessageService",
+  "name": "Family Request",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.appleseed.FeedbackAssistant",
+  "name": "Feedback-Assistent",
+  "version": "5.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (applefeedback:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "applefeedback"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.DiskUtility",
+  "name": "Festplattendienstprogramm",
+  "version": "22.7",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.FileMerge",
+  "name": "FileMerge",
+  "version": "2.11",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {},
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.finder",
+  "name": "Finder",
+  "version": "15.5",
+  "card": "installiert",
+  "actions": 33,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 1,
+    "what": "Kira: Finder fehlt in apps.list; apps.launch meldet macos_launch_unknown"
+   },
+   {
+    "step": 5,
+    "what": "2 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "Finder als Systemprozess per Bundle-ID erkennen → Datei per Pfad → Zustand rücklesen (belegt: Größe 346 ms, Name 67 ms)",
+  "facts": {
+   "sdef": true,
+   "intents": 16,
+   "schemes": [
+    "afp",
+    "cifs",
+    "file",
+    "ftp",
+    "nwnode",
+    "smb"
+   ]
+  },
+  "catalog": {
+   "adapter": 1,
+   "live": 1
+  },
+  "kira": {
+   "step": 1,
+   "missing": "Finder fehlt in apps.list; apps.launch meldet macos_launch_unknown",
+   "best": "Finder als Systemprozess per Bundle-ID erkennen → Datei per Pfad → Zustand rücklesen (belegt: Größe 346 ms, Name 67 ms)"
+  },
+  "first_missing_step": 1
+ },
+ {
+  "bundle": "com.apple.Photos",
+  "name": "Fotos",
+  "version": "10.0",
+  "card": "installiert",
+  "actions": 24,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "4 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "8 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "geprüfte Kartenroute: adapter, apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "cloudphoto",
+    "photos",
+    "photos-navigation"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.freeform",
+  "name": "Freeform",
+  "version": "3.5",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (23 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 23,
+   "schemes": [
+    "freeform"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.garageband10",
+  "name": "GarageBand",
+  "version": "10.4.13",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.PairedDevices",
+  "name": "Gekoppelte Geräte",
+  "version": "6.8.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.grapher",
+  "name": "Grapher",
+  "version": "2.7",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Home",
+  "name": "Home",
+  "version": "9.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (4 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 4,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.iMovieApp",
+  "name": "iMovie",
+  "version": "10.4.4",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.installer",
+  "name": "Installationsprogramm",
+  "version": "6.2.0",
+  "card": "bereit (PR 11)",
+  "actions": 3,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.dt.Instruments",
+  "name": "Instruments",
+  "version": "16.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {},
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.IPAInstaller",
+  "name": "iOS-App-Installationsprogramm",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (itms-services:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "itms-services"
+   ]
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.ScreenContinuity",
+  "name": "iPhone-Synchronisierung",
+  "version": "1.3",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.iPhoto",
+  "name": "iPhoto",
+  "version": "9.6.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "photo"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.iCal",
+  "name": "Kalender",
+  "version": "15.0",
+  "card": "installiert",
+  "actions": 28,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: Kalendername oder ID nötig, keine Kalenderliste"
+   },
+   {
+    "step": 3,
+    "what": "20 Funktionen brauchen eine interne Kennung"
+   }
+  ],
+  "best": "Kalenderliste oder Standardkalender → Ziel → Terminaktion → rücklesen",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "ical",
+    "webcal"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "Kalendername oder ID nötig, keine Kalenderliste",
+   "best": "Kalenderliste oder Standardkalender → Ziel → Terminaktion → rücklesen"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.Maps",
+  "name": "Karten",
+  "version": "3.0",
+  "card": "Entwurf (PR 11)",
+  "actions": 0,
+  "status": "Entwurf",
+  "missing": [
+   {
+    "step": 4,
+    "what": "kein Beleg nach Kartenstandard"
+   },
+   {
+    "step": 5,
+    "what": "Rückleseweg nicht in der Karte"
+   }
+  ],
+  "best": "Kurzbefehl, Menü oder Adresse laut Entwurf",
+  "facts": {
+   "sdef": false,
+   "intents": 16,
+   "schemes": [
+    "map",
+    "mapitem",
+    "maps",
+    "x-maps-ac-auth",
+    "x-maps-bulletin",
+    "x-maps-mapitemhandles",
+    "x-maps-punchinhint"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.Console",
+  "name": "Konsole",
+  "version": "1.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.AddressBook",
+  "name": "Kontakte",
+  "version": "14.0",
+  "card": "installiert",
+  "actions": 120,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: keine Kontaktsuche, Zielkennung Pflicht"
+   },
+   {
+    "step": 3,
+    "what": "72 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "2 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "Name oder ID suchen mit eindeutiger Trefferliste → Funktion → Zustand zurück",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "addressbook"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "keine Kontaktsuche, Zielkennung Pflicht",
+   "best": "Name oder ID suchen mit eindeutiger Trefferliste → Funktion → Zustand zurück"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.shortcuts",
+  "name": "Kurzbefehle",
+  "version": "7.0",
+  "card": "installiert",
+  "actions": 4,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 5,
+    "what": "1 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 13,
+   "schemes": [
+    "shortcuts",
+    "shortcuts-production",
+    "workflow"
+   ]
+  },
+  "catalog": {
+   "live": 1
+  },
+  "first_missing_step": 5
+ },
+ {
+  "bundle": "com.apple.launchpad.launcher",
+  "name": "Launchpad",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Dictionary",
+  "name": "Lexikon",
+  "version": "2.3.0",
+  "card": "bereit (PR 11)",
+  "actions": 1,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "dict",
+    "x-dictionary"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.logic10",
+  "name": "Logic Pro",
+  "version": "12.2",
+  "card": "installiert",
+  "actions": 7,
+  "status": "ohne bekannte Lücke",
+  "missing": [],
+  "best": "geprüfte Kartenroute: adapter",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "applelogicpro",
+    "logicpro"
+   ]
+  },
+  "catalog": {
+   "live": 1
+  },
+  "first_missing_step": null
+ },
+ {
+  "bundle": "com.apple.EraseAssistant",
+  "name": "Löschassistent",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.mail",
+  "name": "Mail",
+  "version": "16.0",
+  "card": "installiert",
+  "actions": 12,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "5 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "1 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 26,
+   "schemes": [
+    "mail-pref-pane",
+    "mailto",
+    "message"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.MediaMLPluginApp",
+  "name": "MediaMLPluginApp",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.MigrateAssistant",
+  "name": "Migrationsassistent",
+  "version": "15.7",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.exposelauncher",
+  "name": "Mission Control",
+  "version": "1.2",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Music",
+  "name": "Musik",
+  "version": "1.5.6",
+  "card": "installiert",
+  "actions": 57,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "3 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "2 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 23,
+   "schemes": [
+    "daap",
+    "itals",
+    "italss",
+    "itls",
+    "itlss",
+    "itms",
+    "itmss",
+    "itsradio",
+    "itunes",
+    "itunesradio",
+    "music",
+    "musics"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.musicrecognition.mac",
+  "name": "Musikerkennung",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.MobileSMS",
+  "name": "Nachrichten",
+  "version": "14.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "Messages",
+    "iChat",
+    "im",
+    "imessage",
+    "itms-messages",
+    "itms-messagess",
+    "sms",
+    "sms-private"
+   ]
+  },
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.news",
+  "name": "News",
+  "version": "10.5",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (1 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 1,
+   "schemes": [
+    "applenews",
+    "applenewss"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Notes",
+  "name": "Notizen",
+  "version": "4.12.7",
+  "card": "installiert",
+  "actions": 20,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: make.note verlangt eine Ordner-ID; Katalog löst den Standardordner nicht auf"
+   },
+   {
+    "step": 5,
+    "what": "2 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "Standardordner oder Name auflösen → make.note → ID → Text rücklesen (belegt: 983 ms Dienst, 4,23 s gesamt)",
+  "facts": {
+   "sdef": true,
+   "intents": 50,
+   "schemes": [
+    "applenotes",
+    "notes"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "make.note verlangt eine Ordner-ID; Katalog löst den Standardordner nicht auf",
+   "best": "Standardordner oder Name auflösen → make.note → ID → Text rücklesen (belegt: 983 ms Dienst, 4,23 s gesamt)"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.Stickies",
+  "name": "Notizzettel",
+  "version": "10.3",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.FolderActionsSetup",
+  "name": "Ordneraktionen konfigurieren",
+  "version": "1.2",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Passwords",
+  "name": "Passwörter",
+  "version": "1.6",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (apple-otpauth:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "apple-otpauth",
+    "apple-otpauth-migration",
+    "otpauth",
+    "otpauth-migration"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.PhotoBooth",
+  "name": "Photo Booth",
+  "version": "13.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.GenerativePlaygroundApp",
+  "name": "Playground",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (imageplayground.open:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "imageplayground.open"
+   ]
+  },
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.podcasts",
+  "name": "Podcasts",
+  "version": "1.1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (itms-podcasts:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "itms-podcasts",
+    "pcast",
+    "podcast",
+    "podcasts"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.displaycalibrator",
+  "name": "Pro Display-Kalibrierung",
+  "version": "",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "blocked": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.QuickTimePlayerX",
+  "name": "QuickTime Player",
+  "version": "10.5",
+  "card": "installiert",
+  "actions": 4,
+  "status": "ohne bekannte Lücke",
+  "missing": [],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "live": 1
+  },
+  "first_missing_step": null
+ },
+ {
+  "bundle": "com.apple.rcd",
+  "name": "rcd",
+  "version": "362",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.RealityComposerPro",
+  "name": "Reality Composer Pro",
+  "version": "2.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {},
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.calculator",
+  "name": "Rechner",
+  "version": "11.0",
+  "card": "Entwurf (PR 11)",
+  "actions": 0,
+  "status": "Entwurf",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Kira: kein installiertes Kartenpaket, kein strukturierter Ergebniswert; Vollbaum der Bedienungshilfen bricht ab"
+   },
+   {
+    "step": 4,
+    "what": "kein Beleg nach Kartenstandard"
+   },
+   {
+    "step": 5,
+    "what": "Rückleseweg nicht in der Karte"
+   }
+  ],
+  "best": "Rechenfunktion direkt → Zahl oder Fehler; belegt über Tasten: 7×8=56, 2,2 s gesamt",
+  "facts": {
+   "sdef": false,
+   "intents": 1,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 4,
+   "missing": "kein installiertes Kartenpaket, kein strukturierter Ergebniswert; Vollbaum der Bedienungshilfen bricht ab",
+   "best": "Rechenfunktion direkt → Zahl oder Fehler; belegt über Tasten: 7×8=56, 2,2 s gesamt"
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.RemoteDesktop",
+  "name": "Remote Desktop",
+  "version": "3.10",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "vnc"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.OAHSoftwareUpdateApp",
+  "name": "Rosetta 2 Updater",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Safari",
+  "name": "Safari",
+  "version": "26.3",
+  "card": "installiert",
+  "actions": 7,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: kein Tab- oder Dokumentfinder; document.url per Titel target_missing nach 8,7 s"
+   }
+  ],
+  "best": "Bundle-ID → neuer Tab mit URL in einem Aufruf → URL, Titel, Ladestatus, stabile Tab-ID",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "file",
+    "http",
+    "https",
+    "prefs",
+    "x-safari-https",
+    "x-webkit-app-launch"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "kein Tab- oder Dokumentfinder; document.url per Titel target_missing nach 8,7 s",
+   "best": "Bundle-ID → neuer Tab mit URL in einem Aufruf → URL, Titel, Ladestatus, stabile Tab-ID"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.Chess",
+  "name": "Schach",
+  "version": "3.18",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.keychainaccess",
+  "name": "Schlüsselbundverwaltung",
+  "version": "11.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.DeskCam",
+  "name": "Schreibtischansicht",
+  "version": "2.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (deskcam:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "deskcam",
+    "deskview"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.FontBook",
+  "name": "Schriftsammlung",
+  "version": "11.0",
+  "card": "bereit (PR 11)",
+  "actions": 4,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "fontbook"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.ShortcutsActions",
+  "name": "ShortcutsActions",
+  "version": "",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.iphonesimulator",
+  "name": "Simulator",
+  "version": "16.0",
+  "card": "bereit (PR 11)",
+  "actions": 2,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {},
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.siri.launcher",
+  "name": "Siri",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.ScriptEditor2",
+  "name": "Skripteditor",
+  "version": "2.11",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Apple events laut Skriptwörterbuch",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "applescript"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Language-Chooser",
+  "name": "Sprachauswahl",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.VoiceMemos",
+  "name": "Sprachmemos",
+  "version": "3.1",
+  "card": "Entwurf (PR 11)",
+  "actions": 0,
+  "status": "Entwurf",
+  "missing": [
+   {
+    "step": 4,
+    "what": "kein Beleg nach Kartenstandard"
+   },
+   {
+    "step": 5,
+    "what": "Rückleseweg nicht in der Karte"
+   }
+  ],
+  "best": "Kurzbefehl, Menü oder Adresse laut Entwurf",
+  "facts": {
+   "sdef": false,
+   "intents": 14,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.PlaygroundsMac",
+  "name": "Swift Playground",
+  "version": "4.7",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (x-com-apple-playgrounds:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "x-com-apple-playgrounds"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.SetupAssistant",
+  "name": "Systemassistent",
+  "version": "10.10",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.systempreferences",
+  "name": "Systemeinstellungen",
+  "version": "15.0",
+  "card": "installiert",
+  "actions": 2,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: nur 2 Lesefunktionen, keine Bereichsliste oder Navigation"
+   }
+  ],
+  "best": "Bereich nach Name oder ID → anzeigen → bestätigen",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "x-apple.systempreferences"
+   ]
+  },
+  "catalog": {
+   "resources": 1,
+   "blocked": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "nur 2 Lesefunktionen, keine Bereichsliste oder Navigation",
+   "best": "Bereich nach Name oder ID → anzeigen → bestätigen"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.SystemProfiler",
+  "name": "Systeminformationen",
+  "version": "11.0",
+  "card": "bereit (PR 11)",
+  "actions": 6,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.Terminal",
+  "name": "Terminal",
+  "version": "2.14",
+  "card": "installiert",
+  "actions": 5,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "5 Funktionen brauchen eine interne Kennung"
+   }
+  ],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "ssh",
+    "telnet",
+    "x-man-page"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.TestFlight",
+  "name": "TestFlight",
+  "version": "3.8.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (itms-beta:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "itms-beta"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.TextEdit",
+  "name": "TextEdit",
+  "version": "1.20",
+  "card": "installiert",
+  "actions": 6,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "Kira: Karte ändert Text, legt aber kein Dokument an und listet keine Objekte; Tastatur scheitert an der Taste A"
+   }
+  ],
+  "best": "Dokument neu mit Text → Text und ID zurück → bei Bedarf sichern; Tastatur nur als Ersatz",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "live": 1
+  },
+  "kira": {
+   "step": 3,
+   "missing": "Karte ändert Text, legt aber kein Dokument an und listet keine Objekte; Tastatur scheitert an der Taste A",
+   "best": "Dokument neu mit Text → Text und ID zurück → bei Bedarf sichern; Tastatur nur als Ersatz"
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.Ticket-Viewer",
+  "name": "Ticket-Viewer",
+  "version": "4.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.backup.launcher",
+  "name": "Time Machine",
+  "version": "1.3",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.helpviewer",
+  "name": "Tipps",
+  "version": "15.7",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (1 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 1,
+   "schemes": [
+    "help",
+    "x-apple-tips"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.TV",
+  "name": "TV",
+  "version": "1.5.6",
+  "card": "installiert",
+  "actions": 24,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 3,
+    "what": "3 Funktionen brauchen eine interne Kennung"
+   },
+   {
+    "step": 5,
+    "what": "2 Änderungen ohne Rückleseweg"
+   }
+  ],
+  "best": "geprüfte Kartenroute: apple_event",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "com.apple.tv",
+    "com.apple.watchlist",
+    "daap",
+    "itls",
+    "itlss",
+    "itvls",
+    "itvlss",
+    "videos"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "first_missing_step": 3
+ },
+ {
+  "bundle": "com.apple.clock",
+  "name": "Uhr",
+  "version": "1.1",
+  "card": "Entwurf (PR 11)",
+  "actions": 0,
+  "status": "Entwurf",
+  "missing": [
+   {
+    "step": 4,
+    "what": "kein Beleg nach Kartenstandard"
+   },
+   {
+    "step": 5,
+    "what": "Rückleseweg nicht in der Karte"
+   }
+  ],
+  "best": "Kurzbefehl, Menü oder Adresse laut Entwurf",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.UserNotificationCenter",
+  "name": "UserNotificationCenter",
+  "version": "82",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.DirectoryUtility",
+  "name": "Verzeichnisdienste",
+  "version": "6.4",
+  "card": "bereit (PR 11)",
+  "actions": 2,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.VoiceOverUtility",
+  "name": "VoiceOver-Dienstprogramm",
+  "version": "10",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.Preview",
+  "name": "Vorschau",
+  "version": "11.0",
+  "card": "bereit (PR 11)",
+  "actions": 6,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": true,
+   "intents": 17,
+   "schemes": []
+  },
+  "catalog": {
+   "adapter": 1,
+   "live": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.weather",
+  "name": "Wetter",
+  "version": "5.1",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "App-Intent über einen Kurzbefehl (6 Intents)",
+  "facts": {
+   "sdef": false,
+   "intents": 6,
+   "schemes": [
+    "weather"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.widgetkit.simulator",
+  "name": "WidgetKit Simulator",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.findmy",
+  "name": "Wo ist?",
+  "version": "4.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Adresse öffnen (findmy:)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": [
+    "findmy",
+    "findmyfriends",
+    "fmf1",
+    "fmip1",
+    "grenada"
+   ]
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 2
+ },
+ {
+  "bundle": "com.apple.dt.Xcode",
+  "name": "Xcode",
+  "version": "16.0",
+  "card": "installiert",
+  "actions": 5,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 1,
+    "what": "Kira: Start und Bereitschaft nicht getrennt; Negativtest lief 22,4 s ins Zeitlimit"
+   }
+  ],
+  "best": "App finden → Bereitschaft und Fenster bestätigen → Projekt auflösen → geprüfte Aktion",
+  "facts": {
+   "sdef": true,
+   "intents": 0,
+   "schemes": [
+    "apple-reference-documentation",
+    "doc",
+    "interface-builder",
+    "x-xcode-documentation",
+    "x-xcode-documentation",
+    "xcdevice",
+    "xcdoc",
+    "xcode",
+    "xcpref"
+   ]
+  },
+  "catalog": {
+   "adapter": 1
+  },
+  "kira": {
+   "step": 1,
+   "missing": "Start und Bereitschaft nicht getrennt; Negativtest lief 22,4 s ins Zeitlimit",
+   "best": "App finden → Bereitschaft und Fenster bestätigen → Projekt auflösen → geprüfte Aktion"
+  },
+  "first_missing_step": 1
+ },
+ {
+  "bundle": "com.apple.CertificateAssistant",
+  "name": "Zertifikatsassistent",
+  "version": "5.0",
+  "card": "bereit (PR 11)",
+  "actions": 1,
+  "status": "Karte mit Lücken",
+  "missing": [
+   {
+    "step": 4,
+    "what": "Karte nicht installiert"
+   }
+  ],
+  "best": "Systemwerkzeug oder Framework-Helfer ohne die App (PR 11)",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {
+   "resources": 1
+  },
+  "first_missing_step": 4
+ },
+ {
+  "bundle": "com.apple.AboutThisMacLauncher",
+  "name": "Über diesen Mac",
+  "version": "1.0",
+  "card": null,
+  "actions": 0,
+  "status": "keine Karte",
+  "missing": [
+   {
+    "step": 2,
+    "what": "keine Karte: Funktionen nicht auffindbar"
+   }
+  ],
+  "best": "Bedienungshilfen oder Tasten am Fenster",
+  "facts": {
+   "sdef": false,
+   "intents": 0,
+   "schemes": []
+  },
+  "catalog": {},
+  "first_missing_step": 2
+ }
+]

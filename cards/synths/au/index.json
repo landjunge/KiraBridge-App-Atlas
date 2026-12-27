@@ -1,0 +1,281 @@
+[
+ {
+  "type": "aumu",
+  "subtype": "Ambr",
+  "manufacturer": "GOSW",
+  "name": "Spectrasonics: Omnisphere",
+  "version": "3.0.0",
+  "card": "spectrasonics-omnisphere.json",
+  "parameter_count": 512
+ },
+ {
+  "type": "aumu",
+  "subtype": "BNDL",
+  "manufacturer": "FLAU",
+  "name": "Image-Line: FL Studio",
+  "version": "1.154.40",
+  "card": null,
+  "error": "Command '['/Library/Frameworks/Python.framework/Versions/3.8/bin/python3', 'scripts/au_parameters.py', 'read', 'aumu', 'BNDL', 'FLAU', '/var/folders/v1/z7b9nf2s7879dvxxbzy7bqv00000gn/T/tmpsamoa04v/uni"
+ },
+ {
+  "type": "aumu",
+  "subtype": "BfPl",
+  "manufacturer": "Bfdd",
+  "name": "BFD Drums: BFD Player",
+  "version": "1.1.0",
+  "card": "bfd-drums-bfd-player.json",
+  "parameter_count": 512
+ },
+ {
+  "type": "aumu",
+  "subtype": "Het3",
+  "manufacturer": "Iaud",
+  "name": "Initial Audio: Heat Up 3",
+  "version": "3.6.3",
+  "card": "initial-audio-heat-up-3.json",
+  "parameter_count": 185
+ },
+ {
+  "type": "aumu",
+  "subtype": "KRDS",
+  "manufacturer": "LOMA",
+  "name": "Loopmasters: Khords",
+  "version": "1.0.4",
+  "card": "loopmasters-khords.json",
+  "parameter_count": 90
+ },
+ {
+  "type": "aumu",
+  "subtype": "Kstn",
+  "manufacturer": "GOSW",
+  "name": "Spectrasonics: Keyscape",
+  "version": "1.3.4",
+  "card": "spectrasonics-keyscape.json",
+  "parameter_count": 512
+ },
+ {
+  "type": "aumu",
+  "subtype": "MiGr",
+  "manufacturer": "Wzoo",
+  "name": "AIR Music Technology:MiniGrand_x64",
+  "version": "1.2.11",
+  "card": null,
+  "error": "nicht lizenziert, ausgelassen"
+ },
+ {
+  "type": "aumu",
+  "subtype": "MpcB",
+  "manufacturer": "AKai",
+  "name": "Akai Professional: MPC Beats",
+  "version": "2.12.1",
+  "card": "akai-professional-mpc-beats.json",
+  "parameter_count": 0
+ },
+ {
+  "type": "aumu",
+  "subtype": "NEXU",
+  "manufacturer": "reFX",
+  "name": "reFX: Nexus",
+  "version": "5.2.3",
+  "card": "refx-nexus.json",
+  "parameter_count": 45
+ },
+ {
+  "type": "aumu",
+  "subtype": "Ni$H",
+  "manufacturer": "-NI-",
+  "name": "Native Instruments: Massive X",
+  "version": "1.7.1",
+  "card": "native-instruments-massive-x.json",
+  "parameter_count": 488
+ },
+ {
+  "type": "aumu",
+  "subtype": "NiK7",
+  "manufacturer": "-NI-",
+  "name": "Native Instruments: Kontakt 7",
+  "version": "7.10.1",
+  "card": "native-instruments-kontakt-7.json",
+  "parameter_count": 2049
+ },
+ {
+  "type": "aumu",
+  "subtype": "OBSS",
+  "manufacturer": "Syna",
+  "name": "Synapse: Obsession",
+  "version": "0.4.86",
+  "card": "synapse-obsession.json",
+  "parameter_count": 169
+ },
+ {
+  "type": "aumu",
+  "subtype": "Rmi4",
+  "manufacturer": "SOWI",
+  "name": "SongWish: reMIDI 4",
+  "version": "4.3.0",
+  "card": "songwish-remidi-4.json",
+  "parameter_count": 0
+ },
+ {
+  "type": "aumu",
+  "subtype": "Ruby",
+  "manufacturer": "GOSW",
+  "name": "Spectrasonics: Trilian",
+  "version": "1.6.0",
+  "card": "spectrasonics-trilian.json",
+  "parameter_count": 512
+ },
+ {
+  "type": "aumu",
+  "subtype": "SD3a",
+  "manufacturer": "Toon",
+  "name": "Toontrack: Superior Drummer 3",
+  "version": "3.2.3",
+  "card": "toontrack-superior-drummer-3.json",
+  "parameter_count": 100
+ },
+ {
+  "type": "aumu",
+  "subtype": "SEBR",
+  "manufacturer": "UJAM",
+  "name": "UJAM: SE-BRAAASS",
+  "version": "1.1.1",
+  "card": "ujam-se-braaass.json",
+  "parameter_count": 21
+ },
+ {
+  "type": "aumu",
+  "subtype": "SEDR",
+  "manufacturer": "UJAM",
+  "name": "UJAM: SE-DRUMS",
+  "version": "1.0.0",
+  "card": "ujam-se-drums.json",
+  "parameter_count": 19
+ },
+ {
+  "type": "aumu",
+  "subtype": "SEPE",
+  "manufacturer": "UJAM",
+  "name": "UJAM: SE-PERRCS",
+  "version": "1.2.1",
+  "card": "ujam-se-perrcs.json",
+  "parameter_count": 20
+ },
+ {
+  "type": "aumu",
+  "subtype": "SEST",
+  "manufacturer": "UJAM",
+  "name": "UJAM: SE-STRIIIINGS",
+  "version": "1.0.0",
+  "card": "ujam-se-striiiings.json",
+  "parameter_count": 20
+ },
+ {
+  "type": "aumu",
+  "subtype": "Scl2",
+  "manufacturer": "eMai",
+  "name": "Plugin Boutique: Scaler 2",
+  "version": "2.4.1",
+  "card": "plugin-boutique-scaler-2.json",
+  "parameter_count": 0
+ },
+ {
+  "type": "aumu",
+  "subtype": "Scl3",
+  "manufacturer": "ScMs",
+  "name": "Scaler Music: Scaler 3",
+  "version": "3.2.2",
+  "card": "scaler-music-scaler-3.json",
+  "parameter_count": 13
+ },
+ {
+  "type": "aumu",
+  "subtype": "StgP",
+  "manufacturer": "Wzoo",
+  "name": "AIR Music Technology:Velvet_x64",
+  "version": "2.0.7",
+  "card": null,
+  "error": "Command '['/Library/Frameworks/Python.framework/Versions/3.8/bin/python3', 'scripts/au_parameters.py', 'read', 'aumu', 'StgP', 'Wzoo', '/var/folders/v1/z7b9nf2s7879dvxxbzy7bqv00000gn/T/tmp73e_5f1_/uni"
+ },
+ {
+  "type": "aumu",
+  "subtype": "Styl",
+  "manufacturer": "GOSW",
+  "name": "Spectrasonics: Stylus RMX",
+  "version": "1.16.0",
+  "card": "spectrasonics-stylus-rmx.json",
+  "parameter_count": 512
+ },
+ {
+  "type": "aumu",
+  "subtype": "Thun",
+  "manufacturer": "Wzoo",
+  "name": "AIR Music Technology:Hybrid_x64",
+  "version": "3.0.7",
+  "card": null,
+  "error": "Command '['/Library/Frameworks/Python.framework/Versions/3.8/bin/python3', 'scripts/au_parameters.py', 'read', 'aumu', 'Thun', 'Wzoo', '/var/folders/v1/z7b9nf2s7879dvxxbzy7bqv00000gn/T/tmpkxdxicqo/uni"
+ },
+ {
+  "type": "aumu",
+  "subtype": "Uspe",
+  "manufacturer": "Ikmm",
+  "name": "IK Multimedia: UNO Synth Pro Editor",
+  "version": "1.0.0",
+  "card": "ik-multimedia-uno-synth-pro-editor.json",
+  "parameter_count": 148
+ },
+ {
+  "type": "aumu",
+  "subtype": "VDDE",
+  "manufacturer": "UJAM",
+  "name": "UJAM: VD-DEEP",
+  "version": "2.5.0",
+  "card": "ujam-vd-deep.json",
+  "parameter_count": 70
+ },
+ {
+  "type": "aumu",
+  "subtype": "VDHO",
+  "manufacturer": "UJAM",
+  "name": "UJAM: VD-HOT",
+  "version": "2.3.0",
+  "card": "ujam-vd-hot.json",
+  "parameter_count": 1000
+ },
+ {
+  "type": "aumu",
+  "subtype": "dls ",
+  "manufacturer": "appl",
+  "name": "Apple: DLSMusicDevice",
+  "version": "1.6.0",
+  "card": "apple-dlsmusicdevice.json",
+  "parameter_count": 3
+ },
+ {
+  "type": "aumu",
+  "subtype": "msyn",
+  "manufacturer": "appl",
+  "name": "Apple: AUMIDISynth",
+  "version": "1.0.0",
+  "card": "apple-aumidisynth.json",
+  "parameter_count": 4
+ },
+ {
+  "type": "aumu",
+  "subtype": "rZM2",
+  "manufacturer": "iZtp",
+  "name": "iZotope: RX 12 Monitor",
+  "version": "12.0.0",
+  "card": "izotope-rx-12-monitor.json",
+  "parameter_count": 0
+ },
+ {
+  "type": "aumu",
+  "subtype": "samp",
+  "manufacturer": "appl",
+  "name": "Apple: AUSampler",
+  "version": "1.0.0",
+  "card": "apple-ausampler.json",
+  "parameter_count": 11
+ }
+]

@@ -1,0 +1,195 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "ES M (Monophonic Synth)",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Synthesizer",
+  "ES M (Monophonic Synth)"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 15,
+ "write_verified_count": 14,
+ "parameters": [
+  {
+   "id": "glide",
+   "name": "Glide",
+   "section": "",
+   "type": "number",
+   "value": "22.6 ms",
+   "raw": 21.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "octave",
+   "name": "Octave",
+   "section": "",
+   "type": "choice",
+   "value": "16",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "saw_square_mix",
+   "name": "Saw/Square Mix",
+   "section": "",
+   "type": "number",
+   "value": "0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "section": "",
+   "type": "number",
+   "value": "34.645 %",
+   "raw": 44.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "resonance",
+   "name": "Resonance",
+   "section": "",
+   "type": "number",
+   "value": "50.393 %",
+   "raw": 64.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_decay",
+   "name": "Filter Decay",
+   "section": "",
+   "type": "number",
+   "value": "2.40 s",
+   "raw": 78.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_depth",
+   "name": "Filter Env Depth",
+   "section": "",
+   "type": "number",
+   "value": "27 %",
+   "raw": 27.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_velo",
+   "name": "Filter Env Velo",
+   "section": "",
+   "type": "number",
+   "value": "65 %",
+   "raw": 65.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_decay_2",
+   "name": "Filter Decay",
+   "section": "",
+   "type": "number",
+   "value": "6.05 s",
+   "raw": 112.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_velo",
+   "name": "Filter Velo",
+   "section": "",
+   "type": "number",
+   "value": "9 %",
+   "raw": 9.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "overdrive",
+   "name": "Overdrive",
+   "section": "",
+   "type": "number",
+   "value": "0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "0.0 dB",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitch_bend_up",
+   "name": "Pitch Bend Up",
+   "section": "",
+   "type": "number",
+   "value": "12",
+   "raw": 12.0,
+   "raw_min": 0.0,
+   "raw_max": 24.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitch_bend_down",
+   "name": "Pitch Bend Down",
+   "section": "",
+   "type": "number",
+   "value": "Linked",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 25.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "",
+   "type": "number",
+   "value": "0.0 ct",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  }
+ ]
+}

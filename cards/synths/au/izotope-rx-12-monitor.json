@@ -1,0 +1,20 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "iZotope: RX 12 Monitor",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "rZM2",
+  "manufacturer": "iZtp",
+  "version": "12.0.0"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 0,
+ "named_parameter_count": 0,
+ "parameters": []
+}

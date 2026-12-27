@@ -1,0 +1,138 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Drum Synth",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Drums",
+  "Drum Synth"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 11,
+ "write_verified_count": 7,
+ "parameters": [
+  {
+   "id": "sound_category",
+   "name": "Sound Category",
+   "section": "",
+   "type": "choice",
+   "value": "Kicks",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "sound_module",
+   "name": "Sound Module",
+   "section": "",
+   "type": "choice",
+   "value": "Heavy Kick",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pitch",
+   "name": "Pitch",
+   "section": "",
+   "type": "number",
+   "value": "0",
+   "raw": 24.0,
+   "raw_min": 0.0,
+   "raw_max": 48.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tone",
+   "name": "Tone",
+   "section": "",
+   "type": "number",
+   "value": "0.0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "saturation",
+   "name": "Saturation",
+   "section": "",
+   "type": "number",
+   "value": "0.0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "shape",
+   "name": "Shape",
+   "section": "",
+   "type": "number",
+   "value": "30.2 %",
+   "raw": 302.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sweep",
+   "name": "Sweep",
+   "section": "",
+   "type": "number",
+   "value": "74.1 %",
+   "raw": 741.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "decay",
+   "name": "Decay",
+   "section": "",
+   "type": "number",
+   "value": "53.7 %",
+   "raw": 537.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 18.0,
+   "raw_min": 0.0,
+   "raw_max": 24.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "key_tracking",
+   "name": "Key Tracking",
+   "section": "",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mode",
+   "name": "Mode",
+   "section": "",
+   "type": "choice",
+   "value": "Mono",
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}
