@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "linkedin",
+ "funktion": "linkedin.oeffnen",
+ "digest": "8163b7a67fad005e0303317f1d5f2158a2614309290dbbb29b33370446fa1d93",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:17:09+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
