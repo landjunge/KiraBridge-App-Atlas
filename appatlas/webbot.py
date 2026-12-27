@@ -111,9 +111,15 @@ def see(bridge, state):
         return {"erkannt": None, "bereiche": {}, "fehler": [answer.get("hinweis", "keine Karte")]}
     live = {e["id"]: e for e in answer["elemente"]}
     for pattern in state["anker"].values():
-        if isinstance(sites.one(pattern, live.values()), int):
+        # One hit for a pattern may have a twin that the limited answer left out.
+        if "*" in pattern or isinstance(sites.one(pattern, live.values()), int):
             word = max(re.split(r"[*.]", pattern), key=len)
-            for entry in bridge.call("schablone.karte", {"suche": word}).get("elemente", []):
+            more = bridge.call("schablone.karte", {"suche": word})
+            halt(more)
+            if not more.get("ok"):
+                return {"erkannt": answer["karte"], "bereiche": {},
+                        "fehler": [f"{pattern}: {more.get('hinweis', 'keine Antwort')}"]}
+            for entry in more["elemente"]:
                 live[entry["id"]] = entry
     elements = [{"id": key, "relativ": e["rechteck"]} for key, e in live.items()]
     result = sites.inspect(state, elements)
@@ -243,6 +249,7 @@ def learn(loaded, bridge, log=lambda _: None, tab=None):
             continue
         answer = bridge.call(state["erreichen"]["karte"], state["erreichen"]["angaben"])
         halt(answer)
+        need(answer.get("ok"), f"{state['id']} not reached: {answer.get('hinweis', '')}")
         taken = bridge.call("schablone.erfassen")
         halt(taken)
         need(taken.get("ok"), f"{state['id']}: {taken.get('hinweis', '')}")

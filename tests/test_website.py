@@ -274,6 +274,39 @@ class Bot(unittest.TestCase):
             self.assertFalse(webbot.check(loaded, down)["bestanden"])
             self.assertNotIn("Schablone an", webbot.tasks(loaded))
 
+    def test_a_filtered_answer_can_stop_the_run_and_show_a_twin(self):
+        with workspace() as root:
+            loaded = site.load(REFERENCE, root)
+            state = next(s for s in loaded["site"]["zustaende"] if s["id"] == "anzeige-formular")
+
+            class Later(Fake):
+                extra = None
+
+                def call(self, card, params=None):
+                    answer = super().call(card, params)
+                    word = (params or {}).get("suche", "")
+                    return self.extra(answer) if card == "schablone.karte" and word else answer
+
+            fake = Later(loaded)
+            fake.at = state
+            fake.extra = lambda answer: {"ok": False, "fehler": "anmeldung_noetig"}
+            with self.assertRaises(webbot.Stopped):
+                webbot.see(fake, state)
+            self.assertEqual(sum(c == "schablone.karte" for c, _ in fake.asked), 2)
+            fake.extra = lambda answer: {**answer, "elemente": answer["elemente"] + [
+                {"id": "feld.titel-zwei", "rechteck": [0.1, 0.1, 0.1, 0.01]}]}
+            self.assertIn("titel: 2-mal vorhanden", webbot.see(fake, state)["fehler"])
+            fake.extra = lambda answer: {"ok": False, "hinweis": "gerade nicht"}
+            self.assertIn("gerade nicht", webbot.see(fake, state)["fehler"][0])
+
+    def test_no_map_is_kept_of_a_page_that_was_not_reached(self):
+        with workspace() as root:
+            loaded = site.load(REFERENCE, root)
+            fake = Fake(loaded, **{"browser.oeffnen": {"ok": False, "hinweis": "lädt nicht"}})
+            with self.assertRaisesRegex(CardError, "not reached"):
+                webbot.learn(loaded, fake)
+            self.assertNotIn("schablone.erfassen", [c for c, _ in fake.asked])
+
     def test_proofs_hold_nothing_personal(self):
         with workspace() as root:
             loaded = site.load(REFERENCE, root)
