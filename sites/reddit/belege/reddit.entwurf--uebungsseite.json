@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "reddit",
+ "funktion": "reddit.entwurf",
+ "digest": "1edaeead0c1b8c1de5512db791ec3afab89f127a513d11ef7d5fab640672a258",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:17:04+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

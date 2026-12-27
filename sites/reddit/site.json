@@ -1,0 +1,449 @@
+{
+ "format": "kb-site/1",
+ "id": "reddit",
+ "version": 1,
+ "name": "Reddit",
+ "host": "www.reddit.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf Reddit nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Reddit weist Programme ohne Genehmigung ab, auch beim Nachlesen seiner Regeln. KiraBridge umgeht das nicht.",
+   "quelle": "https://www.redditstatus.com",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Braucht eine eigene Anmeldung bei Reddit; Bedingungen waren nicht abrufbar.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Öffentliche Statusseite",
+   "ergebnis": "ersatz",
+   "grund": "Zusätzlich in Gebrauch: lesbar ohne Schlüssel, Konto und Cookies.",
+   "quelle": "https://www.redditstatus.com/api/v2/summary.json",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Reddit weist Programme ohne Genehmigung ab, auch beim Nachlesen seiner Regeln. KiraBridge umgeht das nicht.",
+   "quelle": "https://www.redditstatus.com",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Reddit Premium, Gold und Werbung kosten Geld; Preise zeigt Reddit",
+   "quelle": "https://www.redditstatus.com",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "reddit.oeffnen",
+   "titel": {
+    "de": "Reddit, einen Bereich oder einen Link öffnen",
+    "en": "Open Reddit, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "community",
+     "subreddit",
+     "regeln von community",
+     "benachrichtigungen",
+     "chat",
+     "beliebt",
+     "gespeichert",
+     "mein profil"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "community",
+     "subreddit",
+     "community rules",
+     "notifications",
+     "chat",
+     "popular",
+     "saved",
+     "my profile"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "reddit.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne r/synthesizers auf Reddit",
+     "Zeig mir die Regeln der Community auf Reddit",
+     "Open Reddit"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "reddit.suchen",
+   "titel": {
+    "de": "Auf Reddit suchen",
+    "en": "Search Reddit"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "beiträge über",
+     "diskussionen",
+     "meinungen",
+     "communitys finden",
+     "erfahrungen"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "posts about",
+     "discussions",
+     "opinions",
+     "communities",
+     "experiences"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "reddit.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf Reddit nach Erfahrungen mit Wärmepumpen",
+     "Find Reddit discussions about tape machines"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "reddit.text",
+   "titel": {
+    "de": "Text für Reddit prüfen und bereitlegen",
+    "en": "Check and prepare a text for Reddit"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "beitragstext",
+     "kommentar formulieren",
+     "nachricht an",
+     "beitrag kürzen"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "post text",
+     "message to"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "reddit.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Formulier einen Reddit-Kommentar",
+     "Write a Reddit comment"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf Reddit ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "reddit.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Reddit nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "upvote",
+     "abstimmen",
+     "stimm ab",
+     "hochwählen",
+     "beitreten",
+     "tritt bei",
+     "karma",
+     "eigenwerbung",
+     "werbung",
+     "premium",
+     "gold",
+     "moderieren"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "upvote",
+     "vote",
+     "join",
+     "karma",
+     "self promotion",
+     "premium",
+     "gold",
+     "moderate"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "reddit.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Stimm für den Reddit-Beitrag ab",
+     "Lies mir den Reddit-Thread vor"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "reddit.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "reddit.entwurf",
+   "titel": {
+    "de": "Neuen Beitrag in einer Community vorbereiten",
+    "en": "Prepare a new post in a community"
+   },
+   "worte": {
+    "de": [
+     "beitrag vorbereiten",
+     "neuer beitrag",
+     "beitrag erstellen",
+     "beitrag in",
+     "beitrag schreiben",
+     "thread erstellen",
+     "frage stellen in"
+    ],
+    "en": [
+     "new post",
+     "create post",
+     "prepare post",
+     "write post",
+     "ask in"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "reddit.entwurf"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib einen Reddit-Beitrag in r/synthesizers",
+     "Create a Reddit post in r/diy"
+    ],
+    "erwartet": "In Chrome öffnet sich das Formular mit dem Text darin; ChatGPT sagt, dass der Mensch prüft und absendet.",
+    "gegenprobe": "Auf Reddit ist nichts angelegt oder gesendet."
+   },
+   "hinweis": "Sendet nichts. Der Mensch prüft und drückt selbst."
+  },
+  {
+   "id": "reddit.stand",
+   "titel": {
+    "de": "Ist Reddit gestört? Dienststatus lesen",
+    "en": "Is Reddit down? Read the service status"
+   },
+   "worte": {
+    "de": [
+     "gestört",
+     "störung",
+     "störungen",
+     "status",
+     "down",
+     "offline",
+     "erreichbar",
+     "ausfall",
+     "ausgefallen",
+     "läuft gerade",
+     "lädt nicht",
+     "geht nicht",
+     "wartung",
+     "dienststatus",
+     "probleme",
+     "kaputt"
+    ],
+    "en": [
+     "down",
+     "outage",
+     "status",
+     "offline",
+     "not loading",
+     "not working",
+     "maintenance",
+     "working right now",
+     "problems"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "reddit.stand"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Ist Reddit gerade gestört?",
+     "Is Reddit down?"
+    ],
+    "erwartet": "ChatGPT nennt Zustand und Zeitpunkt der offiziellen Statusseite.",
+    "gegenprobe": "Antwortet die Statusseite nicht, sagt ChatGPT, dass es offen ist.",
+    "lesen": {
+     "karte": "reddit.stand",
+     "angaben": {},
+     "felder": [
+      "zustand",
+      "quelle"
+     ]
+    }
+   }
+  }
+ ]
+}
