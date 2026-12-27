@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "instagram",
+ "funktion": "instagram.oeffnen",
+ "digest": "c0073d6e1242e47d11f7c0bbf60bf002d6d838da422758bbee64508a5d2511de",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:16:21+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
