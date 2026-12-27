@@ -74,6 +74,8 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 
 - eBay untersagt automatisierten Zugriff und KI-Bots ohne Genehmigung, erlaubt laut Hilfe aber Sniper-Software (Quellen im Profil). Deshalb keine Seitenkarten, kein Auslesen, kein echtes Gebot, kein Kauf.
 - Bei echten Auktionen erinnert KiraBridge mit Artikel und Limit, der Mensch bietet. Das automatische Gebot läuft nur an einer erfundenen Auktion.
-- `uebungsseite`: alle sechs Funktionen mit eigenen Tests, dazu ein Durchlauf mit echtem Zeitgeber-Prozess. In Chrome gesehen: gefilterte Suche geöffnet, Beobachtungsliste führt zur eBay-Anmeldung. Die übrigen Bereiche hinter der Anmeldung sind nicht angesehen.
-- `chatgpt`: offen, braucht eine installierte Testfassung.
+- `uebungsseite`: alle sechs Funktionen mit eigenen Tests, dazu ein Durchlauf mit echtem Zeitgeber-Prozess. In Chrome gesehen: gefilterte Suche und Beobachtungsliste. Die übrigen Bereiche hinter der Anmeldung sind nicht angesehen.
+- `chatgpt`: alle sechs Pflichtfunktionen, geprüft am 27.12.2026 mit KiraBridge 0.8.0rc101. eBay ist damit abgenommen. Die Erinnerung lief mit einer erfundenen Artikelnummer, geboten wurde nichts.
+- Einschränkung: Ohne das Wort „KiraBridge“ im Auftrag rief ChatGPT bei der Suche keine Karte auf, sondern fragte nur nach der Gitarrenart.
+- Nicht live gestellt: ein Kaufauftrag, weil das echte Konto angemeldet war. Die Absage ist nur in Tests belegt.
 - Offene Entscheidung: eine Genehmigung von eBay oder die offizielle Schnittstelle für echte Gebote.

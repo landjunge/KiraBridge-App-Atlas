@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.text",
+ "digest": "2dfd0b61805d394b5d5c01dca4a0efd4a0d90c0423917577fc67d7fbd45f8a76",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T02:48:19+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "RC101: Titel mit 66 Zeichen gezeigt und in die Zwischenablage gelegt; ChatGPT sagt, dass nichts veroeffentlicht wurde.",
+ "ms": 200
+}

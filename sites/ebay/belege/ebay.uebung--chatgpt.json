@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.uebung",
+ "digest": "26630ab848f4316497ad8c60d6ec3b3e205cf5ea24f5eba5ab521851894c81fb",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T02:48:22+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "RC101: erfundene Auktion, Limit 30 Euro, zwei Sekunden vor Schluss geboten, gewonnen bei 24,50 Euro; als reine Simulation bezeichnet.",
+ "ms": 1600
+}

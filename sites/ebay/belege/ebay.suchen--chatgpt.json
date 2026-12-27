@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.suchen",
+ "digest": "304ec642e03963973aee071f35834a9ad59160d0b2d4a9c1a6dee200ec9a4c7d",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T02:48:16+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "RC101: gefilterte Suche in Chrome offen (gebraucht, bis 200 Euro); ChatGPT erfindet keine Treffer. Ohne das Wort KiraBridge fragte ChatGPT nur nach der Gitarrenart und rief keine Karte auf.",
+ "ms": 600
+}
