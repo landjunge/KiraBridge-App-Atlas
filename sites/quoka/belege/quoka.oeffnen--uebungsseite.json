@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "quoka",
+ "funktion": "quoka.oeffnen",
+ "digest": "1b4216d0b43013f3c1c52a45e006f1039ab663515418c412b509eca615ba61b5",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T03:06:28+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: 29 eigene Tests bestanden, 20 von 20 Alltagssaetzen gefunden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

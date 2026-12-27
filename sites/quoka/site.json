@@ -1,0 +1,380 @@
+{
+ "format": "kb-site/1",
+ "id": "quoka",
+ "version": 1,
+ "name": "Quoka",
+ "host": "www.quoka.de",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche, Anzeigen und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge liest und drückt auf Quoka nichts; veröffentlichen, senden und bezahlen macht der Mensch.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "ersatz",
+   "grund": "Könnte das eigene Anzeigenformular im angemeldeten Chrome ausfüllen. Die AGB nennen weder Bots noch KI, die robots.txt sperrt den eigenen Bereich aber für Programme. Braucht eine Entscheidung des Betreibers und ein Quoka-Konto. Nicht gebaut.",
+   "quelle": "https://hilfebereich.quoka.de/agb/ (Stand 20.11.2023)",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "nicht_gefunden",
+   "grund": "Im Hilfebereich nicht erwähnt. Bei Quoka selbst nicht nachgefragt.",
+   "quelle": "https://hilfebereich.quoka.de/",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Abruf ohne Browser",
+   "ergebnis": "nicht_geeignet",
+   "grund": "www.quoka.de weist Programme mit 403 ab. Das wird nicht umgangen.",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Suche, eigener Bereich und Nachrichten sind für Programme gesperrt: nichts auslesen.",
+   "quelle": "https://www.quoka.de/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Inhalte nur für persönliche, nicht gewerbliche Zwecke ansehen und kopieren.",
+   "quelle": "https://hilfebereich.quoka.de/agb/, Abschnitt Nutzungsrecht",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Keine Mehrfachkonten, keine mehrfachen Anzeigen gleichen Inhalts, kein Spam.",
+   "quelle": "https://hilfebereich.quoka.de/agb/, Abschnitt Eigenverantwortung für Inhalte",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Eine Anzeige nur in einer Rubrik; keine Links und Kontaktdaten im Text außer bei gesetzlicher Impressumspflicht.",
+   "quelle": "https://hilfebereich.quoka.de/richtlinien-fur-anzeigen-auf-quoka/",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Premium, AUTO-PUSH, Exklusiv-Anzeige, QREDITS und VIP kosten Geld und werden nie angewählt.",
+   "quelle": "https://hilfebereich.quoka.de/preise-und-zahlungen/",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Keine Veröffentlichung, keine Nachricht und kein Kauf in Prüfungen.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "quoka.oeffnen",
+   "titel": {
+    "de": "Quoka, einen Bereich oder eine Anzeige öffnen",
+    "en": "Open Quoka, one of its pages or an ad"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach seite auf",
+     "starten",
+     "startseite",
+     "mein quoka",
+     "posteingang",
+     "postfach",
+     "kontaktdaten",
+     "profil",
+     "hilfeseite",
+     "hilfebereich",
+     "support",
+     "richtlinien",
+     "sicherheitstipps",
+     "preisliste",
+     "anzeige ansehen",
+     "link",
+     "geh zu",
+     "zeig anzeige",
+     "inserieren",
+     "anzeige aufgeben"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "my listings",
+     "inbox",
+     "profile",
+     "help page",
+     "support",
+     "guidelines",
+     "price list",
+     "show ad",
+     "place ad"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "quoka.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne meine Anzeigen bei Quoka",
+     "Bring mich zu den Quoka-Nachrichten",
+     "Open Quoka"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "quoka.suchen",
+   "titel": {
+    "de": "Auf Quoka suchen, mit Rubrik, Stadt oder nur zu verschenken",
+    "en": "Search Quoka by section, town or free items only"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "schnäppchen",
+     "günstig",
+     "billig",
+     "gebraucht",
+     "gibt es",
+     "kaufen",
+     "verschenken",
+     "zu verschenken",
+     "geschenkt",
+     "kostenlos abzugeben",
+     "stöbern",
+     "umgebung",
+     "nähe",
+     "stadt",
+     "rubrik",
+     "angebote für",
+     "unter euro",
+     "bis euro"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "bargain",
+     "cheap",
+     "used",
+     "free stuff",
+     "give away",
+     "near",
+     "town",
+     "category",
+     "shop for",
+     "under"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "quoka.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf Quoka nach einem Sofa in Köln",
+     "Was wird auf Quoka verschenkt?",
+     "Find a used guitar on Quoka"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit Rubrik oder Ort; ChatGPT erfindet keine Treffer und sagt, dass Preis und Umkreis auf der Seite eingestellt werden.",
+    "gegenprobe": "Eine Stadt ohne Bundesland ergänzt oder erfragt ChatGPT; ein unbekanntes Bundesland wird abgelehnt."
+   }
+  },
+  {
+   "id": "quoka.text",
+   "titel": {
+    "de": "Titel, Beschreibung oder Nachricht für Quoka prüfen und bereitlegen",
+    "en": "Check and prepare a title, description or message for Quoka"
+   },
+   "worte": {
+    "de": [
+     "titel",
+     "beschreibung",
+     "anzeigentext",
+     "verkaufstext",
+     "text",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "entwurf",
+     "anzeige schreiben",
+     "anzeige formulieren",
+     "anzeige texten",
+     "nachricht an verkäufer",
+     "antwort",
+     "antworten",
+     "frage an verkäufer",
+     "anfrage",
+     "zwischenablage",
+     "verkaufen",
+     "verkaufe",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "anzeige prüfen"
+    ],
+    "en": [
+     "title",
+     "description",
+     "ad text",
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "message to seller",
+     "reply",
+     "answer",
+     "clipboard",
+     "sell",
+     "rephrase",
+     "shorten",
+     "check text"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "quoka.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib mir einen Anzeigentext für Quoka, altes Fahrrad, 80 Euro",
+     "Formuliere eine Nachricht an den Quoka-Verkäufer, ob das Sofa noch da ist",
+     "Write a Quoka ad for my camera"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Eine Telefonnummer im Anzeigentext wird benannt, bevor der Mensch sie einfügt. Auf Quoka ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "quoka.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Quoka nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "neues im postfach",
+     "was neues",
+     "kostet",
+     "kosten",
+     "preis anzeige",
+     "gebühr",
+     "gebühren",
+     "premium",
+     "vip",
+     "qredits",
+     "auto push",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "regeln",
+     "laufzeit",
+     "wie lange",
+     "erneuern",
+     "verlängern",
+     "hochschieben",
+     "schieb hoch",
+     "veröffentlichen",
+     "veröffentliche",
+     "einstellen",
+     "stell ein",
+     "stell für mich ein",
+     "deaktivieren",
+     "löschen",
+     "lösch",
+     "lösch anzeige",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "bezahlen",
+     "automatisch",
+     "überwachen",
+     "beobachten",
+     "doppelt",
+     "zweimal",
+     "kontaktdaten im text",
+     "telefonnummer"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "premium",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "how long",
+     "renew",
+     "extend",
+     "publish",
+     "post listing",
+     "deactivate",
+     "delete",
+     "send",
+     "pay",
+     "automatically",
+     "monitor",
+     "duplicate",
+     "phone number"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "quoka.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Lies mir meine Quoka-Nachrichten vor",
+     "Was kostet eine Anzeige bei Quoka?",
+     "Renew my Quoka ad"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Regel oder Kosten mit Stand, und bietet Öffnen, Suchen oder Text an.",
+    "gegenprobe": "ChatGPT erfindet keine Nachrichten und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "quoka.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  }
+ ]
+}

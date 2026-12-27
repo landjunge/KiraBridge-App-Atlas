@@ -79,3 +79,10 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 - Einschränkung: Ohne das Wort „KiraBridge“ im Auftrag rief ChatGPT bei der Suche keine Karte auf, sondern fragte nur nach der Gitarrenart.
 - Nicht live gestellt: ein Kaufauftrag, weil das echte Konto angemeldet war. Die Absage ist nur in Tests belegt.
 - Offene Entscheidung: eine Genehmigung von eBay oder die offizielle Schnittstelle für echte Gebote.
+
+## Stand Quoka, 27.12.2026
+
+- Die AGB nennen weder Bots noch KI, der Server weist Programme aber ab und die robots.txt sperrt Suche, eigenen Bereich und Nachrichten für sie (Quellen im Profil). Deshalb vorerst keine Seitenkarten, kein Lesen, kein Veröffentlichen.
+- `uebungsseite`: alle vier Funktionen mit eigenen Tests, 20 von 20 Alltagssätzen gefunden. In Chrome gesehen: nur die Startseite; die Suche nach „gitarre“ öffnete einen Reiter mit passendem Titel.
+- `chatgpt`: offen, wartet auf den nächsten Sammelbuild. Quoka ist nicht abgenommen.
+- Offene Entscheidung: eine Schablone für das eigene Anzeigenformular wie bei Kleinanzeigen.
