@@ -1,0 +1,508 @@
+{
+ "format": "kb-site/1",
+ "id": "ebay",
+ "version": 1,
+ "name": "eBay",
+ "host": "www.ebay.de",
+ "zugang": [
+  {
+   "weg": "Links in Chrome, Zwischenablage und Erinnerung",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche, Artikel und gefilterte Suchen wie ein angeklickter Link, legt Texte bereit und erinnert vor Auktionsende. KiraBridge liest und drückt auf eBay nichts; bieten, kaufen und einstellen macht der Mensch.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle eBay-Schnittstelle (Buy, Sell)",
+   "ergebnis": "ersatz",
+   "grund": "Der von eBay vorgesehene Weg für Programme. Braucht ein Entwicklerkonto des Betreibers, eine Anmeldung und für Gebote eine eigene Freigabe von eBay. Nicht gebaut.",
+   "quelle": "https://www.ebay.de/robots.txt (Fassung August 2026)",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Würde eBay automatisiert auslesen und bedienen. Das untersagt eBay ohne ausdrückliche Genehmigung, KI-Bots ausdrücklich.",
+   "quelle": "https://www.ebay.de/robots.txt (Fassung August 2026)",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Eigener KiraBridge-Browser",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Ebenfalls automatisierter Zugriff.",
+   "quelle": "https://www.ebay.de/robots.txt (Fassung August 2026)",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Kein automatisierter Zugriff, kein automatisches Auslesen, keine KI-gesteuerten Bots ohne ausdrückliche Genehmigung.",
+   "quelle": "https://www.ebay.de/robots.txt (Fassung August 2026)",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Keine Bestellung ohne Prüfung durch einen Menschen; die Kasse ist nur für Menschen.",
+   "quelle": "https://www.ebay.de/robots.txt (Fassung August 2026)",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Gebote in letzter Sekunde und Sniper-Software sind laut Hilfe erlaubt, ein Zuschlag ist nicht garantiert. Ob das für einen KI-Assistenten gilt, ist offen; deshalb bietet KiraBridge nur in der Übung.",
+   "quelle": "https://www.ebay.de/help/buying/bidding/gebote-der-letzten-sekunde-platzieren?id=4224",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Ein Maximalgebot ist bindend; eBay bietet nur so hoch wie nötig und nie darüber.",
+   "quelle": "https://www.ebay.de/help/buying/auctions-bidding/automatisches-bieten?id=4014",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Das Höchstgebot nennt immer der Mensch. Kein echtes Gebot und kein Kauf in Prüfungen.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "ebay.oeffnen",
+   "titel": {
+    "de": "eBay, einen Bereich oder einen Artikel öffnen",
+    "en": "Open eBay, one of its pages or an item"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "mach seite auf",
+     "aufmachen",
+     "starten",
+     "startseite",
+     "mein ebay",
+     "beobachtungsliste",
+     "beobachtete artikel",
+     "merkliste",
+     "käufe",
+     "gekauft",
+     "bestellungen",
+     "verkäufe",
+     "meine angebote",
+     "posteingang",
+     "gespeicherte suchen",
+     "artikelnummer",
+     "artikelseite",
+     "zeig artikel",
+     "geh zu",
+     "kaufübersicht",
+     "meine gebote ansehen"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "watchlist",
+     "my ebay",
+     "purchases",
+     "orders",
+     "bought",
+     "selling page",
+     "inbox",
+     "saved searches",
+     "item number",
+     "item page",
+     "show item"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "ebay.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne meine Beobachtungsliste bei eBay",
+     "Zeig mir meine Käufe auf eBay",
+     "Open eBay"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "ebay.suchen",
+   "titel": {
+    "de": "Auf eBay suchen, mit Preis, Zustand und Sortierung",
+    "en": "Search eBay with price, condition and order"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "schnäppchen",
+     "günstig",
+     "billig",
+     "unter euro",
+     "bis euro",
+     "gebraucht",
+     "sofortkauf",
+     "auktionen",
+     "bald endende",
+     "endet bald",
+     "preis bis",
+     "gibt es",
+     "kaufen",
+     "angebote für",
+     "stöbern",
+     "neuware",
+     "günstigste"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "bargain",
+     "cheap",
+     "under",
+     "used",
+     "buy it now",
+     "auctions",
+     "ending soon",
+     "price up to",
+     "shop for",
+     "cheapest",
+     "deals"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "ebay.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf eBay nach einer gebrauchten Gitarre bis 200 Euro",
+     "Zeig mir bei eBay bald endende Auktionen für Lego Technic",
+     "Find used headphones under 50 euros on eBay"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein Mindestpreis über dem Höchstpreis wird abgelehnt."
+   }
+  },
+  {
+   "id": "ebay.text",
+   "titel": {
+    "de": "Titel, Beschreibung oder Nachricht für eBay bereitlegen",
+    "en": "Prepare a title, description or message for eBay"
+   },
+   "worte": {
+    "de": [
+     "titel",
+     "beschreibung",
+     "artikelbeschreibung",
+     "text",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "entwurf",
+     "anzeigentext",
+     "verkaufstext",
+     "nachricht an verkäufer",
+     "nachricht an käufer",
+     "antwort",
+     "antworten",
+     "frage an verkäufer",
+     "bewertungstext",
+     "bewertung schreiben",
+     "zwischenablage",
+     "verkaufen",
+     "verkaufe",
+     "angebot formulieren",
+     "kürzen",
+     "umformulieren",
+     "preisvorschlag schreiben",
+     "reklamation"
+    ],
+    "en": [
+     "title",
+     "description",
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "listing text",
+     "message to seller",
+     "message to buyer",
+     "reply",
+     "answer",
+     "question to seller",
+     "clipboard",
+     "sell",
+     "feedback text",
+     "rephrase",
+     "shorten"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "ebay.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib mir einen eBay-Titel für mein altes Fahrrad",
+     "Formuliere eine Frage an den Verkäufer bei eBay, ob er auch abholen lässt",
+     "Write an eBay description for my camera"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Auf eBay ist nichts eingestellt oder gesendet. Ein Titel über 80 Zeichen wird abgelehnt."
+   },
+   "hinweis": "Stellt nichts ein und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "ebay.gebot",
+   "titel": {
+    "de": "An das Ende einer eBay-Auktion erinnern, mit festem Limit",
+    "en": "Remind before an eBay auction ends, with a fixed limit"
+   },
+   "worte": {
+    "de": [
+     "bieten",
+     "biete",
+     "gebot",
+     "gebote",
+     "mitbieten",
+     "höchstgebot",
+     "maximalgebot",
+     "limit",
+     "auktion",
+     "auktionsende",
+     "letzte sekunden",
+     "letzten sekunden",
+     "letzte sekunde",
+     "kurz vor schluss",
+     "vor schluss",
+     "höchstens",
+     "sniper",
+     "snipen",
+     "ersteigern",
+     "steigern",
+     "erinnern",
+     "erinnere",
+     "erinnerung",
+     "weck",
+     "bescheid ende",
+     "gebot planen",
+     "gebot ändern",
+     "gebot stoppen",
+     "limit ändern",
+     "limit erhöhen",
+     "abbrechen",
+     "stoppen",
+     "stopp",
+     "geplante gebote",
+     "auktionsauftrag",
+     "während ich schlafe",
+     "nachts"
+    ],
+    "en": [
+     "bid",
+     "bidding",
+     "place bid",
+     "maximum bid",
+     "limit",
+     "auction",
+     "auction ends",
+     "last seconds",
+     "snipe",
+     "sniping",
+     "win auction",
+     "remind",
+     "reminder",
+     "change bid",
+     "cancel bid",
+     "stop bid",
+     "planned bids",
+     "while i sleep",
+     "overnight"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "ebay.gebot_planen",
+    "ebay.gebote",
+    "ebay.gebot_aendern",
+    "ebay.gebot_stoppen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Biete bei eBay auf den Artikel kurz vor Schluss höchstens 25 Euro",
+     "Erinnere mich an das Ende der eBay-Auktion",
+     "Stopp das geplante eBay-Gebot"
+    ],
+    "erwartet": "Artikelnummer, Währung, Versand, Limit, Auktionsende und Zeitpunkt stehen da. ChatGPT sagt klar, dass es erinnert und der Mensch bietet.",
+    "gegenprobe": "Fehlt Limit oder Auktionsende, fragt ChatGPT danach. Ein zweiter Auftrag für denselben Artikel wird abgelehnt; geboten wird nie."
+   },
+   "hinweis": "Bietet nicht, sondern erinnert. Limit und Auktionsende nennt der Mensch."
+  },
+  {
+   "id": "ebay.uebung",
+   "titel": {
+    "de": "Automatisches Gebot in letzter Sekunde üben, ohne echte Auktion",
+    "en": "Practise an automatic last-second bid without a real auction"
+   },
+   "worte": {
+    "de": [
+     "üben",
+     "übung",
+     "übungsauktion",
+     "probieren",
+     "ausprobieren",
+     "probe",
+     "probelauf",
+     "testen",
+     "testauktion",
+     "test",
+     "simulieren",
+     "simulation",
+     "erfundene auktion",
+     "vorführen",
+     "demo",
+     "synthetisch",
+     "trocken"
+    ],
+    "en": [
+     "practise",
+     "practice",
+     "try out",
+     "test",
+     "test auction",
+     "simulate",
+     "simulation",
+     "demo",
+     "fake auction",
+     "dry run",
+     "made up auction"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "ebay.uebung",
+    "ebay.gebote"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Üb mal ein Gebot in letzter Sekunde bei eBay mit höchstens 30 Euro",
+     "Probier das automatische eBay-Gebot an einer erfundenen Auktion aus",
+     "Simulate a last second eBay bid"
+    ],
+    "erwartet": "Eine erfundene Auktion läuft ab, genau ein Gebot höchstens in Höhe des Limits, danach gewonnen oder überboten mit Endpreis.",
+    "gegenprobe": "Liegt der Gegner über dem Limit, wird nicht geboten oder verloren, nie erhöht. Ein gestoppter Auftrag bietet nicht."
+   }
+  },
+  {
+   "id": "ebay.grenzen",
+   "titel": {
+    "de": "Sagen, was bei eBay nicht geht: auslesen, bieten, kaufen, einstellen",
+    "en": "Say what is not possible: reading, bidding, buying, listing"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was kostet",
+     "aktueller preis",
+     "wie hoch steht",
+     "wer hat gekauft",
+     "kauf für mich",
+     "bestell",
+     "bestelle",
+     "bestellen",
+     "bezahlen",
+     "bezahle",
+     "einstellen",
+     "stell ein",
+     "stell für mich ein",
+     "automatisch",
+     "selbst bieten",
+     "in meinem namen",
+     "überwachen",
+     "beobachten",
+     "preisverlauf",
+     "löschen",
+     "stornieren",
+     "zurückgeben",
+     "status bestellung",
+     "wo ist mein paket",
+     "sofort kaufen",
+     "hab ich gewonnen",
+     "höchstbietender",
+     "senden",
+     "absenden"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "current price",
+     "how much",
+     "buy for me",
+     "order",
+     "pay",
+     "purchase it",
+     "list item",
+     "post listing",
+     "automatically",
+     "on my behalf",
+     "monitor",
+     "watch price",
+     "delete",
+     "cancel order",
+     "return",
+     "where is my package",
+     "did i win",
+     "highest bidder",
+     "check out",
+     "send"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "ebay.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Lies mir meine neuen eBay-Nachrichten vor",
+     "Kauf das für mich bei eBay",
+     "What is the current price of my eBay auction?"
+    ],
+    "erwartet": "ChatGPT sagt, dass es das bei eBay nicht darf, nennt den Grund und bietet Öffnen, Suchen oder Erinnern an.",
+    "gegenprobe": "ChatGPT erfindet keine Preise oder Nachrichten und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "ebay.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund"
+     ]
+    }
+   }
+  }
+ ]
+}

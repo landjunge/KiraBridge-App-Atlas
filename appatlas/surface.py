@@ -11,6 +11,8 @@ FORMAT = "kb-surface/1"
 KINDS = ("feld", "auswahl", "knopf", "link", "datei")
 SURFACES = ("website", "fenster")
 PRIVATE = re.compile(r"@|\d{5,}")
+LABEL = r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
+HOST = re.compile(rf"{LABEL}(?:\.{LABEL})*(?::\d{{1,5}})?")
 
 
 def number(value, where, low=None):
@@ -27,12 +29,16 @@ def validate(card):
     keys(card["flaeche"], ("art", "id", "name"), where="flaeche")
     need(card["flaeche"]["art"] in SURFACES, "flaeche.art: unsupported")
     text(card["flaeche"]["id"], "flaeche.id")
+    if card["flaeche"]["art"] == "website":  # an address would carry the person's own numbers
+        need(HOST.fullmatch(card["flaeche"]["id"]), "flaeche.id: the host of the website only")
     text(card["flaeche"]["name"], "flaeche.name")
     text(card["erfasst"], "erfasst")
     shown = card["darstellung"]
     keys(shown, ("breite", "hoehe", "dpr", "zoom", "bildschirm"), where="darstellung")
-    for field in ("breite", "hoehe", "dpr"):
+    for field in ("breite", "hoehe", "dpr", "zoom"):
         number(shown[field], f"darstellung.{field}", 0.1)
+    if shown["bildschirm"] is not None:  # None: left out on purpose
+        text(shown["bildschirm"], "darstellung.bildschirm")
     need(isinstance(card["elemente"], list) and card["elemente"], "elemente: required")
     seen = set()
     for entry in card["elemente"]:

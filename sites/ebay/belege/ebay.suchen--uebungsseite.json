@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.suchen",
+ "digest": "304ec642e03963973aee071f35834a9ad59160d0b2d4a9c1a6dee200ec9a4c7d",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T00:40:35+0100",
+ "kirabridge": "Quellstand c900d2bd, nicht installiert",
+ "beobachtet": "Suche mit Preis, Art, Zustand und Sortierung in Chrome geöffnet, falsche Preisspanne abgelehnt"
+}

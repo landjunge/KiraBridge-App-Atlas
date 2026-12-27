@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.text",
+ "digest": "2dfd0b61805d394b5d5c01dca4a0efd4a0d90c0423917577fc67d7fbd45f8a76",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T00:40:36+0100",
+ "kirabridge": "Quellstand c900d2bd, nicht installiert",
+ "beobachtet": "Titel in die Test-Zwischenablage gelegt, zu langer Titel abgelehnt, nichts eingestellt"
+}

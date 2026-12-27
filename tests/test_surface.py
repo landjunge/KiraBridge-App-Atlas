@@ -17,6 +17,8 @@ CARD = {
 class Surface(unittest.TestCase):
     def test_valid(self):
         self.assertIs(validate(CARD), CARD)
+        validate({**CARD, "flaeche": {**CARD["flaeche"], "id": "127.0.0.1:8123"}})
+        validate({**CARD, "darstellung": {**CARD["darstellung"], "bildschirm": None}})
 
     def test_refused(self):
         def entry(**more):
@@ -27,6 +29,11 @@ class Surface(unittest.TestCase):
         double["elemente"] *= 2
         for card in (entry(wert="geheim"), entry(name="mia@example.org"), entry(name="Nr 1234567"),
                      entry(relativ=[1, 2]), entry(wirkung="kaufen"), entry(art="bild"), double,
+                     *({**CARD, "flaeche": {**CARD["flaeche"], "id": bad}} for bad in (
+                         "https://example.org/users/12?email=mia", "example.org/users", "a b",
+                         "mia@example.org")),
+                     *({**CARD, "darstellung": {**CARD["darstellung"], **bad}} for bad in (
+                         {"zoom": None}, {"zoom": 0}, {"zoom": True}, {"bildschirm": {"x": 1}})),
                      {**CARD, "version": 0}, {**CARD, "elemente": []}, {**CARD, "extra": 1}):
             with self.assertRaises(CardError):
                 validate(card)

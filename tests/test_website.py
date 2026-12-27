@@ -227,6 +227,7 @@ class Bot(unittest.TestCase):
     def test_next_website_waits_for_acceptance(self):
         with workspace() as root:
             (root / "reihenfolge.json").write_text(f'["{REFERENCE}", "ebay", "quoka"]', "utf-8")
+            shutil.rmtree(root / "ebay")  # as before its profile was begun
             with self.assertRaises(CardError):
                 webbot.begin("ebay", root)
             loaded = site.load(REFERENCE, root)
@@ -253,6 +254,12 @@ class Bot(unittest.TestCase):
             with self.assertRaisesRegex(CardError, "zuerst discord"):
                 webbot.begin("ebay", root)
 
+    def test_ebay_never_offers_a_real_bid_or_purchase(self):
+        profile = site.load("ebay")["site"]
+        self.assertEqual(site.export(site.load("ebay"))["rubrik"], "Marktplätze")
+        self.assertNotIn("freigabe", {f["wirkung"] for f in profile["funktionen"]})
+        self.assertEqual(profile["zustaende"], [])
+
     def test_a_website_without_page_states_is_checked_without_a_tab(self):
         with workspace() as root:
             loaded = site.load("discord", root)
@@ -266,6 +273,39 @@ class Bot(unittest.TestCase):
                 "ok": False, "fehler": "status_unbekannt", "hinweis": "antwortet nicht"}})
             self.assertFalse(webbot.check(loaded, down)["bestanden"])
             self.assertNotIn("Schablone an", webbot.tasks(loaded))
+
+    def test_a_filtered_answer_can_stop_the_run_and_show_a_twin(self):
+        with workspace() as root:
+            loaded = site.load(REFERENCE, root)
+            state = next(s for s in loaded["site"]["zustaende"] if s["id"] == "anzeige-formular")
+
+            class Later(Fake):
+                extra = None
+
+                def call(self, card, params=None):
+                    answer = super().call(card, params)
+                    word = (params or {}).get("suche", "")
+                    return self.extra(answer) if card == "schablone.karte" and word else answer
+
+            fake = Later(loaded)
+            fake.at = state
+            fake.extra = lambda answer: {"ok": False, "fehler": "anmeldung_noetig"}
+            with self.assertRaises(webbot.Stopped):
+                webbot.see(fake, state)
+            self.assertEqual(sum(c == "schablone.karte" for c, _ in fake.asked), 2)
+            fake.extra = lambda answer: {**answer, "elemente": answer["elemente"] + [
+                {"id": "feld.titel-zwei", "rechteck": [0.1, 0.1, 0.1, 0.01]}]}
+            self.assertIn("titel: 2-mal vorhanden", webbot.see(fake, state)["fehler"])
+            fake.extra = lambda answer: {"ok": False, "hinweis": "gerade nicht"}
+            self.assertIn("gerade nicht", webbot.see(fake, state)["fehler"][0])
+
+    def test_no_map_is_kept_of_a_page_that_was_not_reached(self):
+        with workspace() as root:
+            loaded = site.load(REFERENCE, root)
+            fake = Fake(loaded, **{"browser.oeffnen": {"ok": False, "hinweis": "lädt nicht"}})
+            with self.assertRaisesRegex(CardError, "not reached"):
+                webbot.learn(loaded, fake)
+            self.assertNotIn("schablone.erfassen", [c for c, _ in fake.asked])
 
     def test_proofs_hold_nothing_personal(self):
         with workspace() as root:

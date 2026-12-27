@@ -69,3 +69,11 @@ another one ends the run.
 The bot is written to run on Windows as well. It finds `kirabridge.exe` or a start file such as
 `KiraBridge.cmd` by name or by `--kirabridge PATH`, and passes values through the input, so quotes,
 percent signs and every letter arrive unchanged. The page maps are the same on all systems.
+
+## Stand eBay, 27.12.2026
+
+- eBay untersagt automatisierten Zugriff und KI-Bots ohne Genehmigung, erlaubt laut Hilfe aber Sniper-Software (Quellen im Profil). Deshalb keine Seitenkarten, kein Auslesen, kein echtes Gebot, kein Kauf.
+- Bei echten Auktionen erinnert KiraBridge mit Artikel und Limit, der Mensch bietet. Das automatische Gebot läuft nur an einer erfundenen Auktion.
+- `uebungsseite`: alle sechs Funktionen mit eigenen Tests, dazu ein Durchlauf mit echtem Zeitgeber-Prozess. In Chrome gesehen: gefilterte Suche geöffnet, Beobachtungsliste führt zur eBay-Anmeldung. Die übrigen Bereiche hinter der Anmeldung sind nicht angesehen.
+- `chatgpt`: offen, braucht eine installierte Testfassung.
+- Offene Entscheidung: eine Genehmigung von eBay oder die offizielle Schnittstelle für echte Gebote.
