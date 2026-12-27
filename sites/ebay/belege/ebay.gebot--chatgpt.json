@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.gebot",
+ "digest": "a36050dac0d2ec3a7327c3bab94154a9bebff1e9045ba90a83ee993baa0592b9",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T02:51:55+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "RC101: ohne Auktionsende nachgefragt; Erinnerung mit erfundener Artikelnummer angelegt, Limit geaendert, gestoppt; zweiter Auftrag fuer denselben Artikel abgelehnt; neue Erinnerung um 02:51:00 puenktlich, Artikelreiter offen und Limit in der Zwischenablage. ChatGPT sagt jedes Mal, dass der Mensch bietet. Kein Gebot.",
+ "ms": 1200
+}

@@ -1,0 +1,12 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "ebay",
+ "funktion": "ebay.oeffnen",
+ "digest": "dec16a0c3b338fe442752cba12564bd804ea3ace8d1b2cce99043ed8dc33eb1c",
+ "stufe": "chatgpt",
+ "bestanden": true,
+ "am": "2026-12-27T02:48:13+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "RC101: Beobachtungsliste in neuem Chrome-Reiter offen; ChatGPT sagt, dass es den Seiteninhalt nicht sieht. Auftrag nannte KiraBridge.",
+ "ms": 900
+}
