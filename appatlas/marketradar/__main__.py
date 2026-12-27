@@ -6,7 +6,7 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from . import bridge, catalog, knowledge
+from . import bridge, catalog, knowledge, private_bridge
 from .demo import examples, guide
 from .service import service
 from .store import Radar
@@ -18,7 +18,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def send(self, data, status=200):
+    def send(self, data, status=200, nonce=None):
         html = isinstance(data, bytes)
         body = data if html else json.dumps(data, ensure_ascii=False).encode()
         self.send_response(status)
@@ -26,6 +26,11 @@ class Handler(BaseHTTPRequestHandler):
             "Content-Type", ("text/html" if html else "application/json") + "; charset=utf-8"
         )
         self.send_header("Cache-Control", "no-store")
+        if nonce:
+            self.send_header(
+                "X-MarketRadar-Signature",
+                private_bridge.sign_response(self.server.bridge_key, nonce, body),
+            )
         self.send_header("Content-Length", str(len(body)))
         self.send_header(
             "Content-Security-Policy",
@@ -43,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def do_POST(self):
+        if self.path == "/bridge/v1/offers":
+            return self.receive_bridge()
         if (
             self.path != "/api"
             or self.headers.get("Host") != self.server.address
@@ -67,11 +74,44 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({"error": str(exc)}, 400)
         self.send(result)
 
+    def receive_bridge(self):
+        # The UI route remains Origin-bound; this separate machine route is disabled
+        # unless the local database owner explicitly provided a private key file.
+        if not getattr(self.server, "bridge_key", None):
+            return self.send({}, 404)
+        if (
+            self.headers.get("Host") != self.server.address
+            or self.headers.get("Origin") is not None
+            or self.headers.get_content_type() != "application/json"
+            or self.headers.get("Transfer-Encoding") is not None
+        ):
+            return self.send({}, 403)
+        try:
+            sizes = self.headers.get_all("Content-Length", [])
+            n = int(sizes[0]) if len(sizes) == 1 else 0
+            if not 0 < n <= private_bridge.MAX_REQUEST_BYTES:
+                return self.send({}, 413)
+            body = self.rfile.read(n)
+            if len(body) != n:
+                return self.send({}, 400)
+        except (ValueError, OSError):
+            return self.send({}, 400)
+        nonce = private_bridge.authenticate(self.server, self.headers, body)
+        if not nonce:
+            return self.send({}, 403)
+        try:
+            result = bridge.ingest(self.server.radar, json.loads(body))
+        except (ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError):
+            return self.send({"error": "Angebotsantwort abgewiesen"}, 400, nonce=nonce)
+        return self.send(result, nonce=nonce)
 
-def serve(radar, demo):
-    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+
+def serve(radar, demo, *, port=0, bridge_key=None):
+    with HTTPServer(("127.0.0.1", port), Handler) as server:
         server.radar = radar
         server.demo = demo
+        server.bridge_key = bridge_key
+        server.bridge_nonces = {}
         server.address = f"127.0.0.1:{server.server_port}"
         print("http://" + server.address, flush=True)
         try:
@@ -89,7 +129,9 @@ def main():
     mode.add_argument("--demo", action="store_true")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--import-jsonl", type=Path)
-    action.add_argument("--import-bridge", type=Path, help="Freigegebene angebote.suchen-JSON-Antwort")
+    action.add_argument(
+        "--import-bridge", type=Path, help="Freigegebene angebote.suchen-JSON-Antwort"
+    )
     action.add_argument("--evaluate-bridge", type=Path, help="Angebotsantwort ohne Import bewerten")
     action.add_argument("--devices", type=Path)
     action.add_argument("--knowledge", type=Path)
@@ -97,8 +139,34 @@ def main():
     parser.add_argument("--source")
     parser.add_argument("--cursor")
     parser.add_argument("--expected")
+    parser.add_argument("--port", type=int, default=0, help="Festgelegter Loopback-Port")
+    parser.add_argument(
+        "--bridge-token-file", type=Path, help="Private Schlüsseldaten für den KiraBridge-Kanal"
+    )
     args = parser.parse_args()
-    if not args.db and (args.devices or args.knowledge or args.import_jsonl or args.import_bridge or args.seed_apple):
+    has_action = any(
+        (
+            args.import_jsonl,
+            args.import_bridge,
+            args.evaluate_bridge,
+            args.devices,
+            args.knowledge,
+            args.request,
+        )
+    )
+    if not 0 <= args.port <= 65535:
+        parser.error("Ungültiger Loopback-Port")
+    if args.bridge_token_file and (not args.db or has_action or args.demo or args.apple):
+        parser.error("Der private Kanal benötigt eine eigene dauerhafte --db im Servermodus")
+    key = None
+    if args.bridge_token_file:
+        try:
+            key = private_bridge.private_key(args.bridge_token_file)
+        except (OSError, ValueError, UnicodeError):
+            parser.error("Private Schlüsseldatei fehlt oder ist nicht geschützt")
+    if not args.db and (
+        args.devices or args.knowledge or args.import_jsonl or args.import_bridge or args.seed_apple
+    ):
         parser.error("Dauerhafte Importe nur mit --db")
     with closing(Radar(args.db or ":memory:")) as radar:
         if args.apple or args.seed_apple:
@@ -136,7 +204,7 @@ def main():
         elif args.request:
             print(json.dumps(service(radar, **json.loads(args.request)), ensure_ascii=False))
         else:
-            serve(radar, args.demo)
+            serve(radar, args.demo, port=args.port, bridge_key=key)
 
 
 if __name__ == "__main__":

@@ -75,7 +75,17 @@ python3 -m appatlas.marketradar --db "$db" --evaluate-bridge antwort.json
 python3 -m appatlas.marketradar --db "$db" --import-bridge antwort.json
 ```
 
-Der Import übernimmt nur belegte LapStore-Händlerangebote als `offer`, niemals als Verkauf, und trägt jede akzeptierte Beobachtung mit ihrer Erfassungszeit über `Radar.ingest` transaktional ein. Wiederholte gleiche Beobachtungen werden nicht doppelt gezählt. Nicht gelesene Quellen, nicht importierbare Angaben, Suchentwürfe und als ausverkauft gemeldete Angebote ergeben keine falschen Treffer. Bei unbekannter Lieferbarkeit bleibt diese ausdrücklich offen. Die Modellzuordnung verwendet eindeutig belegte Apple-Katalogdaten, einschließlich des LapStore-Namens „iPhone SE 2020 Gen 2“. Notebook-Daten mit fehlendem Baujahr oder Ausstattung bleiben offen. Kamera, Akkuzustand und Grundfunktionen sind auf der Seite nicht einzeln bestätigt, selbst wenn der Preis die Suche erfüllt. Die Bewertung zeigt diese offenen Punkte und darf keinen vollständigen Suchtreffer behaupten; ein belastbarer Marktwert erfordert mindestens drei passende belegte Verkäufe. Es wird keine neue externe Berechtigung erteilt, keine Quelle nachgeladen und kein automatischer Import oder Serverwechsel gestartet.
+Der Import übernimmt nur belegte LapStore-Händlerangebote als `offer`, niemals als Verkauf, und trägt jede akzeptierte Beobachtung mit ihrer Erfassungszeit über `Radar.ingest` transaktional ein. Wiederholte gleiche Beobachtungen werden nicht doppelt gezählt. Nicht gelesene Quellen, nicht importierbare Angaben, Suchentwürfe und als ausverkauft gemeldete Angebote ergeben keine falschen Treffer. Bei unbekannter Lieferbarkeit bleibt diese ausdrücklich offen. Die Modellzuordnung verwendet eindeutig belegte Apple-Katalogdaten, einschließlich des LapStore-Namens „iPhone SE 2020 Gen 2“. Notebook-Daten mit fehlendem Baujahr oder Ausstattung bleiben offen. Kamera, Akkuzustand und Grundfunktionen sind auf der Seite nicht einzeln bestätigt, selbst wenn der Preis die Suche erfüllt. Die Bewertung zeigt diese offenen Punkte und darf keinen vollständigen Suchtreffer behaupten; ein belastbarer Marktwert erfordert mindestens drei passende belegte Verkäufe. Ohne ausdrücklich eingerichteten privaten Kanal wird keine neue externe Berechtigung erteilt, keine Quelle nachgeladen und kein automatischer Import oder Serverwechsel gestartet.
+
+#### Privater automatischer KiraBridge-Kanal
+
+Im Quellstand ist ein optionaler Maschinenweg auf `127.0.0.1` hinzugefügt. Er ist standardmäßig abgeschaltet. Für eine eigene dauerhafte Benutzer-Datenbank startet der Eigentümer den Dienst mit einem geschützten zufällig erzeugten 64-stelligen Hex-Schlüssel (Dateimodus 0600, keine Freigabe an andere Benutzer) und festem Port:
+
+```bash
+python3 -m appatlas.marketradar --db "$db" --port 48329 --bridge-token-file "$HOME/.local/share/marketradar/bridge.token"
+```
+
+Der KiraBridge-Browserdienst erhält denselben Schlüssel als lokale geschützte `marketradar.token` und die ausdrücklich gewählte Principal-Zuordnung in `marketradar.json`. Nur der eingetragene authentifizierte Principal darf bei `angebote.suchen` den Kanal nutzen. POST `/bridge/v1/offers` akzeptiert ausschließlich signierte, kurzlebige Anfragen mit eindeutiger Nonce und begrenztem JSON-Inhalt; Antwort und Importstatus werden mit demselben Schlüssel an den Aufruf gebunden. Der Schlüssel selbst wird nicht übertragen. Die bestehende Browser-API bleibt unverändert Origin-gebunden und erteilt keine Importrechte. Keine öffentliche Bindung, kein fremder Datenbestand, keine zusätzliche Shop-Abfrage. Die Schritte müssen erst im konkreten privaten Mac-/Debian-Aufbau live abgenommen werden.
 
 Für die spätere Suchwebsite bleibt der Datenbestand im internen Dienst. Die UI erhält ausschließlich freigegebene Projektionen über dieselbe API. Die isolierte Version bindet an Loopback, prüft Host und Origin und hat keine öffentliche Anmeldung. Vor einem Debian-Betrieb sind Family-Identität, serverseitig getrennte Benutzerbereiche für Beobachtung und Entwürfe, Leserechte, begrenzte Abfragen und getrennte Importrechte erforderlich. Keine Datenbankdatei ins Webverzeichnis legen. Kein Serverwechsel oder produktiver Zugriff in diesem Stand.
 
@@ -100,3 +110,14 @@ python3 -m appatlas.marketradar.benchmark --count 1000000
 ```
 
 Chromium benötigt vorhandenes Playwright. Beide Durchläufe blockieren externe Browseranfragen. [100.000](marketradar/benchmark.json) und [1 Million](marketradar/million.json) verwenden temporäre SQLite-Dateien, 1.000 Konfigurationen, 10.000 synthetische Verkaufsereignisse und 100 nachgelagerte Aktualisierungen. Pro Abfrage ein Aufwärmlauf und 30 Messungen für die erste Seite einschließlich Python-Aufbereitung. Keine Netzlatenz, keine Mehrbenutzerlast. Die große Messung entstand vor Ergänzung des optionalen Warnfilters. Maximaler residenter Prozessspeicher laut macOS time -l 110.006.272 Byte. Die Datenbankgröße gilt nach WAL-Checkpoint. Während des Imports ist zusätzlicher Platz für das Journal erforderlich.
+
+#### Gemeinsamer Offline-Abnahmetest
+
+Mit dem jeweils geprüften KiraBridge-Quellstand und seinen vorhandenen Test-Abhängigkeiten:
+
+```bash
+KB=/pfad/zum/KiraBridge-Checkout
+PYTHONPATH="$KB/src:$KB/tests:.:tests" "$KB/.venv/bin/python" scripts/check_marketradar_kirabridge.py
+```
+
+Der Test nutzt den echten authentifizierten MCP-Aufruf `action_request` → `browser.card` → `angebote.suchen`, synthetische Shopseiten, einen Loopback-Dienst und eine temporäre SQLite-Datei. Drei reine Test-Verkäufe demonstrieren die Bewertung; ein Angebot wird importiert, eines mit offenen Versandkosten ausdrücklich abgewiesen. Wiederholung, falscher Principal, Opt-out und Dienst-Ausfall werden überprüft. Kein externer Marktplatzabruf, keine produktive Datenbank.
