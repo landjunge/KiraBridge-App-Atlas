@@ -1,0 +1,348 @@
+{
+ "format": "kb-site/1",
+ "id": "tiktok",
+ "version": 1,
+ "name": "TikTok",
+ "host": "www.tiktok.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf TikTok nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "TikTok lässt das Auslesen nur mit eigener Software oder schriftlicher Genehmigung zu, und die robots.txt sperrt Suche und KI-Programme.",
+   "quelle": "https://www.tiktok.com/legal/page/eea/terms-of-service/de",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Ungeprüfte Anwendungen dürfen nur privat sichtbare Beiträge anlegen.",
+   "quelle": "https://developers.tiktok.com/doc/content-posting-api-get-started",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "TikTok lässt das Auslesen nur mit eigener Software oder schriftlicher Genehmigung zu, und die robots.txt sperrt Suche und KI-Programme.",
+   "quelle": "https://www.tiktok.com/legal/page/eea/terms-of-service/de",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Coins, Geschenke und Promote kosten Geld; Käufe im Web sind nur ungenutzt und 14 Tage lang widerrufbar",
+   "quelle": "https://www.tiktok.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "tiktok.oeffnen",
+   "titel": {
+    "de": "TikTok, einen Bereich oder einen Link öffnen",
+    "en": "Open TikTok, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "studio",
+     "upload seite",
+     "analytics",
+     "statistik seite",
+     "kommentare verwalten",
+     "nachrichten seite",
+     "live",
+     "folge ich",
+     "entdecken",
+     "meine videos",
+     "hashtag seite"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "studio",
+     "upload page",
+     "analytics",
+     "manage comments",
+     "messages",
+     "live",
+     "following",
+     "my videos"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "tiktok.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne TikTok Studio",
+     "Zeig mir die TikTok-Analytics-Seite",
+     "Open TikTok"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "tiktok.suchen",
+   "titel": {
+    "de": "Auf TikTok suchen",
+    "en": "Search TikTok"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "videos",
+     "videos über",
+     "nutzer",
+     "trend",
+     "trends"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "videos",
+     "videos about",
+     "users",
+     "trend"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "tiktok.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf TikTok Videos über Sauerteig",
+     "Find TikTok videos about cats"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "tiktok.text",
+   "titel": {
+    "de": "Text für TikTok prüfen und bereitlegen",
+    "en": "Check and prepare a text for TikTok"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "beschreibung",
+     "videobeschreibung",
+     "caption",
+     "hashtags",
+     "bio"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "description",
+     "caption",
+     "hashtags",
+     "bio"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "tiktok.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib eine TikTok-Beschreibung mit Hashtags",
+     "Write a TikTok caption"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf TikTok ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "tiktok.grenzen",
+   "titel": {
+    "de": "Sagen, was bei TikTok nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "aufrufe",
+     "wie viele aufrufe",
+     "lade hoch",
+     "hochladen",
+     "folgen",
+     "folge",
+     "like",
+     "coins",
+     "promote",
+     "herunterladen",
+     "ki kennzeichnen",
+     "werbung kennzeichnen"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "views",
+     "upload",
+     "follow",
+     "like",
+     "coins",
+     "promote",
+     "download",
+     "label"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "tiktok.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Lade das Video bei TikTok hoch",
+     "Was kosten TikTok-Coins?"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "tiktok.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  }
+ ]
+}

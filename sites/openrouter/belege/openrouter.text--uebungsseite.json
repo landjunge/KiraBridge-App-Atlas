@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "openrouter",
+ "funktion": "openrouter.text",
+ "digest": "36f24803985b9330f3b3faacfc8115ee2806b39df526741da9f72cd2e3fe5669",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:14:47+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

@@ -1,0 +1,323 @@
+{
+ "format": "kb-site/1",
+ "id": "suno",
+ "version": 1,
+ "name": "Suno",
+ "host": "suno.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf Suno nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Suno untersagt in seinen Bedingungen Roboter und automatisches Sammeln, und jede Generierung kostet Credits. Eine offene Programmierschnittstelle wurde nicht gefunden.",
+   "quelle": "https://suno.com/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "nicht_gefunden",
+   "grund": "In Bedingungen und Hilfe keine offene Schnittstelle gefunden; Angebote Dritter werden nicht verwendet.",
+   "quelle": "https://suno.com/terms",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Suno untersagt in seinen Bedingungen Roboter und automatisches Sammeln, und jede Generierung kostet Credits. Eine offene Programmierschnittstelle wurde nicht gefunden.",
+   "quelle": "https://suno.com/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: 10 Credits je Klick auf Create, das ergibt zwei Songs (v6.1); Zusätze und Max Mode kosten mehr",
+   "quelle": "https://suno.com/pricing",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Free: 50 Credits am Tag, nur private, nicht kommerzielle Nutzung",
+   "quelle": "https://suno.com/pricing",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Pro 10 $ mit 2.500, Premier 30 $ mit 10.000, Platinum 120 $ mit 15.000 Credits im Monat",
+   "quelle": "https://suno.com/pricing",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Den eigenen Stand zeigt nur das Konto: suno.oeffnen mit guthaben",
+   "quelle": "https://suno.com/pricing",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "suno.oeffnen",
+   "titel": {
+    "de": "Suno, einen Bereich oder einen Link öffnen",
+    "en": "Open Suno, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "erstellen seite",
+     "bibliothek",
+     "meine songs",
+     "credits anzeigen",
+     "meine credits",
+     "credits",
+     "guthaben",
+     "kontostand",
+     "wie viele credits",
+     "konto",
+     "preise seite",
+     "entdecken"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "create page",
+     "library",
+     "my songs",
+     "credits left",
+     "how many credits",
+     "account",
+     "explore"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "suno.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Zeig mir bei Suno meine Credits",
+     "Öffne meine Suno-Bibliothek",
+     "Open Suno"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "suno.text",
+   "titel": {
+    "de": "Text für Suno prüfen und bereitlegen",
+    "en": "Check and prepare a text for Suno"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "songtext",
+     "lyrics",
+     "strophe",
+     "refrain",
+     "stil",
+     "musikstil",
+     "genre",
+     "prompt",
+     "stilbeschreibung",
+     "liedtext"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "lyrics",
+     "verse",
+     "chorus",
+     "style",
+     "genre",
+     "prompt"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "suno.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib einen Songtext für Suno über Regen in Köln",
+     "Mach mir eine Stilbeschreibung für Suno, düsterer Techno"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf Suno ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "suno.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Suno nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "generieren",
+     "generiere",
+     "generier",
+     "erzeuge",
+     "mach song",
+     "herunterladen",
+     "download",
+     "suchen",
+     "kommerziell",
+     "verkaufen",
+     "künstlernamen",
+     "credits pro song",
+     "verlängern"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "generate",
+     "make song",
+     "download",
+     "commercial",
+     "artist name",
+     "credits per song",
+     "extend",
+     "search"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "suno.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Generiere mir den Song bei Suno",
+     "Was kostet ein Song bei Suno?"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "suno.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  }
+ ]
+}

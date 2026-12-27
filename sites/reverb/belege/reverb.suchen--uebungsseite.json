@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "reverb",
+ "funktion": "reverb.suchen",
+ "digest": "d1e2574cfe7481dafdd6c3372858fe50da4ca4e9a31646e491678fee5bb0d833",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:13:45+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}

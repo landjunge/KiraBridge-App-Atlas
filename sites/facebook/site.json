@@ -1,0 +1,356 @@
+{
+ "format": "kb-site/1",
+ "id": "facebook",
+ "version": 1,
+ "name": "Facebook",
+ "host": "www.facebook.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf Facebook nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Facebook untersagt automatisierten Zugriff und das Sammeln von Daten ohne vorherige Erlaubnis.",
+   "quelle": "https://www.facebook.com/legal/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Für eigene Seiten, mit Berechtigung pages_manage_posts.",
+   "quelle": "https://developers.facebook.com/docs/pages-api/posts",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Facebook untersagt automatisierten Zugriff und das Sammeln von Daten ohne vorherige Erlaubnis.",
+   "quelle": "https://www.facebook.com/legal/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Beitrag bewerben, Anzeigen, Meta Verified und das Abo ohne Werbung kosten Geld; Preise zeigt Facebook",
+   "quelle": "https://www.facebook.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "facebook.oeffnen",
+   "titel": {
+    "de": "Facebook, einen Bereich oder einen Link öffnen",
+    "en": "Open Facebook, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "nachrichten seite",
+     "messenger",
+     "benachrichtigungen",
+     "meine seite",
+     "seitenverwaltung",
+     "business suite",
+     "planer",
+     "gruppen",
+     "veranstaltungen",
+     "marketplace",
+     "gespeichert",
+     "aktivitätenprotokoll",
+     "störung",
+     "gestört"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "messenger",
+     "notifications",
+     "my page",
+     "business suite",
+     "planner",
+     "groups",
+     "events",
+     "marketplace",
+     "saved",
+     "activity log",
+     "down"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "facebook.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne die Business Suite von Facebook",
+     "Bring mich zu meinen Facebook-Gruppen",
+     "Open Facebook"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "facebook.suchen",
+   "titel": {
+    "de": "Auf Facebook suchen",
+    "en": "Search Facebook"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "personen",
+     "seiten finden",
+     "gruppen finden",
+     "beiträge über"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "people",
+     "pages",
+     "groups about",
+     "posts about"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "facebook.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf Facebook Gruppen für Modellbau",
+     "Find people on Facebook called Kramer"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "facebook.text",
+   "titel": {
+    "de": "Text für Facebook prüfen und bereitlegen",
+    "en": "Check and prepare a text for Facebook"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "beitrag",
+     "beitragstext",
+     "post",
+     "posting",
+     "bio",
+     "nachricht an",
+     "kommentar antworten"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "post text",
+     "write post",
+     "post",
+     "status update",
+     "bio",
+     "message to"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "facebook.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib einen Facebook-Beitrag zum Sommerfest",
+     "Write a Facebook post about our concert"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf Facebook ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "facebook.grenzen",
+   "titel": {
+    "de": "Sagen, was bei Facebook nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "like",
+     "liken",
+     "teilen",
+     "einladen",
+     "bewerben",
+     "werbung schalten",
+     "werbung",
+     "verified",
+     "statistik",
+     "reichweite",
+     "kommentar löschen"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "like",
+     "share",
+     "invite",
+     "boost",
+     "ads",
+     "verified",
+     "insights",
+     "reach"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "facebook.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Poste das auf Facebook",
+     "Lies mir die Facebook-Kommentare vor"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "facebook.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  }
+ ]
+}

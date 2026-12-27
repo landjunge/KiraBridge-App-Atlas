@@ -319,12 +319,17 @@ def record(loaded, function_id, level, passed, seen, version, ms=None):
 
 
 def begin(name, root=sites.ROOT):
-    """Start the profile of the next website. Refused while the one before it is not accepted."""
-    due = sites.upcoming(root)
+    """Start the profile of a website. Refused while one before it has neither been accepted nor
+    prepared as a tested source; several prepared ones share one package and are then accepted
+    one by one."""
     need(name in sites.order(root), f"{name} is not in the order of websites")
-    if due["website"] != name or due["wartet_auf"]:
-        raise CardError(f"{name} wartet: zuerst {due['website']} abnehmen, es fehlt "
-                        f"{', '.join(due['wartet_auf']) or 'das Profil'}")
+    need(not (Path(root) / name / "site.json").exists(), f"{name} has a profile already")
+    for earlier in sites.order(root)[:sites.order(root).index(name)]:
+        if not (Path(root) / earlier / "site.json").exists():
+            raise CardError(f"{name} wartet: zuerst {earlier}, es fehlt das Profil")
+        state = sites.report(sites.load(earlier, root))
+        if not state["abgenommen"] and not sites.prepared(state):
+            raise CardError(f"{name} wartet: zuerst {earlier} als geprüften Quellstand sichern")
     folder = Path(root) / name
     (folder / "karten").mkdir(parents=True)
     (folder / "belege").mkdir()
@@ -346,7 +351,7 @@ def arguments(sub):
                         ("tasks", "sheet for the trial in ChatGPT"),
                         ("export", "file KiraBridge takes over"),
                         ("record", "take down a trial"),
-                        ("new", "start the next website once the one before is accepted")):
+                        ("new", "start the next website once those before are tested sources")):
         s = act.add_parser(name, help=about)
         s.add_argument("site")
         if name in ("check", "learn", "find", "record"):

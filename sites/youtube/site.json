@@ -1,0 +1,358 @@
+{
+ "format": "kb-site/1",
+ "id": "youtube",
+ "version": 1,
+ "name": "YouTube",
+ "host": "www.youtube.com",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf YouTube nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "YouTube untersagt den Zugriff mit automatisierten Verfahren wie Robotern oder Scrapern ohne Genehmigung.",
+   "quelle": "https://www.youtube.com/t/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Eine Schnittstelle für eigene Kanäle gibt es; sie braucht einen eigenen Google-Zugang. Nicht geprüft.",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "YouTube untersagt den Zugriff mit automatisierten Verfahren wie Robotern oder Scrapern ohne Genehmigung.",
+   "quelle": "https://www.youtube.com/t/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: YouTube Premium, Super Chat, Kanalmitgliedschaft und Werbung kosten Geld; Preise zeigt YouTube",
+   "quelle": "https://www.youtube.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Einen Kanal oder ein Video zu löschen ist endgültig",
+   "quelle": "https://www.youtube.com/robots.txt",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "youtube.oeffnen",
+   "titel": {
+    "de": "YouTube, einen Bereich oder einen Link öffnen",
+    "en": "Open YouTube, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "abos",
+     "verlauf",
+     "playlists",
+     "später ansehen",
+     "kanal",
+     "kanal wechseln",
+     "kanal erstellen",
+     "studio",
+     "analytics",
+     "statistik",
+     "inhalte",
+     "kommentare verwalten",
+     "hochladen seite",
+     "untermenü"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "subscriptions",
+     "history",
+     "playlists",
+     "watch later",
+     "channel",
+     "switch channel",
+     "create channel",
+     "studio",
+     "analytics",
+     "upload page"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "youtube.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne YouTube Studio",
+     "Bring mich auf YouTube zu Später ansehen",
+     "Open YouTube"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "youtube.suchen",
+   "titel": {
+    "de": "Auf YouTube suchen",
+    "en": "Search YouTube"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "video",
+     "videos",
+     "tutorial",
+     "kanäle finden",
+     "musikvideo"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "video",
+     "videos",
+     "tutorial"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "youtube.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Such auf YouTube ein Tutorial zum Löten",
+     "Find videos about modular synths on YouTube"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "youtube.text",
+   "titel": {
+    "de": "Text für YouTube prüfen und bereitlegen",
+    "en": "Check and prepare a text for YouTube"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "videotitel",
+     "beschreibung",
+     "videobeschreibung",
+     "tags",
+     "hashtags",
+     "kanalbeschreibung",
+     "kanalinfo"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "video title",
+     "description",
+     "tags",
+     "hashtags",
+     "channel description"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "youtube.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib eine Videobeschreibung für YouTube",
+     "Der YouTube-Titel ist zu lang, kürz ihn"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf YouTube ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "youtube.grenzen",
+   "titel": {
+    "de": "Sagen, was bei YouTube nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "aufrufe",
+     "wie viele aufrufe",
+     "hochladen",
+     "lade hoch",
+     "abonnieren",
+     "abonniere",
+     "like",
+     "kanal löschen",
+     "premium",
+     "kommentare lesen",
+     "zahlen",
+     "herunterladen"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "views",
+     "upload",
+     "subscribe",
+     "like",
+     "delete channel",
+     "premium",
+     "download"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "youtube.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Wie viele Aufrufe hat mein letztes YouTube-Video?",
+     "Lade das Video auf YouTube hoch"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "youtube.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  }
+ ]
+}

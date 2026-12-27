@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "suno",
+ "funktion": "suno.text",
+ "digest": "2c12ae7121f08591c056ac4374b90dc74e7269c85b5831b9295ac8e43607dd78",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:14:15+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
