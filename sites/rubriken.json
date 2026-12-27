@@ -1,7 +1,7 @@
 {
  "Social Media": ["facebook", "instagram", "tiktok", "reddit", "linkedin"],
  "Kommunikation": ["discord", "telegram"],
- "Marktplätze": ["kleinanzeigen", "ebay", "quoka", "reverb", "aliexpress", "alibaba", "amazon", "refurbed",
+ "Marktplätze": ["angebote", "kleinanzeigen", "ebay", "quoka", "reverb", "aliexpress", "alibaba", "amazon", "refurbed",
                  "backmarket", "rebuy", "lapstore", "buyzoxs"],
  "Kreativ & Medien": ["youtube", "suno"],
  "KI & Entwicklung": ["openrouter", "github"]
