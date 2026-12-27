@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "rebuy",
+ "funktion": "rebuy.suchen",
+ "digest": "65434d33b8f07ea285f42be66cf08e9b5395301ca26e307e1341af6daf3c7c62",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
