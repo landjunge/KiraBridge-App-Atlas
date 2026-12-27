@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "amazon",
+ "funktion": "amazon.text",
+ "digest": "edf1e59e3e071132f20e215c6a5eca199d2a21143071f5794045f54b53f9d2f2",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
