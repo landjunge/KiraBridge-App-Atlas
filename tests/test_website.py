@@ -237,8 +237,25 @@ class Bot(unittest.TestCase):
             with self.assertRaises(CardError):
                 webbot.begin("quoka", root)
             webbot.begin("ebay", root)
+            self.assertEqual(site.upcoming(root)["website"], "ebay")
             # A later failure takes the acceptance back.
             webbot.record(loaded, "anzeigen.liste", "chatgpt", False, "Anzahl stimmte nicht", "x")
+            self.assertEqual(site.upcoming(root)["website"], REFERENCE)
+
+    def test_a_tested_source_lets_the_next_website_begin_without_being_accepted(self):
+        with workspace() as root:
+            (root / "reihenfolge.json").write_text(f'["{REFERENCE}", "ebay"]', "utf-8")
+            shutil.rmtree(root / "ebay")
+            loaded = site.load(REFERENCE, root)
+            needed = [f["id"] for f in loaded["site"]["funktionen"] if f["pflicht"]]
+            for name in needed:
+                webbot.record(loaded, name, "uebungsseite", True, "Ergebnis auf der Seite", "x")
+            webbot.record(loaded, needed[0], "chatgpt", False, "Anzahl stimmte nicht", "x")
+            with self.assertRaises(CardError):  # a known fault holds the next one back
+                webbot.begin("ebay", root)
+            webbot.record(loaded, needed[0], "chatgpt", True, "Ergebnis auf der Seite", "x")
+            webbot.begin("ebay", root)
+            self.assertFalse(site.report(site.load(REFERENCE, root))["abgenommen"])
             self.assertEqual(site.upcoming(root)["website"], REFERENCE)
 
     def test_discord_comes_first_and_holds_back_the_others(self):
@@ -248,8 +265,8 @@ class Bot(unittest.TestCase):
         self.assertTrue(all(site.section(n) for n in site.order()[:15]))
         self.assertEqual(site.export(site.load("discord"))["rubrik"], "Kommunikation")
         with workspace() as root:
-            loaded = site.load("discord", root)
-            for proof in (loaded["ordner"] / "belege").glob("*--chatgpt.json"):
+            shutil.rmtree(root / "ebay")
+            for proof in (root / "discord" / "belege").glob("*.json"):
                 proof.unlink()
             with self.assertRaisesRegex(CardError, "zuerst discord"):
                 webbot.begin("ebay", root)

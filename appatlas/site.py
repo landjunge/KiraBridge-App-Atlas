@@ -205,8 +205,15 @@ def section(name, root=ROOT):
     return next((h for h, names in headings.items() if name in names), None)
 
 
+def prepared(state):
+    """Every needed function has passed at least on the practice page, so the source stands.
+    That is not the acceptance: only ``chatgpt`` counts for that."""
+    return not state["fehler"] and all(
+        f["stufe"] in LEVELS and not f["gescheitert"] for f in state["funktionen"] if f["pflicht"])
+
+
 def upcoming(root=ROOT):
-    """The website that may be worked on now. A later one waits for the one before it."""
+    """The website whose acceptance is due. A later one waits for the one before it."""
     for name in order(root):
         if not (Path(root) / name / "site.json").exists():
             return {"website": name, "wartet_auf": []}

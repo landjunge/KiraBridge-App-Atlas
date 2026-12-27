@@ -18,7 +18,9 @@ Ein **Zustand** wird an Ankern erkannt; jeder Anker muss genau einmal da sein, e
 
 `entwurf` (kein Beleg) → `uebungsseite` (nachgebaute Seite) → `live` (echte Seite, über KiraBridge) → `chatgpt` (derselbe Auftrag in ChatGPT über das installierte KiraBridge). Ein Beleg gilt nur für genau diesen Ablauf und diese Anker; ändern sie sich, zählt er nicht mehr. Eine leere Liste ist kein Beleg.
 
-Abgenommen ist eine Website, wenn alle Pflichtfunktionen die Stufe `chatgpt` haben und alle Zustände fehlerfrei sind. Vorher lässt sich die nächste nicht anlegen.
+Abgenommen ist eine Website, wenn alle Pflichtfunktionen die Stufe `chatgpt` haben und alle Zustände fehlerfrei sind.
+
+Ein **geprüfter Quellstand** hat für alle Pflichtfunktionen mindestens `uebungsseite` und keinen gescheiterten Versuch. Dann darf die nächste Website beginnen; mehrere Quellstände teilen sich ein Paket und werden danach einzeln in ChatGPT abgenommen. Ein Quellstand ist keine Abnahme.
 
 Darf eine Website nicht in ihren Seiten bedient werden, bleiben `zustaende` leer. Ihre Funktionen kommen dann ohne Reiter und Schablone aus; `check` probiert nur die lesenden.
 
@@ -33,7 +35,7 @@ python3 -m appatlas web find kleinanzeigen --kirabridge PFAD            # Funkti
 python3 -m appatlas web tasks kleinanzeigen                             # Testbogen für ChatGPT
 python3 -m appatlas web record kleinanzeigen anzeigen.liste --level chatgpt --passed --seen "…"
 python3 -m appatlas web export kleinanzeigen --out …/browser/sites/kleinanzeigen.json
-python3 -m appatlas web new ebay                                        # erst nach Abnahme
+python3 -m appatlas web new ebay                                        # erst nach geprüftem Quellstand der vorigen
 ```
 
 `--draft` trägt einen Testentwurf in das echte Formular ein und verlässt es danach. Gespeichert oder veröffentlicht wird nichts. Veröffentlichen, Senden und Löschen ruft der Bot nie auf; das prüft der Mensch mit dem Testbogen.
@@ -86,3 +88,11 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 - `uebungsseite`: alle vier Funktionen mit eigenen Tests, 20 von 20 Alltagssätzen gefunden. In Chrome gesehen: nur die Startseite; die Suche nach „gitarre“ öffnete einen Reiter mit passendem Titel.
 - `chatgpt`: offen, wartet auf den nächsten Sammelbuild. Quoka ist nicht abgenommen.
 - Offene Entscheidung: eine Schablone für das eigene Anzeigenformular wie bei Kleinanzeigen.
+
+## Stand Reverb bis LinkedIn, 27.12.2026
+
+- Elf Websites als Quellstand: Reverb, Suno, OpenRouter, YouTube mit Studio, Telegram Web, Facebook, TikTok, Instagram, GitHub, Reddit, LinkedIn. Weg: Links in Chrome, geprüfte Texte, Grenzen; dazu öffentliche Schnittstellen bei OpenRouter und GitHub sowie drei Statusseiten.
+- `uebungsseite`: alle Funktionen mit eigenen Tests. 58 von 58 Alltagssätzen und 112 von 113 Proben standen an erster Stelle, die letzte an zweiter. Die Suchwörter wurden nach dem ersten Durchlauf an diesen Sätzen nachgebessert; das ist also keine unabhängige Messung.
+- Die öffentlichen Schnittstellen und Statusseiten antworteten bei einem Probelauf aus dem Quellcode. Keine Seite der elf Websites wurde in Chrome angesehen.
+- `chatgpt`: offen für alle elf, wartet auf den nächsten Sammelbuild. Keine ist abgenommen.
+- Nicht abrufbar waren die Bedingungen von Reverb, Instagram und Reddit. Offizielle Schnittstellen mit eigenem Zugang (Reverb, YouTube, Telegram-Bot, Meta, TikTok, Reddit) sind nicht angeschlossen; das wäre je eine Entscheidung des Betreibers.
