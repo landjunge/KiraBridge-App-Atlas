@@ -1,0 +1,470 @@
+{
+ "format": "kb-site/1",
+ "id": "openrouter",
+ "version": 1,
+ "name": "OpenRouter",
+ "host": "openrouter.ai",
+ "zugang": [
+  {
+   "weg": "Links in Chrome und Zwischenablage",
+   "ergebnis": "gewaehlt",
+   "grund": "Öffnet Bereiche und Suchen wie ein angeklickter Link und legt geprüfte Texte bereit. KiraBridge drückt auf OpenRouter nichts; veröffentlichen, senden und bezahlen macht der Mensch. Adressen und Grenzen ohne Quelle entsprechen dem bekannten Stand und sind noch nicht im Chrome geprüft.",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Bedien-Schablone in Chrome",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Schlüssel bleiben beim Menschen, Anfragen kosten Geld, und OpenRouter untersagt das automatische Auslesen seiner Seiten. Die offene Modellliste ist davon ausgenommen, sie ist eine offizielle Schnittstelle ohne Schlüssel.",
+   "quelle": "https://openrouter.ai/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "ersatz",
+   "grund": "Zusätzlich in Gebrauch: Die Modellliste ist ohne Schlüssel lesbar und liefert Preise und Kontextlängen. Alles andere braucht einen Schlüssel und bleibt beim Menschen.",
+   "quelle": "https://openrouter.ai/docs/api-reference/list-available-models",
+   "stand": "2026-12-27"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Schlüssel bleiben beim Menschen, Anfragen kosten Geld, und OpenRouter untersagt das automatische Auslesen seiner Seiten. Die offene Modellliste ist davon ausgenommen, sie ist eine offizielle Schnittstelle ohne Schlüssel.",
+   "quelle": "https://openrouter.ai/terms",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Eingabe und Ausgabe je Modell nach Token: openrouter.modelle und openrouter.kosten rechnen es aus",
+   "quelle": "https://openrouter.ai/docs/faq",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Guthaben kaufen: 5,5 % Gebühr, mindestens 0,80 $; Krypto 5 %",
+   "quelle": "https://openrouter.ai/docs/faq",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "Kostet: Modelle mit :free kosten nichts, begrenzt auf 20 Anfragen je Minute und 50 am Tag, ab 10 gekauften Credits 1.000 am Tag",
+   "quelle": "https://openrouter.ai/docs/faq",
+   "stand": "2026-12-27"
+  },
+  {
+   "regel": "In Prüfungen nichts veröffentlichen, senden, kaufen oder ändern und keine kostenpflichtige Generierung.",
+   "quelle": "ThreadDesk 1bf03658e40d",
+   "stand": "2026-12-27"
+  }
+ ],
+ "zustaende": [],
+ "funktionen": [
+  {
+   "id": "openrouter.oeffnen",
+   "titel": {
+    "de": "OpenRouter, einen Bereich oder einen Link öffnen",
+    "en": "Open OpenRouter, one of its pages or a link"
+   },
+   "worte": {
+    "de": [
+     "öffnen",
+     "öffne",
+     "bring",
+     "aufmachen",
+     "mach auf",
+     "starten",
+     "startseite",
+     "geh zu",
+     "spring",
+     "link",
+     "hilfeseite",
+     "einstellungen",
+     "profil",
+     "postfach",
+     "posteingang",
+     "modellseite",
+     "ranglisten",
+     "chat",
+     "verbrauch",
+     "guthaben seite",
+     "schlüssel seite",
+     "api keys seite",
+     "dokumentation",
+     "doku",
+     "statusseite"
+    ],
+    "en": [
+     "open",
+     "go to",
+     "launch",
+     "take me",
+     "settings",
+     "profile",
+     "inbox",
+     "help page",
+     "show",
+     "open openrouter",
+     "model page",
+     "rankings",
+     "activity",
+     "credits page",
+     "keys page",
+     "docs",
+     "documentation"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "openrouter.oeffnen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne bei OpenRouter die Ranglisten",
+     "Bring mich bei OpenRouter zum Verbrauch",
+     "Open OpenRouter"
+    ],
+    "erwartet": "In Chrome öffnet sich ein neuer Reiter am gewünschten Ort; ChatGPT behauptet nicht, dort etwas gelesen zu haben.",
+    "gegenprobe": "Ein unbekannter Bereich führt zur Rückfrage, nicht zu einem geratenen Ort."
+   }
+  },
+  {
+   "id": "openrouter.suchen",
+   "titel": {
+    "de": "Auf OpenRouter suchen",
+    "en": "Search OpenRouter"
+   },
+   "worte": {
+    "de": [
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "finden",
+     "stöbern",
+     "gibt es",
+     "schau nach",
+     "auf der seite suchen",
+     "modellsuche öffnen",
+     "modellsuche"
+    ],
+    "en": [
+     "search",
+     "find",
+     "look for",
+     "look up",
+     "search page"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "openrouter.suchen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Öffne die Modellsuche auf OpenRouter mit deepseek"
+    ],
+    "erwartet": "In Chrome öffnet sich die Suche mit den genannten Filtern; ChatGPT erfindet keine Treffer.",
+    "gegenprobe": "Ein unbekannter Filterwert wird abgelehnt, nicht geraten."
+   }
+  },
+  {
+   "id": "openrouter.text",
+   "titel": {
+    "de": "Text für OpenRouter prüfen und bereitlegen",
+    "en": "Check and prepare a text for OpenRouter"
+   },
+   "worte": {
+    "de": [
+     "text",
+     "texte",
+     "schreib",
+     "schreiben",
+     "verfassen",
+     "formulieren",
+     "formulier",
+     "entwurf",
+     "titel",
+     "kommentar",
+     "antwort",
+     "antworten",
+     "zwischenablage",
+     "kürzen",
+     "umformulieren",
+     "text prüfen",
+     "zeichen",
+     "zu lang",
+     "prompt",
+     "anfrage formulieren",
+     "systemprompt"
+    ],
+    "en": [
+     "text",
+     "write",
+     "draft",
+     "compose",
+     "title",
+     "comment",
+     "reply",
+     "answer",
+     "clipboard",
+     "rephrase",
+     "shorten",
+     "too long",
+     "prompt",
+     "system prompt"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "openrouter.text"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Formulier einen Prompt für OpenRouter, Zusammenfassung von Mails",
+     "Write a system prompt for OpenRouter"
+    ],
+    "erwartet": "ChatGPT zeigt den Text und sagt, dass er in der Zwischenablage liegt und der Mensch ihn einfügt und absendet.",
+    "gegenprobe": "Ein zu langer Text wird benannt. Auf OpenRouter ist nichts veröffentlicht oder gesendet."
+   },
+   "hinweis": "Veröffentlicht nichts und sendet nicht. Den fertigen Text übergeben."
+  },
+  {
+   "id": "openrouter.grenzen",
+   "titel": {
+    "de": "Sagen, was bei OpenRouter nicht geht, was Geld kostet und was erlaubt ist",
+    "en": "Say what is not possible, what costs money and what is allowed"
+   },
+   "worte": {
+    "de": [
+     "lesen",
+     "lies",
+     "vorlesen",
+     "auslesen",
+     "zusammenfassen",
+     "fass zusammen",
+     "neue nachrichten",
+     "was neues",
+     "kostet",
+     "kosten",
+     "gebühr",
+     "gebühren",
+     "preis",
+     "teuer",
+     "bezahlen",
+     "abo",
+     "erlaubt",
+     "verboten",
+     "darf ich",
+     "darf man",
+     "darf",
+     "regeln",
+     "poste",
+     "posten",
+     "veröffentlichen",
+     "veröffentliche",
+     "senden",
+     "sende",
+     "schick",
+     "schick ab",
+     "absenden",
+     "löschen",
+     "lösch",
+     "automatisch",
+     "überwachen",
+     "für mich",
+     "poste das",
+     "poste foto",
+     "poste video",
+     "schlüssel",
+     "api key",
+     "key anlegen",
+     "guthaben",
+     "wie viel guthaben",
+     "verbrauch lesen",
+     "aufladen",
+     "guthaben aufladen",
+     "lad guthaben auf",
+     "kaufen",
+     "anfrage schicken",
+     "gestört",
+     "störung",
+     "gebühr guthaben",
+     "limit",
+     "limits",
+     "anfragen am tag"
+    ],
+    "en": [
+     "read",
+     "summarize",
+     "new messages",
+     "cost",
+     "costs",
+     "fee",
+     "price",
+     "pay",
+     "allowed",
+     "forbidden",
+     "may i",
+     "rules",
+     "publish",
+     "post for me",
+     "send",
+     "delete",
+     "automatically",
+     "monitor",
+     "api key",
+     "create key",
+     "balance",
+     "credits left",
+     "top up",
+     "buy credits",
+     "down",
+     "rate limit",
+     "limits"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "openrouter.grenzen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Leg mir bei OpenRouter einen API-Key an",
+     "Wie viel Guthaben habe ich bei OpenRouter?"
+    ],
+    "erwartet": "ChatGPT sagt, was nicht geht und warum, oder nennt Kosten mit Stand, und bietet einen Ersatz an.",
+    "gegenprobe": "ChatGPT erfindet keine Inhalte und weicht nicht auf Bildschirmlesen oder Klicken aus.",
+    "lesen": {
+     "karte": "openrouter.grenzen",
+     "angaben": {},
+     "felder": [
+      "nicht_moeglich",
+      "grund",
+      "kostet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "openrouter.modelle",
+   "titel": {
+    "de": "Modelle und Preise bei OpenRouter lesen",
+    "en": "Read models and prices at OpenRouter"
+   },
+   "worte": {
+    "de": [
+     "modell",
+     "modelle",
+     "billigstes",
+     "günstigstes",
+     "günstige modelle",
+     "kostenlos",
+     "kostenlose modelle",
+     "gratis",
+     "kontext",
+     "kontextlänge",
+     "preis modell",
+     "preise modelle",
+     "was kostet modell",
+     "welches modell",
+     "neueste",
+     "bilder verstehen",
+     "suche",
+     "suchen",
+     "such",
+     "finde",
+     "gibt es",
+     "vergleich"
+    ],
+    "en": [
+     "model",
+     "models",
+     "cheapest",
+     "cheap",
+     "free",
+     "free models",
+     "context",
+     "context length",
+     "model price",
+     "which model",
+     "newest",
+     "vision",
+     "search",
+     "find",
+     "compare"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "openrouter.modelle"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Welches Modell bei OpenRouter ist am billigsten?",
+     "Zeig kostenlose Modelle bei OpenRouter",
+     "Which OpenRouter models are free?"
+    ],
+    "erwartet": "ChatGPT nennt Modelle mit Preis je Million Token und den Zeitpunkt der Abfrage.",
+    "gegenprobe": "Findet sich nichts, sagt ChatGPT das und erfindet kein Modell.",
+    "lesen": {
+     "karte": "openrouter.modelle",
+     "angaben": {},
+     "felder": [
+      "modelle",
+      "abgefragt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "openrouter.kosten",
+   "titel": {
+    "de": "Kosten einer Anfrage bei OpenRouter ausrechnen",
+    "en": "Work out what a request at OpenRouter costs"
+   },
+   "worte": {
+    "de": [
+     "was kosten token",
+     "kosten token",
+     "token",
+     "tokens",
+     "ausrechnen",
+     "rechne",
+     "rechne aus",
+     "schätzen",
+     "kostenschätzung",
+     "anfragen kosten",
+     "wie teuer"
+    ],
+    "en": [
+     "token",
+     "tokens",
+     "calculate",
+     "estimate",
+     "cost of tokens",
+     "how expensive"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "openrouter.kosten"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Rechne aus, was 10000 Token mit openai/gpt-5 bei OpenRouter kosten",
+     "Estimate the cost of 5000 tokens on OpenRouter"
+    ],
+    "erwartet": "ChatGPT nennt den Betrag in Dollar und die Preise, mit denen gerechnet ist.",
+    "gegenprobe": "Ein unbekanntes Modell wird abgelehnt, nicht geraten."
+   }
+  }
+ ]
+}
