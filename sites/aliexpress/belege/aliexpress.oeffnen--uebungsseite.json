@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "aliexpress",
+ "funktion": "aliexpress.oeffnen",
+ "digest": "086f843598904839315be216d2ab1f66cc3c73ed30982e55237f2296cb58d596",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:25:17+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
