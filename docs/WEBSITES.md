@@ -50,3 +50,9 @@ python3 -m appatlas web new ebay                                        # erst n
 `check` and `learn` open pages, so they work in exactly one browser tab. With several switched on
 they stop and ask for `--tab N` (numbers from `schablone.stand`). A closed tab or an answer from
 another one ends the run.
+
+## Windows
+
+The bot is written to run on Windows as well. It finds `kirabridge.exe` or a start file such as
+`KiraBridge.cmd` by name or by `--kirabridge PATH`, and passes values through the input, so quotes,
+percent signs and every letter arrive unchanged. The page maps are the same on all systems.
