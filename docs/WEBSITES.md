@@ -96,3 +96,12 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 - Die öffentlichen Schnittstellen und Statusseiten antworteten bei einem Probelauf aus dem Quellcode. Keine Seite der elf Websites wurde in Chrome angesehen.
 - `chatgpt`: offen für alle elf, wartet auf den nächsten Sammelbuild. Keine ist abgenommen.
 - Nicht abrufbar waren die Bedingungen von Reverb, Instagram und Reddit. Offizielle Schnittstellen mit eigenem Zugang (Reverb, YouTube, Telegram-Bot, Meta, TikTok, Reddit) sind nicht angeschlossen; das wäre je eine Entscheidung des Betreibers.
+
+## Stand AliExpress bis buyZOXS, 27.12.2026
+
+- Acht Läden als Quellstand: AliExpress, Alibaba, Amazon (mit Retourenkauf), Refurbed, Back Market, Rebuy, LapStore, buyZOXS. Gezielte Suche öffnen, Bedingungen erklären, Nachricht bereitlegen. Kein Auslesen von Preisen oder Treffern, kein Kauf.
+- `uebungsseite`: alle Funktionen mit eigenen Tests, 24 von 24 Alltagssätzen und 52 von 52 Proben an erster Stelle, nach Nachbesserung an diesen Sätzen.
+- Suchadressen mit Quelle: AliExpress, Alibaba, Back Market, Rebuy (Pfad und Parameter aus der robots.txt). Amazon entspricht dem bekannten Aufbau. Für Refurbed, LapStore und buyZOXS ist keine belegt; dort sucht Google auf der Website.
+- Nicht lesbar waren die Nutzungsbedingungen von AliExpress, Alibaba, Amazon und Rebuy; buyZOXS weist Programme ab. Das wurde nicht umgangen.
+- `chatgpt`: offen für alle acht, wartet auf den nächsten Sammelbuild. In Chrome wurde keine Seite angesehen.
+- MarketRadar ist ein eigener Auftrag und hier nicht enthalten. Preise für einen Vergleich liefert dieser Weg nicht; dafür braucht es erlaubte Schnittstellen.
