@@ -1,0 +1,32 @@
+test_forecast (test_marketradar.CatalogTest.test_forecast) ... ok
+test_matrix (test_marketradar.CatalogTest.test_matrix) ... ok
+test_repairs_and_knowledge (test_marketradar.CatalogTest.test_repairs_and_knowledge) ... ok
+test_seed (test_marketradar.CatalogTest.test_seed) ... ok
+test_signal_is_not_discount (test_marketradar.CatalogTest.test_signal_is_not_discount) ... ok
+test_version_and_brand (test_marketradar.CatalogTest.test_version_and_brand) ... ok
+test_alias_and_refresh_stop (test_marketradar.RadarTest.test_alias_and_refresh_stop) ... ok
+test_bid_and_contract (test_marketradar.RadarTest.test_bid_and_contract) ... ok
+test_changed_sale_updates_only_derived_market (test_marketradar.RadarTest.test_changed_sale_updates_only_derived_market) ... ok
+test_conflicts_rollback (test_marketradar.RadarTest.test_conflicts_rollback) ... ok
+test_duplicate_proof_and_crosspost (test_marketradar.RadarTest.test_duplicate_proof_and_crosspost) ... ok
+test_extension (test_marketradar.RadarTest.test_extension) ... ok
+test_external_database_untouched (test_marketradar.RadarTest.test_external_database_untouched) ... ok
+test_market_boundaries_and_staleness (test_marketradar.RadarTest.test_market_boundaries_and_staleness) ... ok
+test_no_bid_on_sparse_or_expired_market (test_marketradar.RadarTest.test_no_bid_on_sparse_or_expired_market) ... ok
+test_price_index_and_broad_query (test_marketradar.RadarTest.test_price_index_and_broad_query) ... ok
+test_refresh_and_provenance (test_marketradar.RadarTest.test_refresh_and_provenance) ... ok
+test_repair_and_filters (test_marketradar.RadarTest.test_repair_and_filters) ... ok
+test_retention_and_cursor (test_marketradar.RadarTest.test_retention_and_cursor) ... ok
+test_trends (test_marketradar.RadarTest.test_trends) ... ok
+test_unreliable_part_not_free (test_marketradar.RadarTest.test_unreliable_part_not_free) ... ok
+test_watch_does_not_reset (test_marketradar.RadarTest.test_watch_does_not_reset) ... ok
+Ran 165 tests in 9.621s
+OK
+
+2026-12-27 · macOS / Python 3.11.15 · Atlas base 184b38565c98d90a9a3400a9381545b61d126573
+Full discovery with pinned KiraBridge-App-Adapters source d251c6e5431373f2687f9afbe721bfe74ed3ef16 on PYTHONPATH. No installation.
+Without optional adapters the upstream SharedAdapterTests case is skipped.
+PASS • Apple catalog, comparisons, model search, parts, mobile
+PASS • Chromium desktop, mobile, filters, repair, ceiling, two eBay drafts, question, watch and sources
+PASS • ruff check and format on module and Python test file
+PASS • reopened persistent database, re-import 0 models / 0 offers, PRAGMA integrity_check = ok

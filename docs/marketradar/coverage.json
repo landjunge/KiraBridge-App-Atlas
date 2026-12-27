@@ -1,0 +1,20 @@
+{
+  "device_id": 425,
+  "numbers": 425,
+  "cpu": 240,
+  "ram_gb": 117,
+  "storage_gb": 217,
+  "battery": 183,
+  "benchmark": 26,
+  "release": 425,
+  "repair": 8,
+  "battery_capacity": 65,
+  "boards": 84,
+  "listings": 13,
+  "observations": 14,
+  "sales": 0,
+  "sha256": {
+    "apple.jsonl": "e0e3f649841b2b053c63f149aef983041d290a0aacbc74d2d23cb98ac729123e",
+    "offers.jsonl": "57e0fcf18994081276d9554251c5be461b0892876f3b0b73e0e43b20f4cbf611"
+  }
+}

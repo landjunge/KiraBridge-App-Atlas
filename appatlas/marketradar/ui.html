@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketRadar · Website-Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152f3c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#102c38;color:white;padding:16px 4%;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.7px}
+.logo b{background:repeating-radial-gradient(circle,#6bf0c4 0 1px,transparent 2px 6px),conic-gradient(#479783,transparent 27%);border:1px solid #6bf0c4;border-radius:50%;width:32px;height:32px}
+header small{margin-left:auto;color:#b9fae7;border:1px solid #47726d;border-radius:6px;padding:4px 10px}
+button,input,select{font:inherit;border:1px solid #ccd7dc;color:inherit;background:white;border-radius:8px;padding:9px 12px;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover{border-color:#008466;background:#eefbf7}
+nav button{background:transparent;color:#dae6e9;border:1px solid transparent}nav button:hover,nav button[aria-current=true]{background:#284957;color:white;border-color:#48737d}
+main{width:92%;max-width:1450px;margin:26px auto}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px;letter-spacing:-.9px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:16px;margin-top:18px}
+small,.muted,label{color:#506875;font-size:13px}label:not(.check){display:grid;gap:4px}
+label input,label select{font-size:15px;color:#102c38;min-width:0;width:100%}
+.filters{align-items:flex-end;gap:10px;margin-bottom:20px}.filters label{flex:1;min-width:128px}.filters .wide{flex:2;min-width:200px}
+.check{padding-bottom:10px;color:#102c38}.check input{width:auto;accent-color:#00775d}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel,.hit{border-radius:13px;background:white;border:1px solid #d6e0e5;min-width:0;overflow-wrap:anywhere}
+.panel{padding:21px;box-shadow:0 4px 12px #20384905}.row{justify-content:space-between}
+.hit{width:100%;margin-bottom:9px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:16px;font-weight:400}
+.hit[aria-pressed=true]{background:#f3fffb;border-color:#00836a;box-shadow:inset 4px 0 #00836a}
+.hit strong{display:block;font-size:16px}.amount{text-align:right}.amount b{font-size:19px;display:block}
+.plus{color:#006e56}.tag{border-radius:5px;padding:3px 7px;background:#edf2f5;color:#465e6a;font-size:12px}
+.warning{color:#8e5013;background:#fff2db}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;background:#edf6f5;padding:14px;border-radius:10px}
+.summary b{display:block;font-size:19px;letter-spacing:-.6px}.summary small{display:block}
+details{border-top:1px solid #e1e7eb;padding:11px 0}summary{font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}td,th{padding:6px 0;text-align:left;border-bottom:1px solid #edf1f3}td:last-child,th:last-child{text-align:right}
+.action{background:#006c57;color:white;border-color:#006c57}.action:hover{background:#045444}
+form.row{align-items:end;margin:12px 0}form.row label{flex:1;min-width:100px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f0f4f6;padding:12px}
+a{color:#00725e}#notice:not(:empty){position:sticky;top:5px;padding:12px;background:#fff1cf;border-radius:8px;z-index:2;margin-bottom:12px}
+[hidden]{display:none!important}.space{margin-bottom:13px}.strip{display:flex;align-items:end;height:84px;gap:3px;padding-top:6px}.strip span{background:#168875;flex:1;border-radius:4px 4px 0 0}
+@media(max-width:940px){.split{grid-template-columns:1fr}header{gap:7px}nav{width:100%;gap:0;order:3}nav button{padding:8px}main{margin:16px auto}.panel{padding:15px}.summary{padding:10px;gap:6px}.summary b{font-size:16px}.hit{padding:13px}.amount b{font-size:16px}}
+</style>
+<header><div class="logo"><b></b>MarketRadar</div><nav><button data-page="search" aria-current="true">Markt</button><button data-page="devices">Geräte</button><button data-page="watch">Beobachtung</button><button data-page="sources">Quellen</button></nav><small>__MODE__ · DE</small></header>
+<main><div role="status" id="notice"></div>
+<section id="market">
+<h1>Angebote vergleichen</h1>
+<form class="filters" id="filters">
+<label class="wide">Produkt oder Ausstattung<input type="search" name="q" placeholder="MacBook Air, M1, 512 …"></label>
+<label>Plattform<select name="source"><option value="">Alle Quellen</option></select></label>
+<label>Anbieter<select name="seller"><option value="">Alle</option><option>privat</option><option>händler</option></select></label>
+<label>Zustand<select name="grade"><option value="">Alle</option><option>gebraucht</option><option>defekt</option><option>retoure</option><option>offen</option><option>b-ware</option><option>generalüberholt</option><option>neu</option></select></label>
+<label>Gesamt bis €<input name="ceiling" type="number" step=".01" min="0" placeholder="Ohne Limit"></label>
+<label>Alter<select name="age"><option value="30">30 Tage</option><option value="7">7 Tage</option><option value="90">90 Tage</option></select></label>
+<label class="check"><input type="checkbox" name="defects"> Mit Defekten</label>
+<label class="check"><input type="checkbox" name="warnings"> Nur Warnhinweise</label></form>
+<div id="compare"></div><div class="split"><div><div class="row space"><b id="count"></b><select aria-label="Sortierung" id="sort"><option value="advantage">Preisvorteil</option><option value="price">Gesamtkosten</option><option value="recent">Neueste zuerst</option></select></div>
+<div id="hits"></div><div class="row"><button id="prev">Zurück</button><button id="next">Weitere Treffer</button></div></div>
+<aside id="detail" class="panel"></aside></div></section>
+<section id="other" hidden></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>c==null?'–':(c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const date=t=>new Date(t*1000).toLocaleDateString('de-DE');
+const cents=v=>Math.round(Number(v)*100);
+const tbl=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+h(x)+'</td>').join('')+'</tr>').join('')+'</table>';
+const box=(title,body,open=false)=>'<details '+(open?'open':'')+'><summary>'+h(title)+'</summary>'+body+'</details>';
+const code=x=>'<pre>'+h(JSON.stringify(x,null,2))+'</pre>';
+const val=(k,v)=>'<div><small>'+h(k)+'</small><b>'+h(v)+'</b></div>';
+const title=r=>h(r.title)+' · '+h(r.specs.model);
+const specs=r=>r.specs.variant?h(r.specs.category+" · "+r.specs.variant):[r.specs.year,r.specs.cpu,r.specs.ram+' GB RAM',r.specs.ssd+' GB SSD'].map(h).join(' · ');
+const num=(n,s,v='')=>'<label>'+s+' €<input type="number" min="0" step=".01" name="'+n+'" required value="'+v+'"></label>';
+const link=(url,label)=>document.querySelector('header small').textContent.includes('Beispieldaten')?h(label)+' (Demo)':'<a target="_blank" rel="noopener noreferrer" href="'+h(url)+'">'+h(label)+'</a>';
+async function call(action,params={}){
+ const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...params})});
+ const data=await response.json();if(!response.ok)throw Error(data.error||'Anfrage fehlgeschlagen');return data
+}
+window.addEventListener('unhandledrejection',e=>el('notice').textContent=e.reason.message);
+let offset=0, selected=null, revision=0, timer;
+const refs=(urls,labels=[])=>urls.map((u,i)=>link(u,labels[i]||new URL(u).hostname+(u.includes('support.apple.com')?' '+new URL(u).pathname.split('/').pop():''))).join(' / ');
+function profile(d){
+ if(!d)return '';
+ const b=d.benchmark,s=d.release,r=d.repair;
+ return '<p>'+h(d.brand)+' · '+h(d.device_id)+' · '+h(d.numbers?.join(', '))+'</p>'+
+ tbl([['Modelljahr',d.year],['Chip',d.cpu||'offen'],['Architektur',d.arch||'offen'],['RAM · GB',d.ram_gb?.join(' / ')||'offen'],['Speicher · GB',d.storage_gb?.join(' / ')||'offen'],['Akku',d.battery||'offen']])+
+ (d.boards?box('Hauptplatinen · '+d.boards.length,tbl([['GPU-Kerne','RAM (GB)','SSD (GB)'],...d.boards])+h(d.note)):'')+
+ (d.ram_by_storage?tbl(Object.entries(d.ram_by_storage).map(([k,v])=>[k+' GB',v+' GB RAM'])):'')+
+ (s?'<p>'+link(s.url,s.os+' '+s.version)+' · '+h(s.date)+'<br><small>Letzte dokumentierte Freigabe. Künftiger Support offen.</small></p>':'<p>Support offen</p>')+
+ (b?'<p>'+link(b.url,b.suite)+' · '+h(b.single)+' Single / '+h(b.multi)+' Multi</p>':'')+
+ (r?box('Reparaturwissen','<p>'+h(r.parts)+'</p><ul>'+r.checks.map(x=>'<li>'+h(x)+'</li>').join('')+'<li>Auf Flüssigkeitsschäden und gekoppelte Komponenten prüfen. Verfügbarkeit und Zusatzdefekte offen.</li></ul>'+(r.estimate?'<p>Schätzung laut iFixit · '+h(r.estimate.task)+' · '+h(r.estimate.minutes.join('–'))+' min · '+h(r.estimate.difficulty)+'</p>':'')+h(r.cost_note)+'<p>'+refs(r.sources,['Handbuch','Ersatzteile','Sperre','Reparaturabschluss','Anleitung','Fix Kit','Kostenvergleich'])+'</p>',true):'<small>Keine geprüfte Reparaturkarte.</small>')+
+ '<p>Stand '+h(d.as_of)+' · Version '+h(d.revision)+'</p>'+refs(d.sources)
+}
+async function catalog(){
+ el('other').innerHTML='<div class="panel"><div class="row"><h2>Gerätekatalog</h2><label>Modell, Kennung oder Chip<input id="deviceq" type="search" placeholder="A3287, M2, iPad …"></label></div><p id="total"></p><div id="devices"></div><div class="row"><button id="back">Zurück</button><button id="more">Weitere Geräte</button></div></div>';
+ let start=0,seq=0;
+ const display=async()=>{
+  const turn=++seq,res=await call('devices',{q:el('deviceq').value,offset:start});
+  if(turn!==seq||!el('devices'))return;
+  el('total').textContent=res.total+(res.total===1?' Modell':' Modelle')+' · Optionen je Modell, Kombinationen nur bei Beleg';
+  el('devices').innerHTML=res.devices.map(d=>box(d.name+' · '+d.device_id,profile(d),res.total===1)).join('');
+  el('back').hidden=!start;el('more').hidden=start+20>=res.total;
+ };
+ el('deviceq').oninput=()=>{start=0;display()};
+ el('back').onclick=()=>{start-=20;display()};el('more').onclick=()=>{start+=20;display()};
+ await display()
+}
+function guides(list){
+ return list.map(x=>box('Wissenskarte v'+x.version,tbl([['Fakten',x.facts.join(' · ')],['Prüfen',x.checks.join(' · ')],['Schätzungen',x.estimates.join(' · ')]])+refs(x.sources))).join('')
+}
+function hit(r){
+ return '<button class="hit" data-id="'+r.id+'"><div><strong>'+(r.signals.length?'⚠ Prüfen · ':'')+title(r)+'</strong><small>'+specs(r)+'</small></div><div class="amount"><b>'+money(r.total)+'</b><small>gesamt</small></div>'+
+ '<div><span class="tag '+(r.defect?'warning':'')+'">'+h(r.grade)+'</span> '+h(r.source)+' · '+h(r.seller)+'</div><div class="amount plus">'+(r.advantage==null?'Kein Vergleich':money(r.advantage)+' Vorteil')+'</div><small>'+money(r.price)+(r.ends?' Gebotsstand':' Angebot')+' · '+(r.age_days?'vor '+r.age_days+' Tagen':'heute')+(r.baseline?' · beobachtet':'')+'</small></button>'
+}
+function trends(list){
+ return list.map(g=>{const ms=g.months,max=Math.max(...ms.map(m=>m.high));
+ const chart='<div class="strip">'+ms.map(m=>'<span title="'+m.month+' · '+money(m.median)+'" style="height:'+100*m.median/max+'%"></span>').join('')+'</div>';
+ return box((g.status==='sold'?'Verkäufe':'Angebote')+' · '+g.seller+' · '+g.grade+' · '+(g.change_pct==null?'ein Monat':g.change_pct+' %'),chart+
+ (g.forecast?'<p>Schätzung '+h(g.forecast.month)+' · '+money(g.forecast.estimate)+' aus sechs Monaten, typische Abweichung der Änderungen '+money(g.forecast.median_deviation)+'</p>':'')+tbl(ms.map(m=>[m.month,'n = '+m.n,money(m.median),money(m.change)]))+
+ '<small>Monatsmedian und Veränderung zum vorherigen Datenmonat. Saisonale Monatswerte ab zwei Jahren.</small>'+
+ tbl(Object.entries(g.seasonal).map(([m,s])=>['Monat '+m,s.years+' Jahre',money(s.median)]))) }).join('')
+}
+function repair(r){
+ if(!r.defect)return '';
+ const p=r.part;
+ return box('Reparatur · '+r.defect,p?'<p>'+link(p.url,p.source)+' · '+h(p.difficulty)+' · '+link(p.guide,'Anleitung')+'</p>'+
+ tbl([['Teil '+p.part_number,p.min_qty+' × '+money(p.price)],['Einfuhr',money(p.import_cost||0)],['Gesamter Einkauf',money(p.landed)],['Je Stück',money(p.unit_landed)],['Fachservice',money(p.service_total)],['Zeit',p.minutes?p.minutes+' min':'offen'],['Versand und Gebühren',money(p.shipping+p.fees)],['Werkzeug · '+p.tools,money(p.tools_cost)],['Arbeit',money(p.labour)],['Zusatzrisiko · '+p.risk_note,money(p.risk)]])+
+ '<small>Günstigste bestätigte Kombination für die exakte Ausstattung. Stand '+date(p.seen)+'</small>'+box('Teileangebote · '+r.parts.length,tbl(r.parts.map(x=>[x.source,date(x.seen),(x.min_qty||1)+' × '+money(x.price)+' + Versand/Gebühren '+money(x.shipping+x.fees)+' + Einfuhr '+money(x.import_cost),x.url===r.part.url?'gewählt':x.compatible?'Zuordnung gemeldet':'ungeklärt']))):
+ '<p>Kein belastbarer Kostenvoranschlag. Keine Bewertung.</p>',true)
+}
+function auction(r){
+ if(!r.ends)return '';
+ return '<h3>Gebotsgrenze · eBay</h3><small>Endet '+new Date(r.ends*1000).toLocaleString('de-DE')+' · ohne Gebotsabgabe</small><form class="row" id="calc">'+num('limit','Gesamtlimit')+num('risk','Zusatzpuffer')+num('discount','Zielvorteil')+'<button class="action">Berechnen</button></form><div id="result"></div>'
+}
+async function detail(id){
+ selected=id;
+ const d=await call('detail',{id});if(selected!==id)return;
+ const r=d.item;
+ document.querySelectorAll('.hit').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===id));
+ el('detail').innerHTML='<div class="row"><span class="tag">'+h(r.grade)+' · '+h(r.seller)+'</span>'+link(r.url,r.source+' ↗')+'</div><h2>'+title(r)+'</h2><small>'+specs(r)+'</small>'+
+ '<div class="summary">'+val('Gesamt',money(r.total))+val('Verkaufsmedian',money(r.mid))+val('Vorteil',money(r.advantage))+'</div>'+
+ '<p class="muted">'+(r.n?r.n+' belegte Verkäufe · 90 Tage · '+money(r.low)+' bis '+money(r.high)+' · Datenbasis '+h(r.confidence):'Keine belegten Vergleichsverkäufe für dieses Segment.')+'</p>'+
+ tbl([['Preis',money(r.price)],['Versand und Gebühren',r.cost_incomplete?"offen":money(r.shipping+r.fees)],['Zubehör · '+(r.missing||'kein Fehlteil gemeldet'),money(r.missing?r.accessory_cost:0)],['Reparatur inkl. Risiko',money(r.repair)]])+
+ '<p class="muted">Rückgabe · '+h(r.returns||'unbekannt')+' / Garantie · '+h(r.warranty||'unbekannt')+'</p>'+
+ '<p class="warning">'+h(r.flags.join(' · '))+'</p>'+
+ (r.signals.length?'<p class="warning">Prüfen · '+h(r.signals.join(' · '))+'<br>Hinweise können harmlose Gründe haben. Fehlende Angaben bleiben unbekannt.</p>':'')+
+ (r.evidence?'<small>'+(String(r.evidence).startsWith('https://')?link(r.evidence,'Versandbedingungen'):h(r.evidence))+'</small>':'')+
+ (d.device?box('Technik und Reparatur · '+d.device.device_id,profile(d.device)):'')+guides(d.knowledge)+repair(r)+auction(r)+
+ '<form class="row" id="watch"><label>Preisgrenze gesamt €<input name="ceiling" min="0" step=".01" type="number" placeholder="Optional"></label><button class="action">Beobachten</button><button type="button" id="ask">Frage entwerfen</button></form><div id="question"></div>'+
+ box('Preisverlauf · '+d.history.length,tbl(d.history.map(x=>[date(x.seen),x.source,money(x.price)])))+
+ box('Verkaufsbelege · letzte 50',tbl(d.sales.map(x=>[date(x.seen),x.source,x.proof,money(x.total)])))+
+ '<h3>Markttrend nach Segment</h3>'+trends(d.trends);
+ el('watch').onsubmit=async e=>{e.preventDefault();const n=e.target.ceiling.value;await call('watch',{id,ceiling:n?cents(n):null});await page('watch')};
+ el('ask').onclick=async()=>{el('question').innerHTML=code(await call('question',{id}))};
+ if(r.ends)el('calc').oninput=()=>el('result').innerHTML='';
+ if(r.ends)el('calc').onsubmit=async e=>{
+ e.preventDefault();el('result').innerHTML='';const params={id,...Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,cents(v)]))};
+ const a=await call('bid',params);if(id!==selected)return;
+ el('result').innerHTML=tbl([['Median',money(a.value)],['Alle Nebenkosten inkl. Reparatur',money(-a.overhead)],['Zusatzpuffer',money(-a.risk)],['Zielvorteil',money(-a.discount)],['Aus Marktwert',money(a.market_cap)],['Aus Gesamtlimit',money(a.budget_cap)],['Kartengrenze',money(a.contract_cap)],['Maximalgebot',money(a.max_bid)]])+
+ (a.max_bid?'<form class="row" id="confirm">'+num('approved','Persönliches Limit',a.max_bid/100)+'<select name="mode"><option>Übung</option><option>Erinnerung</option></select><button>Entwurf anzeigen</button></form><div id="draft"></div>':h(a.reason));
+ if(a.max_bid)el('confirm').oninput=()=>el('draft').innerHTML='';
+ if(a.max_bid)el('confirm').onsubmit=async ev=>{ev.preventDefault();el('draft').innerHTML=code(await call('draft',{...params,approved:cents(ev.target.approved.value),practice:ev.target.mode.value==='Übung'}))};
+ };
+}
+async function search(){
+ const rev=++revision;selected=null;el('notice').textContent='';
+ const data=Object.fromEntries(new FormData(el('filters')));data.warnings=!!data.warnings;data.age=Number(data.age);data.defects=!!data.defects||data.grade==='defekt';data.ceiling=data.ceiling?cents(data.ceiling):null;
+ const rows=await call('search',{...data,sort:el('sort').value,limit:21,offset});
+ if(rev!==revision)return;
+ el('count').textContent=rows.length?'Treffer '+(offset+1)+'–'+(offset+Math.min(rows.length,20)):'Keine Treffer';
+ el('prev').hidden=!offset;el('next').hidden=rows.length<21;
+ el('hits').innerHTML=rows.slice(0,20).map(hit).join('');
+ el('detail').innerHTML='Filter anpassen oder neue Beobachtungen importieren.';
+ el('compare').innerHTML='';
+ const ids=rows.slice(0,20).filter(x=>!x.defect&&x.age_days<=30&&x.specs.brand&&x.total).map(x=>x.id);
+ if(ids.length){
+  const list=await call('compare',{ids});if(rev!==revision)return;
+  if(list.length)el('compare').innerHTML=box('CPU-Leistung je 100 € · '+list.length+' Angebote dieser Seite','<p>Modellmittel, keine Messung der einzelnen Konfiguration. Nur vollständige Gesamtkosten bis 30 Tage. Benchmarkversion auf Quellseiten uneinheitlich beschriftet.</p>'+tbl([['Modell · GB','Anbieter','Gesamt','Multi / 100 €'],...list.map(x=>[x.specs.model+' · '+x.specs.ssd,x.source+' · '+x.grade,money(x.total),x.multi_per_100_eur])]));
+ }
+ if(rows.length)await detail(rows[0].id);
+}
+async function page(name){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===name));el('notice').textContent='';
+ el('market').hidden=name!=='search';el('other').hidden=name==='search';
+ if(name==='search')return search();
+ if(name==='devices')return catalog();
+ const data=await call(name==='watch'?'changes':'sources',{q:el('filters').q.value});
+ el('other').innerHTML='<div class="panel">'+(name==='watch'?'<h2>Beobachtung</h2><p>Artikelpreis seit Aufnahme · Preisgrenze inklusive Nebenkosten</p>'+
+ (data.length?tbl(data.map(x=>[x.cluster,x.status,money(x.before)+' → '+money(x.current),money(x.delta),x.advantage==null?'Vergleich offen':money(x.advantage)+' zum Verkaufsmedian',x.reached?'Ziel erreicht':money(x.ceiling)]))+
+ data.map(x=>'<button data-unwatch="'+h(x.cluster)+'">'+h(x.cluster)+' · Beobachtung beenden</button>').join(''):'Noch keine Beobachtungen.'):
+ '<h2>Quellen und Zugänge</h2><p>Keine Live-Trefferanbindung. Suchentwürfe lösen keinen Abruf aus. Preise stammen aus dem lokalen Bestand.</p>'+data.map(x=>box(x.source+' · '+x.mode+' · '+(x.last?date(x.last):'kein Import'),code(x))).join(''))+'</div>'
+}
+el('filters').onsubmit=e=>e.preventDefault();el('filters').oninput=()=>{clearTimeout(timer);offset=0;timer=setTimeout(search,120)};
+el('sort').onchange=()=>{offset=0;search()};el('prev').onclick=()=>{offset-=20;search()};el('next').onclick=()=>{offset+=20;search()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.unwatch)call('unwatch',{cluster:b.dataset.unwatch}).then(()=>page('watch'));if(b?.dataset.page)page(b.dataset.page);if(b?.dataset.id){detail(Number(b.dataset.id));if(innerWidth<940)el('detail').scrollIntoView()}});
+call('sources').then(s=>{for(const r of s)el('filters').source.add(new Option(r.source,r.source));search()})
+</script>
+</html>

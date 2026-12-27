@@ -1,0 +1,44 @@
+{
+  "database_bytes": 1168084992,
+  "python": "3.11.15",
+  "sqlite": "3.54.1",
+  "platform": "Darwin",
+  "machine": "x86_64",
+  "initial": 1000000,
+  "import_seconds": 270.61,
+  "incremental": 100,
+  "delta_ms": 32.02,
+  "warm_runs": 30,
+  "queries": {
+    "model": {
+      "hits_returned": 50,
+      "p50_ms": 5.55,
+      "p95_ms": 6.91
+    },
+    "filtered": {
+      "hits_returned": 50,
+      "p50_ms": 2.87,
+      "p95_ms": 3.38
+    },
+    "broad": {
+      "hits_returned": 50,
+      "p50_ms": 2.23,
+      "p95_ms": 2.53
+    },
+    "advantage": {
+      "hits_returned": 50,
+      "p50_ms": 1.65,
+      "p95_ms": 1.92
+    },
+    "recent": {
+      "hits_returned": 50,
+      "p50_ms": 1.61,
+      "p95_ms": 2.02
+    },
+    "price": {
+      "hits_returned": 50,
+      "p50_ms": 1.64,
+      "p95_ms": 1.94
+    }
+  }
+}
