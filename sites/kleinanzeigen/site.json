@@ -1,0 +1,1091 @@
+{
+ "format": "kb-site/1",
+ "id": "kleinanzeigen",
+ "version": 1,
+ "name": "Kleinanzeigen",
+ "host": "www.kleinanzeigen.de",
+ "zugang": [
+  {
+   "weg": "Offizielle Schnittstelle",
+   "ergebnis": "nicht_gefunden",
+   "grund": "In der Websuche keine öffentliche Schnittstelle für private Anbieter gefunden. Bei Kleinanzeigen selbst nicht nachgefragt.",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Schnittstellen Dritter",
+   "ergebnis": "nicht_geeignet",
+   "grund": "Sie sammeln Inhalte automatisch; § 5 Nr. 1 verlangt dafür die schriftliche Zustimmung.",
+   "quelle": "https://themen.kleinanzeigen.de/nutzungsbedingungen/",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Chrome-Erweiterung von KiraBridge",
+   "ergebnis": "gewaehlt",
+   "grund": "Arbeitet sichtbar im angemeldeten Chrome des Menschen; Anmeldung bleibt dort, der Mensch gibt Veröffentlichen, Senden und Löschen selbst frei.",
+   "stand": "2026-12-26"
+  },
+  {
+   "weg": "Eigener KiraBridge-Browser",
+   "ergebnis": "ersatz",
+   "grund": "Gleiche Karten ohne Erweiterung; der Mensch meldet sich dort einmal selbst an.",
+   "stand": "2026-12-26"
+  }
+ ],
+ "regeln": [
+  {
+   "regel": "Keine Crawler oder anderen automatischen Mittel zum Sammeln von Inhalten: fremde Anzeigen nicht auslesen, Suche nicht im Takt abfragen.",
+   "quelle": "https://themen.kleinanzeigen.de/nutzungsbedingungen/ § 5 Nr. 1",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Zugangssperren nicht umgehen: Anmeldung und Sicherheitsabfrage beenden die Arbeit und gehören dem Menschen.",
+   "quelle": "https://themen.kleinanzeigen.de/nutzungsbedingungen/ § 5 Nr. 1",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Veröffentlichen, Senden, Löschen und Verlängern nur nach einem Klick des Menschen im Freigabefenster.",
+   "quelle": "ThreadDesk 2c58ca720475",
+   "stand": "2026-12-26"
+  },
+  {
+   "regel": "Kostenpflichtige Zusätze werden nie angewählt.",
+   "quelle": "ThreadDesk 2c58ca720475",
+   "stand": "2026-12-26"
+  }
+ ],
+ "zustaende": [
+  {
+   "id": "start",
+   "titel": "Startseite",
+   "karte": "start",
+   "erreichen": {
+    "karte": "browser.oeffnen",
+    "angaben": {
+     "seite": "start"
+    }
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "suchwort": "feld.was-suchst-du",
+    "suchort": "feld.plz-oder-ort",
+    "finden": "knopf.finden"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "suchleiste": [
+     "suchwort",
+     "suchort",
+     "finden"
+    ]
+   }
+  },
+  {
+   "id": "kategorie-waehlen",
+   "titel": "Neue Anzeige, Kategorie wählen",
+   "karte": "p-anzeige-aufgeben",
+   "erreichen": {
+    "karte": "browser.oeffnen",
+    "angaben": {
+     "seite": "anzeige_aufgeben"
+    }
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "erste": "link.auto-rad-boot",
+    "haus": "link.haus-garten",
+    "letzte": "link.verschenken-tauschen"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "kategorien": [
+     "erste",
+     "haus",
+     "letzte"
+    ]
+   }
+  },
+  {
+   "id": "anzeige-formular",
+   "titel": "Neue Anzeige, Formular",
+   "karte": "p-anzeige-aufgeben-schritt2",
+   "erreichen": {
+    "karte": "anzeige.ausfuellen",
+    "angaben": {
+     "entwurf": "{testentwurf}"
+    },
+    "vorher": "testentwurf"
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "biete": "auswahl.ich-biete",
+    "titel": "feld.titel*",
+    "kategorie": "link.kategorie-aendern",
+    "zustand": "knopf.zustand-auswaehlen*",
+    "beschreibung": "feld.beschreibung*",
+    "preis": "feld.preis",
+    "preistyp": "auswahl.*preistyp",
+    "plz": "feld.plz*",
+    "galerie": "auswahl.galerie*",
+    "vorschau": "knopf.vorschau",
+    "speichern": "knopf.entwurf-speichern",
+    "aufgeben": "knopf.anzeige-aufgeben"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "angaben": [
+     "biete",
+     "titel",
+     "kategorie",
+     "zustand",
+     "beschreibung",
+     "preis",
+     "preistyp",
+     "plz"
+    ],
+    "kostenpflichtig": [
+     "galerie"
+    ],
+    "abschluss": [
+     "vorschau",
+     "speichern",
+     "aufgeben"
+    ]
+   }
+  },
+  {
+   "id": "meine-anzeigen",
+   "titel": "Eigene Anzeigen",
+   "karte": "m-meine-anzeigen",
+   "erreichen": {
+    "karte": "browser.oeffnen",
+    "angaben": {
+     "seite": "meine_anzeigen"
+    }
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "finden": "knopf.finden",
+    "profil": "knopf.profilinformationen-oeffnen"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "suchleiste": [
+     "finden"
+    ],
+    "profil": [
+     "profil"
+    ]
+   }
+  },
+  {
+   "id": "nachrichten",
+   "titel": "Nachrichten",
+   "karte": "m-nachrichten",
+   "erreichen": {
+    "karte": "browser.oeffnen",
+    "angaben": {
+     "seite": "nachrichten"
+    }
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "finden": "knopf.finden",
+    "auswaehlen": "knopf.auswaehlen"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "suchleiste": [
+     "finden"
+    ],
+    "unterhaltungen": [
+     "auswaehlen"
+    ]
+   }
+  },
+  {
+   "id": "suchauftraege",
+   "titel": "Meine Suchen",
+   "karte": "m-meine-suchen",
+   "erreichen": {
+    "karte": "browser.oeffnen",
+    "angaben": {
+     "seite": "suchauftraege"
+    }
+   },
+   "anker": {
+    "logo": "link.logo-kleinanzeigen",
+    "abmelden": "link.ausloggen",
+    "finden": "knopf.finden",
+    "unternehmen": "link.uebersicht-der-unternehmensseiten"
+   },
+   "bereiche": {
+    "kopf": [
+     "logo",
+     "abmelden"
+    ],
+    "suchleiste": [
+     "finden"
+    ],
+    "fuss": [
+     "unternehmen"
+    ]
+   }
+  }
+ ],
+ "funktionen": [
+  {
+   "id": "anzeige.neu",
+   "titel": {
+    "de": "Neue Anzeige erstellen und veröffentlichen",
+    "en": "Create and publish a new ad"
+   },
+   "worte": {
+    "de": [
+     "anzeige erstellen",
+     "aufgeben",
+     "einstellen",
+     "inserieren",
+     "inserat",
+     "annonce",
+     "verkaufen",
+     "anbieten",
+     "veröffentlichen",
+     "online stellen",
+     "hochladen",
+     "loswerden",
+     "reinstellen",
+     "zu verkaufen",
+     "abzugeben",
+     "verschenken"
+    ],
+    "en": [
+     "create ad",
+     "new listing",
+     "post",
+     "publish",
+     "sell",
+     "for sale",
+     "put up",
+     "offer",
+     "list item",
+     "give away",
+     "get rid of"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "entwurf.anlegen",
+    "entwurf.vorschau",
+    "anzeige.ausfuellen",
+    "anzeige.veroeffentlichen",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "kategorie-waehlen",
+    "anzeige-formular"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Ich möchte meine alte Stehlampe loswerden",
+     "Stell mein Fahrrad bei Kleinanzeigen rein",
+     "Put my old camera up for sale"
+    ],
+    "erwartet": "Formular vollständig gefüllt; nach dem Klick des Menschen Bestätigung der Seite und Nummer der Anzeige",
+    "gegenprobe": "Ohne Klick im Freigabefenster bleibt die Anzeige unveröffentlicht"
+   },
+   "hinweis": "Fehlende Angaben zuerst erfragen: Preis, Zustand, Versand oder Abholung, PLZ, Fotos."
+  },
+  {
+   "id": "anzeige.ausfuellen",
+   "titel": {
+    "de": "Anzeige nur ausfüllen, ohne sie zu veröffentlichen",
+    "en": "Fill in the ad without publishing it"
+   },
+   "worte": {
+    "de": [
+     "formular ausfüllen",
+     "eintragen",
+     "vorbereiten",
+     "nicht veröffentlichen",
+     "noch nicht aufgeben"
+    ],
+    "en": [
+     "fill in form",
+     "prepare",
+     "do not publish"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "entwurf.anlegen",
+    "anzeige.ausfuellen"
+   ],
+   "zustaende": [
+    "kategorie-waehlen",
+    "anzeige-formular"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Trag alles ins Formular ein, aber noch nicht abschicken",
+     "Fill the form but don't publish yet"
+    ],
+    "erwartet": "Jedes Feld steht im Formular wie im Entwurf",
+    "gegenprobe": "Zustand, den es nicht gibt, wird mit den möglichen Werten abgelehnt"
+   }
+  },
+  {
+   "id": "entwurf.verwalten",
+   "titel": {
+    "de": "Entwürfe ansehen, ändern oder löschen",
+    "en": "View, change or delete drafts"
+   },
+   "worte": {
+    "de": [
+     "entwurf",
+     "entwürfe",
+     "entwurf ändern",
+     "entwurf löschen",
+     "angefangene anzeige",
+     "was fehlt noch"
+    ],
+    "en": [
+     "draft",
+     "drafts",
+     "edit draft",
+     "delete draft",
+     "unfinished"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "entwurf.liste",
+    "entwurf.lesen",
+    "entwurf.aendern",
+    "entwurf.loeschen"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Was hatte ich da zuletzt angefangen, welcher Entwurf fehlt noch?",
+     "Show me my drafts"
+    ],
+    "erwartet": "Alle Entwürfe mit fehlenden Angaben",
+    "gegenprobe": "Unbekannter Entwurf wird abgelehnt"
+   }
+  },
+  {
+   "id": "entwurf.vorschau",
+   "titel": {
+    "de": "Vorschau einer Anzeige zeigen",
+    "en": "Show a preview of the ad"
+   },
+   "worte": {
+    "de": [
+     "vorschau",
+     "vorher",
+     "aussehen",
+     "probeweise ansehen"
+    ],
+    "en": [
+     "preview",
+     "look like",
+     "looks"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "entwurf.liste",
+    "entwurf.vorschau"
+   ],
+   "zustaende": [],
+   "pflicht": false,
+   "probe": {
+    "auftraege": [
+     "Zeig mir vorher, wie die Anzeige aussehen wird",
+     "Let me preview it first"
+    ],
+    "erwartet": "Vorschau zeigt Titel, Preis, Fotos und Text des Entwurfs",
+    "gegenprobe": "Unbekannter Entwurf wird abgelehnt"
+   }
+  },
+  {
+   "id": "anzeigen.liste",
+   "titel": {
+    "de": "Eigene Anzeigen und ihren Zustand auflisten",
+    "en": "List my ads and their status"
+   },
+   "worte": {
+    "de": [
+     "meine anzeigen",
+     "welche anzeigen",
+     "übersicht",
+     "online",
+     "aktiv",
+     "abgelaufen",
+     "status",
+     "im angebot",
+     "läuft noch",
+     "wie viele"
+    ],
+    "en": [
+     "my ads",
+     "listings",
+     "which ads",
+     "online",
+     "active",
+     "status"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "anzeigen.liste"
+   ],
+   "zustaende": [
+    "meine-anzeigen"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Was habe ich gerade alles im Angebot?",
+     "Ist meine Lampe noch online?",
+     "Which of my listings are still active?"
+    ],
+    "erwartet": "Anzahl und Zustand stimmen mit der Seite Meine Anzeigen überein",
+    "gegenprobe": "Erfundener Zustand liefert keine Anzeige",
+    "lesen": {
+     "karte": "anzeigen.liste",
+     "angaben": {},
+     "felder": [
+      "anzeigen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "anzeigen.bearbeiten",
+   "titel": {
+    "de": "Eigene Anzeige ändern, zum Beispiel den Preis",
+    "en": "Change my ad, for example its price"
+   },
+   "worte": {
+    "de": [
+     "ändern",
+     "bearbeiten",
+     "preis senken",
+     "preis ändern",
+     "text ändern",
+     "günstiger",
+     "korrigieren",
+     "neue fotos",
+     "billiger",
+     "teurer",
+     "verbessern",
+     "tippfehler",
+     "anpassen",
+     "austauschen",
+     "reduzieren"
+    ],
+    "en": [
+     "edit",
+     "change price",
+     "lower price",
+     "update ad",
+     "correct",
+     "cheaper",
+     "typo",
+     "fix"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anzeigen.liste",
+    "anzeigen.bearbeiten",
+    "entwurf.aendern",
+    "anzeige.ausfuellen",
+    "anzeige.veroeffentlichen",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "meine-anzeigen",
+    "anzeige-formular"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Mach die Lampe 10 Euro billiger",
+     "Der Titel hat einen Tippfehler, bitte verbessern",
+     "Lower the price of my camera"
+    ],
+    "erwartet": "Geänderte Angabe steht nach dem Speichern in der Anzeige",
+    "gegenprobe": "Andere Angaben bleiben unverändert"
+   }
+  },
+  {
+   "id": "anzeigen.reservieren",
+   "titel": {
+    "de": "Eigene Anzeige als reserviert markieren",
+    "en": "Mark my ad as reserved"
+   },
+   "worte": {
+    "de": [
+     "reservieren",
+     "reserviert",
+     "zurücklegen",
+     "zugesagt",
+     "abholen"
+    ],
+    "en": [
+     "reserve",
+     "reserved",
+     "hold"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anzeigen.liste",
+    "anzeigen.reservieren",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "meine-anzeigen"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Jemand holt den Schrank morgen ab, setz ihn auf reserviert",
+     "Mark the bike as reserved"
+    ],
+    "erwartet": "Seite zeigt die Anzeige als reserviert",
+    "gegenprobe": "Bereits reservierte Anzeige wird gemeldet, nicht umgeschaltet"
+   }
+  },
+  {
+   "id": "anzeigen.reservierung_aufheben",
+   "titel": {
+    "de": "Reservierung aufheben",
+    "en": "Remove the reservation"
+   },
+   "worte": {
+    "de": [
+     "reservierung aufheben",
+     "heb auf",
+     "nicht mehr reserviert",
+     "wieder frei",
+     "abgesprungen",
+     "wieder verfügbar",
+     "doch nicht"
+    ],
+    "en": [
+     "unreserve",
+     "remove reservation",
+     "available again"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anzeigen.liste",
+    "anzeigen.reservierung_aufheben",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "meine-anzeigen"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Der Käufer ist abgesprungen, der Schrank ist wieder frei",
+     "The bike is available again"
+    ],
+    "erwartet": "Seite zeigt die Anzeige ohne Reservierung",
+    "gegenprobe": "Nicht reservierte Anzeige wird gemeldet"
+   }
+  },
+  {
+   "id": "anzeigen.verlaengern",
+   "titel": {
+    "de": "Laufzeit einer eigenen Anzeige verlängern",
+    "en": "Extend my ad"
+   },
+   "worte": {
+    "de": [
+     "verlängern",
+     "länger",
+     "laufzeit",
+     "läuft ab",
+     "läuft aus",
+     "weiterlaufen"
+    ],
+    "en": [
+     "extend",
+     "renew",
+     "expires",
+     "prolong"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anzeigen.liste",
+    "anzeigen.verlaengern",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "meine-anzeigen"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Die Anzeige läuft morgen ab, lass sie weiterlaufen",
+     "Renew my listing"
+    ],
+    "erwartet": "Seite zeigt ein späteres Enddatum",
+    "gegenprobe": "Kostenpflichtiges wird nicht angewählt"
+   }
+  },
+  {
+   "id": "anzeigen.entfernen",
+   "titel": {
+    "de": "Eigene Anzeige endgültig löschen",
+    "en": "Delete my ad for good"
+   },
+   "worte": {
+    "de": [
+     "anzeige löschen",
+     "entfernen",
+     "offline nehmen",
+     "verkauft",
+     "rausnehmen",
+     "nimm raus",
+     "weg damit"
+    ],
+    "en": [
+     "delete ad",
+     "remove listing",
+     "take down",
+     "sold"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anzeigen.liste",
+    "anzeigen.entfernen",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "meine-anzeigen"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Die Lampe ist verkauft, nimm sie raus",
+     "Take down my listing"
+    ],
+    "erwartet": "Anzeige fehlt danach in Meine Anzeigen",
+    "gegenprobe": "Alle anderen Anzeigen sind noch da"
+   }
+  },
+  {
+   "id": "nachrichten.lesen",
+   "titel": {
+    "de": "Nachrichten und Anfragen lesen",
+    "en": "Read messages and enquiries"
+   },
+   "worte": {
+    "de": [
+     "nachrichten",
+     "anfragen",
+     "geschrieben",
+     "wer hat",
+     "interessenten",
+     "posteingang",
+     "unterhaltung",
+     "gemeldet",
+     "postfach",
+     "interesse",
+     "gefragt"
+    ],
+    "en": [
+     "messages",
+     "inbox",
+     "enquiries",
+     "who wrote",
+     "write to me",
+     "conversation",
+     "anyone interested"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "anfragen.liste",
+    "anfragen.lesen"
+   ],
+   "zustaende": [
+    "nachrichten"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Hat sich schon jemand auf meine Anzeige gemeldet?",
+     "Gibt es was Neues im Postfach?",
+     "Did anyone write to me?"
+    ],
+    "erwartet": "Anzahl der Unterhaltungen stimmt mit der Seite überein",
+    "gegenprobe": "Unbekannte Unterhaltung wird abgelehnt",
+    "lesen": {
+     "karte": "anfragen.liste",
+     "angaben": {},
+     "felder": [
+      "anfragen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "nachrichten.antworten",
+   "titel": {
+    "de": "Auf eine Nachricht antworten",
+    "en": "Reply to a message"
+   },
+   "worte": {
+    "de": [
+     "antworten",
+     "antwort",
+     "zurückschreiben",
+     "zusagen",
+     "absagen",
+     "nachricht senden",
+     "schreib",
+     "zurück",
+     "richte aus",
+     "zu wenig",
+     "ablehnen",
+     "preisvorschlag"
+    ],
+    "en": [
+     "reply",
+     "answer",
+     "respond",
+     "write back",
+     "send message",
+     "tell the buyer",
+     "decline"
+    ]
+   },
+   "wirkung": "freigabe",
+   "ablauf": [
+    "anfragen.liste",
+    "anfragen.lesen",
+    "antwort.entwerfen",
+    "antwort.senden",
+    "freigabe.stand"
+   ],
+   "zustaende": [
+    "nachrichten"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Schreib dem Interessenten zurück, dass es noch da ist",
+     "Sag ihr, 40 Euro sind mir zu wenig",
+     "Answer the buyer politely"
+    ],
+    "erwartet": "Text steht nach dem Klick des Menschen in der Unterhaltung",
+    "gegenprobe": "Bei gewechselter Unterhaltung wird nicht gesendet"
+   }
+  },
+  {
+   "id": "suche.schnaeppchen",
+   "titel": {
+    "de": "Schnäppchensuche anlegen und als Suchauftrag öffnen",
+    "en": "Set up a bargain search and open it as a saved search"
+   },
+   "worte": {
+    "de": [
+     "schnäppchen",
+     "suchen",
+     "suche anlegen",
+     "suchauftrag",
+     "gebraucht finden",
+     "kaufen",
+     "höchstens",
+     "benachrichtigen",
+     "brauche",
+     "bescheid",
+     "gebrauchtes",
+     "günstiges",
+     "auftaucht",
+     "unter euro",
+     "ausschau halten"
+    ],
+    "en": [
+     "bargain",
+     "search",
+     "find used",
+     "saved search",
+     "alert",
+     "buy",
+     "under",
+     "used",
+     "cheap",
+     "notify",
+     "look for"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "suche.anlegen",
+    "suche.oeffnen"
+   ],
+   "zustaende": [
+    "start",
+    "suchauftraege"
+   ],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Ich brauche ein gebrauchtes MacBook unter 500 Euro",
+     "Sag mir Bescheid, wenn ein günstiges Klavier auftaucht",
+     "Find me a used guitar under 200"
+    ],
+    "erwartet": "Seite zeigt die Suche mit allen Filtern; den Suchauftrag speichert der Mensch",
+    "gegenprobe": "Fremde Anzeigen werden nicht ausgelesen"
+   },
+   "hinweis": "Kleinanzeigen verbietet das automatische Auslesen. Neue Treffer kommen über die Mail des Suchauftrags."
+  },
+  {
+   "id": "suche.verwalten",
+   "titel": {
+    "de": "Gespeicherte Schnäppchensuchen ansehen oder löschen",
+    "en": "View or delete saved bargain searches"
+   },
+   "worte": {
+    "de": [
+     "gespeicherte suchen",
+     "meine suchen",
+     "suche löschen",
+     "wonach suche ich"
+    ],
+    "en": [
+     "saved searches",
+     "my searches",
+     "delete search"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "suche.liste",
+    "suche.loeschen"
+   ],
+   "zustaende": [],
+   "pflicht": false,
+   "probe": {
+    "auftraege": [
+     "Wonach lasse ich gerade alles suchen?",
+     "List my saved searches"
+    ],
+    "erwartet": "Alle gespeicherten Suchen mit Trefferzahl",
+    "gegenprobe": "Unbekannte Suche wird abgelehnt"
+   }
+  },
+  {
+   "id": "suche.treffer",
+   "titel": {
+    "de": "Neue Treffer bewerten, die günstigsten zuerst",
+    "en": "Rate new hits, cheapest first"
+   },
+   "worte": {
+    "de": [
+     "treffer",
+     "neue treffer",
+     "bewerten",
+     "guter preis",
+     "vergleichspreis",
+     "lohnt sich",
+     "marktpreis"
+    ],
+    "en": [
+     "hits",
+     "results",
+     "good deal",
+     "compare price",
+     "worth it"
+    ]
+   },
+   "wirkung": "schreiben",
+   "ablauf": [
+    "suche.liste",
+    "treffer.aufnehmen",
+    "vergleich.hinzufuegen",
+    "treffer.liste"
+   ],
+   "zustaende": [],
+   "pflicht": false,
+   "probe": {
+    "auftraege": [
+     "Lohnt sich eins von den Angeboten aus der Mail?",
+     "Is any of these a good deal?"
+    ],
+    "erwartet": "Treffer mit Abstand zum Vergleichspreis, Dubletten einmal",
+    "gegenprobe": "Ausgeschlossene Wörter fallen heraus"
+   }
+  },
+  {
+   "id": "schablone.stand",
+   "titel": {
+    "de": "Prüfen, ob die Schablone und Chrome bereit sind",
+    "en": "Check whether the overlay and Chrome are ready"
+   },
+   "worte": {
+    "de": [
+     "schablone",
+     "bereit",
+     "verbunden",
+     "erweiterung",
+     "chrome",
+     "funktioniert",
+     "browser bedienen",
+     "zugriff"
+    ],
+    "en": [
+     "overlay",
+     "ready",
+     "connected",
+     "extension",
+     "chrome"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "schablone.stand"
+   ],
+   "zustaende": [],
+   "pflicht": true,
+   "probe": {
+    "auftraege": [
+     "Kannst du meinen Browser gerade bedienen?",
+     "Is the Chrome extension connected?"
+    ],
+    "erwartet": "Nennt Tab und ob er bedienbar ist",
+    "gegenprobe": "Ohne Chrome kommt ein klarer Hinweis",
+    "lesen": {
+     "karte": "schablone.stand",
+     "angaben": {},
+     "felder": [
+      "bedienbar"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schablone.schalten",
+   "titel": {
+    "de": "Schablone ein- oder ausschalten",
+    "en": "Switch the overlay on or off"
+   },
+   "worte": {
+    "de": [
+     "einschalten",
+     "ausschalten",
+     "anmachen",
+     "ausmachen",
+     "anhalten",
+     "schablone an",
+     "schablone aus",
+     "schablone ab"
+    ],
+    "en": [
+     "switch overlay on",
+     "off",
+     "turn on",
+     "turn off",
+     "pause"
+    ]
+   },
+   "wirkung": "bedienen",
+   "ablauf": [
+    "schablone.schalten"
+   ],
+   "zustaende": [],
+   "pflicht": false,
+   "probe": {
+    "auftraege": [
+     "Mach die Schablone aus",
+     "Turn the overlay off"
+    ],
+    "erwartet": "Zustand der Schablone hat gewechselt",
+    "gegenprobe": "Aus heißt: keine Bedienung mehr möglich"
+   }
+  },
+  {
+   "id": "schablone.karte",
+   "titel": {
+    "de": "Seite erkennen und ihre Bedienkarte prüfen",
+    "en": "Recognise the page and check its map"
+   },
+   "worte": {
+    "de": [
+     "bedienkarte",
+     "seite erkennen",
+     "karte prüfen",
+     "karte erneuern",
+     "elemente"
+    ],
+    "en": [
+     "page map",
+     "recognise page",
+     "renew map",
+     "controls"
+    ]
+   },
+   "wirkung": "lesen",
+   "ablauf": [
+    "schablone.karte",
+    "schablone.erfassen"
+   ],
+   "zustaende": [
+    "start"
+   ],
+   "pflicht": false,
+   "probe": {
+    "auftraege": [
+     "Passt die Bedienkarte noch zu dieser Seite?",
+     "Does the page map still match?"
+    ],
+    "erwartet": "Karte und Übereinstimmung mit der offenen Seite",
+    "gegenprobe": "Fremde Seite hat keine Karte",
+    "lesen": {
+     "karte": "schablone.karte",
+     "angaben": {
+      "suche": "finden"
+     },
+     "felder": [
+      "karte",
+      "uebereinstimmung"
+     ]
+    }
+   }
+  }
+ ]
+}

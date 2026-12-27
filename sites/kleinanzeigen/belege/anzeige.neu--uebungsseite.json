@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeige.neu",
+ "digest": "69d0710b10a73cbbef5dcc1e502ae7a5ecbbcd7c2be5db0afe43a391354c1459",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:01:52+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Nach dem Klick genau einmal online, ohne Klick und bei geändertem Entwurf nichts"
+}

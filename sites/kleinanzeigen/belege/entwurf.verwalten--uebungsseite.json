@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "entwurf.verwalten",
+ "digest": "3ba1c35bcfff2f524384d178d6731e09dd305113a7fabfb9d038bc89fb222917",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:10+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Entwürfe angelegt, geändert, gelistet und gelöscht"
+}

@@ -1,0 +1,3063 @@
+{
+ "format": "kb-surface/1",
+ "id": "start",
+ "version": 1,
+ "flaeche": {
+  "art": "website",
+  "id": "www.kleinanzeigen.de",
+  "name": "Kleinanzeigen"
+ },
+ "zustand": "start",
+ "darstellung": {
+  "breite": 2560,
+  "hoehe": 1416,
+  "dpr": 2,
+  "zoom": 1,
+  "bildschirm": null
+ },
+ "erfasst": "2026-12-26T01:16:09+0100",
+ "elemente": [
+  {
+   "id": "link.logo-kleinanzeigen",
+   "art": "link",
+   "name": "Logo Kleinanzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3076,
+    0.0169,
+    0.0932,
+    0.0282
+   ]
+  },
+  {
+   "id": "link.ausloggen",
+   "art": "link",
+   "name": "Ausloggen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6432,
+    0.0261,
+    0.0277,
+    0.0129
+   ]
+  },
+  {
+   "id": "link.mitteilungen",
+   "art": "link",
+   "name": "Mitteilungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6771,
+    0.0241,
+    0.0094,
+    0.0169
+   ]
+  },
+  {
+   "id": "feld.was-suchst-du",
+   "art": "feld",
+   "name": "Was suchst du?",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3201,
+    0.0764,
+    0.0861,
+    0.0339
+   ],
+   "html": "keywords"
+  },
+  {
+   "id": "knopf.kategorie-auswaehlen-alle-kategorien",
+   "art": "knopf",
+   "name": "Kategorie auswählen - Alle Kategorien",
+   "funktion": "Anzeige: kategorie",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4067,
+    0.0764,
+    0.0641,
+    0.0339
+   ],
+   "html": "category-dropdown-list-menu-button"
+  },
+  {
+   "id": "feld.plz-oder-ort",
+   "art": "feld",
+   "name": "PLZ oder Ort",
+   "funktion": "Anzeige: plz",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4837,
+    0.0764,
+    0.0516,
+    0.0339
+   ],
+   "html": "locationStr"
+  },
+  {
+   "id": "knopf.radius-auswaehlen-ganzer-ort",
+   "art": "knopf",
+   "name": "Radius auswählen - Ganzer Ort",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5357,
+    0.0764,
+    0.0493,
+    0.0339
+   ],
+   "html": "radius-dropdown-list-menu-button"
+  },
+  {
+   "id": "knopf.finden",
+   "art": "knopf",
+   "name": "Finden",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5881,
+    0.0821,
+    0.0301,
+    0.0226
+   ]
+  },
+  {
+   "id": "link.inserieren",
+   "art": "link",
+   "name": "Inserieren",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.6261,
+    0.0679,
+    0.0354,
+    0.0537
+   ],
+   "html": "nav-menu-item-post-ad"
+  },
+  {
+   "id": "knopf.meins",
+   "art": "knopf",
+   "name": "Meins",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6615,
+    0.0679,
+    0.0251,
+    0.0537
+   ],
+   "html": "nav-menu-item-my-ads"
+  },
+  {
+   "id": "knopf.immobilien",
+   "art": "knopf",
+   "name": "Immobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3076,
+    0.1216,
+    0.037,
+    0.0339
+   ],
+   "html": "tab-category-nav-195"
+  },
+  {
+   "id": "knopf.haus-garten",
+   "art": "knopf",
+   "name": "Haus & Garten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3446,
+    0.1216,
+    0.0447,
+    0.0339
+   ],
+   "html": "tab-category-nav-80"
+  },
+  {
+   "id": "knopf.auto-rad-boot",
+   "art": "knopf",
+   "name": "Auto, Rad & Boot",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3893,
+    0.1216,
+    0.0506,
+    0.0339
+   ],
+   "html": "tab-category-nav-210"
+  },
+  {
+   "id": "knopf.mode-beauty",
+   "art": "knopf",
+   "name": "Mode & Beauty",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4399,
+    0.1216,
+    0.0464,
+    0.0339
+   ],
+   "html": "tab-category-nav-153"
+  },
+  {
+   "id": "knopf.jobs",
+   "art": "knopf",
+   "name": "Jobs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4863,
+    0.1216,
+    0.0243,
+    0.0339
+   ],
+   "html": "tab-category-nav-102"
+  },
+  {
+   "id": "knopf.elektronik",
+   "art": "knopf",
+   "name": "Elektronik",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5106,
+    0.1216,
+    0.0346,
+    0.0339
+   ],
+   "html": "tab-category-nav-161"
+  },
+  {
+   "id": "knopf.familie-kind-baby",
+   "art": "knopf",
+   "name": "Familie, Kind & Baby",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5453,
+    0.1216,
+    0.0575,
+    0.0339
+   ],
+   "html": "tab-category-nav-17"
+  },
+  {
+   "id": "knopf.haustiere",
+   "art": "knopf",
+   "name": "Haustiere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6027,
+    0.1216,
+    0.0339,
+    0.0339
+   ],
+   "html": "tab-category-nav-130"
+  },
+  {
+   "id": "knopf.freizeit-hobby-nachbarschaft",
+   "art": "knopf",
+   "name": "Freizeit, Hobby & Nachbarschaft",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6367,
+    0.1216,
+    0.0819,
+    0.0339
+   ],
+   "html": "tab-category-nav-185"
+  },
+  {
+   "id": "knopf.musik-filme-buecher",
+   "art": "knopf",
+   "name": "Musik, Filme & Bücher",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.7186,
+    0.1216,
+    0.061,
+    0.0339
+   ],
+   "html": "tab-category-nav-73"
+  },
+  {
+   "id": "knopf.eintrittskarten-tickets",
+   "art": "knopf",
+   "name": "Eintrittskarten & Tickets",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.7797,
+    0.1216,
+    0.0636,
+    0.0339
+   ],
+   "html": "tab-category-nav-231"
+  },
+  {
+   "id": "knopf.dienstleistungen",
+   "art": "knopf",
+   "name": "Dienstleistungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.8433,
+    0.1216,
+    0.0488,
+    0.0339
+   ],
+   "html": "tab-category-nav-297"
+  },
+  {
+   "id": "knopf.verschenken-tauschen",
+   "art": "knopf",
+   "name": "Verschenken & Tauschen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.8921,
+    0.1216,
+    0.0663,
+    0.0339
+   ],
+   "html": "tab-category-nav-272"
+  },
+  {
+   "id": "knopf.unterricht-kurse",
+   "art": "knopf",
+   "name": "Unterricht & Kurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.9584,
+    0.1216,
+    0.0525,
+    0.0339
+   ],
+   "html": "tab-category-nav-235"
+  },
+  {
+   "id": "knopf.nachbarschaftshilfe",
+   "art": "knopf",
+   "name": "Nachbarschaftshilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.011,
+    0.1216,
+    0.0557,
+    0.0339
+   ],
+   "html": "tab-category-nav-400"
+  },
+  {
+   "id": "knopf.tab-liste-nach-rechts-scrollen",
+   "art": "knopf",
+   "name": "Tab-Liste nach rechts scrollen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6865,
+    0.1273,
+    0.0125,
+    0.0226
+   ]
+  },
+  {
+   "id": "link.immobilien",
+   "art": "link",
+   "name": "Immobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    -0.0004,
+    0.1559,
+    0.0267,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.neubauprojekte",
+   "art": "link",
+   "name": "Neubauprojekte",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.0264,
+    0.1559,
+    0.0389,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.mietwohnungen",
+   "art": "link",
+   "name": "Mietwohnungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.0653,
+    0.1559,
+    0.0392,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haeuser-zur-miete",
+   "art": "link",
+   "name": "Häuser zur Miete",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.1045,
+    0.1559,
+    0.0415,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.eigentumswohnungen",
+   "art": "link",
+   "name": "Eigentumswohnungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.146,
+    0.1559,
+    0.0544,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haeuser-zum-kauf",
+   "art": "link",
+   "name": "Häuser zum Kauf",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.2004,
+    0.1559,
+    0.042,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.grundstuecke-gaerten",
+   "art": "link",
+   "name": "Grundstücke & Gärten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.2424,
+    0.1559,
+    0.0546,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.gewerbeimmobilien",
+   "art": "link",
+   "name": "Gewerbeimmobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.297,
+    0.1559,
+    0.0487,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.garagen-stellplaetze",
+   "art": "link",
+   "name": "Garagen & Stellplätze",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3457,
+    0.1559,
+    0.0528,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.auf-zeit-wg",
+   "art": "link",
+   "name": "Auf Zeit & WG",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3985,
+    0.1559,
+    0.0346,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.container",
+   "art": "link",
+   "name": "Container",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4331,
+    0.1559,
+    0.0238,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.ferien-auslandsimmobilien",
+   "art": "link",
+   "name": "Ferien- & Auslandsimmobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4569,
+    0.1559,
+    0.0727,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.umzug-transport",
+   "art": "link",
+   "name": "Umzug & Transport",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5297,
+    0.1559,
+    0.047,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-immobilien",
+   "art": "link",
+   "name": "Weitere Immobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5767,
+    0.1559,
+    0.0465,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haus-garten",
+   "art": "link",
+   "name": "Haus & Garten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6232,
+    0.1559,
+    0.0358,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kueche-esszimmer",
+   "art": "link",
+   "name": "Küche & Esszimmer",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6589,
+    0.1559,
+    0.0488,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.wohnzimmer",
+   "art": "link",
+   "name": "Wohnzimmer",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.7077,
+    0.1559,
+    0.0319,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.heimwerken",
+   "art": "link",
+   "name": "Heimwerken",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.7396,
+    0.1559,
+    0.0305,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.gartenzubehoer-pflanzen",
+   "art": "link",
+   "name": "Gartenzubehör & Pflanzen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.7701,
+    0.1559,
+    0.0639,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.schlafzimmer",
+   "art": "link",
+   "name": "Schlafzimmer",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.834,
+    0.1559,
+    0.0332,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.dekoration",
+   "art": "link",
+   "name": "Dekoration",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.8672,
+    0.1559,
+    0.0266,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.lampen-licht",
+   "art": "link",
+   "name": "Lampen & Licht",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.8939,
+    0.1559,
+    0.0383,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.dienstleistungen-haus-garten",
+   "art": "link",
+   "name": "Dienstleistungen Haus & Garten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.9322,
+    0.1559,
+    0.0778,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.badezimmer",
+   "art": "link",
+   "name": "Badezimmer",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.01,
+    0.1559,
+    0.0308,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.buero",
+   "art": "link",
+   "name": "Büro",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.0408,
+    0.1559,
+    0.0116,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.heimtextilien",
+   "art": "link",
+   "name": "Heimtextilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.0524,
+    0.1559,
+    0.0316,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiteres-haus-garten",
+   "art": "link",
+   "name": "Weiteres Haus & Garten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.084,
+    0.1559,
+    0.0582,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.auto-rad-boot",
+   "art": "link",
+   "name": "Auto, Rad & Boot",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.1423,
+    0.1559,
+    0.0426,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.autos",
+   "art": "link",
+   "name": "Autos",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.1849,
+    0.1559,
+    0.0142,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.autoteile-reifen",
+   "art": "link",
+   "name": "Autoteile & Reifen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.1991,
+    0.1559,
+    0.0435,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.boote-bootszubehoer",
+   "art": "link",
+   "name": "Boote & Bootszubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.2425,
+    0.1559,
+    0.0555,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.fahrraeder-zubehoer",
+   "art": "link",
+   "name": "Fahrräder & Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.298,
+    0.1559,
+    0.0507,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.motorraeder-motorroller",
+   "art": "link",
+   "name": "Motorräder & Motorroller",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.3488,
+    0.1559,
+    0.0605,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.motorradteile-zubehoer",
+   "art": "link",
+   "name": "Motorradteile & Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.4092,
+    0.1559,
+    0.0597,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.nutzfahrzeuge-anhaenger",
+   "art": "link",
+   "name": "Nutzfahrzeuge & Anhänger",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.4689,
+    0.1559,
+    0.0654,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.reparaturen-dienstleistungen",
+   "art": "link",
+   "name": "Reparaturen & Dienstleistungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.5343,
+    0.1559,
+    0.0771,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.wohnwagen-mobile",
+   "art": "link",
+   "name": "Wohnwagen & -mobile",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.6114,
+    0.1559,
+    0.0552,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiteres-auto-rad-boot",
+   "art": "link",
+   "name": "Weiteres Auto, Rad & Boot",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.6666,
+    0.1559,
+    0.0651,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.mode-beauty",
+   "art": "link",
+   "name": "Mode & Beauty",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.7317,
+    0.1559,
+    0.0377,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.damenbekleidung",
+   "art": "link",
+   "name": "Damenbekleidung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.7694,
+    0.1559,
+    0.0443,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.damenschuhe",
+   "art": "link",
+   "name": "Damenschuhe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.8137,
+    0.1559,
+    0.0352,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.herrenbekleidung",
+   "art": "link",
+   "name": "Herrenbekleidung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.8489,
+    0.1559,
+    0.0433,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.herrenschuhe",
+   "art": "link",
+   "name": "Herrenschuhe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.8921,
+    0.1559,
+    0.0341,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.beauty-gesundheit",
+   "art": "link",
+   "name": "Beauty & Gesundheit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.9262,
+    0.1559,
+    0.0517,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.taschen-accessoires",
+   "art": "link",
+   "name": "Taschen & Accessoires",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    1.9779,
+    0.1559,
+    0.0562,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.uhren-schmuck",
+   "art": "link",
+   "name": "Uhren & Schmuck",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.0341,
+    0.1559,
+    0.0442,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiteres-mode-beauty",
+   "art": "link",
+   "name": "Weiteres Mode & Beauty",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.0783,
+    0.1559,
+    0.0602,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.jobs",
+   "art": "link",
+   "name": "Jobs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.1385,
+    0.1559,
+    0.012,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.mini-nebenjobs",
+   "art": "link",
+   "name": "Mini- & Nebenjobs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.1504,
+    0.1559,
+    0.0453,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.transport-logistik-verkehr",
+   "art": "link",
+   "name": "Transport, Logistik & Verkehr",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.1957,
+    0.1559,
+    0.0701,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.bau-handwerk-produktion",
+   "art": "link",
+   "name": "Bau, Handwerk & Produktion",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.2658,
+    0.1559,
+    0.0708,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.gastronomie-tourismus",
+   "art": "link",
+   "name": "Gastronomie & Tourismus",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.3366,
+    0.1559,
+    0.0628,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sozialer-sektor-pflege",
+   "art": "link",
+   "name": "Sozialer Sektor & Pflege",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.3994,
+    0.1559,
+    0.0588,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.bueroarbeit-verwaltung",
+   "art": "link",
+   "name": "Büroarbeit & Verwaltung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.4583,
+    0.1559,
+    0.059,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.vertrieb-einkauf-verkauf",
+   "art": "link",
+   "name": "Vertrieb, Einkauf & Verkauf",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    2.5173,
+    0.1559,
+    0.0645,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.ausbildung",
+   "art": "link",
+   "name": "Ausbildung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.5818,
+    0.1559,
+    0.0275,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kundenservice-call-center",
+   "art": "link",
+   "name": "Kundenservice & Call Center",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.6093,
+    0.1559,
+    0.07,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.praktika",
+   "art": "link",
+   "name": "Praktika",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.6793,
+    0.1559,
+    0.0199,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-jobs",
+   "art": "link",
+   "name": "Weitere Jobs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.6991,
+    0.1559,
+    0.0317,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.elektronik",
+   "art": "link",
+   "name": "Elektronik",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.7308,
+    0.1559,
+    0.024,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kommunikation-funk",
+   "art": "link",
+   "name": "Kommunikation & Funk",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.7548,
+    0.1559,
+    0.0568,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.smartphone-zubehoer",
+   "art": "link",
+   "name": "Smartphone Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.8117,
+    0.1559,
+    0.0522,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.telefone-fax",
+   "art": "link",
+   "name": "Telefone & Fax",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.8639,
+    0.1559,
+    0.0358,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.wearables",
+   "art": "link",
+   "name": "Wearables",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.8996,
+    0.1559,
+    0.0255,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.wearables-zubehoer",
+   "art": "link",
+   "name": "Wearables Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.9251,
+    0.1559,
+    0.0476,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.smartphones",
+   "art": "link",
+   "name": "Smartphones",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    2.9727,
+    0.1559,
+    0.0328,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haushaltsgeraete",
+   "art": "link",
+   "name": "Haushaltsgeräte",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.0055,
+    0.1559,
+    0.0398,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.audio-hifi",
+   "art": "link",
+   "name": "Audio & Hifi",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.0453,
+    0.1559,
+    0.0287,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.dienstleistungen-elektronik",
+   "art": "link",
+   "name": "Dienstleistungen Elektronik",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.074,
+    0.1559,
+    0.066,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.foto",
+   "art": "link",
+   "name": "Foto",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.14,
+    0.1559,
+    0.0111,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.konsolen",
+   "art": "link",
+   "name": "Konsolen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.1512,
+    0.1559,
+    0.0229,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.laptops-notebooks",
+   "art": "link",
+   "name": "Laptops & Notebooks",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.1741,
+    0.1559,
+    0.0534,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.pcs",
+   "art": "link",
+   "name": "PCs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.2275,
+    0.1559,
+    0.0102,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.pc-zubehoer-software",
+   "art": "link",
+   "name": "PC-Zubehör & Software",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.2377,
+    0.1559,
+    0.0584,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tablets-reader",
+   "art": "link",
+   "name": "Tablets & Reader",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.2961,
+    0.1559,
+    0.0414,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tv-video",
+   "art": "link",
+   "name": "TV & Video",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.3376,
+    0.1559,
+    0.0267,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.videospiele",
+   "art": "link",
+   "name": "Videospiele",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.3643,
+    0.1559,
+    0.0281,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-elektronik",
+   "art": "link",
+   "name": "Weitere Elektronik",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.3924,
+    0.1559,
+    0.0437,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.familie-kind-baby",
+   "art": "link",
+   "name": "Familie, Kind & Baby",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.4361,
+    0.1559,
+    0.0507,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kinderwagen-zubehoer",
+   "art": "link",
+   "name": "Kinderwagen-Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.4868,
+    0.1559,
+    0.0548,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.schulbedarf",
+   "art": "link",
+   "name": "Schulbedarf",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.5416,
+    0.1559,
+    0.0296,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.spielzeug",
+   "art": "link",
+   "name": "Spielzeug",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.5711,
+    0.1559,
+    0.0239,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.baby-kinderkleidung",
+   "art": "link",
+   "name": "Baby- & Kinderkleidung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.595,
+    0.1559,
+    0.0578,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kindermoebel",
+   "art": "link",
+   "name": "Kindermöbel",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.6529,
+    0.1559,
+    0.0311,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.baby-ausstattung-pflege",
+   "art": "link",
+   "name": "Baby-Ausstattung & Pflege",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.684,
+    0.1559,
+    0.066,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.baby-kinderschuhe",
+   "art": "link",
+   "name": "Baby- & Kinderschuhe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.75,
+    0.1559,
+    0.0549,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kinderwagen-buggys",
+   "art": "link",
+   "name": "Kinderwagen & Buggys",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.8049,
+    0.1559,
+    0.0571,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.babyschalen-kindersitze",
+   "art": "link",
+   "name": "Babyschalen & Kindersitze",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.8621,
+    0.1559,
+    0.0651,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.altenpflege",
+   "art": "link",
+   "name": "Altenpflege",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.9272,
+    0.1559,
+    0.0275,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.babysitter-in-kinderbetreuung",
+   "art": "link",
+   "name": "Babysitter/-in & Kinderbetreuung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    3.9547,
+    0.1559,
+    0.0802,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiteres-familie-kind-baby",
+   "art": "link",
+   "name": "Weiteres Familie, Kind & Baby",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.035,
+    0.1559,
+    0.0731,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haustiere",
+   "art": "link",
+   "name": "Haustiere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.1081,
+    0.1559,
+    0.0232,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.hunde",
+   "art": "link",
+   "name": "Hunde",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.1313,
+    0.1559,
+    0.0162,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.zubehoer",
+   "art": "link",
+   "name": "Zubehör",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.1475,
+    0.1559,
+    0.0206,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.pferde",
+   "art": "link",
+   "name": "Pferde",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.168,
+    0.1559,
+    0.016,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.katzen",
+   "art": "link",
+   "name": "Katzen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.1841,
+    0.1559,
+    0.0169,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.voegel",
+   "art": "link",
+   "name": "Vögel",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.201,
+    0.1559,
+    0.0138,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.nutztiere",
+   "art": "link",
+   "name": "Nutztiere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.2147,
+    0.1559,
+    0.0219,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.fische",
+   "art": "link",
+   "name": "Fische",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.2366,
+    0.1559,
+    0.016,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kleintiere",
+   "art": "link",
+   "name": "Kleintiere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.2526,
+    0.1559,
+    0.0226,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tierbetreuung-training",
+   "art": "link",
+   "name": "Tierbetreuung & Training",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.2752,
+    0.1559,
+    0.0595,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.vermisste-tiere",
+   "art": "link",
+   "name": "Vermisste Tiere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.3347,
+    0.1559,
+    0.0373,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.freizeit-hobby-nachbarschaft",
+   "art": "link",
+   "name": "Freizeit, Hobby & Nachbarschaft",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.3719,
+    0.1559,
+    0.0792,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sport-camping",
+   "art": "link",
+   "name": "Sport & Camping",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.4511,
+    0.1559,
+    0.0421,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.modellbau",
+   "art": "link",
+   "name": "Modellbau",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.4933,
+    0.1559,
+    0.0257,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sammeln",
+   "art": "link",
+   "name": "Sammeln",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.519,
+    0.1559,
+    0.023,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kunst-antiquitaeten",
+   "art": "link",
+   "name": "Kunst & Antiquitäten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.542,
+    0.1559,
+    0.0501,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.handarbeit-basteln-kunsthandwerk",
+   "art": "link",
+   "name": "Handarbeit, Basteln & Kunsthandwerk",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.5921,
+    0.1559,
+    0.0931,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.freizeitaktivitaeten",
+   "art": "link",
+   "name": "Freizeitaktivitäten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.6852,
+    0.1559,
+    0.0425,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.reise-eventservices",
+   "art": "link",
+   "name": "Reise & Eventservices",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.7277,
+    0.1559,
+    0.0539,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.essen-trinken",
+   "art": "link",
+   "name": "Essen & Trinken",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.7816,
+    0.1559,
+    0.0388,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kuenstler-in-musiker-in",
+   "art": "link",
+   "name": "Künstler/-in & Musiker/-in",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.8204,
+    0.1559,
+    0.0624,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.troedel",
+   "art": "link",
+   "name": "Trödel",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.8828,
+    0.1559,
+    0.015,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.verloren-gefunden",
+   "art": "link",
+   "name": "Verloren & Gefunden",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.8978,
+    0.1559,
+    0.0503,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.esoterik-spirituelles",
+   "art": "link",
+   "name": "Esoterik & Spirituelles",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    4.9481,
+    0.1559,
+    0.0531,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiteres-freizeit-hobby-nachbarschaft",
+   "art": "link",
+   "name": "Weiteres Freizeit, Hobby & Nachbarschaft",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.0012,
+    0.1559,
+    0.1017,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.musik-filme-buecher",
+   "art": "link",
+   "name": "Musik, Filme & Bücher",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.1029,
+    0.1559,
+    0.0548,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.musikinstrumente",
+   "art": "link",
+   "name": "Musikinstrumente",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.1577,
+    0.1559,
+    0.0435,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.buecher-zeitschriften",
+   "art": "link",
+   "name": "Bücher & Zeitschriften",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.2011,
+    0.1559,
+    0.0543,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.musik-cds",
+   "art": "link",
+   "name": "Musik & CDs",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.2554,
+    0.1559,
+    0.0316,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.film-dvd",
+   "art": "link",
+   "name": "Film & DVD",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.287,
+    0.1559,
+    0.0278,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.fachbuecher-schule-studium",
+   "art": "link",
+   "name": "Fachbücher, Schule & Studium",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.3148,
+    0.1559,
+    0.0753,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.comics",
+   "art": "link",
+   "name": "Comics",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.3901,
+    0.1559,
+    0.0186,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.buero-schreibwaren",
+   "art": "link",
+   "name": "Büro & Schreibwaren",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.4087,
+    0.1559,
+    0.0516,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-musik-filme-buecher",
+   "art": "link",
+   "name": "Weitere Musik, Filme & Bücher",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.4603,
+    0.1559,
+    0.0746,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.eintrittskarten-tickets",
+   "art": "link",
+   "name": "Eintrittskarten & Tickets",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.5348,
+    0.1559,
+    0.0578,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.konzerte",
+   "art": "link",
+   "name": "Konzerte",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.5927,
+    0.1559,
+    0.0219,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sport",
+   "art": "link",
+   "name": "Sport",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.6145,
+    0.1559,
+    0.0135,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.gutscheine",
+   "art": "link",
+   "name": "Gutscheine",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.628,
+    0.1559,
+    0.0278,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.theater-musical",
+   "art": "link",
+   "name": "Theater & Musical",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.6558,
+    0.1559,
+    0.0439,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.comedy-kabarett",
+   "art": "link",
+   "name": "Comedy & Kabarett",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.6996,
+    0.1559,
+    0.048,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.bahn-oepnv",
+   "art": "link",
+   "name": "Bahn & ÖPNV",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.7476,
+    0.1559,
+    0.0342,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kinder",
+   "art": "link",
+   "name": "Kinder",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.7819,
+    0.1559,
+    0.0159,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-eintrittskarten-tickets",
+   "art": "link",
+   "name": "Weitere Eintrittskarten & Tickets",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.7978,
+    0.1559,
+    0.0776,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.dienstleistungen",
+   "art": "link",
+   "name": "Dienstleistungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.8754,
+    0.1559,
+    0.0405,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.haus-garten-2",
+   "art": "link",
+   "name": "Haus & Garten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.9159,
+    0.1559,
+    0.0358,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.umzug-transport-2",
+   "art": "link",
+   "name": "Umzug & Transport",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.9516,
+    0.1559,
+    0.047,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.auto-rad-boot-2",
+   "art": "link",
+   "name": "Auto, Rad & Boot",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    5.9986,
+    0.1559,
+    0.0426,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.reise-event",
+   "art": "link",
+   "name": "Reise & Event",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.0413,
+    0.1559,
+    0.0338,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.elektronik-2",
+   "art": "link",
+   "name": "Elektronik",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.0751,
+    0.1559,
+    0.024,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kuenstler-in-musiker-in-2",
+   "art": "link",
+   "name": "Künstler/-in & Musiker/-in",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.0991,
+    0.1559,
+    0.0624,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.altenpflege-2",
+   "art": "link",
+   "name": "Altenpflege",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.1615,
+    0.1559,
+    0.0275,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tierbetreuung-training-2",
+   "art": "link",
+   "name": "Tierbetreuung & Training",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.1891,
+    0.1559,
+    0.0595,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.babysitter-in-kinderbetreuung-2",
+   "art": "link",
+   "name": "Babysitter/-in & Kinderbetreuung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.2485,
+    0.1559,
+    0.0802,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-dienstleistungen",
+   "art": "link",
+   "name": "Weitere Dienstleistungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.3288,
+    0.1559,
+    0.0603,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.verschenken-tauschen",
+   "art": "link",
+   "name": "Verschenken & Tauschen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.389,
+    0.1559,
+    0.061,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.verschenken",
+   "art": "link",
+   "name": "Verschenken",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.45,
+    0.1559,
+    0.0313,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tauschen",
+   "art": "link",
+   "name": "Tauschen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.4813,
+    0.1559,
+    0.0232,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.verleihen",
+   "art": "link",
+   "name": "Verleihen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.5045,
+    0.1559,
+    0.0222,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.unterricht-kurse",
+   "art": "link",
+   "name": "Unterricht & Kurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.5267,
+    0.1559,
+    0.0449,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.nachhilfe",
+   "art": "link",
+   "name": "Nachhilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.5716,
+    0.1559,
+    0.0229,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.musik-gesang",
+   "art": "link",
+   "name": "Musik & Gesang",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.5945,
+    0.1559,
+    0.04,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sprachkurse",
+   "art": "link",
+   "name": "Sprachkurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.6345,
+    0.1559,
+    0.0309,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kochen-backen",
+   "art": "link",
+   "name": "Kochen & Backen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.6654,
+    0.1559,
+    0.0437,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.beauty-gesundheit-2",
+   "art": "link",
+   "name": "Beauty & Gesundheit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.7091,
+    0.1559,
+    0.0517,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.sportkurse",
+   "art": "link",
+   "name": "Sportkurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.7607,
+    0.1559,
+    0.0268,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weiterbildung",
+   "art": "link",
+   "name": "Weiterbildung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.7876,
+    0.1559,
+    0.0335,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.tanzkurse",
+   "art": "link",
+   "name": "Tanzkurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.8211,
+    0.1559,
+    0.0245,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.kunst-gestaltung",
+   "art": "link",
+   "name": "Kunst & Gestaltung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.8456,
+    0.1559,
+    0.0473,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.esoterik-spirituelles-2",
+   "art": "link",
+   "name": "Esoterik & Spirituelles",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.8929,
+    0.1559,
+    0.0531,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.computerkurse",
+   "art": "link",
+   "name": "Computerkurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.946,
+    0.1559,
+    0.0379,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.weitere-unterricht-kurse",
+   "art": "link",
+   "name": "Weitere Unterricht & Kurse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    6.9839,
+    0.1559,
+    0.0661,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.nachbarschaftshilfe",
+   "art": "link",
+   "name": "Nachbarschaftshilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    7.05,
+    0.1559,
+    0.0486,
+    0.0117
+   ]
+  },
+  {
+   "id": "link.nachbarschaftshilfe-2",
+   "art": "link",
+   "name": "Nachbarschaftshilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    7.0986,
+    0.1559,
+    0.0486,
+    0.0117
+   ]
+  },
+  {
+   "id": "knopf.anzeige-hier-platzieren",
+   "art": "knopf",
+   "name": "Anzeige hier platzieren",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6314,
+    0.3715,
+    0.0551,
+    0.0129
+   ]
+  },
+  {
+   "id": "knopf.nach-rechts-scrollen",
+   "art": "knopf",
+   "name": "Nach rechts scrollen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6678,
+    0.4388,
+    0.0125,
+    0.0226
+   ]
+  },
+  {
+   "id": "zeile.knopf.zur-merkliste-hinzufuegen",
+   "art": "knopf",
+   "name": "Zur Merkliste hinzufügen",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.381,
+    0.6081,
+    0.0135,
+    0.0169
+   ],
+   "in_jeder_zeile": true
+  },
+  {
+   "id": "zeile.knopf.ohne-namen",
+   "art": "knopf",
+   "name": "",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6012,
+    1.7033,
+    0.0807,
+    0.0226
+   ],
+   "in_jeder_zeile": true
+  },
+  {
+   "id": "link.alle-anzeigen",
+   "art": "link",
+   "name": "Alle anzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6542,
+    1.8828,
+    0.0323,
+    0.0129
+   ]
+  },
+  {
+   "id": "knopf.weitere-anzeigen",
+   "art": "knopf",
+   "name": "Weitere Anzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4674,
+    2.8138,
+    0.0593,
+    0.0311
+   ]
+  },
+  {
+   "id": "link.alle-ansehen",
+   "art": "link",
+   "name": "Alle ansehen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6079,
+    2.8787,
+    0.0739,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.ueber-uns",
+   "art": "link",
+   "name": "Über uns",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.0392,
+    0.0223,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.karriere",
+   "art": "link",
+   "name": "Karriere",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.0561,
+    0.019,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.presse",
+   "art": "link",
+   "name": "Presse",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.0731,
+    0.0166,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kleinanzeigen-magazin",
+   "art": "link",
+   "name": "Kleinanzeigen Magazin",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.09,
+    0.0561,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.engagement",
+   "art": "link",
+   "name": "Engagement",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.107,
+    0.0309,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.mobile-apps",
+   "art": "link",
+   "name": "Mobile Apps",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3107,
+    3.1239,
+    0.0308,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.hilfe",
+   "art": "link",
+   "name": "Hilfe",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.0392,
+    0.0109,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.tipps-fuer-deine-sicherheit",
+   "art": "link",
+   "name": "Tipps für deine Sicherheit",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.0561,
+    0.0624,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.sicherheitsluecken-melden",
+   "art": "link",
+   "name": "Sicherheitslücken melden",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.3865,
+    3.0731,
+    0.0627,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.vertrag-widerrufen",
+   "art": "link",
+   "name": "Vertrag Widerrufen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.09,
+    0.0457,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kinder-und-jugendschutz",
+   "art": "link",
+   "name": "Kinder- und Jugendschutz",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.107,
+    0.0644,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.barrierefreiheitserklaerung",
+   "art": "link",
+   "name": "Barrierefreiheitserklärung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.1239,
+    0.0611,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.datenschutzerklaerung",
+   "art": "link",
+   "name": "Datenschutzerklärung",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.1409,
+    0.0534,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.datenschutzeinstellungen",
+   "art": "link",
+   "name": "Datenschutzeinstellungen",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.3865,
+    3.1578,
+    0.0628,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.nutzungsbedingungen",
+   "art": "link",
+   "name": "Nutzungsbedingungen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.1748,
+    0.0553,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.impressum",
+   "art": "link",
+   "name": "Impressum",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.3865,
+    3.1917,
+    0.0272,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.kleinanzeigen-immobilien",
+   "art": "link",
+   "name": "Kleinanzeigen Immobilien",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    3.0392,
+    0.0622,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pro-infopoint",
+   "art": "link",
+   "name": "PRO Infopoint",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    3.0561,
+    0.0345,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pro-pakete-fuer-unternehmen",
+   "art": "link",
+   "name": "PRO Pakete für Unternehmen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    3.0731,
+    0.0695,
+    0.0257
+   ]
+  },
+  {
+   "id": "link.werben-auf-kleinanzeigen",
+   "art": "link",
+   "name": "Werben auf Kleinanzeigen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4623,
+    3.0988,
+    0.0633,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.facebook",
+   "art": "link",
+   "name": "Facebook",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.0392,
+    0.0243,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.youtube",
+   "art": "link",
+   "name": "YouTube",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.0561,
+    0.021,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.instagram",
+   "art": "link",
+   "name": "Instagram",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.0731,
+    0.0244,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.threads",
+   "art": "link",
+   "name": "Threads",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.09,
+    0.0198,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.pinterest",
+   "art": "link",
+   "name": "Pinterest",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.107,
+    0.0216,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.tiktok",
+   "art": "link",
+   "name": "TikTok",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5381,
+    3.1239,
+    0.0157,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.beliebte-suchen",
+   "art": "link",
+   "name": "Beliebte Suchen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    3.0392,
+    0.04,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.anzeigen-uebersicht",
+   "art": "link",
+   "name": "Anzeigen Übersicht",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    3.0561,
+    0.0476,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.uebersicht-der-unternehmensseiten",
+   "art": "link",
+   "name": "Übersicht der Unternehmensseiten",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    3.0731,
+    0.0695,
+    0.0257
+   ]
+  },
+  {
+   "id": "link.autobewertung",
+   "art": "link",
+   "name": "Autobewertung",
+   "funktion": "",
+   "wirkung": "freigabe",
+   "relativ": [
+    0.6139,
+    3.0988,
+    0.0375,
+    0.0169
+   ]
+  },
+  {
+   "id": "link.automarken-und-modelle",
+   "art": "link",
+   "name": "Automarken und Modelle",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.6139,
+    3.1158,
+    0.0615,
+    0.0169
+   ]
+  },
+  {
+   "id": "knopf.beliebte-suchen",
+   "art": "knopf",
+   "name": "Beliebte Suchen",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4325,
+    3.268,
+    0.0476,
+    0.0237
+   ],
+   "html": "tab-site-footer-tbs-popsrch"
+  },
+  {
+   "id": "knopf.weitere-kategorien",
+   "art": "knopf",
+   "name": "Weitere Kategorien",
+   "funktion": "Anzeige: kategorie",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4801,
+    3.268,
+    0.0529,
+    0.0237
+   ],
+   "html": "tab-site-footer-tbs-browseloc"
+  },
+  {
+   "id": "knopf.partner",
+   "art": "knopf",
+   "name": "Partner",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.5331,
+    3.268,
+    0.0286,
+    0.0237
+   ],
+   "html": "tab-site-footer-tbs-partner"
+  },
+  {
+   "id": "link.zu-verschenken",
+   "art": "link",
+   "name": "Zu Verschenken",
+   "funktion": "",
+   "wirkung": "bedienen",
+   "relativ": [
+    0.4307,
+    3.2974,
+    0.0336,
+    0.0169
+   ]
+  }
+ ]
+}

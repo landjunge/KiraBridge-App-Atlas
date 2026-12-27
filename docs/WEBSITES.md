@@ -1,0 +1,52 @@
+# Web-Zweig: Website-Bot
+
+Teil des App Atlas, kein zweiter Atlas (ThreadDesk 2c58ca720475, Eintrag 146). Der Bot prüft Websites über die Browser-Karten von KiraBridge im angemeldeten Chrome des Menschen. Er klickt selbst nichts, umgeht keine Sperre und hält bei Anmeldung oder Sicherheitsabfrage an.
+
+## Aufbau je Website
+
+| Datei | Inhalt |
+|---|---|
+| `sites/<name>/site.json` | Profil `kb-site/1`: Zugangswege im Vergleich, Regeln mit Quelle, Seitenzustände, Funktionen mit Ablauf und Proben |
+| `sites/<name>/karten/` | je Zustand eine Bedienkarte `kb-surface/1`: Namen und Lage, keine Inhalte |
+| `sites/<name>/belege/` | je Funktion und Stufe der letzte Versuch `kb-siteproof/1` |
+| `sites/reihenfolge.json` | Reihenfolge der Websites |
+
+Ein **Zustand** wird an Ankern erkannt; jeder Anker muss genau einmal da sein, eine Fläche haben und in der Seite liegen. Ein **Bereich** ist das kleinste Rechteck um seine Anker. Es wird bei jeder Prüfung aus der lebenden Seite neu berechnet, Bereiche dürfen sich nicht überschneiden. Eine gespeicherte Lage wird nie angeklickt.
+
+## Stufen
+
+`entwurf` (kein Beleg) → `uebungsseite` (nachgebaute Seite) → `live` (echte Seite, über KiraBridge) → `chatgpt` (derselbe Auftrag in ChatGPT über das installierte KiraBridge). Ein Beleg gilt nur für genau diesen Ablauf und diese Anker; ändern sie sich, zählt er nicht mehr. Eine leere Liste ist kein Beleg.
+
+Abgenommen ist eine Website, wenn alle Pflichtfunktionen die Stufe `chatgpt` haben und alle Zustände fehlerfrei sind. Vorher lässt sich die nächste nicht anlegen.
+
+## Befehle
+
+```sh
+python3 -m appatlas web status kleinanzeigen
+python3 -m appatlas web check kleinanzeigen --kirabridge PFAD           # liest nur, ändert nichts
+python3 -m appatlas web check kleinanzeigen --draft e1 --state kategorie-waehlen --state anzeige-formular
+python3 -m appatlas web learn kleinanzeigen --kirabridge PFAD           # Karten neu holen
+python3 -m appatlas web find kleinanzeigen --kirabridge PFAD            # Funktionen aus Alltagssätzen
+python3 -m appatlas web tasks kleinanzeigen                             # Testbogen für ChatGPT
+python3 -m appatlas web record kleinanzeigen anzeigen.liste --level chatgpt --passed --seen "…"
+python3 -m appatlas web export kleinanzeigen --out …/browser/sites/kleinanzeigen.json
+python3 -m appatlas web new ebay                                        # erst nach Abnahme
+```
+
+`--draft` trägt einen Testentwurf in das echte Formular ein und verlässt es danach. Gespeichert oder veröffentlicht wird nichts. Veröffentlichen, Senden und Löschen ruft der Bot nie auf; das prüft der Mensch mit dem Testbogen.
+
+## Stand Kleinanzeigen, 26.12.2026
+
+- Sechs Seitenzustände auf der echten Seite geprüft, Karten passen zu 99 bis 100 %.
+- `live`: Formular ausfüllen, Nachrichten lesen, Schablone prüfen, Seite erkennen.
+- `uebungsseite`: übrige Funktionen, außer `suche.verwalten` (Löschen einer Suche ungeprüft).
+- `anzeigen.liste`: auf der echten Seite noch kein Beleg, weil dort keine Anzeige steht.
+- `chatgpt`: noch keine. Dafür muss KiraBridge mit den Browser-Karten installiert sein.
+- Die Proben sind beim Entwickeln verwendet worden. Mit 12 frischen Sätzen fand die Suche 9 sofort und 11 unter den ersten drei.
+- Offizielle Schnittstelle: in der Websuche keine gefunden, bei Kleinanzeigen nicht nachgefragt.
+
+## One tab per run
+
+`check` and `learn` open pages, so they work in exactly one browser tab. With several switched on
+they stop and ask for `--tab N` (numbers from `schablone.stand`). A closed tab or an answer from
+another one ends the run.

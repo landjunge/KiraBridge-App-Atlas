@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "kleinanzeigen",
+ "funktion": "anzeigen.liste",
+ "digest": "54df0eaa03e75478a1f23c9fbef6e763354346c23ad7f5baee87be887c5255d1",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-26T03:02:16+0100",
+ "kirabridge": "kirabridge 0.8.0rc96 f14ae53d",
+ "beobachtet": "Eigene Anzeigen mit Preis und Zustand gelesen"
+}

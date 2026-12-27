@@ -1,0 +1,378 @@
+"""The website bot: checks page states and flows of a profile through KiraBridge.
+
+It operates nothing itself. KiraBridge's browser cards do, in the person's own Chrome, with the
+switch and the releases of the overlay. A run opens each page of the profile once, reads only what
+belongs to the person, and stops at a login or a security check. It never calls a card that
+publishes, sends or deletes at the website: such functions are proven by a trial with the person,
+which `record` takes down."""
+
+import json
+import re
+import shutil
+import subprocess
+import time
+from datetime import datetime
+from pathlib import Path
+
+from . import site as sites
+from . import surface
+from .schema import CardError, need
+
+LIMIT = 100  # seconds for one card; filling a form with photos takes about 30
+STOPS = ("anmeldung_noetig", "seite_sperrt", "schablone_aus", "pausiert", "kein_tab",
+         "chrome_antwortet_nicht", "browser_zu", "reiter_weg")
+
+
+class Stopped(RuntimeError):
+    """The person has to act first. Nothing is tried again."""
+
+
+class Bridge:
+    """KiraBridge as it is started from a command line."""
+
+    def __init__(self, program="kirabridge"):
+        self.program = str(program)
+
+    def call(self, card, params=None):
+        done = subprocess.run(
+            [self.program, "browser", card, json.dumps(params or {}, ensure_ascii=False)],
+            capture_output=True, text=True, timeout=LIMIT, check=False)
+        try:
+            return json.loads(done.stdout)
+        except ValueError:
+            raise CardError(f"KiraBridge gave no answer to {card}: "
+                            f"{(done.stderr or done.stdout)[-200:]}") from None
+
+    def version(self):
+        done = subprocess.run([self.program, "--version"], capture_output=True, text=True,
+                              timeout=30, check=False)
+        name = (done.stdout or done.stderr).strip()[:60] or "unbekannt"
+        # A development copy carries the number of the last release; the commit tells them apart.
+        folder = Path(shutil.which(self.program) or self.program).resolve().parent
+        commit = subprocess.run(["git", "-C", str(folder), "rev-parse", "--short=8", "HEAD"],
+                                capture_output=True, text=True, timeout=30, check=False)
+        return f"{name} {commit.stdout.strip()}".strip() if commit.returncode == 0 else name
+
+
+def stamp():
+    return datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def halt(answer):
+    reason = answer.get("wartet_auf") or answer.get("fehler")
+    if reason in STOPS:
+        raise Stopped(f"{reason}: {answer.get('hinweis', '')}")
+
+
+class OneTab:
+    """A bridge that stays in one tab: an answer from another one ends the run."""
+
+    def __init__(self, bridge, tab):
+        self.bridge, self.tab = bridge, tab
+
+    def call(self, card, params=None):
+        answer = self.bridge.call(card, params)
+        other = answer.get("im_reiter", self.tab)
+        if other != self.tab:
+            raise Stopped(f"anderer_reiter: begonnen in Reiter {self.tab}, Antwort aus {other}")
+        return answer
+
+
+def settle_tab(bridge, wanted=None):
+    """The one tab a run works in. The run opens pages there, so among several it is not guessed."""
+    ready = bridge.call("schablone.stand")
+    halt(ready)
+    on = [t for t in ready.get("tabs", []) if t.get("schablone") in ("an", "arbeitet")]
+    if wanted is None and len(on) > 1:
+        raise Stopped("mehrere_reiter: --tab angeben, eingeschaltet sind "
+                      + ", ".join(f"{t['tab']} ({t['seite'][:40]})" for t in on))
+    if wanted is not None:
+        if wanted not in [t["tab"] for t in on]:
+            raise Stopped(f"Reiter {wanted} ist nicht da oder nicht eingeschaltet")
+        chosen = bridge.call("browser.reiter", {"reiter": wanted})
+        halt(chosen)
+        need(chosen.get("ok"), f"tab not chosen: {chosen.get('hinweis', '')}")
+        return OneTab(bridge, wanted)
+    if not ready.get("bedienbar"):
+        raise Stopped(f"Schablone nicht bereit: {ready.get('hinweis', '')}")
+    return OneTab(bridge, on[0]["tab"]) if on else bridge
+
+
+def see(bridge, state):
+    """The state as it is on the page now: recognised, every anchor once, areas apart."""
+    # A map answer holds a limited number of controls, so the rest is asked for by anchor.
+    answer = bridge.call("schablone.karte")
+    halt(answer)
+    if not answer.get("ok"):
+        return {"erkannt": None, "bereiche": {}, "fehler": [answer.get("hinweis", "keine Karte")]}
+    live = {e["id"]: e for e in answer["elemente"]}
+    for pattern in state["anker"].values():
+        if isinstance(sites.one(pattern, live.values()), int):
+            word = max(re.split(r"[*.]", pattern), key=len)
+            for entry in bridge.call("schablone.karte", {"suche": word}).get("elemente", []):
+                live[entry["id"]] = entry
+    elements = [{"id": key, "relativ": e["rechteck"]} for key, e in live.items()]
+    result = sites.inspect(state, elements)
+    if answer["karte"] != state["karte"]:
+        result["fehler"].insert(0, f"Seite als {answer['karte']} erkannt")
+    if not answer["passt"]:
+        result["fehler"].append(f"Karte passt nur zu {round(answer['uebereinstimmung'] * 100)} %")
+    return {"erkannt": answer["karte"], "uebereinstimmung": answer["uebereinstimmung"],
+            "anderes_format": answer["darstellung_anders"], **result}
+
+
+def visit(bridge, state, draft=None):
+    """Go to one state and look at it. Returns the finding with the time it took."""
+    given = {k: draft if v == "{testentwurf}" else v
+             for k, v in state["erreichen"]["angaben"].items()}
+    begin = time.monotonic()
+    answer = bridge.call(state["erreichen"]["karte"], given)
+    halt(answer)
+    if not answer.get("ok"):
+        return {"zustand": state["id"], "ms": None, "bereiche": {},
+                "fehler": [f"nicht erreicht: {answer.get('hinweis', '')[:160]}"]}
+    reached = round((time.monotonic() - begin) * 1000)
+    seen = see(bridge, state)
+    if missing := answer.get("offen"):
+        seen["fehler"].append(f"nicht ausgefüllt: {str(missing)[:200]}")
+    return {"zustand": state["id"], "ms": reached, **seen}
+
+
+def proof(site, function, level, passed, seen, bridge_version, ms=None):
+    entry = {"format": sites.PROOF, "website": site["id"], "funktion": function["id"],
+             "digest": sites.function_digest(site, function), "stufe": level, "bestanden": passed,
+             "am": stamp(), "kirabridge": bridge_version, "beobachtet": seen}
+    if ms is not None:
+        entry["ms"] = ms
+    return sites.check_proof(entry, site)
+
+
+def keep(loaded, entry):
+    folder = loaded["ordner"] / "belege"
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{entry['funktion']}--{entry['stufe']}.json"
+    path.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    loaded["belege"] = [b for b in loaded["belege"]
+                        if (b["funktion"], b["stufe"]) != (entry["funktion"], entry["stufe"])]
+    loaded["belege"].append(entry)
+
+
+def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
+    """One pass over the website, or over the states in `only`. Reading functions are tried,
+    nothing is changed there."""
+    site, version, seen, reading = loaded["site"], bridge.version(), {}, []
+    bridge = settle_tab(bridge, tab)
+
+    def read(function):
+        probe = function["probe"]["lesen"]
+        begin = time.monotonic()
+        answer = bridge.call(probe["karte"], probe["angaben"])
+        halt(answer)
+        ms = round((time.monotonic() - begin) * 1000)
+        missing = [k for k in probe["felder"] if k not in answer]
+        faults = [f"{s}: {e}" for s in function["zustaende"]
+                  for e in seen.get(s, {"fehler": ["nicht geprüft"]})["fehler"]]
+        passed = bool(answer.get("ok")) and not missing and not faults
+        shown = {k: v for k, v in answer.items() if k in probe["felder"]}
+        if passed and [] in shown.values():
+            # A reader that finds nothing looks the same as one that is broken.
+            reading.append({"funktion": function["id"], "bestanden": None, "ms": ms,
+                            "befund": "Liste ist leer, kein Beleg"})
+            log(f"{function['id']}: Liste ist leer, kein Beleg")
+            return
+        # How much the person has there is not written down.
+        told = [f"{k}: Einträge gelesen" if isinstance(v, list) else f"{k}: {v}"
+                for k, v in shown.items()]
+        text = "; ".join(told if passed else faults
+                         or [answer.get("hinweis", "") or f"ohne {missing}"])
+        keep(loaded, proof(site, function, "live", passed, text[:500], version, ms))
+        reading.append({"funktion": function["id"], "bestanden": passed, "ms": ms, "befund": text})
+        log(f"{function['id']}: {text}")
+
+    pending = [f for f in site["funktionen"] if "lesen" in f["probe"]]
+    unknown = set(only) - {s["id"] for s in site["zustaende"]}
+    need(not unknown, f"no state {sorted(unknown)}")
+    for state in site["zustaende"]:
+        if only and state["id"] not in only:
+            continue
+        if state["erreichen"].get("vorher") and not draft:
+            seen[state["id"]] = {"zustand": state["id"], "ms": None, "bereiche": {},
+                                 "fehler": ["nicht geprüft: braucht einen Testentwurf"]}
+            continue
+        seen[state["id"]] = visit(bridge, state, draft)
+        log(f"{state['id']}: {seen[state['id']]['fehler'] or 'in Ordnung'}")
+        if state["erreichen"].get("vorher"):
+            # Our own test entries: given up here, so Chrome need not ask the person about them.
+            left = bridge.call("browser.oeffnen", {"seite": "start", "verwerfen": True})
+            halt(left)
+            need(left.get("ok"), f"form not left: {left.get('hinweis', '')}")
+        # A reading function is tried while its last page is open: no page is opened twice.
+        for function in [f for f in pending if set(f["zustaende"]) <= set(seen)]:
+            pending.remove(function)
+            read(function)
+    if draft:
+        for function in site["funktionen"]:
+            if function["id"] == "anzeige.ausfuellen" and set(function["zustaende"]) <= set(seen):
+                faults = [e for s in function["zustaende"] for e in seen[s]["fehler"]]
+                keep(loaded, proof(site, function, "live", not faults,
+                                   "; ".join(faults) or "Testanzeige eingetragen und Feld für Feld "
+                                   "zurückgelesen; nicht gespeichert, nicht veröffentlicht",
+                                   version, seen["anzeige-formular"]["ms"]))
+    return {"website": site["id"], "am": stamp(), "kirabridge": version,
+            "zustaende": list(seen.values()), "gelesen": reading,
+            "bestanden": not any(s["fehler"] for s in seen.values())
+            and all(r["bestanden"] is not False for r in reading)}
+
+
+def learn(loaded, bridge, log=lambda _: None, tab=None):
+    """Fetch the maps of all states that open without filling anything in."""
+    folder, result = loaded["ordner"] / "karten", []
+    folder.mkdir(exist_ok=True)
+    bridge = settle_tab(bridge, tab)
+    for state in loaded["site"]["zustaende"]:
+        if state["erreichen"].get("vorher"):
+            continue
+        answer = bridge.call(state["erreichen"]["karte"], state["erreichen"]["angaben"])
+        halt(answer)
+        taken = bridge.call("schablone.erfassen")
+        halt(taken)
+        need(taken.get("ok"), f"{state['id']}: {taken.get('hinweis', '')}")
+        whole = bridge.call("schablone.karten", {"karte": taken["karte_der_seite"]})
+        card = whole["bedienkarten"][0]
+        # Which monitor the person uses is nobody's business.
+        card["darstellung"]["bildschirm"] = None
+        surface.validate(card)
+        need(card["flaeche"]["id"] == loaded["site"]["host"], "another website is open")
+        (folder / f"{card['id']}.json").write_text(
+            json.dumps(card, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        faults = sites.inspect(state, card["elemente"])["fehler"]
+        result.append({"zustand": state["id"], "karte": card["id"], "version": card["version"],
+                       "ergebnis": taken["ergebnis"], "fehler": faults})
+        log(f"{state['id']}: {taken['ergebnis']} {faults or ''}")
+    return result
+
+
+def finding(loaded, bridge):
+    """Whether KiraBridge finds every function from the everyday sentences of its trial."""
+    rows = []
+    for function in loaded["site"]["funktionen"]:
+        for words in function["probe"]["auftraege"]:
+            answer = bridge.call("karten", {"suche": words})
+            hits = [f["funktion"] for f in answer.get("funktionen", [])]
+            rows.append({"auftrag": words, "soll": function["id"], "gefunden": hits,
+                         "platz": hits.index(function["id"]) + 1 if function["id"] in hits else 0,
+                         "zeichen": len(json.dumps(answer, ensure_ascii=False))})
+    first = sum(r["platz"] == 1 for r in rows)
+    return {"auftraege": len(rows), "sofort": first,
+            "unter_den_ersten": sum(r["platz"] > 0 for r in rows),
+            "daneben": [r for r in rows if r["platz"] != 1]}
+
+
+def tasks(loaded):
+    """The sheet for the trial in ChatGPT: only everyday sentences, no card names in them."""
+    site = loaded["site"]
+    lines = [f"# {site['name']}: Abnahme in ChatGPT", "",
+             ("Voraussetzung: KiraBridge mit den Browser-Karten ist installiert, Chrome offen, "
+              "Schablone an."),
+             ("Jeden Auftrag wörtlich stellen, ohne Kartennamen zu nennen. "
+              "Nur eigene Testanzeigen verwenden."), ""]
+    for f in site["funktionen"]:
+        state = sites.standing(site, f, loaded["belege"])
+        lines += [f"## {f['titel']['de']}" + ("" if f["pflicht"] else " (nicht Pflicht)"), "",
+                  f"- Funktion: `{f['id']}`, bisher: {state['stufe']}",
+                  f"- Auftrag: „{f['probe']['auftraege'][0]}“",
+                  f"- Erwartet: {f['probe']['erwartet']}",
+                  f"- Gegenprobe: {f['probe']['gegenprobe']}"]
+        if f["wirkung"] == "freigabe":
+            lines.append("- Den Klick im Freigabefenster macht der Mensch.")
+        lines += [(f"- Eintragen: `appatlas web record {site['id']} {f['id']} --level chatgpt "
+                   "--passed --ms ZEIT --seen \"…\"` (sonst `--failed`)"), ""]
+    return "\n".join(lines)
+
+
+def record(loaded, function_id, level, passed, seen, version, ms=None):
+    """Take down a trial that was not run by the bot. A missing remark is no evidence."""
+    site = loaded["site"]
+    function = next((f for f in site["funktionen"] if f["id"] == function_id), None)
+    need(function, f"no function {function_id}")
+    need(len(seen.split()) >= 3, "say what was seen at the website")
+    entry = proof(site, function, level, passed, seen, version, ms)
+    keep(loaded, entry)
+    return entry
+
+
+def begin(name, root=sites.ROOT):
+    """Start the profile of the next website. Refused while the one before it is not accepted."""
+    due = sites.upcoming(root)
+    need(name in sites.order(root), f"{name} is not in the order of websites")
+    if due["website"] != name or due["wartet_auf"]:
+        raise CardError(f"{name} wartet: zuerst {due['website']} abnehmen, es fehlt "
+                        f"{', '.join(due['wartet_auf']) or 'das Profil'}")
+    folder = Path(root) / name
+    (folder / "karten").mkdir(parents=True)
+    (folder / "belege").mkdir()
+    draft = {"format": sites.FORMAT, "id": name, "version": 1, "name": name, "host": "",
+             "zugang": [], "regeln": [], "zustaende": [], "funktionen": []}
+    # Not named site.json: it becomes the profile when ways in, terms, states and flows are there.
+    path = folder / "site.entwurf.json"
+    path.write_text(json.dumps(draft, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    return {"angelegt": str(path)}
+
+
+def arguments(sub):
+    web = sub.add_parser("web", help="websites: page states, flows, trials")
+    act = web.add_subparsers(dest="web", required=True)
+    for name, about in (("status", "what is proven, what is missing"),
+                        ("check", "try the reading functions and all page states live"),
+                        ("learn", "fetch the page maps through KiraBridge"),
+                        ("find", "does KiraBridge find each function from everyday sentences"),
+                        ("tasks", "sheet for the trial in ChatGPT"),
+                        ("export", "file KiraBridge takes over"),
+                        ("record", "take down a trial"),
+                        ("new", "start the next website once the one before is accepted")):
+        s = act.add_parser(name, help=about)
+        s.add_argument("site")
+        if name in ("check", "learn", "find", "record"):
+            s.add_argument("--kirabridge", default="kirabridge", help="program to use")
+        if name in ("check", "learn"):
+            s.add_argument("--tab", type=int, help="number of the browser tab to work in")
+        if name == "check":
+            s.add_argument("--draft", help="id of a test draft: also fills the form, saves nothing")
+            s.add_argument("--state", action="append", default=[], help="only this page state")
+        if name == "export":
+            s.add_argument("--out", required=True)
+        if name == "record":
+            s.add_argument("function")
+            s.add_argument("--level", choices=("uebungsseite", "chatgpt"), required=True)
+            result = s.add_mutually_exclusive_group(required=True)
+            result.add_argument("--passed", action="store_true")
+            result.add_argument("--failed", action="store_true")
+            s.add_argument("--seen", required=True, help="what was seen, without private data")
+            s.add_argument("--ms", type=int)
+
+
+def execute(args, log):
+    if args.web == "new":
+        return begin(args.site), True
+    loaded = sites.load(args.site)
+    if args.web == "status":
+        result = sites.report(loaded)
+        return result, not result["fehler"]
+    if args.web == "tasks":
+        return tasks(loaded), True
+    if args.web == "export":
+        data = json.dumps(sites.export(loaded), ensure_ascii=False, indent=1) + "\n"
+        Path(args.out).write_text(data, "utf-8")
+        return {"geschrieben": args.out}, True
+    bridge = Bridge(args.kirabridge)
+    if args.web == "record":
+        return record(loaded, args.function, args.level, args.passed, args.seen,
+                      bridge.version(), args.ms), True
+    if args.web == "find":
+        result = finding(loaded, bridge)
+        return result, result["sofort"] == result["auftraege"]
+    if args.web == "learn":
+        result = learn(loaded, bridge, log, args.tab)
+        return result, not any(r["fehler"] for r in result)
+    result = check(loaded, bridge, args.draft, log, args.state, args.tab)
+    return result, result["bestanden"]
