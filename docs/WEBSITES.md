@@ -94,6 +94,7 @@ percent signs and every letter arrive unchanged. The page maps are the same on a
 - Elf Websites als Quellstand: Reverb, Suno, OpenRouter, YouTube mit Studio, Telegram Web, Facebook, TikTok, Instagram, GitHub, Reddit, LinkedIn. Weg: Links in Chrome, geprüfte Texte, Grenzen; dazu öffentliche Schnittstellen bei OpenRouter und GitHub sowie drei Statusseiten.
 - `uebungsseite`: alle Funktionen mit eigenen Tests. 58 von 58 Alltagssätzen und 112 von 113 Proben standen an erster Stelle, die letzte an zweiter. Die Suchwörter wurden nach dem ersten Durchlauf an diesen Sätzen nachgebessert; das ist also keine unabhängige Messung.
 - Die öffentlichen Schnittstellen und Statusseiten antworteten bei einem Probelauf aus dem Quellcode. Keine Seite der elf Websites wurde in Chrome angesehen.
+- Ohne den Namen der Website wird keine der elf gefunden; das ist Absicht.
 - `chatgpt`: offen für alle elf, wartet auf den nächsten Sammelbuild. Keine ist abgenommen.
 - Nicht abrufbar waren die Bedingungen von Reverb, Instagram und Reddit. Offizielle Schnittstellen mit eigenem Zugang (Reverb, YouTube, Telegram-Bot, Meta, TikTok, Reddit) sind nicht angeschlossen; das wäre je eine Entscheidung des Betreibers.
 
