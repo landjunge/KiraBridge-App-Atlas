@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "telegram",
+ "funktion": "telegram.grenzen",
+ "digest": "bd4e9c4e3e5214bad8b8ad8fc1a5c6108ad62c95ddf3f1ccdcecfe68528ab29b",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:15:42+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
