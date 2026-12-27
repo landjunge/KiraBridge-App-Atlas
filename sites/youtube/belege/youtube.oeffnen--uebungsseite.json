@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "youtube",
+ "funktion": "youtube.oeffnen",
+ "digest": "94e1c2ea50d746571829126b80177842544b2ab38b2666f4967a39a0a1e82aca",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:15:14+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
