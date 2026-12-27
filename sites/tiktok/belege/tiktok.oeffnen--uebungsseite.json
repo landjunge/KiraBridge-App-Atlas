@@ -1,0 +1,11 @@
+{
+ "format": "kb-siteproof/1",
+ "website": "tiktok",
+ "funktion": "tiktok.oeffnen",
+ "digest": "7acd961b198b8fa59118594c93f3e67757b6f0bf5539019a47b773def658c0de",
+ "stufe": "uebungsseite",
+ "bestanden": true,
+ "am": "2026-12-27T04:16:09+0100",
+ "kirabridge": "cli.py 0.8.0rc101",
+ "beobachtet": "Quellstand: eigene Tests der Karten und Proben der Alltagssaetze bestanden. Nicht gebaut, nicht in ChatGPT geprueft."
+}
