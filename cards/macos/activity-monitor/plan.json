@@ -1,0 +1,284 @@
+{
+ "processes-list": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_table"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "process_table"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "process_table"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "process_table"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "process_table"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "process-program": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "pid": 1,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_path",
+      "pid": 1
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "pid": 104,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_path",
+      "pid": 104
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "pid": 140,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_path",
+      "pid": 140
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "pid": 116,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_path",
+      "pid": 116
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "pid": 159,
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "process_path",
+      "pid": 159
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "pid": 99999,
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "memory-statistics": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "vm_statistics"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "vm_statistics"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "vm_statistics"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "vm_statistics"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "vm_statistics"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

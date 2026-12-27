@@ -1,0 +1,159 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.calculator",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.calculator",
+  "name": "Rechner"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.0",
+    "build": "224"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "view-basic",
+   "title": "Standardrechner zeigen",
+   "effect": "write",
+   "capability": "view.basic",
+   "params": {},
+   "intents": {
+    "de": [
+     "Rechner auf Standard"
+    ],
+    "en": [
+     "show basic calculator"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "view-scientific",
+   "title": "Wissenschaftlichen Rechner zeigen",
+   "effect": "write",
+   "capability": "view.scientific",
+   "params": {},
+   "intents": {
+    "de": [
+     "wissenschaftlicher Rechner"
+    ],
+    "en": [
+     "show scientific calculator"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "view-programmer",
+   "title": "Programmierrechner zeigen",
+   "effect": "write",
+   "capability": "view.programmer",
+   "params": {},
+   "intents": {
+    "de": [
+     "Programmiermodus"
+    ],
+    "en": [
+     "show programmer calculator"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculate",
+   "title": "Ausdruck eintippen und ausrechnen",
+   "effect": "write",
+   "capability": "calculate",
+   "params": {
+    "expression": {
+     "type": "text"
+    }
+   },
+   "intents": {
+    "de": [
+     "rechne das aus"
+    ],
+    "en": [
+     "calculate"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "escape",
+      "{expression}",
+      "="
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clear-all",
+   "title": "Alles löschen",
+   "effect": "write",
+   "capability": "clear.all",
+   "params": {},
+   "intents": {
+    "de": [
+     "Rechner leeren"
+    ],
+    "en": [
+     "clear all"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "escape"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas (Entwurf)",
+  "sources": [
+   "https://support.apple.com/guide/calculator/calce87b2f66/mac"
+  ]
+ }
+}

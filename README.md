@@ -32,9 +32,9 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 59 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 74 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
-Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, 12 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Die übrigen Entwürfe sind keine installierbaren Pakete.
+Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, 12 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
 Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
 

@@ -1,0 +1,142 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.activitymonitor",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.ActivityMonitor",
+  "name": "Aktivitätsanzeige"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.14",
+    "build": "1040"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "processes-list",
+   "title": "Laufende Prozesse auflisten",
+   "effect": "write",
+   "capability": "activity-monitor.processes-list",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "was läuft gerade",
+     "Prozessliste"
+    ],
+    "en": [
+     "list running processes"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ps",
+     "args": [
+      "-A",
+      "-o",
+      "pid,comm"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "process-program",
+   "title": "Programm zu einer Prozessnummer",
+   "effect": "write",
+   "capability": "activity-monitor.process-program",
+   "on_existing": "fail",
+   "params": {
+    "pid": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welches Programm hat diese PID"
+    ],
+    "en": [
+     "which program has this process id"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ps",
+     "args": [
+      "-p",
+      "{pid}",
+      "-o",
+      "comm="
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "memory-statistics",
+   "title": "Speicherstatistik auslesen",
+   "effect": "write",
+   "capability": "activity-monitor.memory-statistics",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wie voll ist der Arbeitsspeicher"
+    ],
+    "en": [
+     "show virtual memory statistics"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vm_stat",
+     "args": [
+      "-c",
+      "1"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man ps",
+   "man vm_stat"
+  ]
+ }
+}

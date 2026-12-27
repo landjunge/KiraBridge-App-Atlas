@@ -1,0 +1,62 @@
+"""Stamps each app's installed version into its card and releases it with five runs.
+
+    python3 scripts/headless_apps/release.py [--dist dist] [folder ...]      # from the repo root
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, ".")
+from appatlas import release  # noqa: E402
+
+SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
+CORE = "/System/Library/CoreServices"
+APPS = {
+    "system-information": f"{TOOLS}/System Information.app",
+    "audio-midi-setup": f"{TOOLS}/Audio MIDI Setup.app",
+    "wireless-diagnostics": f"{CORE}/Applications/Wireless Diagnostics.app",
+    "installer": f"{CORE}/Installer.app",
+    "archive-utility": f"{CORE}/Applications/Archive Utility.app",
+    "activity-monitor": f"{TOOLS}/Activity Monitor.app",
+    "spotlight": f"{CORE}/Spotlight.app",
+    "directory-utility": f"{CORE}/Applications/Directory Utility.app",
+    "print-center": f"{TOOLS}/Print Center.app",
+    "simulator": "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app",
+    "preview": f"{SYSTEM}/Preview.app",
+    "dictionary": f"{SYSTEM}/Dictionary.app",
+    "font-book": f"{SYSTEM}/Font Book.app",
+    "colorsync-utility": f"{TOOLS}/ColorSync Utility.app",
+    "certificate-assistant": f"{CORE}/Certificate Assistant.app",
+}
+
+
+def read(app, key):
+    return subprocess.run(["/usr/bin/plutil", "-extract", key, "raw", "-o", "-",
+                           f"{app}/Contents/Info.plist"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dist", default="dist")
+    parser.add_argument("folders", nargs="*", default=list(APPS))
+    args = parser.parse_args()
+    complete = True
+    for folder in args.folders:
+        app = APPS[folder]
+        version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
+        path = Path("cards/macos") / folder / "card.json"
+        card = json.loads(path.read_text(encoding="utf-8"))
+        card["compat"]["builds"] = [{"version": version, "build": build}]
+        path.write_text(json.dumps(card, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        report = release.release(path.parent, args.dist, version, build, runs=5)
+        complete &= not report["failed"]
+        print(json.dumps(report, ensure_ascii=False), flush=True)
+    return 0 if complete else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,443 @@
+{
+ "families-list": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_families",
+      "families": [
+       "Menlo"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "font_families",
+      "families": [
+       "Helvetica"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "font_families",
+      "families": [
+       "Avenir"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "font_families",
+      "families": [
+       "Courier New"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "font_families",
+      "families": [
+       "Times New Roman"
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "family-faces": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "family": "Menlo",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_faces",
+      "faces": [
+       "Menlo-Regular",
+       "Menlo-Bold"
+      ],
+      "path": "/System/Library/Fonts/Menlo.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "family": "Courier",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_faces",
+      "faces": [
+       "Courier",
+       "Courier-Bold"
+      ],
+      "path": "/System/Library/Fonts/Courier.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "family": "Helvetica",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_faces",
+      "faces": [
+       "Helvetica",
+       "Helvetica-Light"
+      ],
+      "path": "/System/Library/Fonts/Helvetica.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "family": "Times",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_faces",
+      "faces": [
+       "Times-Roman",
+       "Times-Bold"
+      ],
+      "path": "/System/Library/Fonts/Times.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "family": "Avenir",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_faces",
+      "faces": [
+       "Avenir-Book",
+       "Avenir-Heavy"
+      ],
+      "path": "/System/Library/Fonts/Avenir.ttc"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "family": "Gibtsnicht Sans",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "family-of-font": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Menlo-Bold",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_family",
+      "face": "Menlo-Bold",
+      "family": "Menlo",
+      "path": "/System/Library/Fonts/Menlo.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Courier-Oblique",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_family",
+      "face": "Courier-Oblique",
+      "family": "Courier",
+      "path": "/System/Library/Fonts/Courier.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Helvetica-Light",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_family",
+      "face": "Helvetica-Light",
+      "family": "Helvetica",
+      "path": "/System/Library/Fonts/Helvetica.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Times-Italic",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_family",
+      "face": "Times-Italic",
+      "family": "Times",
+      "path": "/System/Library/Fonts/Times.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Avenir-Black",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_family",
+      "face": "Avenir-Black",
+      "family": "Avenir",
+      "path": "/System/Library/Fonts/Avenir.ttc"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "font": "Gibtsnicht-Regular",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "file-of-font": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Menlo-Bold",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_path",
+      "face": "Menlo-Bold",
+      "path": "/System/Library/Fonts/Menlo.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Courier-Oblique",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_path",
+      "face": "Courier-Oblique",
+      "path": "/System/Library/Fonts/Courier.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Helvetica-Light",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_path",
+      "face": "Helvetica-Light",
+      "path": "/System/Library/Fonts/Helvetica.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Times-Italic",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_path",
+      "face": "Times-Italic",
+      "path": "/System/Library/Fonts/Times.ttc"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "font": "Avenir-Black",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "font_path",
+      "face": "Avenir-Black",
+      "path": "/System/Library/Fonts/Avenir.ttc"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "font": "Gibtsnicht-Regular",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

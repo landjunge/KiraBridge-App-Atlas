@@ -1,0 +1,101 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.iphonesimulator",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.iphonesimulator",
+  "name": "Simulator"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "16.0",
+    "build": "1038"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "device-types",
+   "title": "Simulator-Gerätetypen auflisten",
+   "effect": "write",
+   "capability": "simulator.device-types",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche iPhone-Simulatoren gibt es"
+    ],
+    "en": [
+     "list simulator device types"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "simctl",
+     "args": [
+      "list",
+      "-j",
+      "devicetypes"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "runtimes-list",
+   "title": "Simulator-Laufzeiten auflisten",
+   "effect": "write",
+   "capability": "simulator.runtimes-list",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche iOS-Versionen hat der Simulator"
+    ],
+    "en": [
+     "list simulator runtimes"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "simctl",
+     "args": [
+      "list",
+      "-j",
+      "runtimes"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "xcrun simctl help list"
+  ]
+ }
+}

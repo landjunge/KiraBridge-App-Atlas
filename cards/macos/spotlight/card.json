@@ -1,0 +1,111 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.spotlight",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Spotlight",
+  "name": "Spotlight"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.0",
+    "build": "120.5.1.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "file-size",
+   "title": "Dateigröße aus den Metadaten lesen",
+   "effect": "write",
+   "capability": "spotlight.file-size",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wie groß ist die Datei laut Spotlight"
+    ],
+    "en": [
+     "read file size metadata"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mdls",
+     "args": [
+      "-raw",
+      "-name",
+      "kMDItemFSSize",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "file-name",
+   "title": "Dateiname aus den Metadaten lesen",
+   "effect": "write",
+   "capability": "spotlight.file-name",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Spotlight-Dateiname lesen"
+    ],
+    "en": [
+     "read file name metadata"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mdls",
+     "args": [
+      "-raw",
+      "-name",
+      "kMDItemFSName",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man mdls"
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.dictionary",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Dictionary",
+  "name": "Lexikon"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.3.0",
+    "build": "294"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "define",
+   "title": "Wort im Lexikon nachschlagen",
+   "effect": "write",
+   "capability": "dictionary.define",
+   "on_existing": "fail",
+   "params": {
+    "word": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "was bedeutet das Wort",
+     "Definition nachschlagen"
+    ],
+    "en": [
+     "look up a word"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-dictionary",
+     "args": [
+      "define",
+      "{word}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Apple Dictionary Services"
+  ]
+ }
+}

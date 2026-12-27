@@ -1,0 +1,548 @@
+{
+ "software-overview": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_software"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_software"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_software"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_software"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_software"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "hardware-overview": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_hardware"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_hardware"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_hardware"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_hardware"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_hardware"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "storage-volumes": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_storage"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_storage"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_storage"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_storage"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_storage"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "displays-list": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_displays"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_displays"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_displays"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_displays"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_displays"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "network-services": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_network"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_network"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_network"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_network"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_network"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "installs-history": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "profile_installs"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/unter/.keep": ""
+    },
+    "values": {
+     "target": "A/unter/out"
+    },
+    "expect": [
+     {
+      "file": "A/unter/out",
+      "is": "profile_installs"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": "",
+     "A/nachbar.txt": "bleibt\n"
+    },
+    "values": {
+     "target": "A/ergebnis"
+    },
+    "expect": [
+     {
+      "file": "A/ergebnis",
+      "is": "profile_installs"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/b/c/d/.keep": ""
+    },
+    "values": {
+     "target": "A/b/c/d/bericht"
+    },
+    "expect": [
+     {
+      "file": "A/b/c/d/bericht",
+      "is": "profile_installs"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.versteckt/.keep": ""
+    },
+    "values": {
+     "target": "A/.versteckt/liste"
+    },
+    "expect": [
+     {
+      "file": "A/.versteckt/liste",
+      "is": "profile_installs"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/out": "bleibt\n"
+   },
+   "values": {
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "exact_text",
+     "text": "bleibt\n"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

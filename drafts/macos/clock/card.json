@@ -1,0 +1,133 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.clock",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.clock",
+  "name": "Uhr"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.1",
+    "build": "62"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "show-world-clock",
+   "title": "Weltuhr zeigen",
+   "effect": "write",
+   "capability": "show.world.clock",
+   "params": {},
+   "intents": {
+    "de": [
+     "Weltuhr öffnen"
+    ],
+    "en": [
+     "show world clock"
+    ]
+   },
+   "routes": [
+    {
+     "id": "menu",
+     "kind": "menu",
+     "path": [
+      "Darstellung",
+      "Weltuhr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-alarms",
+   "title": "Wecker zeigen",
+   "effect": "write",
+   "capability": "show.alarms",
+   "params": {},
+   "intents": {
+    "de": [
+     "Wecker öffnen"
+    ],
+    "en": [
+     "show alarms"
+    ]
+   },
+   "routes": [
+    {
+     "id": "menu",
+     "kind": "menu",
+     "path": [
+      "Darstellung",
+      "Wecker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-stopwatch",
+   "title": "Stoppuhr zeigen",
+   "effect": "write",
+   "capability": "show.stopwatch",
+   "params": {},
+   "intents": {
+    "de": [
+     "Stoppuhr öffnen"
+    ],
+    "en": [
+     "show stopwatch"
+    ]
+   },
+   "routes": [
+    {
+     "id": "menu",
+     "kind": "menu",
+     "path": [
+      "Darstellung",
+      "Stoppuhr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-timers",
+   "title": "Timer zeigen",
+   "effect": "write",
+   "capability": "show.timers",
+   "params": {},
+   "intents": {
+    "de": [
+     "Timer öffnen"
+    ],
+    "en": [
+     "show timers"
+    ]
+   },
+   "routes": [
+    {
+     "id": "menu",
+     "kind": "menu",
+     "path": [
+      "Darstellung",
+      "Timer"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas (Entwurf)",
+  "sources": [
+   "https://support.apple.com/guide/clock-mac/toc"
+  ]
+ }
+}

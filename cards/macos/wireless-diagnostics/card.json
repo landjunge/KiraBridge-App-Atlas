@@ -1,0 +1,67 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.wifi.diagnostics",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.wifi.diagnostics",
+  "name": "Diagnose für drahtlose Umgebungen"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.0",
+    "build": "1163"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "airport-status",
+   "title": "WLAN-Angaben auslesen",
+   "effect": "write",
+   "capability": "wireless-diagnostics.airport-status",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "WLAN-Status anzeigen",
+     "welche WLAN-Schnittstellen gibt es"
+    ],
+    "en": [
+     "show Wi-Fi information"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPAirPortDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man system_profiler"
+  ]
+ }
+}

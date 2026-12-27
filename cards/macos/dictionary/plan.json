@@ -1,0 +1,102 @@
+{
+ "define": {
+  "positive": [
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "word": "Haus",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "definition_of",
+      "word": "Haus"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "word": "Baum",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "definition_of",
+      "word": "Baum"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "word": "Fahrrad",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "definition_of",
+      "word": "Fahrrad"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "word": "Wasser",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "definition_of",
+      "word": "Wasser"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/.keep": ""
+    },
+    "values": {
+     "word": "Brücke",
+     "target": "A/out"
+    },
+    "expect": [
+     {
+      "file": "A/out",
+      "is": "definition_of",
+      "word": "Brücke"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/.keep": ""
+   },
+   "values": {
+    "word": "qqxzzvq",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

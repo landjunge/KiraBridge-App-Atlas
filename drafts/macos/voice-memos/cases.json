@@ -1,0 +1,278 @@
+{
+ "status": "unverified",
+ "not_live_tested": true,
+ "open": [
+  "Aufnahme starten (Command-N, Intent RecordVoiceMemo) nutzt das Mikrofon und ist bewusst nicht entworfen; dafür braucht es Daniels ausdrückliche Freigabe.",
+  "Kürzen, Verbessern, Stille überspringen und Löschen ändern Daten: erst nach bestandenem Duplizieren entwerfen.",
+  "Der Import-Intent ist in Kurzbefehlen nicht auffindbar; Testaufnahmen per Ziehen ablegen."
+ ],
+ "actions": {
+  "play-pause": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "nur eigene Testaufnahmen; vorhandene Memos weder öffnen noch abspielen"
+   ],
+   "check": "Zeitanzeige zweimal lesen; Ton vorher stummschalten",
+   "cleanup": "Testaufnahmen löschen, auch aus „Zuletzt gelöscht“",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (5 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Wiedergabe läuft, Zeit steigt"
+    },
+    {
+     "id": 2,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (30 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Wiedergabe läuft, Zeit steigt"
+    },
+    {
+     "id": 3,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (2 min) importiert und ausgewählt",
+     "values": {},
+     "expect": "Wiedergabe läuft, Zeit steigt"
+    },
+    {
+     "id": 4,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (mit 3 s Stille in der Mitte) importiert und ausgewählt",
+     "values": {},
+     "expect": "Wiedergabe läuft, Zeit steigt"
+    },
+    {
+     "id": 5,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (Name mit Umlauten und Leerzeichen) importiert und ausgewählt",
+     "values": {},
+     "expect": "läuft"
+    }
+   ]
+  },
+  "duplicate": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "nur eigene Testaufnahmen; vorhandene Memos weder öffnen noch abspielen"
+   ],
+   "check": "Liste und Dauer über Bedienungshilfen lesen",
+   "cleanup": "Testaufnahmen löschen, auch aus „Zuletzt gelöscht“",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (5 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "eine Kopie mit 5 s"
+    },
+    {
+     "id": 2,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (30 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Kopie mit 30 s"
+    },
+    {
+     "id": 3,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (2 min) importiert und ausgewählt",
+     "values": {},
+     "expect": "Kopie mit 2 min"
+    },
+    {
+     "id": 4,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (mit 3 s Stille in der Mitte) importiert und ausgewählt",
+     "values": {},
+     "expect": "Kopie mit Stille"
+    },
+    {
+     "id": 5,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (Name mit Umlauten und Leerzeichen) importiert und ausgewählt",
+     "values": {},
+     "expect": "Kopie mit gleichem Namen und Zusatz"
+    }
+   ]
+  },
+  "skip-forward": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "nur eigene Testaufnahmen; vorhandene Memos weder öffnen noch abspielen"
+   ],
+   "check": "Zeitanzeige vor und nach dem Befehl lesen",
+   "cleanup": "Testaufnahmen löschen, auch aus „Zuletzt gelöscht“",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (5 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "am Ende (5 s)"
+    },
+    {
+     "id": 2,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (30 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position 15 s"
+    },
+    {
+     "id": 3,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (2 min) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position 15 s"
+    },
+    {
+     "id": 4,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (mit 3 s Stille in der Mitte) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position +15 s"
+    },
+    {
+     "id": 5,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (Name mit Umlauten und Leerzeichen) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position +15 s"
+    }
+   ]
+  },
+  "skip-back": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "nur eigene Testaufnahmen; vorhandene Memos weder öffnen noch abspielen"
+   ],
+   "check": "Zeitanzeige vor und nach dem Befehl lesen",
+   "cleanup": "Testaufnahmen löschen, auch aus „Zuletzt gelöscht“",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (5 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "am Anfang (0 s)"
+    },
+    {
+     "id": 2,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (30 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position 0 s"
+    },
+    {
+     "id": 3,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (2 min) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position -15 s"
+    },
+    {
+     "id": 4,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (mit 3 s Stille in der Mitte) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position -15 s"
+    },
+    {
+     "id": 5,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (Name mit Umlauten und Leerzeichen) importiert und ausgewählt",
+     "values": {},
+     "expect": "Position -15 s"
+    }
+   ]
+  },
+  "sidebar-toggle": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "nur eigene Testaufnahmen; vorhandene Memos weder öffnen noch abspielen"
+   ],
+   "check": "Vorhandensein der Ordnerliste lesen",
+   "cleanup": "Testaufnahmen löschen, auch aus „Zuletzt gelöscht“",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (5 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Sichtbarkeit gewechselt"
+    },
+    {
+     "id": 2,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (30 s) importiert und ausgewählt",
+     "values": {},
+     "expect": "Sichtbarkeit gewechselt"
+    },
+    {
+     "id": 3,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (2 min) importiert und ausgewählt",
+     "values": {},
+     "expect": "Sichtbarkeit gewechselt"
+    },
+    {
+     "id": 4,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (mit 3 s Stille in der Mitte) importiert und ausgewählt",
+     "values": {},
+     "expect": "Sichtbarkeit gewechselt"
+    },
+    {
+     "id": 5,
+     "setup": "eigene mit `say` erzeugte Testaufnahme (Name mit Umlauten und Leerzeichen) importiert und ausgewählt",
+     "values": {},
+     "expect": "Sichtbarkeit gewechselt"
+    }
+   ]
+  },
+  "folder-create": {
+   "live_status": "not_run",
+   "route_source": "App-Intents-Metadaten der App (CreateFolder, auffindbar)",
+   "needs": [
+    "Kurzbefehl einmalig von Hand anlegen",
+    "Sprachmemos-Daten"
+   ],
+   "check": "Ordnerliste über Bedienungshilfen lesen",
+   "cleanup": "nur diese Testordner löschen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Kurzbefehl mit App-Intent „CreateFolder“ angelegt",
+     "values": {
+      "name": "Atlas Test"
+     },
+     "expect": "Ordner Atlas Test vorhanden"
+    },
+    {
+     "id": 2,
+     "setup": "Kurzbefehl mit App-Intent „CreateFolder“ angelegt",
+     "values": {
+      "name": "Atlas Ümlaut ß"
+     },
+     "expect": "Ordner Atlas Ümlaut ß vorhanden"
+    },
+    {
+     "id": 3,
+     "setup": "Kurzbefehl mit App-Intent „CreateFolder“ angelegt",
+     "values": {
+      "name": "Atlas (1) 'x' & y"
+     },
+     "expect": "Ordner Atlas (1) 'x' & y vorhanden"
+    },
+    {
+     "id": 4,
+     "setup": "Kurzbefehl mit App-Intent „CreateFolder“ angelegt",
+     "values": {
+      "name": "Atlas langlanglanglanglanglanglanglanglanglanglanglanglanglanglang"
+     },
+     "expect": "Ordner Atlas langlanglanglanglanglanglanglanglanglanglanglanglanglanglang vorhanden"
+    },
+    {
+     "id": 5,
+     "setup": "Kurzbefehl mit App-Intent „CreateFolder“ angelegt",
+     "values": {
+      "name": "Atlas 47"
+     },
+     "expect": "Ordner Atlas 47 vorhanden"
+    }
+   ]
+  }
+ }
+}
