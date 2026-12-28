@@ -8,6 +8,8 @@ independently checked result with its duration, or the concrete blocker.
 Nothing here changes a card, so existing receipts stay valid.
 """
 
+import json
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -168,6 +170,26 @@ def choose(card, action, receipts, host):
     return next(r for r in action["routes"] if r["id"] == best["route"]), best["status"]
 
 
+def shortcut_folder(card, route):
+    return (card.get("app", {}).get("id") == "com.apple.shortcuts"
+            and route.get("kind") == "apple_event" and route.get("class") == "folder")
+
+
+def named_folder(reply, name):
+    """Match only the returned folder reference. Never evaluate JXA from a reply."""
+    if not isinstance(reply, dict) or reply.get("stable") is not False:
+        return False
+    ref = reply.get("reference")
+    if not isinstance(ref, str) or not isinstance(name, str) or not name:
+        return False
+    match = re.fullmatch(r'Application\("(?:Shortcuts|Kurzbefehle|com.apple.shortcuts)"\)'
+                         r'\.folders\.byName\((.*)\)', ref)
+    try:
+        return bool(match) and json.loads(match[1]) == name
+    except ValueError:
+        return False
+
+
 def companion(card, route):
     """(read action, its route) that shows the effect of a change made by ``route``, or None.
 
@@ -182,6 +204,8 @@ def companion(card, route):
                      and (prop is None or r.get("property") == prop)), None)
 
     if command == "set":
+        if shortcut_folder(card, route) and route.get("property") == "name":
+            return pick("exists")
         return pick("get", prop=route.get("property"))
     if command == "make":
         return pick("exists", "get")
@@ -292,6 +316,24 @@ def verify(card, action, route, values, reply, execute, before=None):
     reader, way = found
     subject = reply.get("value") if route["command"] == "make" else values.get("object")
     method = {"set": "readback", "delete": "absent"}.get(route["command"], "exists")
+    if shortcut_folder(card, route):
+        from .apps.shortcuts import observed
+
+        def exists(name):
+            result = execute(reader, way, {"object": name})
+            return result.get("value") if result["accepted"] else None
+
+        if route["command"] == "make":
+            name = values.get("name")
+            return method, named_folder(subject, name) and observed(lambda: exists(name), True)
+        if route["command"] == "delete":
+            return method, bool(subject) and observed(lambda: exists(subject), False)
+        if route["command"] == "set" and route.get("property") == "name":
+            new = values["value"]
+            if not subject or not new or subject == new:
+                return method, False
+            return "name_changed", (observed(lambda: exists(subject), False)
+                                    and observed(lambda: exists(new), True))
     if route["command"] == "make" and subject is None:
         return method, False  # the app named nothing that could be looked at
     params = {k: values[k] for k in reader["params"] if k in values}  # e.g. an event's calendar

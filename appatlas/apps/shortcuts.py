@@ -5,6 +5,7 @@ its unique name. The app's own answer is the only oracle.
 """
 
 import subprocess
+import time
 import uuid
 
 from .. import jxa
@@ -24,6 +25,19 @@ def translate(route, values):
     elif command not in ("exists", "delete"):
         raise jxa.Blocked(f"{command} is not translated")
     return command, params
+
+
+def observed(read, expected):
+    """Shortcuts can return before the folder change is visible. Repeat only the read."""
+    for delay in (0, 0.08, 0.2, 0.4):
+        if delay:
+            time.sleep(delay)
+        value = read()
+        if value is expected:
+            return True
+        if not isinstance(value, bool):
+            return False
+    return False
 
 
 class Shortcuts:
@@ -56,13 +70,21 @@ class Shortcuts:
         return reply
 
     def exists(self, name):
-        return self.call("exists", name)["value"] is True
+        reply = self.call("exists", name)
+        if reply.get("error") == "no such object":
+            return False
+        if not reply["ok"] or not isinstance(reply["value"], bool):
+            raise RuntimeError("unreadable folder state")
+        return reply["value"]
+
+    def visible(self, name, expected=True):
+        return observed(lambda: self.exists(name), expected)
 
     def make(self):
         name = self.new_name()
         self.made.append(name)
         reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}})
-        if not reply["ok"] or not self.exists(name):
+        if not reply["ok"] or not self.visible(name):
             raise RuntimeError(f"could not make a test folder: {reply['error']}")
         return name
 
@@ -92,7 +114,7 @@ class Shortcuts:
         for name in self.made:
             if self.exists(name):
                 self.call("delete", name)
-                if self.exists(name):
+                if not self.visible(name, False):
                     left.append(name)
         if self.started:
             try:
@@ -112,7 +134,7 @@ class Shortcuts:
             return None
         wanted = self.new_name()
         self.made.append(wanted)
-        return wanted, lambda: self.exists(wanted) and not self.exists(ref)
+        return wanted, lambda: self.visible(wanted) and self.visible(ref, False)
 
     def scenarios(self):
         route = {"class": "folder"}
@@ -121,11 +143,11 @@ class Shortcuts:
         def make(number):
             name = self.new_name()
             self.made.append(name)
-            return {"name": name}, lambda reply: self.exists(name)
+            return {"name": name}, lambda reply: self.visible(name)
 
         def delete(number):
             name = self.make()
-            return {"object": name}, lambda reply: not self.exists(name)
+            return {"object": name}, lambda reply: self.visible(name, False)
 
         def exists(number):
             return {"object": self.make()}, lambda reply: reply["value"] is True
