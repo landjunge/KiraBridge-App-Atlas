@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.akaipro.mpcv.expansionbuilder",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.akaipro.mpcv.expansionbuilder",
+  "name": "MPC Expansion Builder"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.12.1.42",
+    "build": "2.12 (2.12.1.42 v2.12)"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "mpcexpansion.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "MPC Expansion Builder Kennung und Dateinamen prüfen",
+   "intents": {
+    "de": [
+     "MPC Expansion Builder Kennung und Dateinamen prüfen"
+    ],
+    "en": [
+     "inspect MPC Expansion Builder identifier and file names"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mpcexpansion-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "MPC Expansion Builder XML 1.0"
+  ]
+ }
+}

@@ -148,6 +148,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/moviemator/__init__.py", "tools/moviemator/index.py")
         if app_id == "mpcbeats-index":
             patterns += ("tools/mpcbeats/__init__.py", "tools/mpcbeats/index.py")
+        if app_id == "mpcexpansion-index":
+            patterns += ("tools/mpcexpansion/__init__.py", "tools/mpcexpansion/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

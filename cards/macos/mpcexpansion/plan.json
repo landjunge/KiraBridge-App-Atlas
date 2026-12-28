@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Expansion.xml": "<expansion version=\"1.0\"><identifier>org.example.pack0</identifier><title>QA</title><manufacturer>Test</manufacturer><version>1.0.0</version><type>drum</type><img>org.example.pack0.jpg</img><directory>org.example.pack0</directory><separator>-</separator></expansion>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Expansion.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "org.example.pack0 v1.0.0 image_match=True directory_match=True\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Expansion.xml": "<expansion version=\"1.0\"><identifier>org.example.pack1</identifier><title>QA</title><manufacturer>Test</manufacturer><version>1.0.1</version><type>drum</type><img>other.jpg</img><directory>org.example.pack1</directory><separator>-</separator></expansion>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Expansion.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "org.example.pack1 v1.0.1 image_match=False directory_match=True\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Expansion.xml": "<expansion version=\"1.0\"><identifier>org.example.pack2</identifier><title>QA</title><manufacturer>Test</manufacturer><version>1.0.2</version><type>drum</type><img>org.example.pack2.jpg</img><directory>other</directory><separator>-</separator></expansion>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Expansion.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "org.example.pack2 v1.0.2 image_match=True directory_match=False\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Expansion.xml": "<expansion version=\"1.0\"><identifier>org.example.pack3</identifier><title>QA</title><manufacturer>Test</manufacturer><version>1.0.3</version><type>drum</type><img>org.example.pack3.jpg</img><directory>org.example.pack3</directory><separator>-</separator></expansion>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Expansion.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "org.example.pack3 v1.0.3 image_match=True directory_match=True\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Expansion.xml": "<expansion version=\"1.0\"><identifier>org.example.pack4</identifier><title>QA</title><manufacturer>Test</manufacturer><version>1.0.4</version><type>drum</type><img>org.example.pack4.jpg</img><directory>org.example.pack4</directory><separator>-</separator></expansion>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Expansion.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "org.example.pack4 v1.0.4 image_match=True directory_match=True\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Expansion.xml": "<expansion/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Expansion.xml",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
