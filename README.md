@@ -96,6 +96,8 @@ Die [Verzeichnisdienste](https://support.apple.com/de-de/guide/directory-utility
 
 Der Zertifikatsassistent („Certificate Assistant“) liest den Inhabernamen aus einer DER-Datei. Die Karte importiert keine Zertifikate und greift auf keinen Schlüsselbund zu.
 
+Das Installationsprogramm („Installer“) kann Paketinhalt, installierte Paket-IDs und einzelne Installationsbelege auslesen. Die Karte installiert keine Software.
+
 Die [Aktivitätsanzeige](https://support.apple.com/de-de/guide/activity-monitor/welcome/mac) ist auch als „Activity Monitor“ erreichbar. Für ein einzelnes Programm genügt die Prozessnummer. Die vollständige Prozessliste kann private Pfade enthalten.
 
 Die Karte für [Systeminformationen](https://support.apple.com/de-de/guide/system-information/welcome/mac) ist auch unter „System Information“ erreichbar. Die sechs lokalen JSON-Berichte können persönliche Gerätedaten enthalten. Wähle dafür einen privaten Zielordner.

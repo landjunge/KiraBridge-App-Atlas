@@ -229,7 +229,7 @@ def receipts():
     return [p.stem for p in found[::max(1, len(found) // 5)]][:5]
 
 
-card("installer", "com.apple.installer", "Installationsprogramm", ["man pkgutil"], [
+card("installer", "com.apple.installer", "Installer", ["man pkgutil"], [
     from_file("payload-files", "Inhalt eines Installationspakets auflisten",
               ["was steckt in diesem pkg", "Paketinhalt auflisten"],
               ["list files in an installer package"], "pkgutil",
@@ -240,7 +240,7 @@ card("installer", "com.apple.installer", "Installationsprogramm", ["man pkgutil"
               ["Version eines installierten Pakets"], ["show info for an installed package"],
               "package", TEXT, "pkgutil", ["--pkg-info-plist", "{package}"], "package_info",
               [(i, {"package": i}) for i in receipts()], "de.example.gibt.es.nicht"),
-])
+], version=2)
 
 SOURCE_TREES = [case({f"A/d/{f}": t for f, t in tree.items()}, {"source": "A/d", "target": "A/out.aar"},
                      [{"file": "A/out.aar", "is": "apple_archive_of", "source": "A/d"}])
