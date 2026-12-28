@@ -1,0 +1,54 @@
+{
+ "file.read_text": {
+  "positive": [
+   [
+    "atlas-einfach",
+    "utf-8"
+   ],
+   [
+    "atlas mit Leerzeichen Ümlaut",
+    "utf-8"
+   ],
+   [
+    "atlas-viele-zeilen",
+    "utf-8"
+   ],
+   [
+    "atlas-utf16",
+    "utf-16"
+   ],
+   [
+    "atlas lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'",
+    "utf-8-sig"
+   ]
+  ],
+  "negative": "missing file",
+  "cases_sha256": "a1467ee828cc5a9512a065a74cb52644baf87f5e5d0c2d8737bdb8c3463b63b4"
+ },
+ "file.write_text": {
+  "positive": [
+   [
+    "atlas-einfach",
+    "utf-8"
+   ],
+   [
+    "atlas mit Leerzeichen Ümlaut",
+    "utf-8"
+   ],
+   [
+    "atlas-viele-zeilen",
+    "utf-8"
+   ],
+   [
+    "atlas-utf16",
+    "utf-16"
+   ],
+   [
+    "atlas lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'",
+    "utf-8-sig"
+   ]
+  ],
+  "negative": "missing file",
+  "cases_sha256": "a1467ee828cc5a9512a065a74cb52644baf87f5e5d0c2d8737bdb8c3463b63b4"
+ }
+}

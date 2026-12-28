@@ -1,0 +1,180 @@
+{
+ "host": {
+  "platform": "windows",
+  "os": "Windows 10.0.26300.10251",
+  "arch": "x86_64",
+  "locale": "de",
+  "version": "11.2607.0.0",
+  "build": "26300.10251"
+ },
+ "actions": {
+  "math.add": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1674.2,
+    "p95_ms": 4047,
+    "cold_ms": 1371
+   },
+   "notes": [
+    "pass ('23', '19') -> 42",
+    "pass ('0', '5') -> 5",
+    "pass ('999999999', '1') -> 1.000.000.000",
+    "pass ('12,5', '0,75') -> 13,25",
+    "pass ('-40', '15') -> -25",
+    "pass refused: a: not a number like -12,5"
+   ]
+  },
+  "math.subtract": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1526.7,
+    "p95_ms": 1767.9,
+    "cold_ms": 1424.5
+   },
+   "notes": [
+    "pass ('100', '58') -> 42",
+    "pass ('5', '12') -> -7",
+    "pass ('0,3', '0,1') -> 0,2",
+    "pass ('-7', '-9') -> 2",
+    "pass ('1000000', '1') -> 999.999",
+    "pass refused: b: not a number like -12,5"
+   ]
+  },
+  "math.multiply": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1758.0,
+    "p95_ms": 2108.1,
+    "cold_ms": 1235.4
+   },
+   "notes": [
+    "pass ('23', '4') -> 92",
+    "pass ('1,5', '1,5') -> 2,25",
+    "pass ('99999', '99999') -> 9.999.800.001",
+    "pass ('-6', '7') -> -42",
+    "pass ('123456789', '0') -> 0",
+    "pass refused: b: not a number like -12,5"
+   ]
+  },
+  "math.divide": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1622.3,
+    "p95_ms": 2076.5,
+    "cold_ms": 1458.1
+   },
+   "notes": [
+    "pass ('144', '12') -> 12",
+    "pass ('1', '8') -> 0,125",
+    "pass ('-81', '9') -> -9",
+    "pass ('1000000', '64') -> 15.625",
+    "pass ('7,5', '2,5') -> 3",
+    "pass app refused: Die Anzeige lautet Teilen durch 0 nicht möglich"
+   ]
+  },
+  "math.square_root": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1046.2,
+    "p95_ms": 1740.9,
+    "cold_ms": 1096.1
+   },
+   "notes": [
+    "pass ('144',) -> 12",
+    "pass ('2',) -> 1,414213562373095",
+    "pass ('0,25',) -> 0,5",
+    "pass ('1000000',) -> 1.000",
+    "pass ('0',) -> 0",
+    "pass app refused: Die Anzeige lautet Ungültige Eingabe"
+   ]
+  },
+  "math.square": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1220.2,
+    "p95_ms": 1366.9,
+    "cold_ms": 1006.4
+   },
+   "notes": [
+    "pass ('12',) -> 144",
+    "pass ('-9',) -> 81",
+    "pass ('0,5',) -> 0,25",
+    "pass ('99999',) -> 9.999.800.001",
+    "pass ('0',) -> 0",
+    "pass refused: a: not a number like -12,5"
+   ]
+  },
+  "math.reciprocal": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass",
+    "restart": "pass",
+    "layout_change": "pass"
+   },
+   "metrics": {
+    "p50_ms": 1143.0,
+    "p95_ms": 1502.3,
+    "cold_ms": 1046.8
+   },
+   "notes": [
+    "pass ('8',) -> 0,125",
+    "pass ('-4',) -> -0,25",
+    "pass ('0,5',) -> 2",
+    "pass ('1000000',) -> 0,000001",
+    "pass ('3',) -> 0,3333333333333333",
+    "pass app refused: Die Anzeige lautet Teilen durch 0 nicht möglich"
+   ]
+  }
+ }
+}

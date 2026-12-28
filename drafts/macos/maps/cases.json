@@ -1,0 +1,266 @@
+{
+ "status": "unverified",
+ "not_live_tested": true,
+ "open": [
+  "Apple zeigt die /directions-Beispiele teils fehlerhaft; maßgeblich ist die Parametertabelle.",
+  "Command-L (eigener Standort) ist bewusst nicht entworfen: verrät den Standort."
+ ],
+ "actions": {
+  "route-show": {
+   "live_status": "not_run",
+   "route_source": "Apple Unified Maps URLs (macOS 15.4+)",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "Netzwerk",
+    "Karten darf keinen Verlauf mit privaten Orten anzeigen"
+   ],
+   "check": "Titel und Ortskarte über Bedienungshilfen lesen; Bildschirmfoto als Beleg",
+   "cleanup": "Route bzw. Suche schließen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Karten offen",
+     "values": {
+      "source": "Brandenburger Tor, Berlin",
+      "destination": "Alexanderplatz, Berlin",
+      "mode": "walking"
+     },
+     "expect": "Route von Brandenburger Tor, Berlin nach Alexanderplatz, Berlin, Modus walking"
+    },
+    {
+     "id": 2,
+     "setup": "Karten offen",
+     "values": {
+      "source": "Kölner Dom",
+      "destination": "Köln Hauptbahnhof",
+      "mode": "walking"
+     },
+     "expect": "Route von Kölner Dom nach Köln Hauptbahnhof, Modus walking"
+    },
+    {
+     "id": 3,
+     "setup": "Karten offen",
+     "values": {
+      "source": "Hamburg Hauptbahnhof",
+      "destination": "Elbphilharmonie, Hamburg",
+      "mode": "transit"
+     },
+     "expect": "Route von Hamburg Hauptbahnhof nach Elbphilharmonie, Hamburg, Modus transit"
+    },
+    {
+     "id": 4,
+     "setup": "Karten offen",
+     "values": {
+      "source": "Marienplatz, München",
+      "destination": "Olympiapark, München",
+      "mode": "cycling"
+     },
+     "expect": "Route von Marienplatz, München nach Olympiapark, München, Modus cycling"
+    },
+    {
+     "id": 5,
+     "setup": "Karten offen",
+     "values": {
+      "source": "Frankfurt am Main",
+      "destination": "Mainz",
+      "mode": "driving"
+     },
+     "expect": "Route von Frankfurt am Main nach Mainz, Modus driving"
+    }
+   ]
+  },
+  "search-places": {
+   "live_status": "not_run",
+   "route_source": "Apple Unified Maps URLs (macOS 15.4+)",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "Netzwerk",
+    "Karten darf keinen Verlauf mit privaten Orten anzeigen"
+   ],
+   "check": "Titel und Ortskarte über Bedienungshilfen lesen; Bildschirmfoto als Beleg",
+   "cleanup": "Route bzw. Suche schließen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Karten offen",
+     "values": {
+      "query": "Café Köln"
+     },
+     "expect": "Trefferliste zu Café Köln"
+    },
+    {
+     "id": 2,
+     "setup": "Karten offen",
+     "values": {
+      "query": "Apotheke Hamburg"
+     },
+     "expect": "Trefferliste zu Apotheke Hamburg"
+    },
+    {
+     "id": 3,
+     "setup": "Karten offen",
+     "values": {
+      "query": "Bahnhof"
+     },
+     "expect": "Trefferliste zu Bahnhof"
+    },
+    {
+     "id": 4,
+     "setup": "Karten offen",
+     "values": {
+      "query": "Museum München"
+     },
+     "expect": "Trefferliste zu Museum München"
+    },
+    {
+     "id": 5,
+     "setup": "Karten offen",
+     "values": {
+      "query": "Eis & Waffeln Berlin"
+     },
+     "expect": "Trefferliste zu Eis & Waffeln Berlin"
+    }
+   ]
+  },
+  "place-show": {
+   "live_status": "not_run",
+   "route_source": "Apple Unified Maps URLs (macOS 15.4+)",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe",
+    "Netzwerk",
+    "Karten darf keinen Verlauf mit privaten Orten anzeigen"
+   ],
+   "check": "Titel und Ortskarte über Bedienungshilfen lesen; Bildschirmfoto als Beleg",
+   "cleanup": "Route bzw. Suche schließen",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Karten offen",
+     "values": {
+      "address": "Brandenburger Tor, Berlin"
+     },
+     "expect": "Ortskarte zu Brandenburger Tor, Berlin"
+    },
+    {
+     "id": 2,
+     "setup": "Karten offen",
+     "values": {
+      "address": "Kölner Dom"
+     },
+     "expect": "Ortskarte zu Kölner Dom"
+    },
+    {
+     "id": 3,
+     "setup": "Karten offen",
+     "values": {
+      "address": "Elbphilharmonie, Hamburg"
+     },
+     "expect": "Ortskarte zu Elbphilharmonie, Hamburg"
+    },
+    {
+     "id": 4,
+     "setup": "Karten offen",
+     "values": {
+      "address": "Zugspitze"
+     },
+     "expect": "Ortskarte zu Zugspitze"
+    },
+    {
+     "id": 5,
+     "setup": "Karten offen",
+     "values": {
+      "address": "Königsstraße 1A, Stuttgart"
+     },
+     "expect": "Ortskarte zu Königsstraße 1A, Stuttgart"
+    }
+   ]
+  },
+  "view-satellite": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "gewählten Kartentyp im Menü Darstellung lesen",
+   "cleanup": "Command-1",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Entdecken-Ansicht",
+     "values": {},
+     "expect": "Satellit"
+    },
+    {
+     "id": 2,
+     "setup": "Fahren-Ansicht",
+     "values": {},
+     "expect": "Satellit"
+    },
+    {
+     "id": 3,
+     "setup": "ÖPNV-Ansicht",
+     "values": {},
+     "expect": "Satellit"
+    },
+    {
+     "id": 4,
+     "setup": "3D an",
+     "values": {},
+     "expect": "Satellit"
+    },
+    {
+     "id": 5,
+     "setup": "Satellit schon gewählt",
+     "values": {},
+     "expect": "Satellit"
+    }
+   ]
+  },
+  "zoom-in": {
+   "live_status": "not_run",
+   "route_source": "guide",
+   "needs": [
+    "Bildschirmfokus",
+    "Bedienungshilfen-Freigabe"
+   ],
+   "check": "Maßstabsleiste lesen",
+   "cleanup": "Command-Minus",
+   "cases": [
+    {
+     "id": 1,
+     "setup": "Maßstab Land",
+     "values": {},
+     "expect": "Maßstab kleiner"
+    },
+    {
+     "id": 2,
+     "setup": "Maßstab Stadt",
+     "values": {},
+     "expect": "Maßstab kleiner"
+    },
+    {
+     "id": 3,
+     "setup": "Maßstab Straße",
+     "values": {},
+     "expect": "Maßstab kleiner"
+    },
+    {
+     "id": 4,
+     "setup": "größte Vergrößerung",
+     "values": {},
+     "expect": "unverändert"
+    },
+    {
+     "id": 5,
+     "setup": "Satellitenansicht",
+     "values": {},
+     "expect": "Maßstab kleiner"
+    }
+   ]
+  }
+ }
+}

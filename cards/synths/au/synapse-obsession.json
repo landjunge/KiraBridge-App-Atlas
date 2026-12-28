@@ -1,0 +1,1542 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Synapse: Obsession",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "OBSS",
+  "manufacturer": "Syna",
+  "version": "0.4.86"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 169,
+ "named_parameter_count": 169,
+ "parameters": [
+  {
+   "au_id": 0,
+   "name": "ModWheel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1,
+   "name": "Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 2,
+   "name": "Spread",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 3,
+   "name": "Tuning",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 4,
+   "name": "Effects",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 5,
+   "name": "Portamento",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 6,
+   "name": "Unison",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 7,
+   "name": "Mod LFO 1 Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 8,
+   "name": "Mod LFO 1 Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 9,
+   "name": "Mod LFO 1 Freq Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 10,
+   "name": "Mod LFO 1 Freq Osc 1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 11,
+   "name": "Mod LFO 1 Freq Osc 2",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 12,
+   "name": "Mod LFO 1 Freq Filter",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 13,
+   "name": "Mod LFO 1 PW Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 14,
+   "name": "Mod LFO 1 PW Osc 1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 15,
+   "name": "Mod LFO 1 PW Osc 2",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 16,
+   "name": "Mod LFO 2 Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 17,
+   "name": "Mod LFO 2 Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 18,
+   "name": "Mod LFO 2 Freq Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 19,
+   "name": "Mod LFO 2 Freq Osc 1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 20,
+   "name": "Mod LFO 2 Freq Osc 2",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 21,
+   "name": "Mod LFO 2 Freq Filter",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 22,
+   "name": "Mod LFO 2 PW Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 23,
+   "name": "Mod LFO 2 PW Osc 1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 24,
+   "name": "Mod LFO 2 PW Osc 2",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 25,
+   "name": "LFO 1 Steps",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 26,
+   "name": "LFO 1 Steps One Shot",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 27,
+   "name": "LFO 2 Steps",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 28,
+   "name": "LFO 2 Steps One Shot",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 29,
+   "name": "Filter Env Retrig",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 30,
+   "name": "Parts Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 31,
+   "name": "Parts A/B Mix",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 32,
+   "name": "[A] Osc 1 Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 33,
+   "name": "[A] Osc 1 Saw",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 34,
+   "name": "[A] Osc 1 Pulse",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 35,
+   "name": "[A] Osc 2 Detune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 36,
+   "name": "[A] Osc 2 X-Mod",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 37,
+   "name": "[A] Osc 2 Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 38,
+   "name": "[A] Osc 2 Saw",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 39,
+   "name": "[A] Osc 2 Pulse",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 40,
+   "name": "[A] Osc PW",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 41,
+   "name": "[A] Osc PW O2 Sync",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 42,
+   "name": "[A] Osc PW F-Env",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 43,
+   "name": "[A] Filter Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 44,
+   "name": "[A] Filter Reso",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 45,
+   "name": "[A] Filter Mod",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 46,
+   "name": "[A] Filter O1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 47,
+   "name": "[A] Filter O2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48,
+   "name": "[A] Filter Noise",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "[A] Filter BP",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "[A] Filter 4-Pole",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "[A] Filter Track",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "[A] Filter Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "[A] Filter Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "[A] Filter Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "[A] Filter Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "[A] Loudness Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "[A] Loudness Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 58,
+   "name": "[A] Loudness Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 59,
+   "name": "[A] Loudness Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 60,
+   "name": "[B] Osc 1 Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 61,
+   "name": "[B] Osc 1 Saw",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 62,
+   "name": "[B] Osc 1 Pulse",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 63,
+   "name": "[B] Osc 2 Detune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 64,
+   "name": "[B] Osc 2 X-Mod",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 65,
+   "name": "[B] Osc 2 Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 66,
+   "name": "[B] Osc 2 Saw",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 67,
+   "name": "[B] Osc 2 Pulse",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 68,
+   "name": "[B] Osc PW",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 69,
+   "name": "[B] Osc PW O2 Sync",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 70,
+   "name": "[B] Osc PW F-Env",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 71,
+   "name": "[B] Filter Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 72,
+   "name": "[B] Filter Reso",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 73,
+   "name": "[B] Filter Mod",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 74,
+   "name": "[B] Filter Osc 1",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 75,
+   "name": "[B] Filter Osc 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 76,
+   "name": "[B] Filter Noise",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 77,
+   "name": "[B] Filter BP",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 78,
+   "name": "[B] Filter 4-Pole",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 79,
+   "name": "[B] Filter Track",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 80,
+   "name": "[B] Filter Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 81,
+   "name": "[B] Filter Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 82,
+   "name": "[B] Filter Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 83,
+   "name": "[B] Filter Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 84,
+   "name": "[B] Loudness Env Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 85,
+   "name": "[B] Loudness Env Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 86,
+   "name": "[B] Loudness Env Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 87,
+   "name": "[B] Loudness Env Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 88,
+   "name": "Voice 1 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 89,
+   "name": "Voice 2 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 90,
+   "name": "Voice 3 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 91,
+   "name": "Voice 4 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 92,
+   "name": "Voice 5 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 93,
+   "name": "Voice 6 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 94,
+   "name": "Voice 7 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 95,
+   "name": "Voice 8 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 96,
+   "name": "Voice 9 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 97,
+   "name": "Voice 10 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 98,
+   "name": "Voice 11 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 99,
+   "name": "Voice 12 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 100,
+   "name": "Voice 13 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 101,
+   "name": "Voice 14 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 102,
+   "name": "Voice 15 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 103,
+   "name": "Voice 16 Mute",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 104,
+   "name": "MM Source 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 105,
+   "name": "MM Amount 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 106,
+   "name": "MM Destination 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 107,
+   "name": "MM Source 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 108,
+   "name": "MM Amount 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 109,
+   "name": "MM Destination 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 110,
+   "name": "MM Source 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 111,
+   "name": "MM Amount 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 112,
+   "name": "MM Destination 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 113,
+   "name": "MM Source 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 114,
+   "name": "MM Amount 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 115,
+   "name": "MM Destination 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 116,
+   "name": "MM Source 5",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 117,
+   "name": "MM Amount 5",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 118,
+   "name": "MM Destination 5",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 119,
+   "name": "MM Source 6",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 120,
+   "name": "MM Amount 6",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 121,
+   "name": "MM Destination 6",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 122,
+   "name": "VCA Saturation",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 123,
+   "name": "Limiter",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 124,
+   "name": "Organic",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 125,
+   "name": "Transpose",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 126,
+   "name": "Split",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 127,
+   "name": "Delay On/Off",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 128,
+   "name": "Delay Time",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 129,
+   "name": "Delay Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 130,
+   "name": "Delay Offset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 131,
+   "name": "Delay Low Cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 132,
+   "name": "Delay High Cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 133,
+   "name": "Delay  Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 134,
+   "name": "Reverb On/Off",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 135,
+   "name": "Reverb Time",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 136,
+   "name": "Reverb Color",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 137,
+   "name": "Reverb Width",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 138,
+   "name": "Reverb Regen",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 139,
+   "name": "Reverb Shimmer",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 140,
+   "name": "Reverb Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 141,
+   "name": "Chorus On/Off",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 142,
+   "name": "Chorus Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 143,
+   "name": "Chorus Low Cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 144,
+   "name": "Chorus High Cut",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 145,
+   "name": "Chorus Dry/Wet/Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 146,
+   "name": "Chorus Ensemble On/Off",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 147,
+   "name": "MM Source 7",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 148,
+   "name": "MM Amount 7",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 149,
+   "name": "MM Destination 7",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 150,
+   "name": "MM Source 8",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 151,
+   "name": "MM Amount 8",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 152,
+   "name": "MM Destination 8",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 153,
+   "name": "MM Source 9",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 154,
+   "name": "MM Amount 9",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 155,
+   "name": "MM Destination 9",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 156,
+   "name": "MM Source 10",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 157,
+   "name": "MM Amount 10",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 158,
+   "name": "MM Destination 10",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 159,
+   "name": "MM Source 11",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 160,
+   "name": "MM Amount 11",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 161,
+   "name": "MM Destination 11",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 162,
+   "name": "MM Source 12",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 163,
+   "name": "MM Amount 12",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 164,
+   "name": "MM Destination 12",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 165,
+   "name": "Reverb Chorale",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 166,
+   "name": "Delay Double-X",
+   "unit": "boolean",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 167,
+   "name": "LFO 1 Soften",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 168,
+   "name": "LFO 2 Soften",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}

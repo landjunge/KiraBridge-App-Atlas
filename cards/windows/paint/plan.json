@@ -1,0 +1,422 @@
+{
+ "image.rotate_right": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "source": "einfach.png",
+     "target": "neu einfach.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.png"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.png",
+     "target": "neu mit Leerzeichen Ümlaut ß.png"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.png",
+     "target": "neu (Kopie) 'x' & y.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "target": "neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.png",
+     "target": "neu komma, und [klammer] #1.png"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "source": "a.png",
+    "target": "da.png"
+   }
+  }
+ },
+ "image.flip_horizontal": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "source": "einfach.png",
+     "target": "neu einfach.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.png"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.png",
+     "target": "neu mit Leerzeichen Ümlaut ß.png"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.png",
+     "target": "neu (Kopie) 'x' & y.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "target": "neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.png",
+     "target": "neu komma, und [klammer] #1.png"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "source": "a.png",
+    "target": "da.png"
+   }
+  }
+ },
+ "image.resize": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "source": "einfach.png",
+     "target": "neu einfach.png",
+     "width": 32,
+     "height": 32
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.png"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.png",
+     "target": "neu mit Leerzeichen Ümlaut ß.png",
+     "width": 128,
+     "height": 64
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.png",
+     "target": "neu (Kopie) 'x' & y.png",
+     "width": 400,
+     "height": 400
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "target": "neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "width": 64,
+     "height": 256
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.png",
+     "target": "neu komma, und [klammer] #1.png",
+     "width": 800,
+     "height": 600
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "source": "a.png",
+    "target": "da.png",
+    "width": 8,
+    "height": 8
+   }
+  }
+ },
+ "image.crop": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "source": "einfach.png",
+     "target": "neu einfach.png",
+     "x": 1,
+     "y": 0,
+     "width": 2,
+     "height": 2
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.png"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.png",
+     "target": "neu mit Leerzeichen Ümlaut ß.png",
+     "x": 0,
+     "y": 0,
+     "width": 64,
+     "height": 48
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.png",
+     "target": "neu (Kopie) 'x' & y.png",
+     "x": 99,
+     "y": 0,
+     "width": 1,
+     "height": 1
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "target": "neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "x": 5,
+     "y": 7,
+     "width": 10,
+     "height": 20
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.png",
+     "target": "neu komma, und [klammer] #1.png",
+     "x": 50,
+     "y": 25,
+     "width": 100,
+     "height": 100
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "source": "a.png",
+    "target": "neu.png",
+    "x": 2,
+    "y": 2,
+    "width": 3,
+    "height": 3
+   }
+  }
+ },
+ "image.convert": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "source": "einfach.png",
+     "target": "neu einfach.bmp"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.bmp"
+    ],
+    "values": {
+     "source": "mit Leerzeichen Ümlaut ß.bmp",
+     "target": "neu mit Leerzeichen Ümlaut ß.png"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "source": "(Kopie) 'x' & y.png",
+     "target": "neu (Kopie) 'x' & y.jpg"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "source": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png",
+     "target": "neu lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.bmp"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "source": "komma, und [klammer] #1.png",
+     "target": "neu komma, und [klammer] #1.jpg"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "source": "a.png",
+    "target": "da.png"
+   }
+  }
+ },
+ "image.open": {
+  "positive": [
+   {
+    "files": [
+     "Kontrolle.txt",
+     "einfach.png"
+    ],
+    "values": {
+     "file": "einfach.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "mit Leerzeichen Ümlaut ß.png"
+    ],
+    "values": {
+     "file": "mit Leerzeichen Ümlaut ß.png"
+    }
+   },
+   {
+    "files": [
+     "(Kopie) 'x' & y.png",
+     "Kontrolle.txt"
+    ],
+    "values": {
+     "file": "(Kopie) 'x' & y.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    ],
+    "values": {
+     "file": "lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.png"
+    }
+   },
+   {
+    "files": [
+     "Kontrolle.txt",
+     "komma, und [klammer] #1.png"
+    ],
+    "values": {
+     "file": "komma, und [klammer] #1.png"
+    }
+   }
+  ],
+  "negative": {
+   "files": [
+    "Kontrolle.txt",
+    "a.png",
+    "da.png"
+   ],
+   "values": {
+    "file": "fehlt.png"
+   }
+  }
+ }
+}

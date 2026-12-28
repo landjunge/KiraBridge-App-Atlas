@@ -1,0 +1,15 @@
+{
+ "source": "ThreadDesk 2c58ca720475, entry 98 (df3038c551dd), Kira, 25.12.2026, KiraBridge 0.8.0rc96; spot checks, not a full acceptance",
+ "apps": {
+  "com.apple.TextEdit": {"step": 3, "missing": "Karte ändert Text, legt aber kein Dokument an und listet keine Objekte; Tastatur scheitert an der Taste A", "best": "Dokument neu mit Text → Text und ID zurück → bei Bedarf sichern; Tastatur nur als Ersatz"},
+  "com.apple.Notes": {"step": 3, "missing": "make.note verlangt eine Ordner-ID; Katalog löst den Standardordner nicht auf", "best": "Standardordner oder Name auflösen → make.note → ID → Text rücklesen (belegt: 983 ms Dienst, 4,23 s gesamt)"},
+  "com.apple.Safari": {"step": 3, "missing": "kein Tab- oder Dokumentfinder; document.url per Titel target_missing nach 8,7 s", "best": "Bundle-ID → neuer Tab mit URL in einem Aufruf → URL, Titel, Ladestatus, stabile Tab-ID"},
+  "com.apple.finder": {"step": 1, "missing": "Finder fehlt in apps.list; apps.launch meldet macos_launch_unknown", "best": "Finder als Systemprozess per Bundle-ID erkennen → Datei per Pfad → Zustand rücklesen (belegt: Größe 346 ms, Name 67 ms)"},
+  "com.apple.AddressBook": {"step": 3, "missing": "keine Kontaktsuche, Zielkennung Pflicht", "best": "Name oder ID suchen mit eindeutiger Trefferliste → Funktion → Zustand zurück"},
+  "com.apple.dt.Xcode": {"step": 1, "missing": "Start und Bereitschaft nicht getrennt; Negativtest lief 22,4 s ins Zeitlimit", "best": "App finden → Bereitschaft und Fenster bestätigen → Projekt auflösen → geprüfte Aktion"},
+  "com.apple.iCal": {"step": 3, "missing": "Kalendername oder ID nötig, keine Kalenderliste", "best": "Kalenderliste oder Standardkalender → Ziel → Terminaktion → rücklesen"},
+  "com.apple.reminders": {"step": 3, "missing": "Listen-ID nötig, keine Auflistung", "best": "Liste oder Standardliste auflösen → anlegen oder abfragen → ID und Zustand"},
+  "com.apple.systempreferences": {"step": 3, "missing": "nur 2 Lesefunktionen, keine Bereichsliste oder Navigation", "best": "Bereich nach Name oder ID → anzeigen → bestätigen"},
+  "com.apple.calculator": {"step": 4, "missing": "kein installiertes Kartenpaket, kein strukturierter Ergebniswert; Vollbaum der Bedienungshilfen bricht ab", "best": "Rechenfunktion direkt → Zahl oder Fehler; belegt über Tasten: 7×8=56, 2,2 s gesamt"}
+ }
+}

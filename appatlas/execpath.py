@@ -39,11 +39,32 @@ def fingerprint(kind, app_id=None):
     patterns = FILES.get(kind, ("runners.py",))
     if (kind, app_id) == ("adapter", "macos.logic"):
         patterns = ("logic.py",)
+    if (kind, app_id) == ("adapter", "macos.logic.live"):
+        patterns = ("logic_adapter.py", "logic_live.py", "logic_write.py", "logic_tracks.py",
+                    "logic_automation.py", "logic_project.py", "logic_routing.py", "logic_effects.py", "logic_timeline.py", "logic_render.py")
+    if (kind, app_id) == ("adapter", "macos.notes"):
+        patterns = ("notes_adapter.py", "script_host.py", "notes_driver.js")
+    if (kind, app_id) == ("adapter", "macos.safari"):
+        patterns = ("safari_adapter.py", "safari_driver.js")
+    if kind == "adapter" and str(app_id).startswith("windows."):
+        patterns = ("winapps/__init__.py", "winapps/common.ps1",
+                    f"winapps/{app_id.split('.')[1]}.ps1")
+    if kind == "adapter" and app_id in ("windows.explorer", "windows.paint"):
+        patterns = ("winapps/__init__.py", "winapps/files.py", "winapps/common.ps1",
+                    f"winapps/{app_id.split('.')[1]}.ps1")
     if kind == "cli":
         from .tools.inspect import TOOLS as later
 
         if any(app_id in table for table in later.values()):
             patterns += ("tools/inspect/__init__.py",)
+        from .tools.system import TOOLS as system
+
+        if any(app_id in table for table in system.values()):
+            patterns += ("tools/system/__init__.py",)
+        from .tools.native import FILES as helpers
+
+        if app_id in helpers:
+            patterns += ("tools/native/__init__.py", f"tools/native/{helpers[app_id]}")
     files = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes().replace(b"\r\n", b"\n"))
              for pattern in patterns for p in sorted(ROOT.glob(pattern))}
     if kind == "apple_event":

@@ -1,0 +1,48 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Apple: DLSMusicDevice",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "dls ",
+  "manufacturer": "appl",
+  "version": "1.6.0"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 3,
+ "named_parameter_count": 3,
+ "parameters": [
+  {
+   "au_id": 0,
+   "name": "Tuning",
+   "unit": "cents",
+   "min": -1200.0,
+   "max": 1200.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1,
+   "name": "Volume",
+   "unit": "dB",
+   "min": -120.0,
+   "max": 40.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 2,
+   "name": "Reverb Volume",
+   "unit": "dB",
+   "min": -120.0,
+   "max": 40.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}

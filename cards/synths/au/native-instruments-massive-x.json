@@ -1,0 +1,4413 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Native Instruments: Massive X",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "Ni$H",
+  "manufacturer": "-NI-",
+  "version": "1.7.1"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 488,
+ "named_parameter_count": 488,
+ "parameters": [
+  {
+   "au_id": 0,
+   "name": "Macro 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1,
+   "name": "Macro 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 2,
+   "name": "Macro 3",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 3,
+   "name": "Macro 4",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 4,
+   "name": "Macro 5",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 5,
+   "name": "Macro 6",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 6,
+   "name": "Macro 7",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 7,
+   "name": "Macro 8",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 8,
+   "name": "Macro 9",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 9,
+   "name": "Macro 10",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 10,
+   "name": "Macro 11",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 11,
+   "name": "Macro 12",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 12,
+   "name": "Macro 13",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 13,
+   "name": "Macro 14",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 14,
+   "name": "Macro 15",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 15,
+   "name": "Macro 16",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 16,
+   "name": "Morpher - Animator",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 17,
+   "name": "Morpher - Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 18,
+   "name": "Morpher - Direction",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 19,
+   "name": "Morpher - Retrigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 20,
+   "name": "Morpher - X",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 21,
+   "name": "Morpher - Y",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 22,
+   "name": "Morpher - Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 23,
+   "name": "Morpher - Speed Synced",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 24,
+   "name": "Morpher - Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 25,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 26,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 27,
+   "name": "Osc 1 - Wavetable",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 28,
+   "name": "Osc 1 - Pos",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 29,
+   "name": "Osc 1 - Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 30,
+   "name": "Osc 1 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 31,
+   "name": "Osc 1 - Filter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 32,
+   "name": "Osc 1 - Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 33,
+   "name": "Osc 1 - Voice Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 34,
+   "name": "Osc 1 - Spread",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 35,
+   "name": "Osc 1 - PM1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 36,
+   "name": "Osc 1 - Aux",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 37,
+   "name": "Osc 1 - PM2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 38,
+   "name": "Osc 1 - Wavetable Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 39,
+   "name": "Osc 1 - Direction",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 40,
+   "name": "Osc 1 - Polarity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 41,
+   "name": "Osc 1 - Internal Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 42,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 43,
+   "name": "Osc 2 - Wavetable",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 44,
+   "name": "Osc 2 - Pos",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 45,
+   "name": "Osc 2 - Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 46,
+   "name": "Osc 2 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 47,
+   "name": "Osc 2 - Filter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48,
+   "name": "Osc 2 - Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "Osc 2 - Voice Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "Osc 2 - Spread",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Osc 2 - PM1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "Osc 2 - Aux",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "Osc 2 - PM2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "Osc 2 - Wavetable Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Osc 2 - Direction",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "Osc 2 - Polarity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "Osc 2 - Internal Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 58,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 59,
+   "name": "Noise 1 - Noisetable",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 60,
+   "name": "Noise 1 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 61,
+   "name": "Noise 1 - Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 62,
+   "name": "Noise 1 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 63,
+   "name": "Noise 1 - Voice Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 64,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 65,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 66,
+   "name": "Noise 2 - Noisetable",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 67,
+   "name": "Noise 2 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 68,
+   "name": "Noise 2 - Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 69,
+   "name": "Noise 2 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 70,
+   "name": "Noise 2 - Voice Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 71,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 72,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 73,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 74,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 75,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 76,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 77,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 78,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 79,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 80,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 81,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 82,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 83,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 84,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 85,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 86,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 87,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 88,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 89,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 90,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 91,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 92,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 93,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 94,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 95,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 96,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 97,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 98,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 99,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 100,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 101,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 102,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 103,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 104,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 105,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 106,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 107,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 108,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 109,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 110,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 111,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 112,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 113,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 114,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 115,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 116,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 117,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 118,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 119,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 120,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 121,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 122,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 123,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 124,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 125,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 126,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 127,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 128,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 129,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 130,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 131,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 132,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 133,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 134,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 135,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 136,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 137,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 138,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 139,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 140,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 141,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 142,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 143,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 144,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 145,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 146,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 147,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 148,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 149,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 150,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 151,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 152,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 153,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 154,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 155,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 156,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 157,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 158,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 159,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 160,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 161,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 162,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 163,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 164,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 165,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 166,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 167,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 168,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 169,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 170,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 171,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 172,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 173,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 174,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 175,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 176,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 177,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 178,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 179,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 180,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 181,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 182,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 183,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 184,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 185,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 186,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 187,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 188,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 189,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 190,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 191,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 192,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 193,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 194,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 195,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 196,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 197,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 198,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 199,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 200,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 201,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 202,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 203,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 204,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 205,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 206,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 207,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 208,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 209,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 210,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 211,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 212,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 213,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 214,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 215,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 216,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 217,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 218,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 219,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 220,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 221,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 222,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 223,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 224,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 225,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 226,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 227,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 228,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 229,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 230,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 231,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 232,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 233,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 234,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 235,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 236,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 237,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 238,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 239,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 240,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 241,
+   "name": "Performer 1 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 242,
+   "name": "Performer 1 - Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 243,
+   "name": "Performer 2 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 244,
+   "name": "Performer 2 - Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 245,
+   "name": "Performer 3 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 246,
+   "name": "Performer 3 - Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 247,
+   "name": "Amp Envelope 1 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 248,
+   "name": "Amp Envelope 1 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 249,
+   "name": "Amp Envelope 1 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 250,
+   "name": "Amp Envelope 1 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 251,
+   "name": "Amp Envelope 1 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 252,
+   "name": "Amp Envelope 1 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 253,
+   "name": "Amp Envelope 1 - Velocity Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 254,
+   "name": "Amp Envelope 1 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 255,
+   "name": "Amp Envelope 1 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 256,
+   "name": "Amp Envelope 1 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 257,
+   "name": "Amp Envelope 1 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 258,
+   "name": "Amp Envelope 1 - Hold 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 259,
+   "name": "Amp Envelope 1 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 260,
+   "name": "Amp Envelope 1 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 261,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 262,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 263,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 264,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 265,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 266,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 267,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 268,
+   "name": "Modulation Envelope 2 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 269,
+   "name": "Modulation Envelope 2 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 270,
+   "name": "Modulation Envelope 2 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 271,
+   "name": "Modulation Envelope 2 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 272,
+   "name": "Modulation Envelope 2 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 273,
+   "name": "Modulation Envelope 2 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 274,
+   "name": "Modulation Envelope 2 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 275,
+   "name": "Modulation Envelope 2 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 276,
+   "name": "Modulation Envelope 2 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 277,
+   "name": "Modulation Envelope 2 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 278,
+   "name": "Modulation Envelope 2 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 279,
+   "name": "Modulation Envelope 2 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 280,
+   "name": "Modulation Envelope 2 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 281,
+   "name": "Modulation Envelope 2 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 282,
+   "name": "Modulation Envelope 2 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 283,
+   "name": "Modulation Envelope 2 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 284,
+   "name": "Modulation Envelope 2 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 285,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 286,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 287,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 288,
+   "name": "Modulation Envelope 3 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 289,
+   "name": "Modulation Envelope 3 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 290,
+   "name": "Modulation Envelope 3 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 291,
+   "name": "Modulation Envelope 3 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 292,
+   "name": "Modulation Envelope 3 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 293,
+   "name": "Modulation Envelope 3 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 294,
+   "name": "Modulation Envelope 3 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 295,
+   "name": "Modulation Envelope 3 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 296,
+   "name": "Modulation Envelope 3 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 297,
+   "name": "Modulation Envelope 3 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 298,
+   "name": "Modulation Envelope 3 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 299,
+   "name": "Modulation Envelope 3 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 300,
+   "name": "Modulation Envelope 3 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 301,
+   "name": "Modulation Envelope 3 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 302,
+   "name": "Modulation Envelope 3 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 303,
+   "name": "Modulation Envelope 3 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 304,
+   "name": "Modulation Envelope 3 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 305,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 306,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 307,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 308,
+   "name": "Modulation Envelope 4 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 309,
+   "name": "Modulation Envelope 4 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 310,
+   "name": "Modulation Envelope 4 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 311,
+   "name": "Modulation Envelope 4 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 312,
+   "name": "Modulation Envelope 4 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 313,
+   "name": "Modulation Envelope 4 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 314,
+   "name": "Modulation Envelope 4 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 315,
+   "name": "Modulation Envelope 4 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 316,
+   "name": "Modulation Envelope 4 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 317,
+   "name": "Modulation Envelope 4 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 318,
+   "name": "Modulation Envelope 4 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 319,
+   "name": "Modulation Envelope 4 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 320,
+   "name": "Modulation Envelope 4 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 321,
+   "name": "Modulation Envelope 4 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 322,
+   "name": "Modulation Envelope 4 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 323,
+   "name": "Modulation Envelope 4 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 324,
+   "name": "Modulation Envelope 4 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 325,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 326,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 327,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 328,
+   "name": "Modulation Envelope 5 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 329,
+   "name": "Modulation Envelope 5 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 330,
+   "name": "Modulation Envelope 5 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 331,
+   "name": "Modulation Envelope 5 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 332,
+   "name": "Modulation Envelope 5 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 333,
+   "name": "Modulation Envelope 5 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 334,
+   "name": "Modulation Envelope 5 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 335,
+   "name": "Modulation Envelope 5 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 336,
+   "name": "Modulation Envelope 5 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 337,
+   "name": "Modulation Envelope 5 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 338,
+   "name": "Modulation Envelope 5 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 339,
+   "name": "Modulation Envelope 5 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 340,
+   "name": "Modulation Envelope 5 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 341,
+   "name": "Modulation Envelope 5 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 342,
+   "name": "Modulation Envelope 5 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 343,
+   "name": "Modulation Envelope 5 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 344,
+   "name": "Modulation Envelope 5 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 345,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 346,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 347,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 348,
+   "name": "Modulation Envelope 6 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 349,
+   "name": "Modulation Envelope 6 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 350,
+   "name": "Modulation Envelope 6 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 351,
+   "name": "Modulation Envelope 6 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 352,
+   "name": "Modulation Envelope 6 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 353,
+   "name": "Modulation Envelope 6 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 354,
+   "name": "Modulation Envelope 6 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 355,
+   "name": "Modulation Envelope 6 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 356,
+   "name": "Modulation Envelope 6 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 357,
+   "name": "Modulation Envelope 6 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 358,
+   "name": "Modulation Envelope 6 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 359,
+   "name": "Modulation Envelope 6 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 360,
+   "name": "Modulation Envelope 6 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 361,
+   "name": "Modulation Envelope 6 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 362,
+   "name": "Modulation Envelope 6 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 363,
+   "name": "Modulation Envelope 6 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 364,
+   "name": "Modulation Envelope 6 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 365,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 366,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 367,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 368,
+   "name": "Modulation Envelope 7 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 369,
+   "name": "Modulation Envelope 7 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 370,
+   "name": "Modulation Envelope 7 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 371,
+   "name": "Modulation Envelope 7 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 372,
+   "name": "Modulation Envelope 7 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 373,
+   "name": "Modulation Envelope 7 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 374,
+   "name": "Modulation Envelope 7 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 375,
+   "name": "Modulation Envelope 7 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 376,
+   "name": "Modulation Envelope 7 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 377,
+   "name": "Modulation Envelope 7 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 378,
+   "name": "Modulation Envelope 7 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 379,
+   "name": "Modulation Envelope 7 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 380,
+   "name": "Modulation Envelope 7 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 381,
+   "name": "Modulation Envelope 7 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 382,
+   "name": "Modulation Envelope 7 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 383,
+   "name": "Modulation Envelope 7 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 384,
+   "name": "Modulation Envelope 7 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 385,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 386,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 387,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 388,
+   "name": "Modulation Envelope 8 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 389,
+   "name": "Modulation Envelope 8 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 390,
+   "name": "Modulation Envelope 8 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 391,
+   "name": "Modulation Envelope 8 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 392,
+   "name": "Modulation Envelope 8 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 393,
+   "name": "Modulation Envelope 8 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 394,
+   "name": "Modulation Envelope 8 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 395,
+   "name": "Modulation Envelope 8 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 396,
+   "name": "Modulation Envelope 8 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 397,
+   "name": "Modulation Envelope 8 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 398,
+   "name": "Modulation Envelope 8 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 399,
+   "name": "Modulation Envelope 8 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 400,
+   "name": "Modulation Envelope 8 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 401,
+   "name": "Modulation Envelope 8 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 402,
+   "name": "Modulation Envelope 8 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 403,
+   "name": "Modulation Envelope 8 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 404,
+   "name": "Modulation Envelope 8 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 405,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 406,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 407,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 408,
+   "name": "Modulation Envelope 9 - Env Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 409,
+   "name": "Modulation Envelope 9 - Attack Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 410,
+   "name": "Modulation Envelope 9 - Peak",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 411,
+   "name": "Modulation Envelope 9 - Decay Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 412,
+   "name": "Modulation Envelope 9 - Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 413,
+   "name": "Modulation Envelope 9 - Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 414,
+   "name": "Modulation Envelope 9 - Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 415,
+   "name": "Modulation Envelope 9 - Hold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 416,
+   "name": "Modulation Envelope 9 - Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 417,
+   "name": "Modulation Envelope 9 - Hold 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 418,
+   "name": "Modulation Envelope 9 - Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 419,
+   "name": "Modulation Envelope 9 - Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 420,
+   "name": "Modulation Envelope 9 - Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 421,
+   "name": "Modulation Envelope 9 - Velocity Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 422,
+   "name": "Modulation Envelope 9 - Trigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 423,
+   "name": "Modulation Envelope 9 - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 424,
+   "name": "Modulation Envelope 9 - Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 425,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 426,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 427,
+   "name": "Keytracker 1 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 428,
+   "name": "Keytracker 2 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 429,
+   "name": "Keytracker 3 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 430,
+   "name": "Keytracker 4 - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 431,
+   "name": "Voice - Unisontable",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 432,
+   "name": "Voice - Activate Unison",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 433,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 434,
+   "name": "Voice - PolyMono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 435,
+   "name": "Voice - Poly Voices",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 436,
+   "name": "Voice - Voice Allocation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 437,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 438,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 439,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 440,
+   "name": "Voice - Reset",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 441,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 442,
+   "name": "Voice - Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 443,
+   "name": "Voice - Glide",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 444,
+   "name": "Voice - Spread",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 445,
+   "name": "Voice - Chord",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 446,
+   "name": "Voice - Chord Morph",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 447,
+   "name": "Voice - Chord Detune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 448,
+   "name": "Voice - Activate Scale",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 449,
+   "name": "Voice - Activate Glide",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 450,
+   "name": "Voice - Glide Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 451,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 452,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 453,
+   "name": "Voice - Spread Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 454,
+   "name": "Voice - Glide Shape",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 455,
+   "name": "Voice - Pitch Bend Up",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 456,
+   "name": "Voice - Pitch Bend Down",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 457,
+   "name": "Phase Mod - Aux",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 458,
+   "name": "Phase Mod - Pitch 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 459,
+   "name": "Phase Mod - PM 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 460,
+   "name": "Phase Mod - Mode 1",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 461,
+   "name": "Phase Mod - Pitch 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 462,
+   "name": "Phase Mod - PM 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 463,
+   "name": "Phase Mod - Mode 2",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 464,
+   "name": "Amp - FB",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 465,
+   "name": "Amp - Highpass",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 466,
+   "name": "Amp - Level",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 467,
+   "name": "Amp - Pan",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 468,
+   "name": "Amp - Stereo Width",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 469,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 470,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 471,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 472,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 473,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 474,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 475,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 476,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 477,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 478,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 479,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 480,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 481,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 482,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 483,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 484,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 485,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 486,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 487,
+   "name": "-",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  }
+ ]
+}

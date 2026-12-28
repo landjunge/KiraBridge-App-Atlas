@@ -23,7 +23,7 @@ Vor jeder neuen App zunächst die zum installierten App-/OS-Stand passende Herst
 
 ## Benutzung
 
-Python ab 3.11; `ssh-keygen` für Katalogsignaturen. Paketformat, Bibliothek und Katalog brauchen keine Zusatzpakete. Apple Events (bauen und ausführen) laufen über die gemeinsame Bibliothek [KiraBridge App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters), die KiraBridge ebenfalls verwenden soll. Atlas pinnt deren Release v0.1.0 (`712f44c`):
+Python ab 3.11; `ssh-keygen` für Katalogsignaturen. Paketformat, Bibliothek und Katalog brauchen keine Zusatzpakete. Apple Events (bauen und ausführen) laufen über die gemeinsame Bibliothek [KiraBridge App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters), die KiraBridge ebenfalls verwenden soll. Atlas pinnt deren Release v0.5.0 (`d251c6e`):
 
 ```sh
 uv venv -p 3.11 build/venv && uv pip install -p build/venv/bin/python -e ".[apple]"
@@ -32,7 +32,17 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält die geprüften Pakete für Finder und Notizen mit `SHA256SUMS`. Sie sind unsigniert (Status `reported`) und gelten nur für den in den Belegen genannten App-Build, Architektur, Sprache und Adaptercode.
+`dist/macos/` enthält 74 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+
+Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
+
+Die Textkarte v4 erfordert KiraBridge ab 0.8.0rc110 und den passenden Atlas-Adapter. Sie erstellt Ordner im Standardaccount, listet deren Inhalt sowie Accounts und Anhangnamen auf und benennt eigene Ordner per ID um. Löschen erfordert einen leeren, ungeteilten Ordner auf oberster Ebene, seine ID und den exakten Namen. Der Standardordner ist geschützt. Anhänge werden anhand ihrer ID gezählt. Gleichnamige Dateien mit verschiedenen IDs bleiben getrennt. Für gezielte Folgeabfragen gibt die Karte bei einer Suche oder beim Lesen eine Ordner und Notiz verbindende Referenz `ref` aus. Diese passt als `object` zur Apple-Events-Karte. Nach einem Verschieben gilt die neu ausgegebene Referenz. Der native Prüflauf ist von der Abnahme über ChatGPT getrennt.
+
+Mit `python3 -m appatlas gaps /System/Applications/Notes.app --dist dist/macos --cache /tmp/atlas-guide` vergleicht der Robot Herstellerhandbuch, App Intents und Skriptwörterbuch mit vorhandenen Aktionen. `--offline` verwendet nur vorhandene Quellen. Ähnliche Bezeichnungen sind Prüfkandidaten. Eine identische ID allein belegt keine erfolgreiche Bedienung.
+
+Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
+
+`dist/windows/` enthält separat die vier [Windows-Pakete](docs/WINDOWS.md) für Rechner, Editor, Explorer und Paint samt eigenen Prüfsummen. Diese Pakete gehören ausschließlich in den Windows-Katalog.
 
 Selbstständiger Lauf für alle unterstützten Apps (macOS, derzeit Finder und Notizen). Er legt eigene Testordner und Testnotizen an und entfernt sie wieder:
 

@@ -1,0 +1,102 @@
+{
+ "format": "kb-appcard/2",
+ "id": "windows.microsoft.windowsnotepad",
+ "version": 1,
+ "platform": "windows",
+ "app": {
+  "id": "Microsoft.WindowsNotepad",
+  "name": "Windows Notepad"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.2609.11.0",
+    "build": "26300.10251"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "file.read_text",
+   "title": "Textdatei im Editor lesen",
+   "capability": "file.read_text",
+   "effect": "read",
+   "intents": {
+    "de": [
+     "Datei lesen",
+     "Text anzeigen"
+    ],
+    "en": [
+     "read text file"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.notepad",
+     "operation": "read_text",
+     "params": {
+      "file": "{file}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "file.write_text",
+   "title": "Inhalt einer Textdatei ersetzen und speichern",
+   "capability": "file.write_text",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Datei überschreiben",
+     "speichern"
+    ],
+    "en": [
+     "replace file text"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "text": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.notepad",
+     "operation": "write_text",
+     "params": {
+      "file": "{file}",
+      "text": "{text}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Microsoft Support: Help in Notepad https://support.microsoft.com/en-us/windows/apps/help-in-notepad",
+   "Microsoft Learn: UI Automation control patterns https://learn.microsoft.com/en-us/windows/win32/WinAuto/uiauto-controlpatternsoverview"
+  ]
+ }
+}

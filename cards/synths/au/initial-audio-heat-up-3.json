@@ -1,0 +1,1686 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Initial Audio: Heat Up 3",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "Het3",
+  "manufacturer": "Iaud",
+  "version": "3.6.3"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 185,
+ "named_parameter_count": 185,
+ "parameters": [
+  {
+   "au_id": 48,
+   "name": "Master Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.031623,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "Master Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.141421,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "Master Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Master Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.316228,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "Overdrive",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "Cutoff",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "Resonance",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "Slope",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.125,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "FilterAttack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.031623,
+   "writable": true
+  },
+  {
+   "au_id": 1567,
+   "name": "FilterDecay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "writable": true
+  },
+  {
+   "au_id": 1568,
+   "name": "FilterSustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.9,
+   "writable": true
+  },
+  {
+   "au_id": 1569,
+   "name": "FilterRelease",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "writable": true
+  },
+  {
+   "au_id": 1570,
+   "name": "FilterEnv Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1571,
+   "name": "Env1Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.07064,
+   "writable": true
+  },
+  {
+   "au_id": 1572,
+   "name": "Env1Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.141387,
+   "writable": true
+  },
+  {
+   "au_id": 1573,
+   "name": "Env1Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.89999,
+   "writable": true
+  },
+  {
+   "au_id": 1574,
+   "name": "Env1Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.141387,
+   "writable": true
+  },
+  {
+   "au_id": 1575,
+   "name": "Env2Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.07064,
+   "writable": true
+  },
+  {
+   "au_id": 1576,
+   "name": "Env2Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.141387,
+   "writable": true
+  },
+  {
+   "au_id": 1598,
+   "name": "Env2Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.89999,
+   "writable": true
+  },
+  {
+   "au_id": 1599,
+   "name": "Env2Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.141387,
+   "writable": true
+  },
+  {
+   "au_id": 1600,
+   "name": "LFO1Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.488614,
+   "writable": true
+  },
+  {
+   "au_id": 1601,
+   "name": "LFO1Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1602,
+   "name": "LFO1Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1603,
+   "name": "LFO1Bipolar",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1604,
+   "name": "LFO1Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1605,
+   "name": "LFO1Retrigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1606,
+   "name": "LFO1 Osc Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1607,
+   "name": "LFO1Octave",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.6,
+   "writable": true
+  },
+  {
+   "au_id": 1629,
+   "name": "LFO1Smooth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1630,
+   "name": "LFO2Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.488614,
+   "writable": true
+  },
+  {
+   "au_id": 1631,
+   "name": "LFO2Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1632,
+   "name": "LFO2Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1633,
+   "name": "LFO2Bipolar",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1634,
+   "name": "LFO2Phase",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1635,
+   "name": "LFO2Retrigger",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1636,
+   "name": "LFO2 Osc Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1637,
+   "name": "LFO2Octave",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.6,
+   "writable": true
+  },
+  {
+   "au_id": 1638,
+   "name": "LFO2Smooth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1660,
+   "name": "Sample",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1661,
+   "name": "Keyboard Tracking",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1662,
+   "name": "Loop Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1663,
+   "name": "Pitch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1664,
+   "name": "Atmos Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.938776,
+   "writable": true
+  },
+  {
+   "au_id": 1665,
+   "name": "Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.158083,
+   "writable": true
+  },
+  {
+   "au_id": 1666,
+   "name": "Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.031464,
+   "writable": true
+  },
+  {
+   "au_id": 1667,
+   "name": "Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1668,
+   "name": "Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.447205,
+   "writable": true
+  },
+  {
+   "au_id": 1669,
+   "name": "Bypass Filter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1691,
+   "name": "Release Sample",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1692,
+   "name": "AlwaysPlay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1693,
+   "name": "Release Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.888889,
+   "writable": true
+  },
+  {
+   "au_id": 1694,
+   "name": "Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.009487,
+   "writable": true
+  },
+  {
+   "au_id": 1695,
+   "name": "Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.031464,
+   "writable": true
+  },
+  {
+   "au_id": 1696,
+   "name": "Sustain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1697,
+   "name": "Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.447205,
+   "writable": true
+  },
+  {
+   "au_id": 1698,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1699,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1700,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1722,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1723,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1724,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1725,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1726,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1727,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1728,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1729,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1730,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1731,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1753,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1754,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1755,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1756,
+   "name": "Reverb",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1757,
+   "name": "Compressor",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1758,
+   "name": "Phaser",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1759,
+   "name": "Chorus",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1760,
+   "name": "Delay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1761,
+   "name": "Panner",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1762,
+   "name": "Trance Gate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1784,
+   "name": "EQ",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1785,
+   "name": "Distortion",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1786,
+   "name": "Vibrato",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1787,
+   "name": "Tremolo",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1788,
+   "name": "PreDelay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1789,
+   "name": "Size",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1790,
+   "name": "Stereo Width",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1791,
+   "name": "Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1792,
+   "name": "Damping",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.7,
+   "writable": true
+  },
+  {
+   "au_id": 1793,
+   "name": "Lowpass",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1815,
+   "name": "Reverb Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "writable": true
+  },
+  {
+   "au_id": 1816,
+   "name": "Modulation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1817,
+   "name": "Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1818,
+   "name": "Knee",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1819,
+   "name": "Input Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.520833,
+   "writable": true
+  },
+  {
+   "au_id": 1820,
+   "name": "Makeup Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1821,
+   "name": "Threshold",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.978261,
+   "writable": true
+  },
+  {
+   "au_id": 1822,
+   "name": "Ratio",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.74359,
+   "writable": true
+  },
+  {
+   "au_id": 1823,
+   "name": "Attack",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.161299,
+   "writable": true
+  },
+  {
+   "au_id": 1824,
+   "name": "Release",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.301511,
+   "writable": true
+  },
+  {
+   "au_id": 48625,
+   "name": "Look Ahead",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.316228,
+   "writable": true
+  },
+  {
+   "au_id": 48626,
+   "name": "Saturation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48627,
+   "name": "Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.44047,
+   "writable": true
+  },
+  {
+   "au_id": 48628,
+   "name": "Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.499996,
+   "writable": true
+  },
+  {
+   "au_id": 48629,
+   "name": "PreDelay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48630,
+   "name": "Detune",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48631,
+   "name": "Voices",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.333333,
+   "writable": true
+  },
+  {
+   "au_id": 48632,
+   "name": "Width",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48633,
+   "name": "Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48634,
+   "name": "Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48656,
+   "name": "Lowpass",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48657,
+   "name": "Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.231378,
+   "writable": true
+  },
+  {
+   "au_id": 48658,
+   "name": "Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48659,
+   "name": "Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48660,
+   "name": "Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.3,
+   "writable": true
+  },
+  {
+   "au_id": 48661,
+   "name": "Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48662,
+   "name": "Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48663,
+   "name": "Damping",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8,
+   "writable": true
+  },
+  {
+   "au_id": 48664,
+   "name": "Modulation",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48665,
+   "name": "Highpass",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48687,
+   "name": "Left Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48688,
+   "name": "Right Feedback",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48689,
+   "name": "Left Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.25,
+   "writable": true
+  },
+  {
+   "au_id": 48690,
+   "name": "Right Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.25,
+   "writable": true
+  },
+  {
+   "au_id": 48691,
+   "name": "Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.4,
+   "writable": true
+  },
+  {
+   "au_id": 48692,
+   "name": "Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48693,
+   "name": "Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.45,
+   "writable": true
+  },
+  {
+   "au_id": 48694,
+   "name": "Smooth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.25,
+   "writable": true
+  },
+  {
+   "au_id": 48695,
+   "name": "Steps",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48696,
+   "name": "Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48718,
+   "name": "BandWidth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48719,
+   "name": "Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.077976,
+   "writable": true
+  },
+  {
+   "au_id": 48720,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.125,
+   "writable": true
+  },
+  {
+   "au_id": 48721,
+   "name": "Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48722,
+   "name": "BandWidth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48723,
+   "name": "Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.351482,
+   "writable": true
+  },
+  {
+   "au_id": 48724,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.125,
+   "writable": true
+  },
+  {
+   "au_id": 48725,
+   "name": "Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48726,
+   "name": "BandWidth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48727,
+   "name": "Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.641071,
+   "writable": true
+  },
+  {
+   "au_id": 48749,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.125,
+   "writable": true
+  },
+  {
+   "au_id": 48750,
+   "name": "Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48751,
+   "name": "BandWidth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48752,
+   "name": "Freq",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.886746,
+   "writable": true
+  },
+  {
+   "au_id": 48753,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.125,
+   "writable": true
+  },
+  {
+   "au_id": 48754,
+   "name": "Type",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.166667,
+   "writable": true
+  },
+  {
+   "au_id": 48755,
+   "name": "Amount",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48756,
+   "name": "Dry/Wet",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48757,
+   "name": "Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.6,
+   "writable": true
+  },
+  {
+   "au_id": 48758,
+   "name": "Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.333333,
+   "writable": true
+  },
+  {
+   "au_id": 48780,
+   "name": "Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.6,
+   "writable": true
+  },
+  {
+   "au_id": 48781,
+   "name": "Depth",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.75,
+   "writable": true
+  },
+  {
+   "au_id": 48782,
+   "name": "InstrumentStartNote",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.4,
+   "writable": true
+  },
+  {
+   "au_id": 48783,
+   "name": "InstrumentNoteRange",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.25,
+   "writable": true
+  },
+  {
+   "au_id": 48784,
+   "name": "MPE Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48785,
+   "name": "Not Used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48786,
+   "name": "Not used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48787,
+   "name": "Not used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48788,
+   "name": "Reverse",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48789,
+   "name": "Not Used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48811,
+   "name": "Reverse Rate",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.2,
+   "writable": true
+  },
+  {
+   "au_id": 48812,
+   "name": "Reverse Fade",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.494949,
+   "writable": true
+  },
+  {
+   "au_id": 48813,
+   "name": "Not used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48814,
+   "name": "Not used",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48815,
+   "name": "Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.7,
+   "writable": true
+  },
+  {
+   "au_id": 48816,
+   "name": "Polyphony",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48817,
+   "name": "Overdrive",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48818,
+   "name": "Portamento Time",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48819,
+   "name": "Mod Wheel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48820,
+   "name": "Pitch Range in Semitones",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.234043,
+   "writable": true
+  },
+  {
+   "au_id": 48842,
+   "name": "Mono",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48843,
+   "name": "Pitch Wheel",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48844,
+   "name": "Velocity",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48845,
+   "name": "Velocity Curve",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.3,
+   "writable": true
+  },
+  {
+   "au_id": 48846,
+   "name": "Always Glide",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48847,
+   "name": "Legato mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48848,
+   "name": "Pan",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 48849,
+   "name": "Sequencer",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48850,
+   "name": "Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.42,
+   "writable": true
+  },
+  {
+   "au_id": 48851,
+   "name": "Steps",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.483871,
+   "writable": true
+  },
+  {
+   "au_id": 48873,
+   "name": "Arp Mode",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.083333,
+   "writable": true
+  },
+  {
+   "au_id": 48874,
+   "name": "Sequencer Retrig",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 48875,
+   "name": "Swing",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48876,
+   "name": "Humanize",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 48877,
+   "name": "Gain",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.083333,
+   "writable": true
+  }
+ ]
+}

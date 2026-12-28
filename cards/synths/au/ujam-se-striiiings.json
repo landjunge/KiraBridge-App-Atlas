@@ -1,0 +1,201 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "UJAM: SE-STRIIIINGS",
+ "host": "Audio Unit",
+ "component": {
+  "type": "aumu",
+  "subtype": "SEST",
+  "manufacturer": "UJAM",
+  "version": "1.0.0"
+ },
+ "evidence": {
+  "parameters": "declared_by_plugin",
+  "read_in_logic": "not_tested",
+  "write_in_logic": "not_tested",
+  "audible": "not_tested"
+ },
+ "parameter_count": 20,
+ "named_parameter_count": 20,
+ "parameters": [
+  {
+   "au_id": 48,
+   "name": "Sync",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 49,
+   "name": "Latch",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 50,
+   "name": "Swing",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 51,
+   "name": "Speed",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 52,
+   "name": "Key",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 53,
+   "name": "Low Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 54,
+   "name": "High Decay",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 55,
+   "name": "Low Layer Active",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 56,
+   "name": "Low Character FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 57,
+   "name": "Low Motion FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1567,
+   "name": "Low Focus EQ",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1568,
+   "name": "High Layer Active",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "writable": true
+  },
+  {
+   "au_id": 1569,
+   "name": "High Character FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1570,
+   "name": "High Motion FX",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1571,
+   "name": "High Focus EQ",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1572,
+   "name": "Highlighter",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1573,
+   "name": "Crossfade",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "writable": true
+  },
+  {
+   "au_id": 1574,
+   "name": "Volume",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.630957,
+   "writable": true
+  },
+  {
+   "au_id": 1575,
+   "name": "Finisher",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  },
+  {
+   "au_id": 1576,
+   "name": "Ambience",
+   "unit": null,
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "writable": true
+  }
+ ]
+}

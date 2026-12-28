@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.printcenter",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.printcenter",
+  "name": "Druckzentrum"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.0",
+    "build": "12.3"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "print-preview",
+   "title": "Textdatei als Druck-PDF erzeugen",
+   "effect": "write",
+   "capability": "print-center.print-preview",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Text so als PDF wie beim Drucken",
+     "Druckvorschau als PDF"
+    ],
+    "en": [
+     "render a text file to a printable PDF"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cupsfilter",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man cupsfilter"
+  ]
+ }
+}

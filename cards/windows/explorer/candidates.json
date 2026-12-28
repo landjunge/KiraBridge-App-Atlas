@@ -1,0 +1,39 @@
+{
+ "unit": "ms, median of 3; null: single documented route, not compared",
+ "not_measured": "driving the app window with UI Automation",
+ "actions": {
+  "folder.create": {
+   ".NET Directory": 6.7,
+   "Shell NewFolder": 15.9
+  },
+  "file.copy": {
+   ".NET File.Copy": 28.3,
+   "Shell CopyHere": 310.8
+  },
+  "file.move": {
+   ".NET File.Move": 10.7,
+   "Shell MoveHere": 235.0
+  },
+  "file.rename": {
+   ".NET File.Move": 10.7,
+   "Shell MoveHere": 235.0
+  },
+  "file.recycle": {
+   "VisualBasic DeleteFile": 192.4,
+   "Shell recycle bin": 494.4
+  },
+  "folder.list": {
+   ".NET DirectoryInfo": 2.6,
+   "Shell Items": 32.3
+  },
+  "folder.open": {
+   "Invoke-Item": 3022,
+   "Shell.Application Open": 3094,
+   "explorer.exe <folder>": 5883
+  },
+  "file.reveal": {
+   "SHOpenFolderAndSelectItems": 4007,
+   "explorer.exe /select": 7649
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "unit": "ms, median of 3; null: single documented route, not compared",
+ "not_measured": "driving the app window with UI Automation",
+ "actions": {
+  "image.rotate_right": {
+   "System.Drawing": 66.7,
+   "WPF imaging": 74.8
+  },
+  "image.flip_horizontal": {
+   "System.Drawing": 66.7,
+   "WPF imaging": 74.8
+  },
+  "image.resize": {
+   "System.Drawing": 66.7,
+   "WPF imaging": 74.8
+  },
+  "image.crop": {
+   "System.Drawing": 66.7,
+   "WPF imaging": 74.8
+  },
+  "image.convert": {
+   "System.Drawing": 66.7,
+   "WPF imaging": 74.8
+  },
+  "image.open": {
+   "mspaint.exe <file>": null
+  }
+ }
+}

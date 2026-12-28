@@ -1,0 +1,67 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.audio.audiomidisetup",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.audio.AudioMIDISetup",
+  "name": "Audio-MIDI-Setup"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.6",
+    "build": "3.6"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "audio-devices",
+   "title": "Audiogeräte auflisten",
+   "effect": "write",
+   "capability": "audio-midi-setup.audio-devices",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Audiogeräte gibt es",
+     "Soundkarten auflisten"
+    ],
+    "en": [
+     "list audio devices"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "system_profiler",
+     "args": [
+      "-json",
+      "SPAudioDataType"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man system_profiler"
+  ]
+ }
+}

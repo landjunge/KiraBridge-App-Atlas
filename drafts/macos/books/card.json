@@ -1,0 +1,177 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.ibooksx",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.iBooksX",
+  "name": "Bücher"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "7.6",
+    "build": "6387"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "page-next",
+   "title": "Nächste Seite",
+   "effect": "write",
+   "capability": "page.next",
+   "params": {},
+   "intents": {
+    "de": [
+     "weiterblättern"
+    ],
+    "en": [
+     "next page"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "right"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "page-previous",
+   "title": "Vorige Seite",
+   "effect": "write",
+   "capability": "page.previous",
+   "params": {},
+   "intents": {
+    "de": [
+     "zurückblättern"
+    ],
+    "en": [
+     "previous page"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "left"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chapter-next",
+   "title": "Nächstes Kapitel",
+   "effect": "write",
+   "capability": "chapter.next",
+   "params": {},
+   "intents": {
+    "de": [
+     "nächstes Kapitel"
+    ],
+    "en": [
+     "next chapter"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "opt+right"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contents-show",
+   "title": "Inhaltsverzeichnis zeigen",
+   "effect": "write",
+   "capability": "contents.show",
+   "params": {},
+   "intents": {
+    "de": [
+     "Inhaltsverzeichnis öffnen"
+    ],
+    "en": [
+     "show table of contents"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+t"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bookmark-toggle",
+   "title": "Lesezeichen setzen",
+   "effect": "write",
+   "capability": "bookmark.toggle",
+   "params": {},
+   "intents": {
+    "de": [
+     "Seite merken"
+    ],
+    "en": [
+     "bookmark page"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+d"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "font-bigger",
+   "title": "Schrift vergrößern",
+   "effect": "write",
+   "capability": "font.bigger",
+   "params": {},
+   "intents": {
+    "de": [
+     "Schrift größer"
+    ],
+    "en": [
+     "increase font size"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd++"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas (Entwurf)",
+  "sources": [
+   "https://support.apple.com/guide/books/ibk0a716cf4-9a70-485b-9835-72e3c7ed6c29/mac"
+  ]
+ }
+}

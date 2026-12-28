@@ -14,11 +14,13 @@ from . import (
     inventory,
     jxa,
     package,
+    pathway,
     release,
     robot,
     runners,
     schema,
     status,
+    walk,
     webbot,
 )
 from .library import Library
@@ -33,6 +35,11 @@ def parser():
     p = argparse.ArgumentParser(prog="appatlas")
     p.add_argument("--library", default=str(Path.home() / ".kirabridge-app-atlas"))
     sub = p.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("gaps", help="compare documentation and installed interfaces with cards")
+    s.add_argument("app")
+    s.add_argument("--dist", required=True, help="directory of .kbcard archives")
+    s.add_argument("--cache", required=True)
+    s.add_argument("--offline", action="store_true")
     s = sub.add_parser("inventory", help="functions of an installed app (static, read-only)")
     s.add_argument("app")
     s.add_argument("--handbook", help="JSON with documented functions and sources")
@@ -50,6 +57,11 @@ def parser():
     s.add_argument("card_id")
     s.add_argument("action")
     s.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
+    s = sub.add_parser("path", help="app and intent: find, resolve, run, confirm (five steps)")
+    s.add_argument("app")
+    s.add_argument("intent", help="action id or words, German or English")
+    s.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
+    s.add_argument("--dist", default="dist/macos", help="folder with packages")
     s = sub.add_parser("verify", help="native trial on generated test files")
     s.add_argument("card")
     s.add_argument("plan")
@@ -127,11 +139,50 @@ def run_action(library, host, args):
     return {"status": best["status"], **result}, result["accepted"]
 
 
+def walk_path(args, host):
+    """The five steps against the packages in a folder."""
+    items = walk.cards_in(args.dist)
+
+    def runner(card, route, values):
+        if route["kind"] == "apple_event":
+            spec = next(a for a in card["actions"] if route in a["routes"])["params"]
+            convert = {"integer": int, "boolean": lambda v: str(v).lower() == "true"}
+            values = {k: convert.get(spec.get(k, {}).get("type"), lambda v: v)(v)
+                      for k, v in values.items()}
+        with tempfile.TemporaryDirectory(prefix="atlas-path-") as folder:
+            return runners.run(card, route, values, Path(folder))
+
+    def call_for(app_id):
+        bundle = runners.bundle_of(app_id)
+        jxa.launch(bundle)
+        return lambda operation, params: jxa.call(bundle, operation, params)
+
+    found = pathway.find_app(items, args.app)[0]["card"]
+    if all(r["kind"] == "cli" for a in found["actions"] for r in a["routes"]):
+        version, build = (subprocess.run(["/usr/bin/sw_vers", flag], capture_output=True,
+                                         text=True).stdout.strip()
+                          for flag in ("-productVersion", "-buildVersion"))
+    else:
+        app = discover.macos_app(runners.bundle_of(found["app"]["id"]))[0]
+        version, build = app["version"], app["build"]
+    host.update(app_id=found["app"]["id"], version=version, build=build, adapter=jxa.fingerprint())
+    return pathway.run(items, host, args.app, args.intent,
+                       dict(p.split("=", 1) for p in args.param), runner, call_for,
+                       lambda app_id: jxa.dictionary(runners.bundle_of(app_id)))
+
+
 def execute(args):
     if args.command == "web":
         return webbot.execute(args, lambda t: print(t, file=sys.stderr, flush=True))
     library = Library(args.library)
     host = discover.host()
+    if args.command == "gaps":
+        app, _, listing, gaps = robot.document(args.app, host["locale"], args.cache, not args.offline)
+        cards = [package.read(path)["card"] for path in sorted(Path(args.dist).glob("*.kbcard"))]
+        rows = inventory.gaps_by_source(listing, cards)
+        return {"app": app, "gaps": gaps, "sources": listing["sources"],
+                "route_candidates": frameworks.evaluate(args.app), "functions": rows,
+                "without_exact_mapping": sum(not r["mapped"] for r in rows)}, True
     if args.command == "inventory":
         app, parts, gaps = discover.discover(args.app)
         handbook = load_json(args.handbook) if args.handbook else None
@@ -150,6 +201,13 @@ def execute(args):
         return reports, all(r["verified"] and not r["cleanup_error"] for r in reports)
     if args.command == "run":
         return run_action(library, host, args)
+    if args.command == "path":
+        try:
+            done = walk_path(args, host)
+        except pathway.Stop as stop:
+            done = {"ok": False, "step": stop.step, "blocker": stop.blocker,
+                    "choices": stop.choices}
+        return done, done["ok"]
     if args.command == "verify":
         card, plans = schema.validate(load_json(args.card)), load_json(args.plan)
         host.update(version=args.version, build=args.build)

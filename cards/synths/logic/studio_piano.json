@@ -1,0 +1,87 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Studio Piano",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Studio Instruments",
+  "Studio Piano"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 6,
+ "write_verified_count": 5,
+ "parameters": [
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "section": "",
+   "type": "choice",
+   "value": "Studio Grand (One Mic)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "main_volume",
+   "name": "Main Volume",
+   "section": "",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pedal_noise",
+   "name": "Pedal Noise",
+   "section": "",
+   "type": "number",
+   "value": "60 %",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "key_noise",
+   "name": "Key Noise",
+   "section": "",
+   "type": "number",
+   "value": "50 %",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release_samples",
+   "name": "Release Samples",
+   "section": "",
+   "type": "number",
+   "value": "60 %",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sympathetic_resonances",
+   "name": "Sympathetic Resonances",
+   "section": "",
+   "type": "number",
+   "value": "60 %",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  }
+ ]
+}

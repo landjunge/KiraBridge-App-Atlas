@@ -1,0 +1,748 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Retro Synth",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Synthesizer",
+  "Retro Synth"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 66,
+ "write_verified_count": 37,
+ "parameters": [
+  {
+   "id": "polyphony",
+   "name": "Polyphony",
+   "section": "Global",
+   "type": "choice",
+   "value": "16",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "unison",
+   "name": "Unison",
+   "section": "Global",
+   "type": "choice",
+   "value": "2 Voices",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "transpose",
+   "name": "Transpose",
+   "section": "Global",
+   "type": "choice",
+   "value": "None",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "tune",
+   "name": "Tune",
+   "section": "Global",
+   "type": "number",
+   "value": "0 c",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "output_volume",
+   "name": "Output Volume",
+   "section": "Global",
+   "type": "number",
+   "value": "-6.5 dB",
+   "raw": 47.0,
+   "raw_min": 0.0,
+   "raw_max": 84.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "midi_mono_mode",
+   "name": "MIDI Mono Mode",
+   "section": "Global",
+   "type": "choice",
+   "value": "Off",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "pitch_bend_range",
+   "name": "Pitch Bend Range",
+   "section": "Global",
+   "type": "choice",
+   "value": "2 s",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mono_mode_bend_range",
+   "name": "Mono Mode Bend Range",
+   "section": "Global",
+   "type": "number",
+   "value": "48 semi",
+   "raw": 48.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "stereo_spread",
+   "name": "Stereo Spread",
+   "section": "Global",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "voice_detune",
+   "name": "Voice Detune",
+   "section": "Global",
+   "type": "number",
+   "value": "0.22",
+   "raw": 22.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "velocity_to",
+   "name": "Velocity To",
+   "section": "Controller Modulation",
+   "type": "choice",
+   "value": "Wave Shape (Pulse Width)",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "velocity_mod_amount",
+   "name": "Velocity Mod Amount",
+   "section": "Controller Modulation",
+   "type": "number",
+   "value": "0.02",
+   "raw": 102.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "mod_wheel_to",
+   "name": "Mod Wheel To",
+   "section": "Controller Modulation",
+   "type": "choice",
+   "value": "Filter Cutoff",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mod_wheel_mod_amount",
+   "name": "Mod Wheel Mod Amount",
+   "section": "Controller Modulation",
+   "type": "number",
+   "value": "0.13",
+   "raw": 113.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "aftertouch_to",
+   "name": "Aftertouch To",
+   "section": "Controller Modulation",
+   "type": "choice",
+   "value": "Filter Cutoff",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "aftertouch_mod_amount",
+   "name": "Aftertouch Mod Amount",
+   "section": "Controller Modulation",
+   "type": "number",
+   "value": "0.28",
+   "raw": 128.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "ctrl_x_source",
+   "name": "Ctrl X Source",
+   "section": "Controller Modulation",
+   "type": "choice",
+   "value": "4 Foot",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ctrl_x_to",
+   "name": "Ctrl X To",
+   "section": "Controller Modulation",
+   "type": "choice",
+   "value": "Filter Cutoff",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "ctrl_x_mod_amount",
+   "name": "Ctrl X Mod Amount",
+   "section": "Controller Modulation",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "oscillator_type",
+   "name": "Oscillator Type",
+   "section": "Oscillators",
+   "type": "choice",
+   "value": "Analog",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_depth",
+   "name": "Vibrato Depth",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "0.62 semi",
+   "raw": 22.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "glide_autobend",
+   "name": "Glide/Autobend",
+   "section": "Oscillators",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "glide_ab_type",
+   "name": "Glide/AB Type",
+   "section": "Oscillators",
+   "type": "option",
+   "choices": [
+    "Glide",
+    "Autobend"
+   ],
+   "value": "Glide",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "glide_ab_mode",
+   "name": "Glide/AB Mode",
+   "section": "Oscillators",
+   "type": "choice",
+   "value": "All Osc",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "glide_ab_time",
+   "name": "Glide/AB Time",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "10.0 ms",
+   "raw": 123.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "oscillator_shape_by_lfo_env",
+   "name": "Oscillator Shape by LFO/Env",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "-0.012",
+   "raw": 494.0,
+   "raw_min": 0.0,
+   "raw_max": 1000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "oscillator_mix",
+   "name": "Oscillator Mix",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "0.50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "sine_level",
+   "name": "Sine Level",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "0.02",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "oscillator_1_waveform",
+   "name": "Oscillator 1 Waveform",
+   "section": "Oscillators",
+   "type": "choice",
+   "value": "Sawtooth",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "oscillator_1_pulse_width",
+   "name": "Oscillator 1  Pulse Width",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "50.0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "oscillator_2_waveform",
+   "name": "Oscillator 2 Waveform",
+   "section": "Oscillators",
+   "type": "choice",
+   "value": "Sawtooth",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "oscillator_2_pulse_width",
+   "name": "Oscillator 2 Pulse Width",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "50.0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "oscillator_2_semitone",
+   "name": "Oscillator 2 Semitone",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "0 s",
+   "raw": 24.0,
+   "raw_min": 0.0,
+   "raw_max": 48.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "oscillator_2_detune",
+   "name": "Oscillator 2 Detune",
+   "section": "Oscillators",
+   "type": "number",
+   "value": "0 c",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_state",
+   "name": "Filter State",
+   "section": "Filter",
+   "type": "option",
+   "choices": [
+    "Bypass",
+    "Active"
+   ],
+   "value": "Active",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "filter_type",
+   "name": "Filter Type",
+   "section": "Filter",
+   "type": "choice",
+   "value": "LP 24dB Lush",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.484",
+   "raw": 242.0,
+   "raw_min": 0.0,
+   "raw_max": 500.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "resonance",
+   "name": "Resonance",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_keyscale",
+   "name": "Filter Keyscale",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.7",
+   "raw": 67.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "cutoff_by_lfo",
+   "name": "Cutoff by LFO",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.00",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "cutoff_by_env",
+   "name": "Cutoff by Env",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.50",
+   "raw": 150.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_fm_drive",
+   "name": "Filter FM/Drive",
+   "section": "Filter",
+   "type": "number",
+   "value": "0.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "effect_state",
+   "name": "Effect State",
+   "section": "FX",
+   "type": "option",
+   "choices": [
+    "Bypass",
+    "Active"
+   ],
+   "value": "Bypass",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "effect_type",
+   "name": "Effect Type",
+   "section": "FX",
+   "type": "option",
+   "choices": [
+    "Chorus",
+    "Flanger"
+   ],
+   "value": "Flanger",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "effect_intensity",
+   "name": "Effect Intensity",
+   "section": "FX",
+   "type": "number",
+   "value": "0.50",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "effect_rate",
+   "name": "Effect Rate",
+   "section": "FX",
+   "type": "number",
+   "value": "0.05 Hz",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo_waveform",
+   "name": "LFO Waveform",
+   "section": "LFO",
+   "type": "choice",
+   "value": "Triangle",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo_sync",
+   "name": "LFO Sync",
+   "section": "LFO",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo_rate",
+   "name": "LFO Rate",
+   "section": "LFO",
+   "type": "number",
+   "value": "6.40 Hz",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 145.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "lfo_via_source",
+   "name": "LFO Via Source",
+   "section": "LFO",
+   "type": "choice",
+   "value": "Mod Wheel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "lfo_via_amount",
+   "name": "LFO Via Amount",
+   "section": "LFO",
+   "type": "number",
+   "value": "0.94",
+   "raw": 94.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "vibrato_waveform",
+   "name": "Vibrato Waveform",
+   "section": "Vibrato",
+   "type": "choice",
+   "value": "Triangle",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_sync",
+   "name": "Vibrato Sync",
+   "section": "Vibrato",
+   "type": "switch",
+   "value": true,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_rate",
+   "name": "Vibrato Rate",
+   "section": "Vibrato",
+   "type": "number",
+   "value": "1/16",
+   "raw": 105.0,
+   "raw_min": 0.0,
+   "raw_max": 145.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "vibrato_via_source",
+   "name": "Vibrato Via Source",
+   "section": "Vibrato",
+   "type": "choice",
+   "value": "Mod Wheel",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "vibrato_via_amount",
+   "name": "Vibrato Via Amount",
+   "section": "Vibrato",
+   "type": "number",
+   "value": "1.00",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_attack",
+   "name": "Filter Env Attack",
+   "section": " ADSR - Filter",
+   "type": "number",
+   "value": "0.40 ms",
+   "raw": 4.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_decay",
+   "name": "Filter Env Decay",
+   "section": " ADSR - Filter",
+   "type": "number",
+   "value": "520 ms",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_sustain",
+   "name": "Filter Env Sustain",
+   "section": " ADSR - Filter",
+   "type": "number",
+   "value": "0.76",
+   "raw": 111.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_release",
+   "name": "Filter Env Release",
+   "section": " ADSR - Filter",
+   "type": "number",
+   "value": "270 ms",
+   "raw": 51.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "filter_env_velocity",
+   "name": "Filter Env Velocity",
+   "section": " ADSR - Filter",
+   "type": "number",
+   "value": "0.71",
+   "raw": 71.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "amp_env_attack",
+   "name": "Amp Env Attack",
+   "section": "ADSR - Amp",
+   "type": "number",
+   "value": "0.40 ms",
+   "raw": 4.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "amp_env_decay",
+   "name": "Amp Env Decay",
+   "section": "ADSR - Amp",
+   "type": "number",
+   "value": "520 ms",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "amp_env_sustain",
+   "name": "Amp Env Sustain",
+   "section": "ADSR - Amp",
+   "type": "number",
+   "value": "0.76",
+   "raw": 111.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "amp_env_release",
+   "name": "Amp Env Release",
+   "section": "ADSR - Amp",
+   "type": "number",
+   "value": "38.0 ms",
+   "raw": 30.0,
+   "raw_min": 0.0,
+   "raw_max": 127.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "amp_env_velocity",
+   "name": "Amp Env Velocity",
+   "section": "ADSR - Amp",
+   "type": "number",
+   "value": "0.51",
+   "raw": 51.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  }
+ ]
+}

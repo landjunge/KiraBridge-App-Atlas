@@ -1,0 +1,292 @@
+{
+ "format": "kb-appcard/2",
+ "id": "windows.microsoft.paint",
+ "version": 1,
+ "platform": "windows",
+ "app": {
+  "id": "Microsoft.Paint",
+  "name": "Windows Paint"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.2609.441.0",
+    "build": "26300.10251"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "image.rotate_right",
+   "title": "Bild um 90 Grad nach rechts drehen",
+   "capability": "image.rotate_right",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Bild drehen"
+    ],
+    "en": [
+     "rotate image"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "rotate_right",
+     "params": {
+      "source": "{source}",
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "image.flip_horizontal",
+   "title": "Bild horizontal spiegeln",
+   "capability": "image.flip_horizontal",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "spiegeln"
+    ],
+    "en": [
+     "flip image"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "flip_horizontal",
+     "params": {
+      "source": "{source}",
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "image.resize",
+   "title": "Bildgröße ändern",
+   "capability": "image.resize",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "skalieren"
+    ],
+    "en": [
+     "resize image"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 20000,
+     "unit": "px"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 20000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "resize",
+     "params": {
+      "source": "{source}",
+      "target": "{target}",
+      "width": "{width}",
+      "height": "{height}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "image.crop",
+   "title": "Bildausschnitt speichern",
+   "capability": "image.crop",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "zuschneiden"
+    ],
+    "en": [
+     "crop image"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "x": {
+     "type": "integer",
+     "min": 0,
+     "max": 20000,
+     "unit": "px"
+    },
+    "y": {
+     "type": "integer",
+     "min": 0,
+     "max": 20000,
+     "unit": "px"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 20000,
+     "unit": "px"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 20000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "crop",
+     "params": {
+      "source": "{source}",
+      "target": "{target}",
+      "x": "{x}",
+      "y": "{y}",
+      "width": "{width}",
+      "height": "{height}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "image.convert",
+   "title": "Bild in PNG, BMP oder JPEG speichern",
+   "capability": "image.convert",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "Format ändern"
+    ],
+    "en": [
+     "convert image"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "convert",
+     "params": {
+      "source": "{source}",
+      "target": "{target}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "image.open",
+   "title": "Bild in Paint öffnen",
+   "capability": "image.open",
+   "effect": "write",
+   "intents": {
+    "de": [
+     "in Paint öffnen"
+    ],
+    "en": [
+     "open in paint"
+    ]
+   },
+   "params": {
+    "file": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "uia",
+     "kind": "adapter",
+     "adapter": "windows.paint",
+     "operation": "open",
+     "params": {
+      "file": "{file}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Microsoft Learn: System.Drawing https://learn.microsoft.com/en-us/dotnet/api/system.drawing.image",
+   "Microsoft Learn: UI Automation control patterns https://learn.microsoft.com/en-us/windows/win32/WinAuto/uiauto-controlpatternsoverview"
+  ]
+ }
+}

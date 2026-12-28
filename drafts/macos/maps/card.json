@@ -1,0 +1,172 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.maps",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Maps",
+  "name": "Karten"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.0",
+    "build": "2864.26.4.18.4"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "route-show",
+   "title": "Route zwischen zwei Orten zeigen",
+   "effect": "read",
+   "capability": "route.show",
+   "params": {
+    "source": {
+     "type": "text"
+    },
+    "destination": {
+     "type": "text"
+    },
+    "mode": {
+     "type": "choice",
+     "choices": [
+      "driving",
+      "walking",
+      "transit",
+      "cycling"
+     ]
+    }
+   },
+   "intents": {
+    "de": [
+     "Route von A nach B"
+    ],
+    "en": [
+     "show directions"
+    ]
+   },
+   "routes": [
+    {
+     "id": "url",
+     "kind": "url",
+     "url": "https://maps.apple.com/directions?source={source}&destination={destination}&mode={mode}"
+    }
+   ]
+  },
+  {
+   "id": "search-places",
+   "title": "Orte suchen",
+   "effect": "read",
+   "capability": "search.places",
+   "params": {
+    "query": {
+     "type": "text"
+    }
+   },
+   "intents": {
+    "de": [
+     "suche in Karten"
+    ],
+    "en": [
+     "search places"
+    ]
+   },
+   "routes": [
+    {
+     "id": "url",
+     "kind": "url",
+     "url": "https://maps.apple.com/search?query={query}"
+    }
+   ]
+  },
+  {
+   "id": "place-show",
+   "title": "Adresse zeigen",
+   "effect": "read",
+   "capability": "place.show",
+   "params": {
+    "address": {
+     "type": "text"
+    }
+   },
+   "intents": {
+    "de": [
+     "zeig mir den Ort"
+    ],
+    "en": [
+     "show a place"
+    ]
+   },
+   "routes": [
+    {
+     "id": "url",
+     "kind": "url",
+     "url": "https://maps.apple.com/place?address={address}"
+    }
+   ]
+  },
+  {
+   "id": "view-satellite",
+   "title": "Satellitenansicht",
+   "effect": "write",
+   "capability": "view.satellite",
+   "params": {},
+   "intents": {
+    "de": [
+     "Satellit zeigen"
+    ],
+    "en": [
+     "satellite view"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd+4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zoom-in",
+   "title": "Hineinzoomen",
+   "effect": "write",
+   "capability": "zoom.in",
+   "params": {},
+   "intents": {
+    "de": [
+     "näher ran"
+    ],
+    "en": [
+     "zoom in"
+    ]
+   },
+   "routes": [
+    {
+     "id": "hotkey",
+     "kind": "hotkey",
+     "keys": [
+      "cmd++"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas (Entwurf)",
+  "sources": [
+   "https://support.apple.com/guide/maps/mps36380d1ed/mac",
+   "https://developer.apple.com/documentation/mapkit/unified-map-urls"
+  ]
+ }
+}

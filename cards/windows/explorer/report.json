@@ -1,0 +1,182 @@
+{
+ "host": {
+  "platform": "windows",
+  "os": "Windows 10.0.26300.10251",
+  "arch": "x86_64",
+  "locale": "de",
+  "version": "10.0.26100.1421",
+  "build": "26300.10251"
+ },
+ "actions": {
+  "folder.create": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 6.4,
+    "p95_ms": 7.2,
+    "cold_ms": 7.4
+   },
+   "notes": [
+    "pass {'target': 'einfach'} ",
+    "pass {'target': 'ziel/mit Leerzeichen Ümlaut ß'} ",
+    "pass {'target': \"(Kopie) 'x' & y\"} ",
+    "pass {'target': \"ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'\"} ",
+    "pass {'target': 'komma, und [klammer] #1'} ",
+    "pass {'target': 'ziel'} target already exists"
+   ]
+  },
+  "file.copy": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 12.6,
+    "p95_ms": 13.4,
+    "cold_ms": 12.7
+   },
+   "notes": [
+    "pass {'source': 'einfach.txt', 'target': 'ziel/einfach.txt'} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.txt', 'target': 'ziel/mit Leerzeichen Ümlaut ß.txt'} ",
+    "pass {'source': \"(Kopie) 'x' & y.txt\", 'target': \"ziel/(Kopie) 'x' & y.txt\"} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\", 'target': \"ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\"} ",
+    "pass {'source': 'komma, und [klammer] #1.txt', 'target': 'ziel/komma, und [klammer] #1.txt'} ",
+    "pass {'source': 'da.txt', 'target': 'ziel/da.txt'} target already exists"
+   ]
+  },
+  "file.move": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 10.4,
+    "p95_ms": 55.4,
+    "cold_ms": 9.2
+   },
+   "notes": [
+    "pass {'source': 'einfach.txt', 'target': 'ziel/einfach.txt'} ",
+    "pass {'source': 'mit Leerzeichen Ümlaut ß.txt', 'target': 'ziel/mit Leerzeichen Ümlaut ß.txt'} ",
+    "pass {'source': \"(Kopie) 'x' & y.txt\", 'target': \"ziel/(Kopie) 'x' & y.txt\"} ",
+    "pass {'source': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\", 'target': \"ziel/lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\"} ",
+    "pass {'source': 'komma, und [klammer] #1.txt', 'target': 'ziel/komma, und [klammer] #1.txt'} ",
+    "pass {'source': 'da.txt', 'target': 'ziel/da.txt'} target already exists"
+   ]
+  },
+  "file.rename": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 16.4,
+    "p95_ms": 26.1,
+    "cold_ms": 20.2
+   },
+   "notes": [
+    "pass {'file': 'alt.txt', 'name': 'einfach.txt'} ",
+    "pass {'file': 'alt.txt', 'name': 'mit Leerzeichen Ümlaut ß.txt'} ",
+    "pass {'file': 'alt.txt', 'name': \"(Kopie) 'x' & y.txt\"} ",
+    "pass {'file': 'alt.txt', 'name': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\"} ",
+    "pass {'file': 'alt.txt', 'name': 'komma, und [klammer] #1.txt'} ",
+    "pass {'file': 'da.txt', 'name': 'Kontrolle.txt'} target already exists"
+   ]
+  },
+  "file.recycle": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 67.5,
+    "p95_ms": 73,
+    "cold_ms": 289.4
+   },
+   "notes": [
+    "pass {'file': 'einfach 19b22b.txt'} ",
+    "pass {'file': 'mit Leerzeichen Ümlaut ß b6b13c.txt'} ",
+    "pass {'file': \"(Kopie) 'x' & y f701ac.txt\"} ",
+    "pass {'file': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x' a10b4d.txt\"} ",
+    "pass {'file': 'komma, und [klammer] #1 82db26.txt'} ",
+    "pass {'file': 'fehlt.txt'} file does not exist"
+   ]
+  },
+  "folder.list": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass"
+   },
+   "metrics": {
+    "p50_ms": 10.8,
+    "p95_ms": 13.9,
+    "cold_ms": 5.1
+   },
+   "notes": [
+    "pass {'folder': 'o'} ",
+    "pass {'folder': 'o'} ",
+    "pass {'folder': 'o'} ",
+    "pass {'folder': 'o'} ",
+    "pass {'folder': 'o'} ",
+    "pass {'folder': 'fehlt'} folder does not exist"
+   ]
+  },
+  "folder.open": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass"
+   },
+   "metrics": {
+    "p50_ms": 2697.7,
+    "p95_ms": 2907.7,
+    "cold_ms": 2787.4
+   },
+   "notes": [
+    "pass {'folder': 'einfach'} ",
+    "pass {'folder': 'mit Leerzeichen Ümlaut ß'} ",
+    "pass {'folder': \"(Kopie) 'x' & y\"} ",
+    "pass {'folder': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'\"} ",
+    "pass {'folder': 'komma, und [klammer] #1'} ",
+    "pass {'folder': 'fehlt'} folder does not exist"
+   ]
+  },
+  "file.reveal": {
+   "passed": 5,
+   "cases": {
+    "positive": "pass",
+    "negative": "pass",
+    "control_unchanged": "pass",
+    "wrong_window": "pass"
+   },
+   "metrics": {
+    "p50_ms": 3010.2,
+    "p95_ms": 3449.7,
+    "cold_ms": 2923.1
+   },
+   "notes": [
+    "pass {'file': 'einfach.txt'} ",
+    "pass {'file': 'mit Leerzeichen Ümlaut ß.txt'} ",
+    "pass {'file': \"(Kopie) 'x' & y.txt\"} ",
+    "pass {'file': \"lang lang lang lang lang lang lang lang lang lang lang lang lang lang (Kopie) & 'x'.txt\"} ",
+    "pass {'file': 'komma, und [klammer] #1.txt'} ",
+    "pass {'file': 'fehlt.txt'} file does not exist"
+   ]
+  }
+ }
+}

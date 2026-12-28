@@ -1,0 +1,228 @@
+{
+ "schema": "kb-synthcard/1",
+ "instrument": "Studio Bass",
+ "host": "Logic Pro 12.2, Controls view, German UI",
+ "menu_path": [
+  "Studio Instruments",
+  "Studio Bass"
+ ],
+ "evidence": {
+  "parameters": "read_in_logic",
+  "write_in_logic": "one_step_and_back_per_numeric_slider",
+  "audible": "not_tested"
+ },
+ "parameter_count": 19,
+ "write_verified_count": 11,
+ "parameters": [
+  {
+   "id": "inst_style",
+   "name": "Inst + Style",
+   "section": "",
+   "type": "number",
+   "value": "Classic Finger",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "section": "",
+   "type": "choice",
+   "value": "Classic",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "playing_style",
+   "name": "Playing Style",
+   "section": "",
+   "type": "choice",
+   "value": "Finger",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "last_played",
+   "name": "Last Played",
+   "section": "",
+   "type": "number",
+   "value": "Finger Index",
+   "raw": 32.0,
+   "raw_min": 0.0,
+   "raw_max": 9.223372036854776e+18,
+   "enabled": false,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mute",
+   "name": "Mute",
+   "section": "",
+   "type": "number",
+   "value": "0 %",
+   "raw": 0.0,
+   "raw_min": 0.0,
+   "raw_max": 50.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "definition",
+   "name": "Definition",
+   "section": "",
+   "type": "number",
+   "value": "100 %",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 200.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "volume",
+   "name": "Volume",
+   "section": "",
+   "type": "number",
+   "value": "100 %",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tone",
+   "name": "Tone",
+   "section": "",
+   "type": "number",
+   "value": "100 %",
+   "raw": 100.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "main_volume",
+   "name": "Main Volume",
+   "section": "",
+   "type": "number",
+   "value": "0 dB",
+   "raw": 60.0,
+   "raw_min": 0.0,
+   "raw_max": 66.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "portamento",
+   "name": "Portamento",
+   "section": "",
+   "type": "number",
+   "value": "150 ms",
+   "raw": 150.0,
+   "raw_min": 0.0,
+   "raw_max": 2000.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "tempo_sync",
+   "name": "Tempo Sync",
+   "section": "",
+   "type": "switch",
+   "value": false,
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "string_noise",
+   "name": "String Noise",
+   "section": "",
+   "type": "number",
+   "value": "80 %",
+   "raw": 80.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "hum_hiss",
+   "name": "Hum & Hiss",
+   "section": "",
+   "type": "number",
+   "value": "50 %",
+   "raw": 50.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "release_noise",
+   "name": "Release Noise",
+   "section": "",
+   "type": "number",
+   "value": "80 %",
+   "raw": 80.0,
+   "raw_min": 0.0,
+   "raw_max": 100.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitchbend_range_up",
+   "name": "Pitchbend Range Up",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "pitchbend_range_down",
+   "name": "Pitchbend Range Down",
+   "section": "",
+   "type": "number",
+   "value": "2",
+   "raw": 2.0,
+   "raw_min": 0.0,
+   "raw_max": 12.0,
+   "enabled": true,
+   "write_step": "verified"
+  },
+  {
+   "id": "voice_mode",
+   "name": "Voice Mode",
+   "section": "",
+   "type": "choice",
+   "value": "Mono per String",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "open_strings",
+   "name": "Open Strings",
+   "section": "",
+   "type": "choice",
+   "value": "Use",
+   "enabled": true,
+   "write_step": "not_tested"
+  },
+  {
+   "id": "mute_controller",
+   "name": "Mute Controller",
+   "section": "",
+   "type": "choice",
+   "value": "20 - Ctrl 20",
+   "enabled": true,
+   "write_step": "not_tested"
+  }
+ ]
+}

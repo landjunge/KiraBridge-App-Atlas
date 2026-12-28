@@ -1,0 +1,311 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.preview",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Preview",
+  "name": "Vorschau"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "11.0",
+    "build": "1069.7.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "page-count",
+   "title": "Seiten eines PDF zählen",
+   "effect": "write",
+   "capability": "preview.page-count",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "wie viele Seiten hat das PDF"
+    ],
+    "en": [
+     "count the pages of a PDF"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "page-count",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "page-text",
+   "title": "Text einer PDF-Seite lesen",
+   "effect": "write",
+   "capability": "preview.page-text",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "page": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "was steht auf Seite",
+     "PDF-Text auslesen"
+    ],
+    "en": [
+     "read the text of a PDF page"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "page-text",
+      "{source}",
+      "{page}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "merge",
+   "title": "Zwei PDF zusammenfügen",
+   "effect": "write",
+   "capability": "preview.merge",
+   "on_existing": "fail",
+   "params": {
+    "first": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "PDFs zusammenführen",
+     "zwei PDF verbinden"
+    ],
+    "en": [
+     "merge two PDF files"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "merge",
+      "{first}",
+      "{second}",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "extract-pages",
+   "title": "Seitenbereich als neues PDF sichern",
+   "effect": "write",
+   "capability": "preview.extract-pages",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "first_page": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "last_page": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Seiten aus PDF herauslösen",
+     "PDF aufteilen"
+    ],
+    "en": [
+     "extract a page range from a PDF"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "extract",
+      "{source}",
+      "{first_page}",
+      "{last_page}",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rotate-page",
+   "title": "Eine PDF-Seite drehen",
+   "effect": "write",
+   "capability": "preview.rotate-page",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "page": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "degrees": {
+     "type": "choice",
+     "choices": [
+      "90",
+      "180",
+      "270"
+     ]
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "PDF-Seite drehen",
+     "Seite hochkant stellen"
+    ],
+    "en": [
+     "rotate a PDF page"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "rotate",
+      "{source}",
+      "{page}",
+      "{degrees}",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "render-page",
+   "title": "PDF-Seite als PNG-Bild sichern",
+   "effect": "write",
+   "capability": "preview.render-page",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "page": {
+     "type": "integer",
+     "min": 1,
+     "max": 99999
+    },
+    "width": {
+     "type": "integer",
+     "min": 16,
+     "max": 4000,
+     "unit": "px"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "PDF-Seite als Bild",
+     "PDF in PNG wandeln"
+    ],
+    "en": [
+     "render a PDF page as PNG"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-pdf",
+     "args": [
+      "render",
+      "{source}",
+      "{page}",
+      "{width}",
+      "{target}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Apple PDFKit"
+  ]
+ }
+}

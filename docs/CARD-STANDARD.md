@@ -1,5 +1,21 @@
 # Kartenstandard `kb-appcard/2`
 
+## Verbindlich: Kiras Optimalweg (25.12.2026)
+
+Quelle: ThreadDesk „KiraBridge App-Landkarten – Apple-Apps zuerst“, Eintrag 98. Jede Karte muss
+aus Kiras Sicht diesen Weg ermöglichen (`appatlas path APP ABSICHT`, `appatlas/pathway.py`):
+
+1. App eindeutig finden und bei Bedarf starten.
+2. Funktion aus der Absicht direkt finden.
+3. Zielobjekt selbst auflösen (Standard, Name, ID); Mehrdeutigkeit melden.
+4. Schnellsten hier nachgewiesenen Steuerweg ausführen.
+5. Strukturiertes, unabhängig geprüftes Ergebnis mit Dauer oder den konkreten Blocker liefern.
+
+Ein fehlender Schritt ist ein Befund des Bots (`path_gaps` im Bericht) oder ein gezielter
+Kartenpatch. Bestehende Karten und gültige Belege bleiben; geprüft wird nur, was neu oder geändert
+ist, samt Abhängigkeiten. `tests/test_pathway.py` lässt keine Lücke zu, die nicht in
+`evidence/path-gaps.json` steht. Stand aller Apps: [APP-WALK.md](APP-WALK.md).
+
 Alles aus `kb-appcard/1` (`docs/IMPORT-INTERFACE.md`) gilt weiter. Neu, als Reaktion auf die Prüfbefunde #51 und #52 im Board „KiraBridge App-Landkarten“:
 
 | Feld | Regel | Befund |

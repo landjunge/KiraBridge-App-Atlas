@@ -1,0 +1,226 @@
+{
+ "date": "2026-12-24",
+ "macos": "15.7.4",
+ "kind": "observation, not a release receipt",
+ "actions": {
+  "view-basic": [
+   {
+    "id": 1,
+    "setup": "Modus Standard, Anzeige 0",
+    "values": {},
+    "observed": "Modus basic, Anzeige '19'",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "setup": "Modus Wissenschaftlich, Anzeige 0",
+    "values": {},
+    "observed": "Modus basic, Anzeige '19'",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "setup": "Modus Programmieren, Anzeige 0",
+    "values": {},
+    "observed": "Modus basic, Anzeige '19'",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "setup": "eingegeben: 47, noch ohne =",
+    "values": {},
+    "observed": "Modus basic, Anzeige '47'",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "setup": "Fenster verschoben an den rechten Rand",
+    "values": {},
+    "observed": "Modus basic, Anzeige '47'",
+    "passed": true
+   }
+  ],
+  "view-scientific": [
+   {
+    "id": 1,
+    "setup": "Modus Standard, Anzeige 0",
+    "values": {},
+    "observed": "Modus scientific, Anzeige '47'",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "setup": "Modus Wissenschaftlich, Anzeige 0",
+    "values": {},
+    "observed": "Modus scientific, Anzeige '47'",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "setup": "Modus Programmieren, Anzeige 0",
+    "values": {},
+    "observed": "Modus scientific, Anzeige '47'",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "setup": "eingegeben: 47, noch ohne =",
+    "values": {},
+    "observed": "Modus scientific, Anzeige '47'",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "setup": "Fenster verschoben an den rechten Rand",
+    "values": {},
+    "observed": "Modus scientific, Anzeige '47'",
+    "passed": true
+   }
+  ],
+  "view-programmer": [
+   {
+    "id": 1,
+    "setup": "Modus Standard, Anzeige 0",
+    "values": {},
+    "observed": "Modus programmer, Anzeige '2F16'",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "setup": "Modus Wissenschaftlich, Anzeige 0",
+    "values": {},
+    "observed": "Modus programmer, Anzeige '2F16'",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "setup": "Modus Programmieren, Anzeige 0",
+    "values": {},
+    "observed": "Modus programmer, Anzeige '2F16'",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "setup": "eingegeben: 47, noch ohne =",
+    "values": {},
+    "observed": "Modus programmer, Anzeige '2F16'",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "setup": "Fenster verschoben an den rechten Rand",
+    "values": {},
+    "observed": "Modus programmer, Anzeige '2F16'",
+    "passed": true
+   }
+  ],
+  "calculate": [
+   {
+    "id": 1,
+    "setup": "Modus Standard",
+    "values": {
+     "expression": "12+7"
+    },
+    "observed": "'19'",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "setup": "Modus Standard",
+    "values": {
+     "expression": "9*8"
+    },
+    "observed": "'72'",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "setup": "Modus Standard",
+    "values": {
+     "expression": "100/8"
+    },
+    "observed": "'12,5'",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "setup": "Modus Standard",
+    "values": {
+     "expression": "5-12"
+    },
+    "observed": "'-7'",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "setup": "Modus Standard",
+    "values": {
+     "expression": "1234567+1"
+    },
+    "observed": "'1234568'",
+    "passed": false
+   }
+  ],
+  "clear-all": [
+   {
+    "id": 1,
+    "setup": "Anzeige 47",
+    "values": {},
+    "observed": "vorher '47', nachher '47', dann 5= '475'",
+    "passed": false
+   },
+   {
+    "id": 2,
+    "setup": "offene Rechnung 3+",
+    "values": {},
+    "observed": "vorher '4753+', nachher '4753+', dann 5= '4758'",
+    "passed": false
+   },
+   {
+    "id": 3,
+    "setup": "Ergebnis nach =",
+    "values": {},
+    "observed": "vorher '42', nachher '42', dann 5= '5'",
+    "passed": false
+   },
+   {
+    "id": 4,
+    "setup": "Fehleranzeige nach 1/0",
+    "values": {},
+    "observed": "vorher 'Nicht definiert', nachher 'Nicht definiert', dann 5= '5'",
+    "passed": false
+   },
+   {
+    "id": 5,
+    "setup": "Anzeige bereits 0",
+    "values": {},
+    "observed": "vorher '5', nachher '5', dann 5= '55'",
+    "passed": false
+   }
+  ]
+ },
+ "probes": [
+  {
+   "route": "drafted route",
+   "keys": [
+    "escape",
+    "{expression}",
+    "="
+   ],
+   "setup": "offene Rechnung 3+",
+   "observed": "19",
+   "passed": true
+  },
+  {
+   "route": "clearing route",
+   "keys": [
+    "opt+escape",
+    "{expression}",
+    "="
+   ],
+   "setup": "offene Rechnung 3+",
+   "observed": "22",
+   "passed": false
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.installer",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.installer",
+  "name": "Installationsprogramm"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "6.2.0",
+    "build": "1301"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "payload-files",
+   "title": "Inhalt eines Installationspakets auflisten",
+   "effect": "write",
+   "capability": "installer.payload-files",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "was steckt in diesem pkg",
+     "Paketinhalt auflisten"
+    ],
+    "en": [
+     "list files in an installer package"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "pkgutil",
+     "args": [
+      "--payload-files",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "installed-packages",
+   "title": "Installierte Pakete auflisten",
+   "effect": "write",
+   "capability": "installer.installed-packages",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Pakete sind installiert"
+    ],
+    "en": [
+     "list installed package ids"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "pkgutil",
+     "args": [
+      "--pkgs"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "package-info",
+   "title": "Angaben zu einem installierten Paket",
+   "effect": "write",
+   "capability": "installer.package-info",
+   "on_existing": "fail",
+   "params": {
+    "package": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Version eines installierten Pakets"
+    ],
+    "en": [
+     "show info for an installed package"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "pkgutil",
+     "args": [
+      "--pkg-info-plist",
+      "{package}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man pkgutil"
+  ]
+ }
+}

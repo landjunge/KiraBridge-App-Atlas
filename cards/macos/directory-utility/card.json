@@ -1,0 +1,109 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.directoryutility",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.DirectoryUtility",
+  "name": "Verzeichnisdienste"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "6.4",
+    "build": "460.0.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "user-by-id",
+   "title": "Benutzername zu einer Nummer",
+   "effect": "write",
+   "capability": "directory-utility.user-by-id",
+   "on_existing": "fail",
+   "params": {
+    "uid": {
+     "type": "integer",
+     "min": 0,
+     "max": 999999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welcher Benutzer hat diese UID"
+    ],
+    "en": [
+     "look up a user name by id"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-accounts",
+     "args": [
+      "user",
+      "{uid}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "group-by-id",
+   "title": "Gruppenname zu einer Nummer",
+   "effect": "write",
+   "capability": "directory-utility.group-by-id",
+   "on_existing": "fail",
+   "params": {
+    "gid": {
+     "type": "integer",
+     "min": 0,
+     "max": 999999
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Gruppe hat diese GID"
+    ],
+    "en": [
+     "look up a group name by id"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-accounts",
+     "args": [
+      "group",
+      "{gid}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Apple Collaboration CBIdentity"
+  ]
+ }
+}
