@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "php.ini": "[PHP]\nupload_max_filesize = 3K\npost_max_size=1k\nmemory_limit=1M ; QA\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "php.ini",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "bytes: upload=3072 post=1024 memory=1048576 post_vs_upload=below\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "php.ini": "[PHP]\nupload_max_filesize = 3K\npost_max_size=2k\nmemory_limit=1M ; QA\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "php.ini",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "bytes: upload=3072 post=2048 memory=1048576 post_vs_upload=below\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "php.ini": "[PHP]\nupload_max_filesize = 3K\npost_max_size=3k\nmemory_limit=1M ; QA\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "php.ini",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "bytes: upload=3072 post=3072 memory=1048576 post_vs_upload=equal\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "php.ini": "[PHP]\nupload_max_filesize = 3K\npost_max_size=4k\nmemory_limit=1M ; QA\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "php.ini",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "bytes: upload=3072 post=4096 memory=1048576 post_vs_upload=above\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "php.ini": "[PHP]\nupload_max_filesize = 3K\npost_max_size=5k\nmemory_limit=1M ; QA\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "php.ini",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "bytes: upload=3072 post=5120 memory=1048576 post_vs_upload=above\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "php.ini": "post_max_size=0",
+    "other": "keep"
+   },
+   "values": {
+    "source": "php.ini",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
