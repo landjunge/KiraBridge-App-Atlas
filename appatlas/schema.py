@@ -456,6 +456,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local GTRSolo 3.5 file is reviewed")
+            if tool == "ovox-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local OVox file is reviewed")
             if tool == "rhapsody-scale":
                 need(route["args"] == ["lookup", "{source}"]
                      and route.get("stdout") == "{target}"

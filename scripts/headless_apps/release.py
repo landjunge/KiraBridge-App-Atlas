@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "ovox": "/Applications/Waves/Applications V15/OVox.app",
     "orbstack": "/Applications/OrbStack.app",
     "notability": "/Applications/Notability.app",
     "mylio": "/Applications/Mylio.app",
