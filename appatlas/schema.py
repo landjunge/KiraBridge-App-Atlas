@@ -429,6 +429,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local FL Studio file is reviewed")
+            if tool == "band-info":
+                need(route["args"] == ["info", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local GarageBand file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

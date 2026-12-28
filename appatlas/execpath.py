@@ -100,6 +100,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/ezmix/__init__.py", "tools/ezmix/check.py")
         if app_id == "flp-header":
             patterns += ("tools/flstudio/__init__.py", "tools/flstudio/header.py")
+        if app_id == "band-info":
+            patterns += ("tools/garageband/__init__.py", "tools/garageband/info.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

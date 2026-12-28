@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.garageband10",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.garageband10",
+  "name": "GarageBand"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.4.13",
+    "build": "6514"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "info",
+   "capability": "garageband.info",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "GarageBand Spurenanzahl, Abtastrate, Tempo, Takt und Tonart aus MetaData.plist lesen",
+   "intents": {
+    "de": [
+     "GarageBand Spurenanzahl, Abtastrate, Tempo, Takt und Tonart aus MetaData.plist lesen"
+    ],
+    "en": [
+     "read GarageBand track count, sample rate, tempo, meter and key from MetaData.plist"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "band-info",
+     "stdout": "{target}",
+     "args": [
+      "info",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "GarageBand factory project metadata"
+  ]
+ }
+}

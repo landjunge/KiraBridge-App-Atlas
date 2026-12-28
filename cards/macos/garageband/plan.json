@@ -1,0 +1,118 @@
+{
+ "info": {
+  "positive": [
+   {
+    "files": {
+     "MetaData.plist": {
+      "base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPgo8ZGljdD4KCTxrZXk+QXVkaW9GaWxlczwva2V5PgoJPGFycmF5PgoJCTxzdHJpbmc+bm90LWluLXJlcG9ydDwvc3RyaW5nPgoJPC9hcnJheT4KCTxrZXk+QmVhdHNQZXJNaW51dGU8L2tleT4KCTxyZWFsPjEyMC4wPC9yZWFsPgoJPGtleT5OdW1iZXJPZlRyYWNrczwva2V5PgoJPGludGVnZXI+OTwvaW50ZWdlcj4KCTxrZXk+U2FtcGxlUmF0ZTwva2V5PgoJPGludGVnZXI+NDQxMDA8L2ludGVnZXI+Cgk8a2V5PlNvbmdHZW5kZXJLZXk8L2tleT4KCTxzdHJpbmc+bWFqb3I8L3N0cmluZz4KCTxrZXk+U29uZ0tleTwva2V5PgoJPHN0cmluZz5DPC9zdHJpbmc+Cgk8a2V5PlNvbmdTaWduYXR1cmVEZW5vbWluYXRvcjwva2V5PgoJPGludGVnZXI+NDwvaW50ZWdlcj4KCTxrZXk+U29uZ1NpZ25hdHVyZU51bWVyYXRvcjwva2V5PgoJPGludGVnZXI+NDwvaW50ZWdlcj4KPC9kaWN0Pgo8L3BsaXN0Pgo="
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "MetaData.plist",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "9 tracks | 44100 Hz | 120.0 BPM | 4/4 | C major\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "MetaData.plist": {
+      "base64": "YnBsaXN0MDDYAQIDBAUGBwgJCwwNDg8QEVpBdWRpb0ZpbGVzXkJlYXRzUGVyTWludXRlXk51bWJlck9mVHJhY2tzWlNhbXBsZVJhdGVdU29uZ0dlbmRlcktleVdTb25nS2V5XxAYU29uZ1NpZ25hdHVyZURlbm9taW5hdG9yXxAWU29uZ1NpZ25hdHVyZU51bWVyYXRvcqEKXW5vdC1pbi1yZXBvcnQQYBABEbuAVW1pbm9yUUEQBBADCBkkM0JNW2N+l5mnqauutLa4AAAAAAAAAQEAAAAAAAAAEgAAAAAAAAAAAAAAAAAAALo="
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "MetaData.plist",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "1 tracks | 48000 Hz | 96 BPM | 3/4 | A minor\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "MetaData.plist": {
+      "base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPgo8ZGljdD4KCTxrZXk+QXVkaW9GaWxlczwva2V5PgoJPGFycmF5PgoJCTxzdHJpbmc+bm90LWluLXJlcG9ydDwvc3RyaW5nPgoJPC9hcnJheT4KCTxrZXk+QmVhdHNQZXJNaW51dGU8L2tleT4KCTxyZWFsPjgzLjU8L3JlYWw+Cgk8a2V5Pk51bWJlck9mVHJhY2tzPC9rZXk+Cgk8aW50ZWdlcj4xODwvaW50ZWdlcj4KCTxrZXk+U2FtcGxlUmF0ZTwva2V5PgoJPGludGVnZXI+NDQxMDA8L2ludGVnZXI+Cgk8a2V5PlNvbmdHZW5kZXJLZXk8L2tleT4KCTxzdHJpbmc+bWFqb3I8L3N0cmluZz4KCTxrZXk+U29uZ0tleTwva2V5PgoJPHN0cmluZz5FYjwvc3RyaW5nPgoJPGtleT5Tb25nU2lnbmF0dXJlRGVub21pbmF0b3I8L2tleT4KCTxpbnRlZ2VyPjg8L2ludGVnZXI+Cgk8a2V5PlNvbmdTaWduYXR1cmVOdW1lcmF0b3I8L2tleT4KCTxpbnRlZ2VyPjY8L2ludGVnZXI+CjwvZGljdD4KPC9wbGlzdD4K"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "MetaData.plist",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "18 tracks | 44100 Hz | 83.5 BPM | 6/8 | Eb major\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "MetaData.plist": {
+      "base64": "YnBsaXN0MDDYAQIDBAUGBwgJCwwNDg8QEVpBdWRpb0ZpbGVzXkJlYXRzUGVyTWludXRlXk51bWJlck9mVHJhY2tzWlNhbXBsZVJhdGVdU29uZ0dlbmRlcktleVdTb25nS2V5XxAYU29uZ1NpZ25hdHVyZURlbm9taW5hdG9yXxAWU29uZ1NpZ25hdHVyZU51bWVyYXRvcqEKXW5vdC1pbi1yZXBvcnQjQFGAAAAAAAAQBxG7gFVtaW5vclFHEAQQBQgZJDNCTVtjfpeZp7Cytbu9vwAAAAAAAAEBAAAAAAAAABIAAAAAAAAAAAAAAAAAAADB"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "MetaData.plist",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "7 tracks | 48000 Hz | 70.0 BPM | 5/4 | G minor\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "MetaData.plist": {
+      "base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPgo8ZGljdD4KCTxrZXk+QXVkaW9GaWxlczwva2V5PgoJPGFycmF5PgoJCTxzdHJpbmc+bm90LWluLXJlcG9ydDwvc3RyaW5nPgoJPC9hcnJheT4KCTxrZXk+QmVhdHNQZXJNaW51dGU8L2tleT4KCTxyZWFsPjEyOC4wPC9yZWFsPgoJPGtleT5OdW1iZXJPZlRyYWNrczwva2V5PgoJPGludGVnZXI+MjwvaW50ZWdlcj4KCTxrZXk+U2FtcGxlUmF0ZTwva2V5PgoJPGludGVnZXI+NDQxMDA8L2ludGVnZXI+Cgk8a2V5PlNvbmdHZW5kZXJLZXk8L2tleT4KCTxzdHJpbmc+bWlub3I8L3N0cmluZz4KCTxrZXk+U29uZ0tleTwva2V5PgoJPHN0cmluZz5DIzwvc3RyaW5nPgoJPGtleT5Tb25nU2lnbmF0dXJlRGVub21pbmF0b3I8L2tleT4KCTxpbnRlZ2VyPjg8L2ludGVnZXI+Cgk8a2V5PlNvbmdTaWduYXR1cmVOdW1lcmF0b3I8L2tleT4KCTxpbnRlZ2VyPjc8L2ludGVnZXI+CjwvZGljdD4KPC9wbGlzdD4K"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "MetaData.plist",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "2 tracks | 44100 Hz | 128.0 BPM | 7/8 | C# minor\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "MetaData.plist": "invalid",
+    "other": "keep"
+   },
+   "values": {
+    "source": "MetaData.plist",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
