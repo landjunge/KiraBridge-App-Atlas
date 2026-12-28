@@ -1,0 +1,476 @@
+{
+ "chapters": {
+  "positive": [
+   {
+    "files": {
+     "Manifest.plist": "{\"Chapters\": [\"Teil 1.playgroundchapter\"], \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Teil 1.playgroundchapter"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Chapters\": [\"Teil 1.playgroundchapter\", \"Teil 2.playgroundchapter\"], \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Teil 1.playgroundchapter",
+       "Teil 2.playgroundchapter"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Chapters\": [\"Teil 1.playgroundchapter\", \"Teil 2.playgroundchapter\", \"Teil 3.playgroundchapter\"], \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Teil 1.playgroundchapter",
+       "Teil 2.playgroundchapter",
+       "Teil 3.playgroundchapter"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Chapters\": [\"Teil 1.playgroundchapter\", \"Teil 2.playgroundchapter\", \"Teil 3.playgroundchapter\", \"Teil 4.playgroundchapter\"], \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Teil 1.playgroundchapter",
+       "Teil 2.playgroundchapter",
+       "Teil 3.playgroundchapter",
+       "Teil 4.playgroundchapter"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Chapters\": [\"Teil 1.playgroundchapter\", \"Teil 2.playgroundchapter\", \"Teil 3.playgroundchapter\", \"Teil 4.playgroundchapter\", \"Teil 5.playgroundchapter\"], \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Teil 1.playgroundchapter",
+       "Teil 2.playgroundchapter",
+       "Teil 3.playgroundchapter",
+       "Teil 4.playgroundchapter",
+       "Teil 5.playgroundchapter"
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Manifest.plist": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Manifest.plist",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "pages": {
+  "positive": [
+   {
+    "files": {
+     "Manifest.plist": "{\"InitialUserPages\": [\"Seite 1.playgroundpage\"], \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Seite 1.playgroundpage"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"InitialUserPages\": [\"Seite 2.playgroundpage\"], \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Seite 2.playgroundpage"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"InitialUserPages\": [\"Seite 3.playgroundpage\"], \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Seite 3.playgroundpage"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"InitialUserPages\": [\"Seite 4.playgroundpage\"], \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Seite 4.playgroundpage"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"InitialUserPages\": [\"Seite 5.playgroundpage\"], \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       "Seite 5.playgroundpage"
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Manifest.plist": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Manifest.plist",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "swift-version": {
+  "positive": [
+   {
+    "files": {
+     "Manifest.plist": "{\"SwiftVersion\": \"5.1\", \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "5.1"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"SwiftVersion\": \"5.2\", \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "5.2"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"SwiftVersion\": \"5.3\", \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "5.3"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"SwiftVersion\": \"5.4\", \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "5.4"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"SwiftVersion\": \"5.5\", \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "5.5"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Manifest.plist": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Manifest.plist",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "page-name": {
+  "positive": [
+   {
+    "files": {
+     "Manifest.plist": "{\"Name\": \"Seite \\u00c4 1\", \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "Seite Ä 1"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Name\": \"Seite \\u00c4 2\", \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "Seite Ä 2"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Name\": \"Seite \\u00c4 3\", \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "Seite Ä 3"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Name\": \"Seite \\u00c4 4\", \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "Seite Ä 4"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.plist": "{\"Name\": \"Seite \\u00c4 5\", \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.plist",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "Seite Ä 5"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Manifest.plist": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Manifest.plist",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
