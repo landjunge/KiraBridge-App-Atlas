@@ -51,3 +51,30 @@ def diff(old, new):
             "changed": sorted(k for k in set(a) & set(b)
                               if a[k].get("detail") != b[k].get("detail")),
             "recheck": sorted(set(a) & set(b)) if changed_app else []}
+
+
+def gaps_by_source(listing, cards):
+    """Match exact functions and flag possible routes for review, never infer test success."""
+    import re
+
+    def terms(value):
+        words = re.sub(r"([a-z])([A-Z])", r"\1 \2", value)
+        return set(re.findall(r"[a-z]+", words.lower())) - {"intent", "link", "action", "to"}
+
+    actions = {}
+    for card in cards:
+        if card["app"]["id"].casefold() != listing["app"]["id"].casefold():
+            continue
+        for action in card["actions"]:
+            key = card["id"] + "/" + action["id"]
+            actions[key] = (action["id"], terms(action.get("capability", "") + " " + action["id"]))
+    result = []
+    for function in listing["functions"]:
+        fid = function["id"]
+        exact = [k for k, (aid, _) in actions.items() if fid == aid]
+        words = terms(function["title"])
+        related = [k for k, (_, tokens) in actions.items()
+                   if len(words) >= 2 and words <= tokens and k not in exact]
+        result.append({"function": fid, "title": function["title"], "sources": function["sources"],
+                       "mapped": sorted(exact), "review": sorted(related)})
+    return result

@@ -35,6 +35,11 @@ def parser():
     p = argparse.ArgumentParser(prog="appatlas")
     p.add_argument("--library", default=str(Path.home() / ".kirabridge-app-atlas"))
     sub = p.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("gaps", help="compare documentation and installed interfaces with cards")
+    s.add_argument("app")
+    s.add_argument("--dist", required=True, help="directory of .kbcard archives")
+    s.add_argument("--cache", required=True)
+    s.add_argument("--offline", action="store_true")
     s = sub.add_parser("inventory", help="functions of an installed app (static, read-only)")
     s.add_argument("app")
     s.add_argument("--handbook", help="JSON with documented functions and sources")
@@ -171,6 +176,13 @@ def execute(args):
         return webbot.execute(args, lambda t: print(t, file=sys.stderr, flush=True))
     library = Library(args.library)
     host = discover.host()
+    if args.command == "gaps":
+        app, _, listing, gaps = robot.document(args.app, host["locale"], args.cache, not args.offline)
+        cards = [package.read(path)["card"] for path in sorted(Path(args.dist).glob("*.kbcard"))]
+        rows = inventory.gaps_by_source(listing, cards)
+        return {"app": app, "gaps": gaps, "sources": listing["sources"],
+                "route_candidates": frameworks.evaluate(args.app), "functions": rows,
+                "without_exact_mapping": sum(not r["mapped"] for r in rows)}, True
     if args.command == "inventory":
         app, parts, gaps = discover.discover(args.app)
         handbook = load_json(args.handbook) if args.handbook else None

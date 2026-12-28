@@ -263,6 +263,19 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
 }
 # Adapters whose operation and parameter names also mean something else.
 OWN_TEXTS = {"macos.notes": {
+    "create_folder": ("Notizordner erstellen", "Create a Notes folder",
+                      ["Ordner", "anlegen", "neu", "erstellen"], ["new", "folder"]),
+    "rename_folder": ("Notizordner per ID umbenennen", "Rename Notes folder by ID",
+                      ["Ordner", "Name", "ändern"], ["folder", "name"]),
+    "delete_empty_folder": ("Leeren Notizordner per ID und Name löschen",
+                            "Delete empty Notes folder by ID and name",
+                            ["Ordner", "entfernen"], ["folder", "remove"]),
+    "list_folder": ("Notizen im Ordner auflisten", "List notes in a folder",
+                    ["Inhalt", "anzeigen"], ["contents", "view"]),
+    "attachments": ("Anhänge der Notiz anzeigen", "List note attachments",
+                    ["Anhänge", "Anlagen"], ["attachments"]),
+    "accounts": ("Notizen-Accounts anzeigen", "List Notes accounts",
+                 ["Konten", "Accounts"], ["accounts"]),
     "folders": ("Notizordner mit Anzahl auflisten", "List note folders with counts",
                 ["Ordner", "anzeigen", "alle", "welche"], ["folder", "show", "all"]),
     "list": ("Notizen auflisten", "List notes",
@@ -298,6 +311,7 @@ OWN_TEXTS = {"macos.notes": {
                ["remove", "trash"]),
 }}
 OWN_LABELS = {"macos.notes": {
+    "name": ("Ordnername", "folder name"),
     "note": ("Notiz (Titel oder Kennung; beim Lesen auch ein Teil)",
              "note (title or id; part of a title for reading)"),
     "title": ("neuer Titel", "new title"),

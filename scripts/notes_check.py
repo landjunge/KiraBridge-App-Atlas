@@ -31,6 +31,9 @@ PARAMS = {"folders": (), "list": (), "find": ("query",), "read": ("note",), "cre
           "replace": ("note", "text"), "rename": ("note", "title", "formatting"), "move": ("note", "folder"), "delete": ("note",)}
 
 
+PARAMS.update({k: notes.OPERATIONS[k][1] for k in ['create_folder', 'rename_folder', 'delete_empty_folder', 'list_folder', 'attachments', 'accounts']})
+
+
 def card():
     def action(name, effect, title, capability):
         return {"id": name, "title": title, "effect": effect, "capability": capability,
@@ -42,13 +45,19 @@ def card():
     app = discover.macos_app("/System/Applications/Notes.app")[0]
     host = discover.host()
     return {
-        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 1,
+        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 2,
         "platform": "macos", "app": {"id": "com.apple.Notes", "name": "Notes (Textnotizen)"},
         "compat": {"builds": [{"version": app["version"], "build": app["build"]}],
                    "archs": [host["arch"]], "locales": [host["locale"]]},
         "layers": [], "origin": {"author": "KiraBridge App Atlas",
                                  "sources": ["Notes-Skriptwörterbuch, gemessen 25.12.2026"]},
         "actions": [
+            action("create_folder", "write", "Ordner für Notizen erstellen", "folder.create"),
+            action("rename_folder", "destructive", "Ordner für Notizen umbenennen", "folder.rename"),
+            action("delete_empty_folder", "destructive", "Leeren Ordner für Notizen löschen mit bestätigtem Namen und Ordner-ID", "folder.delete_empty"),
+            action("list_folder", "read", "Notizen im Ordner auflisten", "folder.notes"),
+            action("attachments", "read", "Anhänge der Notiz auflisten", "note.attachments"),
+            action("accounts", "read", "Notizen Accounts auflisten", "accounts.list"),
             action("folders", "read", "Notizordner mit Anzahl auflisten", "folders.list"),
             action("list", "read", "Notizen auflisten, neueste zuerst", "notes.list"),
             action("find", "read", "Notiz nach Titel oder Text suchen", "notes.find"),
@@ -95,9 +104,9 @@ def main(out):
            "N.defaultAccount.folders.push(f); '0'" % json.dumps(other))
     count = 0
 
-    def run(name, **values):
-        reply = notes.run(routes[name], values)
-        if reply["accepted"] and name in ("create", "create_in"):
+    def run(operation, **values):
+        reply = notes.run(routes[operation], values)
+        if reply["accepted"] and operation in ("create", "create_in"):
             own.add(reply["value"]["note"])
         return reply
 
@@ -122,14 +131,50 @@ def main(out):
         now = snapshot()
         return all(now.get(i) == d for i, d in before.items() if i not in own)
 
-    def refused(name, **values):
+    def refused(operation, **values):
         try:
-            return not run(name, **values)["accepted"]
+            return not run(operation, **values)["accepted"]
         except notes.Blocked:
             return True
 
     def positive(name, number):
         """(passed, milliseconds of the action itself)"""
+        if name == "accounts":
+            reply = run(name)
+            actual = script("JSON.stringify(Application('Notes').defaultAccount.id())")
+            return [a["account"] for a in reply["value"] if a["is_default"]] == [actual], reply["metrics"]["ms"]
+        if name in ("create_folder", "rename_folder", "delete_empty_folder"):
+            label = f"{RUN} {name} {TITLES[number]}"
+            made = run("create_folder", name=label)
+            assert made.get("verification") == "readback"
+            fid = made["value"]["folder"]
+            try:
+                reply = made
+                if name == "rename_folder":
+                    label += " neu"
+                    reply = run(name, folder=fid, name=label)
+                if name == "delete_empty_folder":
+                    reply = run(name, folder=fid, name=label)
+                listed = {f["folder"]: f["name"] for f in run("folders")["value"]}
+                ok = (fid not in listed and reply.get("verification") == "absent"
+                      if name == "delete_empty_folder" else
+                      listed.get(fid) == label and reply.get("verification") == "readback")
+                return ok, reply["metrics"]["ms"]
+            finally:
+                if name != "delete_empty_folder":
+                    assert run("delete_empty_folder", folder=fid, name=label).get("verification") == "absent"
+        if name in ("attachments", "list_folder"):
+            note, title, _ = fresh(number)
+            if name == "attachments":
+                reply = run(name, note=note)
+                ok = reply["value"]["note"] == note and reply["value"]["attachments"] == []
+            else:
+                reply = run(name, folder=folder)
+                # Notes shortens long displayed names. Check the actual title and full body separately.
+                actual = run("read", note=note)["value"]
+                ok = ({"note": note, "title": actual["title"]} in reply["value"]["notes"]
+                      and actual["text"].splitlines()[0] == title)
+            return ok, reply["metrics"]["ms"]
         if name in ("create", "create_in"):
             title = f"{RUN} neu {name} {TITLES[number]}"
             text = f"{title}\n{BODIES[number]}"
@@ -208,7 +253,20 @@ def main(out):
     def negative(name):
         missing = RUN + " gibt es nicht"
         held = snapshot()
-        if name == "folders":
+        if name == "accounts":
+            ok = len({a["account"] for a in run(name)["value"]}) == len(run(name)["value"])
+        elif name == "create_folder":
+            ok = refused(name, name=folder) and refused(name, name=" ")
+        elif name == "rename_folder":
+            ok = refused(name, folder=missing, name=other)
+        elif name == "delete_empty_folder":
+            fid = next(f["folder"] for f in run("folders")["value"] if f["name"] == folder)
+            ok = refused(name, folder=fid, name=folder) and refused(name, folder=fid, name=other)
+        elif name == "list_folder":
+            ok = refused(name, folder=missing)
+        elif name == "attachments":
+            ok = refused(name, note=missing)
+        elif name == "folders":
             ok = refused("find", query=" ")
         elif name == "list":
             ok = len(run("list")["value"]["notes"]) <= 25
@@ -292,7 +350,7 @@ def main(out):
         robot.checkpoint(out, value, receipts)
         (out / f"{value['id']}-{value['version']}.kbcard").write_bytes(
             package.build(value, receipts))
-    print("verified", len(done), "of 12")
+    print("verified", len(done), "of 18")
 
 
 if __name__ == "__main__":

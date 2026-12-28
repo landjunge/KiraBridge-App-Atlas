@@ -15,6 +15,12 @@ ADAPTER = "macos.notes"
 DRIVER = Path(__file__).with_name("notes_driver.js")
 # operation -> (changes something, parameters)
 OPERATIONS = {
+    "create_folder": (True, ("name",)),
+    "rename_folder": (True, ("folder", "name")),
+    "delete_empty_folder": (True, ("folder", "name")),
+    "list_folder": (False, ("folder",)),
+    "attachments": (False, ("note",)),
+    "accounts": (False, ()),
     "folders": (False, ()),
     "list": (False, ()),
     "find": (False, ("query",)),

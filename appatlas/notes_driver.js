@@ -419,6 +419,58 @@ function handle(q) {
     }
 
     const v = q.values
+    if (q.operation === 'accounts') {
+      const current = N.defaultAccount.id()
+      return done(N.accounts.id().map(id => {
+        const a = N.accounts.byId(id)
+        return {account: id, name: a.name(), is_default: id === current,
+          default_folder: a.defaultFolder.id()}
+      }))
+    }
+    if (q.operation === 'list_folder') {
+      const f = folderNamed(v.folder)
+      if (f.refusal) return f.refusal
+      const place = N.folders.byId(f.found.id)
+      const ids = place.notes.id()
+      const rows = ids.slice(0, q.limit).map(id =>
+        ({note: id, title: place.notes.byId(id).name().slice(0, 200)}))
+      return done({folder: f.found.id, name: place.name(), total: ids.length,
+        notes: rows, truncated: rows.length < ids.length})
+    }
+    if (['create_folder', 'rename_folder', 'delete_empty_folder'].includes(q.operation)) {
+      const name = v.name.trim()
+      if (name !== v.name || name.length > 200 || name.includes('/') ||
+          TRASH.some(s => fold(s) === fold(name))) return refuse('invalid_folder_name')
+      const account = N.defaultAccount
+      const collision = () => folders().some(f => fold(f.name) === fold(name))
+      if (q.operation === 'create_folder') {
+        if (collision()) return refuse('folder_exists')
+        const made = N.Folder({name: name})
+        changing = true
+        account.folders.push(made)
+        const id = made.id()
+        const actual = account.folders.byId(id).name()
+        return done({folder: id, name: actual}, actual === name ? 'readback' : 'not_confirmed')
+      }
+      const match = folders().find(f => !f.trash && f.id === v.folder)
+      if (!match) return refuse('folder_id_required')
+      const id = match.id, obj = N.folders.byId(id)
+      if (!account.folders.id().includes(id) || id === account.defaultFolder.id() ||
+          obj.shared() || obj.container().id() !== account.id()) return refuse('protected_folder')
+      if (q.operation === 'rename_folder') {
+        if (collision()) return refuse('folder_exists')
+        changing = true
+        obj.name = name
+        const actual = N.folders.byId(id).name()
+        return done({folder: id, name: actual, previous_name: match.name},
+                    actual === name ? 'readback' : 'not_confirmed')
+      }
+      if (obj.name() !== name) return refuse('folder_name_mismatch')
+      if (obj.folders.length || obj.notes.length) return refuse('folder_not_empty')
+      changing = true
+      N.delete(obj)
+      return done({folder: id, name: name}, N.folders.id().includes(id) ? 'not_confirmed' : 'absent')
+    }
     if (q.operation === 'folders') {
       const ids = N.folders.notes.id(), accounts = N.accounts.name()
       const owned = N.accounts.folders.id()
@@ -480,6 +532,13 @@ function handle(q) {
     const note = t.object, was = t.found
     const now = () => whole({id: was.folder_id, name: was.folder}, note)
     const same = n => ({note: n.note, title: n.title, folder: n.folder, modified: stamp(n.modified)})
+    if (q.operation === 'attachments') {
+      if (was.locked) return refuse('note_locked')
+      const ids = note.attachments.id()
+      return done({note: was.note, total: ids.length, truncated: ids.length > q.limit,
+        attachments: ids.slice(0, q.limit).map(id =>
+          ({attachment: id, name: note.attachments.byId(id).name()}))})
+    }
     if (q.operation === 'read') {
       if (was.locked) return refuse('note_locked')
       return done(Object.assign(same(was), {text: was.text.slice(0, q.text_limit),

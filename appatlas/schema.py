@@ -36,6 +36,12 @@ TERM = re.compile(r"[a-zA-Z][a-zA-Z0-9 ]{0,60}")  # "band 1"
 ADAPTER_OPS = {
     # Notes by name (appatlas/notes_adapter.py). Appending rewrites the whole note.
     "macos.notes": {"folders": "read", "list": "read", "find": "read", "read": "read", "create": "write",
+                    "create_folder": "write",
+                    "rename_folder": "destructive",
+                    "delete_empty_folder": "destructive",
+                    "list_folder": "read",
+                    "attachments": "read",
+                    "accounts": "read",
                     "create_in": "write", "append": "destructive", "rename": "destructive", "move": "write",
                     "replace": "destructive", "edit": "destructive",
                     "delete": "destructive"},

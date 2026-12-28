@@ -18,7 +18,7 @@ class BundledAdapters(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_native_receipts_match_the_supplied_drivers(self):
-        for suffix, driver, count in (("notes.text", notes_adapter, 12),
+        for suffix, driver, count in (("notes.text", notes_adapter, 18),
                                       ("safari.tabs", safari_adapter, 7),
                                       ("logic10.live", logic_adapter, 48)):
             with self.subTest(suffix=suffix):
