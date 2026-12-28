@@ -39,3 +39,23 @@ class AudioUnits(unittest.TestCase):
         listing, gaps = self.inspect([], "other")
         self.assertIn(discover.NO_INTERFACE, gaps)
         self.assertFalse(listing["sources"])
+
+    def test_xcode_commands_are_distinct_and_not_proven(self):
+        definitions = [{"XCSourceEditorCommandName": "Align",
+                        "XCSourceEditorCommandIdentifier": key} for key in ["one", "two"]]
+        self.path.write_bytes(plistlib.dumps({"CFBundleIdentifier": "example.commands",
+            "NSExtension": {"NSExtensionPointIdentifier": "com.apple.dt.Xcode.extension.source-editor",
+                            "NSExtensionAttributes": {"XCSourceEditorCommandDefinitions": definitions}}}))
+        app, parts, gaps = discover.macos_app(self.app)
+        listing = inventory.merge(app, parts)
+        self.assertEqual(inventory.coverage(listing)["open"], 2)
+        self.assertEqual({f["detail"] for f in listing["functions"]}, {"one", "two"})
+        self.assertTrue(any("unverified" in g for g in gaps))
+
+    def test_photo_and_browser_hosts(self):
+        for point in ["com.apple.photo-editing", "com.apple.Safari.web-extension"]:
+            self.path.write_bytes(plistlib.dumps({"CFBundleIdentifier": "example.extension",
+                "NSExtension": {"NSExtensionPointIdentifier": point}}))
+            app, parts, gaps = discover.macos_app(self.app)
+            self.assertEqual(inventory.coverage(inventory.merge(app, parts))["open"], 1)
+            self.assertTrue(any("unverified" in g for g in gaps))
