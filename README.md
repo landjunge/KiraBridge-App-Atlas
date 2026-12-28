@@ -84,6 +84,8 @@ Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
 
+Das [ColorSync-Dienstprogramm](https://support.apple.com/de-de/guide/colorsync-utility/welcome/mac) liest ICC-Profilnamen, Farbmodelle und Kanalzahlen. Zum Einbetten verwendet die Karte `macos.sips` die Aktion `embed-profile` mit einem zum Bild passenden Farbmodell. Für einen Farbraumwechsel dient `match-profile`.
+
 Die [Schriftsammlung](https://support.apple.com/de-de/guide/font-book/welcome/mac) ist als „Font Book“ und unter ihrem deutschen Namen auffindbar. Die Karte liest Familien, Schnitte und Dateipfade. Sie ändert keine installierte Schrift.
 
 Lexikon unterscheidet leere Eingaben (`word required`) von fehlenden Einträgen (`no definition`). Beide Fälle lassen die Zieldatei unangetastet.
