@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "electric88": "/Applications/Waves/Applications V15/Electric88.app",
     "electric200": "/Applications/Waves/Applications V15/Electric200.app",
     "electric-grand": "/Applications/Waves/Applications V15/Electric Grand 80.app",
     "djay": "/Applications/djay Pro.app",
