@@ -1,0 +1,118 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Test.shapr": {
+      "base64": "UEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAd29ya3NwYWNlZml4dHVyZVBLAQIUAxQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAAAAAAAAAAACAAQAAAAB3b3Jrc3BhY2VQSwUGAAAAAAEAAQA3AAAALgAAAAAA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Test.shapr",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "files=1 dwg=0 png=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.shapr": {
+      "base64": "UEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAd29ya3NwYWNlZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAucG5nZml4dHVyZVBLAQIUAxQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAAAAAAAAAAACAAQAAAAB3b3Jrc3BhY2VQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAEuAAAAZHJhd2luZ3MvMC5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAFhAAAAZHJhd2luZ3MvMC5wbmdQSwUGAAAAAAMAAwCvAAAAlAAAAAAA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Test.shapr",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "files=3 dwg=1 png=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.shapr": {
+      "base64": "UEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAd29ya3NwYWNlZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzEuZHdnZml4dHVyZVBLAQIUAxQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAAAAAAAAAAACAAQAAAAB3b3Jrc3BhY2VQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAEuAAAAZHJhd2luZ3MvMC5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAFhAAAAZHJhd2luZ3MvMS5kd2dQSwUGAAAAAAMAAwCvAAAAlAAAAAAA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Test.shapr",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "files=3 dwg=2 png=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.shapr": {
+      "base64": "UEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAd29ya3NwYWNlZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzEuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzIuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAucG5nZml4dHVyZVBLAQIUAxQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAAAAAAAAAAACAAQAAAAB3b3Jrc3BhY2VQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAEuAAAAZHJhd2luZ3MvMC5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAFhAAAAZHJhd2luZ3MvMS5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAGUAAAAZHJhd2luZ3MvMi5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAHHAAAAZHJhd2luZ3MvMC5wbmdQSwUGAAAAAAUABQAnAQAA+gAAAAAA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Test.shapr",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "files=5 dwg=3 png=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.shapr": {
+      "base64": "UEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAd29ya3NwYWNlZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzAuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzEuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzIuZHdnZml4dHVyZVBLAwQUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAGRyYXdpbmdzLzMuZHdnZml4dHVyZVBLAQIUAxQAAAAAAAAAIQDuQOUFBwAAAAcAAAAJAAAAAAAAAAAAAACAAQAAAAB3b3Jrc3BhY2VQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAEuAAAAZHJhd2luZ3MvMC5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAFhAAAAZHJhd2luZ3MvMS5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAGUAAAAZHJhd2luZ3MvMi5kd2dQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADgAAAAAAAAAAAAAAgAHHAAAAZHJhd2luZ3MvMy5kd2dQSwUGAAAAAAUABQAnAQAA+gAAAAAA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Test.shapr",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "files=5 dwg=4 png=0\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Test.shapr": "invalid",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Test.shapr",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 144 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 145 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -125,6 +125,8 @@ Mylio 24.3.7758 meldet in XMP-Dateien (UTF-8 bis 8 MiB) die Präsenz von sieben 
 Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im Verzeichnis eines .note-Archivs bis 32 MiB. Ein Stammordner mit Session.plist und metadata.plist ist erforderlich. Die Prüfung entpackt keine Inhalte und bestätigt keine Lesbarkeit der Notiz.
 
 OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, version oder help BEFEHL. Die Ausgabe ist die erste Zeile der lokalen Antwort. Nur die geprüfte orbctl-Datei wird verwendet. Keine Maschine wird gestartet oder geändert.
+
+Shapr3D 5.730.0 zählt Dateien sowie DWG- und PNG-Einträge unter drawings/ in lokalen .shapr-Archiven bis 32 MiB. Ein nicht leerer workspace-Eintrag ist erforderlich. Das Archiv bleibt gepackt. Geometrie und Lesbarkeit werden nicht geprüft.
 
 RØDE Central 2.0.103 exportiert die Geräteliste samt Funktionen aus einer lokalen Kopie von devices.json oder devices_mackie.json als XML-Plist. Die Einträge beschreiben Voreinstellungen und sagen nichts über angeschlossene Geräte aus.
 

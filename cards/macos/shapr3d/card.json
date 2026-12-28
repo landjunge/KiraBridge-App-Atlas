@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.shapr3d.shapr",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.shapr3d.shapr",
+  "name": "Shapr3D"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "5.730.0",
+    "build": "7613"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "shapr3d.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Shapr3D Projektarchiv prüfen",
+   "intents": {
+    "de": [
+     "Shapr3D Projektarchiv prüfen"
+    ],
+    "en": [
+     "inspect Shapr3D project archive"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shapr3d-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled Shapr3D sample project archive layout"
+  ]
+ }
+}

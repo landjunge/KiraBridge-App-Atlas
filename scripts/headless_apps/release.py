@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "shapr3d": "/Applications/Shapr3D.app",
     "rodecentral": "/Applications/RODE Central.app",
     "qlmarkdown": "/Applications/QLMarkdown.app",
     "prsdallas": "/Applications/Waves/Applications V15/PRS Dallas.app",
