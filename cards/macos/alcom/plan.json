@@ -1,0 +1,130 @@
+{
+ "project.info": {
+  "positive": [
+   {
+    "files": {
+     "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+     "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+     "Project/Packages/org.example.unit1/package.json": "{\"name\": \"org.example.unit1\", \"version\": \"1.1.0\"}",
+     "Project/Assets/keep": "unchanged",
+     "Project/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2022.3.1f1\n"
+    },
+    "values": {
+     "source": "Project",
+     "target": "report.json"
+    },
+    "expect": [
+     {
+      "file": "report.json",
+      "is": "equals",
+      "text": "{\"unity_version\":\"2022.3.1f1\",\"packages\":[{\"name\":\"org.example.unit1\",\"installed\":\"1.1.0\",\"locked\":null,\"requested\":[]}]}\n"
+     }
+    ],
+    "refused": false
+   },
+   {
+    "files": {
+     "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+     "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+     "Project/Packages/org.example.unit2/package.json": "{\"name\": \"org.example.unit2\", \"version\": \"1.2.0\"}",
+     "Project/Assets/keep": "unchanged",
+     "Project/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2022.3.2f1\n"
+    },
+    "values": {
+     "source": "Project",
+     "target": "report.json"
+    },
+    "expect": [
+     {
+      "file": "report.json",
+      "is": "equals",
+      "text": "{\"unity_version\":\"2022.3.2f1\",\"packages\":[{\"name\":\"org.example.unit2\",\"installed\":\"1.2.0\",\"locked\":null,\"requested\":[]}]}\n"
+     }
+    ],
+    "refused": false
+   },
+   {
+    "files": {
+     "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+     "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+     "Project/Packages/org.example.unit3/package.json": "{\"name\": \"org.example.unit3\", \"version\": \"1.3.0\"}",
+     "Project/Assets/keep": "unchanged",
+     "Project/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2022.3.3f1\n"
+    },
+    "values": {
+     "source": "Project",
+     "target": "report.json"
+    },
+    "expect": [
+     {
+      "file": "report.json",
+      "is": "equals",
+      "text": "{\"unity_version\":\"2022.3.3f1\",\"packages\":[{\"name\":\"org.example.unit3\",\"installed\":\"1.3.0\",\"locked\":null,\"requested\":[]}]}\n"
+     }
+    ],
+    "refused": false
+   },
+   {
+    "files": {
+     "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+     "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+     "Project/Packages/org.example.unit4/package.json": "{\"name\": \"org.example.unit4\", \"version\": \"1.4.0\"}",
+     "Project/Assets/keep": "unchanged",
+     "Project/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2022.3.4f1\n"
+    },
+    "values": {
+     "source": "Project",
+     "target": "report.json"
+    },
+    "expect": [
+     {
+      "file": "report.json",
+      "is": "equals",
+      "text": "{\"unity_version\":\"2022.3.4f1\",\"packages\":[{\"name\":\"org.example.unit4\",\"installed\":\"1.4.0\",\"locked\":null,\"requested\":[]}]}\n"
+     }
+    ],
+    "refused": false
+   },
+   {
+    "files": {
+     "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+     "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+     "Project/Packages/org.example.unit5/package.json": "{\"name\": \"org.example.unit5\", \"version\": \"1.5.0\"}",
+     "Project/Assets/keep": "unchanged",
+     "Project/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2022.3.5f1\n"
+    },
+    "values": {
+     "source": "Project",
+     "target": "report.json"
+    },
+    "expect": [
+     {
+      "file": "report.json",
+      "is": "equals",
+      "text": "{\"unity_version\":\"2022.3.5f1\",\"packages\":[{\"name\":\"org.example.unit5\",\"installed\":\"1.5.0\",\"locked\":null,\"requested\":[]}]}\n"
+     }
+    ],
+    "refused": false
+   }
+  ],
+  "negative": {
+   "files": {
+    "Project/Packages/manifest.json": "{\"dependencies\":{}}",
+    "Project/Packages/vpm-manifest.json": "{\"dependencies\":{},\"locked\":{}}",
+    "Project/Packages/org.example.unit0/package.json": "{\"name\": \"org.example.unit0\", \"version\": \"1.0.0\"}",
+    "Project/Assets/keep": "unchanged"
+   },
+   "values": {
+    "source": "Project",
+    "target": "report.json"
+   },
+   "expect": [
+    {
+     "file": "report.json",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
