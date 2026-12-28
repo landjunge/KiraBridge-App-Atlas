@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "0 | Volume | min 0 | max 1 | unit - | default 1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "mod rate",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "44 | Mod Rate | min 0.4 | max 3.2 | unit Hz | default 1.8\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "EQ Level",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "24 | EQ Level | min -20 | max 20 | unit dB | default 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "90",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "90 | Crush Depth | min 16 | max 4 | unit bits | default 10\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "108",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "108 | Cab Mix | min 0 | max 100 | unit % | default 100\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "Mod R",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
