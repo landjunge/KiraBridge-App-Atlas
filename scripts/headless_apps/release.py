@@ -10,11 +10,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from appatlas import release  # noqa: E402
+from appatlas import release
 
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "rodecentral": "/Applications/RODE Central.app",
     "qlmarkdown": "/Applications/QLMarkdown.app",
     "prsdallas": "/Applications/Waves/Applications V15/PRS Dallas.app",
     "prsv9": "/Applications/Waves/Applications V15/PRS V9.app",
@@ -127,6 +128,13 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
+        if folder == "rodecentral":
+            # This route runs only system plutil. KiraBridge ranks it against macOS.
+            if read(app, "CFBundleIdentifier") != "com.rode.rodecentral":
+                raise ValueError("Unexpected RODE Central installation")
+            version, build = (subprocess.check_output(["/usr/bin/sw_vers", flag],
+                                                      text=True).strip()
+                              for flag in ("-productVersion", "-buildVersion"))
         path = Path("cards/macos") / folder / "card.json"
         card = json.loads(path.read_text(encoding="utf-8"))
         card["compat"]["builds"] = [{"version": version, "build": build}]

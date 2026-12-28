@@ -1,0 +1,73 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.rode.rodecentral",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.rode.rodecentral",
+  "name": "RODE Central"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "export-devices",
+   "capability": "rodecentral.export-devices",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Gerätekatalog mit Funktionen aus RODE Central als XML exportieren",
+   "intents": {
+    "de": [
+     "Gerätekatalog mit Funktionen aus RODE Central als XML exportieren"
+    ],
+    "en": [
+     "export RODE Central device catalog with features as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "parameters.devices.defaultValue.value",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "RODE Central bundled device catalog structure"
+  ]
+ }
+}

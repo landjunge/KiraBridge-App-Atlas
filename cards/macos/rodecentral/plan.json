@@ -1,0 +1,298 @@
+{
+ "export-devices": {
+  "positive": [
+   {
+    "files": {
+     "devices.json": "{\"parameters\": {\"devices\": {\"defaultValue\": {\"value\": [{\"name\": \"Ger\\u00e4t 0\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}]}}}, \"other\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "devices.json",
+     "target": "Devices.plist"
+    },
+    "expect": [
+     {
+      "file": "Devices.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name": "Gerät 0",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "devices.json": "{\"parameters\": {\"devices\": {\"defaultValue\": {\"value\": [{\"name\": \"Ger\\u00e4t 0\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 1\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}]}}}, \"other\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "devices.json",
+     "target": "Devices.plist"
+    },
+    "expect": [
+     {
+      "file": "Devices.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name": "Gerät 0",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 1",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "devices.json": "{\"parameters\": {\"devices\": {\"defaultValue\": {\"value\": [{\"name\": \"Ger\\u00e4t 0\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 1\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 2\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}]}}}, \"other\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "devices.json",
+     "target": "Devices.plist"
+    },
+    "expect": [
+     {
+      "file": "Devices.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name": "Gerät 0",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 1",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 2",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "devices.json": "{\"parameters\": {\"devices\": {\"defaultValue\": {\"value\": [{\"name\": \"Ger\\u00e4t 0\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 1\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 2\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 3\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}]}}}, \"other\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "devices.json",
+     "target": "Devices.plist"
+    },
+    "expect": [
+     {
+      "file": "Devices.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name": "Gerät 0",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 1",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 2",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 3",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "devices.json": "{\"parameters\": {\"devices\": {\"defaultValue\": {\"value\": [{\"name\": \"Ger\\u00e4t 0\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 1\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 2\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 3\", \"enabled\": false, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}, {\"name\": \"Ger\\u00e4t 4\", \"enabled\": true, \"features\": [{\"type\": \"device\", \"features\": [\"deviceDetails\"]}]}]}}}, \"other\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "devices.json",
+     "target": "Devices.plist"
+    },
+    "expect": [
+     {
+      "file": "Devices.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name": "Gerät 0",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 1",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 2",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 3",
+        "enabled": false,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Gerät 4",
+        "enabled": true,
+        "features": [
+         {
+          "type": "device",
+          "features": [
+           "deviceDetails"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "devices.json": "{\"parameters\": {}}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "devices.json",
+    "target": "Devices.plist"
+   },
+   "expect": [
+    {
+     "file": "Devices.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
