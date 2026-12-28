@@ -1,0 +1,403 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.okatbest.boop",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.okatbest.boop",
+  "name": "Boop"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.4.0",
+    "build": "21"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "upcase",
+   "capability": "boop.upcase",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Text in Großbuchstaben umwandeln",
+   "intents": {
+    "de": [
+     "Text in Großbuchstaben umwandeln"
+    ],
+    "en": [
+     "uppercase text"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "Upcase",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "downcase",
+   "capability": "boop.downcase",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Text in Kleinbuchstaben umwandeln",
+   "intents": {
+    "de": [
+     "Text in Kleinbuchstaben umwandeln"
+    ],
+    "en": [
+     "lowercase text"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "Downcase",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "capability": "boop.trim",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Leerraum am Textrand entfernen",
+   "intents": {
+    "de": [
+     "Leerraum am Textrand entfernen"
+    ],
+    "en": [
+     "trim whitespace"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "Trim",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reverselines",
+   "capability": "boop.reverselines",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Zeilenfolge umkehren",
+   "intents": {
+    "de": [
+     "Zeilenfolge umkehren"
+    ],
+    "en": [
+     "reverse line order"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "ReverseLines",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "markdownquote",
+   "capability": "boop.markdownquote",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Zeilen als Markdown-Zitat formatieren",
+   "intents": {
+    "de": [
+     "Zeilen als Markdown-Zitat formatieren"
+    ],
+    "en": [
+     "quote Markdown lines"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "MarkdownQuote",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "removeduplicates",
+   "capability": "boop.removeduplicates",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Doppelte Zeilen entfernen",
+   "intents": {
+    "de": [
+     "Doppelte Zeilen entfernen"
+    ],
+    "en": [
+     "remove duplicate lines"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "RemoveDuplicates",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formatjson",
+   "capability": "boop.formatjson",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "JSON übersichtlich formatieren",
+   "intents": {
+    "de": [
+     "JSON übersichtlich formatieren"
+    ],
+    "en": [
+     "pretty print JSON"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "FormatJSON",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minifyjson",
+   "capability": "boop.minifyjson",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "JSON kompakt speichern",
+   "intents": {
+    "de": [
+     "JSON kompakt speichern"
+    ],
+    "en": [
+     "minify JSON"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "MinifyJSON",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urlencode",
+   "capability": "boop.urlencode",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "URL-Komponente kodieren",
+   "intents": {
+    "de": [
+     "URL-Komponente kodieren"
+    ],
+    "en": [
+     "encode URL component"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "URLEncode",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urldecode",
+   "capability": "boop.urldecode",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "URL-Komponente dekodieren",
+   "intents": {
+    "de": [
+     "URL-Komponente dekodieren"
+    ],
+    "en": [
+     "decode URL component"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boop-text",
+     "stdout": "{target}",
+     "args": [
+      "URLDecode",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Installed Boop resources/scripts"
+  ]
+ }
+}

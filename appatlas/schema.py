@@ -343,6 +343,13 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("book_title") == {"type": "text"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local EPUB is reviewed")
+            if tool == "boop-text":
+                names = ("Upcase", "Downcase", "Trim", "ReverseLines", "MarkdownQuote",
+                         "RemoveDuplicates", "FormatJSON", "MinifyJSON", "URLEncode", "URLDecode")
+                need(route["args"] in [[m, "{source}"] for m in names] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Boop text file is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]

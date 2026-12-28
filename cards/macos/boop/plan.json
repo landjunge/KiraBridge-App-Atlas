@@ -1,0 +1,1076 @@
+{
+ "upcase": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " ÖL\nZWEI\nZWEI\nENDE "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " A & B\nZWEI\nZWEI\nENDE "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " ZWEI/WÖRTER\nZWEI\nZWEI\nENDE "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " 10%\nZWEI\nZWEI\nENDE "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " A+B\nZWEI\nZWEI\nENDE "
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "downcase": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " öl\nzwei\nzwei\nende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " a & b\nzwei\nzwei\nende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " zwei/wörter\nzwei\nzwei\nende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " 10%\nzwei\nzwei\nende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " a+b\nzwei\nzwei\nende "
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "trim": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Öl\nZwei\nZwei\nEnde"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "A & B\nZwei\nZwei\nEnde"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Zwei/Wörter\nZwei\nZwei\nEnde"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "10%\nZwei\nZwei\nEnde"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "a+b\nZwei\nZwei\nEnde"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "reverselines": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Ende \nZwei\nZwei\n Öl"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Ende \nZwei\nZwei\n A & B"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Ende \nZwei\nZwei\n Zwei/Wörter"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Ende \nZwei\nZwei\n 10%"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Ende \nZwei\nZwei\n a+b"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "markdownquote": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": ">  Öl\n> Zwei\n> Zwei\n> Ende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": ">  A & B\n> Zwei\n> Zwei\n> Ende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": ">  Zwei/Wörter\n> Zwei\n> Zwei\n> Ende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": ">  10%\n> Zwei\n> Zwei\n> Ende "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": ">  a+b\n> Zwei\n> Zwei\n> Ende "
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "removeduplicates": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " Öl\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " A & B\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " Zwei/Wörter\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " 10%\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " a+b\nZwei\nEnde "
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "formatjson": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "{\"text\": \"\\u00d6l\", \"n\": 5}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\n  \"text\": \"Öl\",\n  \"n\": 5\n}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\"text\": \"A & B\", \"n\": 5}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\n  \"text\": \"A & B\",\n  \"n\": 5\n}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\"text\": \"Zwei/W\\u00f6rter\", \"n\": 5}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\n  \"text\": \"Zwei/Wörter\",\n  \"n\": 5\n}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\"text\": \"10%\", \"n\": 5}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\n  \"text\": \"10%\",\n  \"n\": 5\n}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\"text\": \"a+b\", \"n\": 5}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\n  \"text\": \"a+b\",\n  \"n\": 5\n}"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": "{",
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "minifyjson": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "{\n  \"text\": \"\\u00d6l\",\n  \"n\": 5\n}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\"text\":\"Öl\",\"n\":5}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\n  \"text\": \"A & B\",\n  \"n\": 5\n}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\"text\":\"A & B\",\"n\":5}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\n  \"text\": \"Zwei/W\\u00f6rter\",\n  \"n\": 5\n}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\"text\":\"Zwei/Wörter\",\"n\":5}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\n  \"text\": \"10%\",\n  \"n\": 5\n}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\"text\":\"10%\",\"n\":5}"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "{\n  \"text\": \"a+b\",\n  \"n\": 5\n}",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "{\"text\":\"a+b\",\"n\":5}"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": "{",
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "urlencode": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": " Öl\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "%20%C3%96l%0AZwei%0AZwei%0AEnde%20"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " A & B\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "%20A%20%26%20B%0AZwei%0AZwei%0AEnde%20"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " Zwei/Wörter\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "%20Zwei%2FW%C3%B6rter%0AZwei%0AZwei%0AEnde%20"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " 10%\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "%2010%25%0AZwei%0AZwei%0AEnde%20"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": " a+b\nZwei\nZwei\nEnde ",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "%20a%2Bb%0AZwei%0AZwei%0AEnde%20"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "urldecode": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "%20%C3%96l%0AZwei%0AZwei%0AEnde%20",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " Öl\nZwei\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "%20A%20%26%20B%0AZwei%0AZwei%0AEnde%20",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " A & B\nZwei\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "%20Zwei%2FW%C3%B6rter%0AZwei%0AZwei%0AEnde%20",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " Zwei/Wörter\nZwei\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "%2010%25%0AZwei%0AZwei%0AEnde%20",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " 10%\nZwei\nZwei\nEnde "
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "%20a%2Bb%0AZwei%0AZwei%0AEnde%20",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": " a+b\nZwei\nZwei\nEnde "
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": "%GG",
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
