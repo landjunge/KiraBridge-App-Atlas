@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.printcenter",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.printcenter",
-  "name": "Druckzentrum"
+  "name": "Print Center (Druckzentrum)"
  },
  "compat": {
   "builds": [

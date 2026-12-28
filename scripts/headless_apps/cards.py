@@ -345,13 +345,13 @@ card("directory-utility", "com.apple.DirectoryUtility", "Verzeichnisdienste",
 TEXTS = (("kurz.txt", "Nordlicht 47\n"), ("zeilen.txt", "Zeile\n" * 40),
          ("seiten.txt", "Seite um Seite\n" * 200), ("umlaute.txt", "Grüße aus Köln äöüß\n"),
          ("breit.txt", "Wort " * 300 + "\n"))
-card("print-center", "com.apple.printcenter", "Druckzentrum", ["man cupsfilter"], [
+card("print-center", "com.apple.printcenter", "Print Center (Druckzentrum)", ["man cupsfilter"], [
     from_file("print-preview", "Textdatei als Druck-PDF erzeugen",
               ["Text so als PDF wie beim Drucken", "Druckvorschau als PDF"],
               ["render a text file to a printable PDF"], "cupsfilter", ["{source}"],
               [(n, c, {}, {}) for n, c in TEXTS], "printable_pdf", ("fehlt.txt", None, {}),
               target="A/out.pdf"),
-])
+], version=2)
 card("simulator", "com.apple.iphonesimulator", "Simulator", ["xcrun simctl help list"], [
     plain(aid, title, de, en, "simctl", ["list", "-j", kind], "simulator_entries", key=kind)
     for aid, title, de, en, kind in (
