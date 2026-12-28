@@ -63,10 +63,14 @@ class Mail(Documents):
         return reply["value"] if reply["ok"] else None
 
     def exists(self, chain):
-        return jxa.call(self.bundle, "exists", {"object": chain})["value"] is True
+        reply = jxa.call(self.bundle, "exists", {"object": chain})
+        if not reply["ok"] or not isinstance(reply["value"], bool):
+            raise RuntimeError("could not verify Mail object existence")
+        return reply["value"]
 
     def setup(self):
         self.tag = f"AppAtlas-{uuid.uuid4().hex[:8]}"
+        self.drafts = {}
         self.signatures, self.count = [], 0
         self.control = self.signature("Kontrolle")
 
@@ -81,6 +85,7 @@ class Mail(Documents):
         self.count += 1
         subject = f"{self.tag}-Entwurf-{self.count}"
         ident = str(self.make("outgoing message", {"subject": subject, "visible": False}))
+        self.drafts[ident] = {subject}
         self.own.add(ident)
         return ident, subject
 
@@ -123,6 +128,7 @@ class Mail(Documents):
         def set_subject(number):
             ident, _ = self.draft()
             value = f"{self.tag}-Betreff-{number}"
+            self.drafts[ident].add(value)
             chain = ref("outgoing message", ident)
             return ({"object": ident, "value": value},
                     lambda reply: self.read(chain, "subject") == value)
@@ -190,12 +196,17 @@ class Mail(Documents):
             if self.exists(chain):
                 jxa.call(self.bundle, "delete", {"object": chain})
         left = [name for name in self.signatures if self.exists(ref("signature", name))]
-        if self.started:  # drafts exist only in the running app
-            import subprocess
-
-            subprocess.run(["/usr/bin/osascript", "-e",
-                            f'tell application id "{self.app_id}" to quit'],
-                           check=True, capture_output=True, timeout=30)
+        for ident, subjects in self.drafts.items():
+            chain = ref("outgoing message", ident)
+            if not self.exists(chain):
+                continue
+            if (self.read(chain, "subject") not in subjects
+                    or self.read(chain, "visible") is not False):
+                raise RuntimeError("test draft changed or is visible, left open")
+            reply = jxa.call(self.bundle, "command.close", {
+                "direct": {"$object": chain}, "arguments": {"saving": "no"}})
+            if not reply["ok"] or self.exists(chain):
+                raise RuntimeError("could not confirm test draft closed")
         if left:
             raise RuntimeError(f"test signatures left: {left}")
 
