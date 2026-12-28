@@ -278,6 +278,15 @@ class RobotTests(unittest.TestCase):
             self.assertIsNone(gap)
             self.assertEqual(["topic.phtabc123456"], [f["id"] for f in part["functions"]])
 
+    def test_music_guide_does_not_require_media_access(self):
+        with tempfile.TemporaryDirectory() as cache:
+            path = Path(cache) / "music.de.1.5-mac-15.0.html"
+            path.write_text('<a href="/guide/music/musabc123456/1.5/mac/15.0">Wiedergabelisten</a>')
+            part, gap = handbook.load({"id": "com.apple.Music", "version": "1.5.6"},
+                                      "de", "15.7", cache, fetch=False)
+            self.assertIsNone(gap)
+            self.assertEqual(["topic.musabc123456"], [f["id"] for f in part["functions"]])
+
     def test_quicktime_guide_does_not_require_media_access(self):
         with tempfile.TemporaryDirectory() as cache:
             path = Path(cache) / "quicktime-player.de.10.5-mac-15.0.html"

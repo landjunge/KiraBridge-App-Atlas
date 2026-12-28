@@ -68,6 +68,21 @@ class StepTests(unittest.TestCase):
         with self.assertRaises(pathway.Stop):
             resolve("com.apple.Notes", route, "container", "fehlt", call, words)
 
+    def test_numeric_app_ids_cross_the_card_boundary_as_text(self):
+        from appatlas.apps import music, mail
+        for app, cls, module in (("Music", "EQ preset", music), ("TV", "user playlist", music),
+                                 ("mail", "outgoing message", mail)):
+            route = {"kind": "apple_event", "class": cls, "command": "exists"}
+            for given in ("4437", "Atlas"):
+                def read(operation, params):
+                    key = "name" if given == "Atlas" else "id"
+                    return {"ok": key in params["object"][0], "value": 4437}
+
+                value = pathway.resolve("com.apple." + app, route, "object", given, read, {})
+                self.assertEqual(value, "4437")
+                _, params = module.translate(route, {"object": value})
+                self.assertEqual(params["object"][0]["id"], 4437)
+
     def test_several_objects_without_default_are_reported_not_guessed(self):
         def call(operation, params):
             return {"ok": True, "value": ["a", "b"]}
