@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "0 | Unison Voices | min 2 | max 8 | unit voices | default 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "parta oscillator1 multi",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "287 | PartA Oscillator1 Multi | min 0 | max 1 | unit - | default 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "PartA Tune",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "12 | PartA Tune | min -7 | max 7 | unit cent | default 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "300",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "300 | PartA Cutoff 2 | min 0 | max 100 | unit % | default 100\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "686",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "686 | Morph 4 Ctrl Assign | min 0 | max 1 | unit - | default 0\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "PartA Oscillator1 Mod De",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

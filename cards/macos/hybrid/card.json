@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.hybrid.standalone",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.Hybrid.standalone",
+  "name": "Hybrid"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.0.0",
+    "build": "1.0.0"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "hybrid.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Hybrid VST-Parameter nach Nummer oder eindeutigem Namen nachschlagen",
+   "intents": {
+    "de": [
+     "Hybrid VST-Parameter nach Nummer oder eindeutigem Namen nachschlagen"
+    ],
+    "en": [
+     "look up a Hybrid VST parameter by number or unique name"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "hybrid-info",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Hybrid SYParameters.txt"
+  ]
+ }
+}
