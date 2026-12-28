@@ -9,6 +9,7 @@ from pathlib import Path
 GUIDES = {"com.apple.Notes": "notes", "com.apple.finder": "mac-help",
           "com.apple.AddressBook": "contacts",
           "com.apple.audio.AudioMIDISetup": "audio-midi-setup",
+          "com.apple.Dictionary": "dictionary",
           "com.apple.TV": "tvapp-mac",
           "com.apple.iCal": "calendar", "com.apple.TextEdit": "textedit",
           "com.apple.Photos": "photos",
@@ -35,6 +36,14 @@ def topics(page, guide):
         title = " ".join(html.unescape(title).split())
         if match and title:
             found.setdefault(match[1], (title, url.split("#")[0]))
+    if not found:
+        # Single-page guides expose tasks as expandable headings, without article links.
+        for tag, label in re.findall(r"<h2\b([^>]*)>(.*?)</h2>", page, re.S):
+            attrs = {key: value for key, _, value in ATTRIBUTE.findall(tag)}
+            match = re.fullmatch(r"aria-(apd[0-9a-f]{6,})", attrs.get("aria-controls", ""))
+            title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", label)).split())
+            if match and title and attrs.get("class") == "Name":
+                found.setdefault(match[1], (title, "#" + match[1]))
     return found
 
 
@@ -84,5 +93,5 @@ def load(app, locale, os_version, cache, fetch=True):
         return None, "user guide page had no readable topics"
     name = f"{guide}: {url}"
     return {"sources": [{"kind": "handbook", "name": name}],
-            "functions": [{"id": f"topic.{key}", "title": title, "detail": link, "sources": [name]}
+            "functions": [{"id": f"topic.{key}", "title": title, "detail": url + link if link.startswith("#") else link, "sources": [name]}
                           for key, (title, link) in sorted(found.items())]}, gap

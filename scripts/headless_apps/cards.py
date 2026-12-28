@@ -481,7 +481,7 @@ card("dictionary", "com.apple.Dictionary", "Lexikon", ["Apple Dictionary Service
               "word", TEXT, "atlas-dictionary", ["define", "{word}"], "definition_of",
               [(w, {"word": w}) for w in ("Haus", "Baum", "Fahrrad", "Wasser", "Brücke")],
               "qqxzzvq"),
-])
+], version=2)
 
 
 def installed(face):

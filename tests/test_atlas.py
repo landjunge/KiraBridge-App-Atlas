@@ -319,6 +319,12 @@ class RobotTests(unittest.TestCase):
                 "href='https://support.apple.com/de-de/guide/notes/apd1234567/4.12/mac/15.0'>x</a>"
                 '<a href="https://support.apple.com/guide/other/apd7654321/mac">other</a>')
         self.assertEqual(["apd1234567"], list(handbook.topics(page, "notes")))
+
+    def test_single_page_handbook_excludes_footer(self):
+        page = ('<h2 class="Name" aria-controls="aria-apd1234567">Word &amp; text</h2>'
+                '<h2 class="ac-gf-label">Footer</h2>')
+        self.assertEqual(handbook.topics(page, "dictionary"),
+                         {"apd1234567": ("Word & text", "#apd1234567")})
         self.assertEqual("4.12/mac/15.0", handbook.guide_version("notes", "4.12.7", "15.7.4"))
         self.assertEqual("15.0/mac/15.0", handbook.guide_version("mac-help", "15.5", "15.7.4"))
 

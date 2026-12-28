@@ -84,6 +84,8 @@ Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
 
+Lexikon unterscheidet leere Eingaben (`word required`) von fehlenden Einträgen (`no definition`). Beide Fälle lassen die Zieldatei unangetastet.
+
 Audio-MIDI-Setup ist auch als „Audio MIDI Setup“ auffindbar. Die Karte exportiert die Audiogeräte als JSON. Der Robot berücksichtigt das [Apple-Handbuch](https://support.apple.com/de-de/guide/audio-midi-setup/welcome/mac). Wenn die Suche über Titel und Stichwörter nichts findet, prüft Atlas auch die vollständigen Formulierungen aus der Karte. Mehrdeutige Treffer erfordern eine Auswahl.
 
 Die Simulator-Karte exportiert Gerätetypen, Laufzeiten und den Status der eingerichteten Geräte als JSON. Der Statusbericht enthält lokale Gerätenamen, Kennungen und Pfade. Er bleibt in der gewählten Datei. Bei der Freigabe prüft Atlas die Zuordnung gegen die Metadaten von CoreSimulator. Die Karte startet und löscht keine Geräte.
