@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 128 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 129 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -103,6 +103,8 @@ iTerm 3.6.6 liest die Standardfarben der elf integrierten Farbvorlagen. Eingabe 
 iZotope RX 12 Audio Editor 12.0.0 liest Presets bis 8 MiB nach Inhalt. XML liefert Modul, Preset-Version und Anzahl der Param-Elemente. Bei JSON-Modulketten mit .xml-Endung zählt die Karte die Aktionsblöcke ohne sie zu öffnen oder auszuführen.
 
 Keka 1.5.1 erhält zwei lokale XZ-Dateiaktionen. Das Systemwerkzeug compression_tool komprimiert. Der LZMA-Adapter entpackt genau einen XZ-Datenstrom bis 16 MiB je Ein- und Ausgabe mit 64 MiB Dekodierlimit. Beide schreiben nur neue Dateien. Die Oberfläche und internen Sandbox-Helfer werden nicht gestartet.
+
+KieselWesen 0.1.0 exportiert aus einer JSON-Laufdatei bis 8 MiB einen Graphen mit Knoten-IDs, Kanten und Stärken. Die Karte lehnt doppelte oder fehlende Verweise ab und übernimmt keine Ereignisprotokolle, Vorschläge oder Lernhistorie.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 

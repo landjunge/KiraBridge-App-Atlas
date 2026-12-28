@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.de.netzwerkpunkt.kieselwesen",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "de.netzwerkpunkt.kieselwesen",
+  "name": "KieselWesen"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "0.1.0",
+    "build": "0.1.0"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "export",
+   "capability": "kiesel.export",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "KieselWesen Lauf als JSON-Graph exportieren",
+   "intents": {
+    "de": [
+     "KieselWesen Lauf als JSON-Graph exportieren"
+    ],
+    "en": [
+     "export a KieselWesen run as a JSON graph"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "kiesel-graph",
+     "stdout": "{target}",
+     "args": [
+      "export",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "KieselWesen graphExport.ts"
+  ]
+ }
+}
