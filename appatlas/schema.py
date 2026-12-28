@@ -498,6 +498,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local iControls file is reviewed")
+            if tool == "idle-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local IDLE file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

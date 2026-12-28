@@ -122,6 +122,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/hype/__init__.py", "tools/hype/index.py")
         if app_id == "icontrols-index":
             patterns += ("tools/icontrols/__init__.py", "tools/icontrols/index.py")
+        if app_id == "idle-index":
+            patterns += ("tools/idle/__init__.py", "tools/idle/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
