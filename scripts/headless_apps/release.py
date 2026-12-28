@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "unityhub": "/Applications/Unity Hub.app",
     "unity": "/Applications/Unity/Hub/Editor/6000.6.0f1/Unity.app",
     "ulysses": "/Applications/UlyssesMac.app",
     "turtlebeach": "/Applications/Turtle Beach.app",
