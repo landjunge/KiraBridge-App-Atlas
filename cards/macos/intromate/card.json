@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.de.totalmotion.intromatemac",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "de.totalmotion.intromatemac",
+  "name": "IntroMate"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.1.5",
+    "build": "936"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "intromate.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "IntroMate Dauer einzelner oder aller Videoeffekte lesen",
+   "intents": {
+    "de": [
+     "IntroMate Dauer einzelner oder aller Videoeffekte lesen"
+    ],
+    "en": [
+     "inspect IntroMate video clip durations by name or all"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "intromate-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "IntroMate Footage Movies"
+  ]
+ }
+}
