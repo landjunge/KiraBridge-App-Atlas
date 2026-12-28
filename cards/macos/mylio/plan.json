@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Sidecar.xmp": "<r:RDF xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:e=\"http://ns.adobe.com/exif/1.0/\" xmlns:d=\"http://purl.org/dc/elements/1.1/\"><r:Description></r:Description></r:RDF>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sidecar.xmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "creator=0 keywords=0 rating=0 date=0 latitude=0 longitude=0 regions=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sidecar.xmp": "<r:RDF xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:e=\"http://ns.adobe.com/exif/1.0/\" xmlns:d=\"http://purl.org/dc/elements/1.1/\"><r:Description e:GPSLatitude=\"QA\"></r:Description></r:RDF>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sidecar.xmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "creator=0 keywords=0 rating=0 date=0 latitude=1 longitude=0 regions=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sidecar.xmp": "<r:RDF xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:e=\"http://ns.adobe.com/exif/1.0/\" xmlns:d=\"http://purl.org/dc/elements/1.1/\"><r:Description><d:creator>QA</d:creator></r:Description></r:RDF>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sidecar.xmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "creator=1 keywords=0 rating=0 date=0 latitude=0 longitude=0 regions=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sidecar.xmp": "<r:RDF xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:e=\"http://ns.adobe.com/exif/1.0/\" xmlns:d=\"http://purl.org/dc/elements/1.1/\"><r:Description e:GPSLatitude=\"QA\"><d:creator>QA</d:creator></r:Description></r:RDF>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sidecar.xmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "creator=1 keywords=0 rating=0 date=0 latitude=1 longitude=0 regions=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sidecar.xmp": "<r:RDF xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:e=\"http://ns.adobe.com/exif/1.0/\" xmlns:d=\"http://purl.org/dc/elements/1.1/\"><r:Description><d:subject/></r:Description></r:RDF>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sidecar.xmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "creator=0 keywords=1 rating=0 date=0 latitude=0 longitude=0 regions=0\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Sidecar.xmp": "<RDF/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Sidecar.xmp",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

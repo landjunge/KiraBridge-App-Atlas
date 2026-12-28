@@ -150,6 +150,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/mpcbeats/__init__.py", "tools/mpcbeats/index.py")
         if app_id == "mpcexpansion-index":
             patterns += ("tools/mpcexpansion/__init__.py", "tools/mpcexpansion/index.py")
+        if app_id == "mylio-index":
+            patterns += ("tools/mylio/__init__.py", "tools/mylio/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
