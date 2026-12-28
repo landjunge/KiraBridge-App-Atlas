@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "flstudio": "/Applications/FL Studio 20.app",
     "ezmix": "/Applications/Toontrack/EZmix.app",
     "eos": "/Applications/Eos Family Welcome Screen.app",
     "element": "/Applications/Waves/Applications V15/Element.app",
@@ -67,6 +68,12 @@ APPS = {
 
 
 def read(app, key):
+    if key == "CFBundleShortVersionString" and app == APPS["flstudio"]:
+        import plistlib
+        info = plistlib.loads((Path(app) / "Contents/Info.plist").read_bytes())
+        if info.get("CFBundleIdentifier") != "com.image-line.flstudio":
+            raise ValueError("Unexpected FL Studio installation")
+        return info.get(key, info["CFBundleVersion"])
     return subprocess.run(["/usr/bin/plutil", "-extract", key, "raw", "-o", "-",
                            f"{app}/Contents/Info.plist"],
                           capture_output=True, text=True, check=True).stdout.strip()

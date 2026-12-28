@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 108 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 109 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -71,6 +71,8 @@ Waves Electric200 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, G
 Waves Electric88 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
 
 Waves Element kann eine Parameter-ID der installierten Element2-Tabelle nachschlagen. Der Bericht unterscheidet vollständige Wertebereiche, OmitFromMap-Verweise und fehlende Skalen.
+
+FL Studio 20 liest aus lokalen FLP-Projektköpfen die gespeicherte Version, Kanalzahl, PPQ und Datenlänge. Die Karte prüft die Blocklänge und das erste Versionsfeld, ohne Plugins oder Projekte zu öffnen. Sie prüft keine Noten oder Effekte. Bei fehlender Kurzversion dient die Bundle-Version als Versionsangabe.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 
