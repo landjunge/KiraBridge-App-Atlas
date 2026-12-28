@@ -112,6 +112,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/ovox/__init__.py", "tools/ovox/parameter.py")
         if app_id == "prssupermodels-scale":
             patterns += ("tools/prssupermodels/__init__.py", "tools/prssupermodels/parameter.py")
+        if app_id == "studioverse-scale":
+            patterns += ("tools/studioverse/__init__.py", "tools/studioverse/parameter.py")
         if app_id == "rhapsody-scale":
             patterns += ("tools/rhapsody/__init__.py", "tools/rhapsody/parameter.py")
         if app_id == "grapher-form":

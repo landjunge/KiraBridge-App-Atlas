@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "Main PARAM_INPUT",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Main PARAM_INPUT |  | -24 | 24 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "MIDI PARAM_SC_LISTENER",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "MIDI PARAM_SC_LISTENER | SC Listener | 0 | 1 | 2 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "Parallel PARAM_ENABLE_SC",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Parallel PARAM_ENABLE_SC | Enable SC | 0 | 1 | 2 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "Xover PARAM_FRQ_SUB_LOW",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Xover PARAM_FRQ_SUB_LOW | Sub-Low | 20.0 | 20000.0 | 1 | STDFreq\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "Main PARAM_IN_VU_R_CLIPPED",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Main PARAM_IN_VU_R_CLIPPED | No scale\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

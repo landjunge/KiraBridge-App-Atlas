@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "studioverse": "/Applications/Waves/Applications V15/StudioVerse Instruments.app",
     "studioone": "/Applications/Studio One 7.app",
     "stickies": f"{SYSTEM}/Stickies.app",
     "shapr3d": "/Applications/Shapr3D.app",
