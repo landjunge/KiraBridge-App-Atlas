@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.audio.audiomidisetup",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.audio.AudioMIDISetup",
-  "name": "Audio-MIDI-Setup"
+  "name": "Audio MIDI Setup"
  },
  "compat": {
   "builds": [

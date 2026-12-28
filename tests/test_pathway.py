@@ -32,6 +32,19 @@ class StepTests(unittest.TestCase):
             pathway.find_app(ITEMS, "Gibt es nicht")
         self.assertEqual(stop.exception.step, 1)
 
+    def test_audio_midi_setup_names(self):
+        for query in ("Audio-MIDI-Setup", "Audio MIDI Setup", "com.apple.audio.AudioMIDISetup"):
+            cards = pathway.find_app(ITEMS, query)
+            self.assertEqual(len(cards), 1)
+            self.assertEqual(pathway.find_action(cards, "Soundkarten auflisten")[1]["id"],
+                             "audio-devices")
+
+    def test_duplicate_declared_intents_stay_ambiguous(self):
+        cards = pathway.find_app(ITEMS, "Audio MIDI Setup")
+        with self.assertRaises(pathway.Stop) as stop:
+            pathway.find_action(cards + cards, "Soundkarten auflisten")
+        self.assertEqual(stop.exception.blocker, "mehrdeutig")
+
     def test_a_name_with_an_addition_is_also_found_without_it(self):
         for query in ("Logic Pro", "Logic Pro (offenes Projekt)", "com.apple.logic10"):
             self.assertEqual(pathway.find_app(ITEMS, query)[0]["card"]["app"]["id"],
