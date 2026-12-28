@@ -1,0 +1,234 @@
+{
+ "archive": {
+  "positive": [
+   {
+    "files": {
+     "Test.jar": {
+      "base64": "UEsDBBQAAAAAAAAAIQDy+I+pUgAAAFIAAAAOAAAARXhhbXBsZTAuY2xhc3PK/rq+AAAANwAHBwAFBwAGAQAFdmFsdWUBAAMoKUkBAAhFeGFtcGxlMAEAEGphdmEvbGFuZy9PYmplY3QGAQABAAIAAAAAAAEEAQADAAQAAAAAUEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAANAAAAcmVzL2xhYmVsLnR4dGZpeHR1cmVQSwECFAMUAAAAAAAAACEA8viPqVIAAABSAAAADgAAAAAAAAAAAAAAgAEAAAAARXhhbXBsZTAuY2xhc3NQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADQAAAAAAAAAAAAAAgAF+AAAAcmVzL2xhYmVsLnR4dFBLBQYAAAAAAgACAHcAAACwAAAAAAA="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test.jar",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "Example0.class\nres/label.txt\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.jar": {
+      "base64": "UEsDBBQAAAAAAAAAIQAcfLYIUgAAAFIAAAAOAAAARXhhbXBsZTEuY2xhc3PK/rq+AAAANwAHBwAFBwAGAQAFdmFsdWUBAAMoKUkBAAhFeGFtcGxlMQEAEGphdmEvbGFuZy9PYmplY3QGAQABAAIAAAAAAAEEAQADAAQAAAAAUEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAANAAAAcmVzL2xhYmVsLnR4dGZpeHR1cmVQSwECFAMUAAAAAAAAACEAHHy2CFIAAABSAAAADgAAAAAAAAAAAAAAgAEAAAAARXhhbXBsZTEuY2xhc3NQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADQAAAAAAAAAAAAAAgAF+AAAAcmVzL2xhYmVsLnR4dFBLBQYAAAAAAgACAHcAAACwAAAAAAA="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test.jar",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "Example1.class\nres/label.txt\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.jar": {
+      "base64": "UEsDBBQAAAAAAAAAIQBv940wUgAAAFIAAAAOAAAARXhhbXBsZTIuY2xhc3PK/rq+AAAANwAHBwAFBwAGAQAFdmFsdWUBAAMoKUkBAAhFeGFtcGxlMgEAEGphdmEvbGFuZy9PYmplY3QGAQABAAIAAAAAAAEEAQADAAQAAAAAUEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAANAAAAcmVzL2xhYmVsLnR4dGZpeHR1cmVQSwECFAMUAAAAAAAAACEAb/eNMFIAAABSAAAADgAAAAAAAAAAAAAAgAEAAAAARXhhbXBsZTIuY2xhc3NQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADQAAAAAAAAAAAAAAgAF+AAAAcmVzL2xhYmVsLnR4dFBLBQYAAAAAAgACAHcAAACwAAAAAAA="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test.jar",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "Example2.class\nres/label.txt\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.jar": {
+      "base64": "UEsDBBQAAAAAAAAAIQCBc7SRUgAAAFIAAAAOAAAARXhhbXBsZTMuY2xhc3PK/rq+AAAANwAHBwAFBwAGAQAFdmFsdWUBAAMoKUkBAAhFeGFtcGxlMwEAEGphdmEvbGFuZy9PYmplY3QGAQABAAIAAAAAAAEEAQADAAQAAAAAUEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAANAAAAcmVzL2xhYmVsLnR4dGZpeHR1cmVQSwECFAMUAAAAAAAAACEAgXO0kVIAAABSAAAADgAAAAAAAAAAAAAAgAEAAAAARXhhbXBsZTMuY2xhc3NQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADQAAAAAAAAAAAAAAgAF+AAAAcmVzL2xhYmVsLnR4dFBLBQYAAAAAAgACAHcAAACwAAAAAAA="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test.jar",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "Example3.class\nres/label.txt\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test.jar": {
+      "base64": "UEsDBBQAAAAAAAAAIQCJ4fpAUgAAAFIAAAAOAAAARXhhbXBsZTQuY2xhc3PK/rq+AAAANwAHBwAFBwAGAQAFdmFsdWUBAAMoKUkBAAhFeGFtcGxlNAEAEGphdmEvbGFuZy9PYmplY3QGAQABAAIAAAAAAAEEAQADAAQAAAAAUEsDBBQAAAAAAAAAIQDuQOUFBwAAAAcAAAANAAAAcmVzL2xhYmVsLnR4dGZpeHR1cmVQSwECFAMUAAAAAAAAACEAieH6QFIAAABSAAAADgAAAAAAAAAAAAAAgAEAAAAARXhhbXBsZTQuY2xhc3NQSwECFAMUAAAAAAAAACEA7kDlBQcAAAAHAAAADQAAAAAAAAAAAAAAgAF+AAAAcmVzL2xhYmVsLnR4dFBLBQYAAAAAAgACAHcAAACwAAAAAAA="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test.jar",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "Example4.class\nres/label.txt\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Test.jar": "invalid",
+    "control": "keep"
+   },
+   "values": {
+    "source": "Test.jar",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "declarations": {
+  "positive": [
+   {
+    "files": {
+     "Example0.class": {
+      "base64": "yv66vgAAADcABwcABQcABgEABXZhbHVlAQADKClJAQAIRXhhbXBsZTABABBqYXZhL2xhbmcvT2JqZWN0BgEAAQACAAAAAAABBAEAAwAEAAAAAA=="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Example0.class",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "public interface Example0 {\n  public abstract int value();\n}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example1.class": {
+      "base64": "yv66vgAAADcABwcABQcABgEABXZhbHVlAQADKClJAQAIRXhhbXBsZTEBABBqYXZhL2xhbmcvT2JqZWN0BgEAAQACAAAAAAABBAEAAwAEAAAAAA=="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Example1.class",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "public interface Example1 {\n  public abstract int value();\n}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example2.class": {
+      "base64": "yv66vgAAADcABwcABQcABgEABXZhbHVlAQADKClJAQAIRXhhbXBsZTIBABBqYXZhL2xhbmcvT2JqZWN0BgEAAQACAAAAAAABBAEAAwAEAAAAAA=="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Example2.class",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "public interface Example2 {\n  public abstract int value();\n}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example3.class": {
+      "base64": "yv66vgAAADcABwcABQcABgEABXZhbHVlAQADKClJAQAIRXhhbXBsZTMBABBqYXZhL2xhbmcvT2JqZWN0BgEAAQACAAAAAAABBAEAAwAEAAAAAA=="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Example3.class",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "public interface Example3 {\n  public abstract int value();\n}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example4.class": {
+      "base64": "yv66vgAAADcABwcABQcABgEABXZhbHVlAQADKClJAQAIRXhhbXBsZTQBABBqYXZhL2xhbmcvT2JqZWN0BgEAAQACAAAAAAABBAEAAwAEAAAAAA=="
+     },
+     "control": "keep"
+    },
+    "values": {
+     "source": "Example4.class",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "public interface Example4 {\n  public abstract int value();\n}\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Example0.class": "invalid",
+    "control": "keep"
+   },
+   "values": {
+    "source": "Example0.class",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

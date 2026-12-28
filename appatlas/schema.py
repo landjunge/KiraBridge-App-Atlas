@@ -300,6 +300,12 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool in ("studio-jar", "studio-javap"):
+                mode = "tf" if tool == "studio-jar" else "-public"
+                need(route["args"] == [mode, "{source}"] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Android Studio report is reviewed")
             if tool == "vrc-get":
                 need(route["args"] == ["info", "project", "--project", "{source}",
                                        "--json-format", "1"] and route.get("stdout") == "{target}"
