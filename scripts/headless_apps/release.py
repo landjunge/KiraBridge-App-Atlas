@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "flow-motion": "/Applications/Waves/Applications V15/Flow Motion.app",
     "flstudio": "/Applications/FL Studio 20.app",
     "ezmix": "/Applications/Toontrack/EZmix.app",
     "eos": "/Applications/Eos Family Welcome Screen.app",

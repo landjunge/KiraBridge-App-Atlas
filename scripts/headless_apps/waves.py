@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 MODELS = {
+    "flow-motion": ("flow", "Flow Motion", "flow-motion"),
     "electric88": ("electric88", "Electric88", "electric88"),
     "electric200": ("electric200", "Electric200", "electric200"),
     "electric-grand": ("grand80", "Electric Grand 80", "electric-grand-80"),
@@ -46,6 +47,8 @@ if mode == "electric200":
     tests[-1] = ("PARAM_REFRESH_GUI", "dummy | 0 | 1 | 1 | toggle")
 if mode == "electric88":
     tests[-1] = ("PARAM_DUMMY", "dummy | 0 | 1 | 1 | toggle")
+if mode == "flow":
+    tests[-1] = ("PARAM_VU_LEFT", "VU Left | -48.0 | 0.0 | 0.1 | linear")
 negative = trial("PARAM_TEMPO_UNKNOWN", "")
 negative.update(refused=True, expect=[{"file": "Report.txt", "is": "absent"}])
 plan = {action["id"]: {"positive": [trial(*v) for v in tests], "negative": negative}}

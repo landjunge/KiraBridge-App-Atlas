@@ -170,6 +170,7 @@ def validate(card):
     spaced = {
         "macos.com.wavesaudio.cr8-sampler": "com.WavesAudio.CR8 Sampler",
         "macos.com.wavesaudio.electric-grand-80": "com.WavesAudio.Electric Grand 80",
+        "macos.com.wavesaudio.flow-motion": "com.WavesAudio.Flow Motion",
     }
     if card["platform"] != "macos" or card["id"] not in spaced or card["app"]["id"] != spaced[card["id"]]:
         ident(card["app"]["id"], "app.id")
@@ -363,7 +364,7 @@ def validate_action(action, layers, second=False):
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local CODEX file is reviewed")
             if tool == "waves-scale":
-                need(route["args"] in [[k, "{source}"] for k in ("grand80", "electric88", "electric200",)]
+                need(route["args"] in [[k, "{source}"] for k in ("grand80", "flow", "electric88", "electric200",)]
                      and route.get("stdout") == "{target}"
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
