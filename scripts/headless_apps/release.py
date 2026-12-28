@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "beatunes": "/Applications/beaTunes5.app",
     "automator": f"{SYSTEM}/Automator.app",
     "fusion": None,
     "audacity": "/Applications/Audacity 4.app",

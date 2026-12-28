@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.tagtraum.beatunes",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.tagtraum.beatunes",
+  "name": "beaTunes5"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "5.2.35",
+    "build": "5.2.35"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "header",
+   "capability": "beatunes.header",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Abtastrate, Kanäle und Bittiefe einer WAV-Datei lesen",
+   "intents": {
+    "de": [
+     "Abtastrate, Kanäle und Bittiefe einer WAV-Datei lesen"
+    ],
+    "en": [
+     "read WAV sample rate, channels and bit depth"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "beatunes-report",
+     "stdout": "{target}",
+     "args": [
+      "header",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled jaudiotagger AudioHeader"
+  ]
+ }
+}

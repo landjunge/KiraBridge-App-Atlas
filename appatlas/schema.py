@@ -325,6 +325,11 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("term") == {"type": "text"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new Automator text report is reviewed")
+            if tool == "beatunes-report":
+                need(route["args"] == ["header", "{source}"] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new beaTunes header report is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]
