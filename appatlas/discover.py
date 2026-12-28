@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
-from . import audio_units
+from . import extensions
 
 NO_INTERFACE = "no machine-readable interface found; use handbook and UI inspection"
 ARCH = {"amd64": "x86_64", "x86_64": "x86_64", "arm64": "arm64", "aarch64": "arm64"}
@@ -64,7 +64,7 @@ def macos_app(bundle):
                           "functions": [function("intent", n, intents.name) for n in actions]})
         except (ValueError, AttributeError):
             gaps.append("unreadable: App Intents metadata")
-    audio_units.declarations(contents, parts, gaps)
+    extensions.declarations(contents, parts, gaps)
     if not parts:
         gaps.append(NO_INTERFACE)
     gaps.append("menus, shortcuts and windows not inspected (needs a running app)")
