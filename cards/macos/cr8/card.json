@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.wavesaudio.cr8-sampler",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.WavesAudio.CR8 Sampler",
+  "name": "CR8 Sampler"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.5.79.262 Build 314286",
+    "build": "15.5.79.262 Build 314286"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "cr8.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Wertebereich eines Waves CR8 Sampler Parameters nachschlagen",
+   "intents": {
+    "de": [
+     "Wertebereich eines Waves CR8 Sampler Parameters nachschlagen"
+    ],
+    "en": [
+     "look up a Waves CR8 Sampler parameter range"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cr8-parameter",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Waves CR8 Sampler V15 ParamXML"
+  ]
+ }
+}

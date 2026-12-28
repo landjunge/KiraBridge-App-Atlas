@@ -166,7 +166,13 @@ def validate(card):
     need(type(card["version"]) is int and card["version"] >= 1, "version: integer >= 1")
     need(card["platform"] in PLATFORMS, "platform: unsupported")
     keys(card["app"], ("id", "name"), where="app")
-    ident(card["app"]["id"], "app.id")
+    # Waves ships this exact bundle identifier with a space. Keep all other IDs strict.
+    if not (
+        card["platform"] == "macos"
+        and card["id"] == "macos.com.wavesaudio.cr8-sampler"
+        and card["app"]["id"] == "com.WavesAudio.CR8 Sampler"
+    ):
+        ident(card["app"]["id"], "app.id")
     text(card["app"]["name"], "app.name")
 
     compat = card["compat"]
@@ -356,6 +362,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local CODEX file is reviewed")
+            if tool == "cr8-parameter":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CR8 Sampler file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

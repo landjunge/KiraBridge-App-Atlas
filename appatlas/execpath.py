@@ -78,6 +78,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/boop/__init__.py", "tools/boop/transform.js")
         if app_id == "codex-parameter":
             patterns += ("tools/waves_codex/__init__.py", "tools/waves_codex/parameter.py")
+        if app_id == "cr8-parameter":
+            patterns += ("tools/cr8/__init__.py", "tools/cr8/parameter.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
