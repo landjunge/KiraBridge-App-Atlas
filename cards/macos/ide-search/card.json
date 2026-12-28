@@ -1,0 +1,119 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.google.antigravity-ide",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.google.antigravity-ide",
+  "name": "Antigravity IDE"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.0.4",
+    "build": "2.0.4"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "tasks",
+   "capability": "ide.tasks",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "TODO und FIXME mit Zeilennummern finden",
+   "intents": {
+    "de": [
+     "TODO und FIXME mit Zeilennummern finden"
+    ],
+    "en": [
+     "find TODO and FIXME lines"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ide-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "TODO",
+      "-e",
+      "FIXME",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflicts",
+   "capability": "ide.conflicts",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Git-Konfliktmarker finden",
+   "intents": {
+    "de": [
+     "Git-Konfliktmarker finden"
+    ],
+    "en": [
+     "find Git conflict markers"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ide-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "<<<<<<<",
+      "-e",
+      ">>>>>>>",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled ripgrep 13 help"
+  ]
+ }
+}

@@ -300,6 +300,13 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool == "ide-search":
+                patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
+                modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]
+                need(route["args"] in modes and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new IDE search report is reviewed")
             if tool in ("studio-jar", "studio-javap"):
                 mode = "tf" if tool == "studio-jar" else "-public"
                 need(route["args"] == [mode, "{source}"] and route.get("stdout") == "{target}"
