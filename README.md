@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 105 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 106 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -69,6 +69,8 @@ Waves Electric Grand 80 erhält eine lokale Abfrage für Parameter-ID, Beschrift
 Waves Electric200 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
 
 Waves Electric88 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
+
+Waves Element kann eine Parameter-ID der installierten Element2-Tabelle nachschlagen. Der Bericht unterscheidet vollständige Wertebereiche, OmitFromMap-Verweise und fehlende Skalen.
 
 CodeCows 1.0.12 durchsucht den installierten Katalog nach einer Textzeile aus einer UTF-8-Datei mit 2 bis 120 Zeichen. Die neue Ergebnisdatei enthält Treffer mit Zeilennummern. Zwischenablage und Xcode bleiben unverändert.
 
