@@ -1,0 +1,111 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.ulyssesapp.mac",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.ulyssesapp.mac",
+  "name": "Ulysses"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "sheet-body",
+   "capability": "ulysses.sheet-body",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Strukturierten Inhalt eines Ulysses-Blattes als XML exportieren",
+   "intents": {
+    "de": [
+     "Strukturierten Inhalt eines Ulysses-Blattes als XML exportieren"
+    ],
+    "en": [
+     "export the structured content of a Ulysses sheet as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "descendant::string[parent::sheet and p]",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "sheet-markup",
+   "capability": "ulysses.sheet-markup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Auszeichnungsregeln eines Ulysses-Blattes als XML exportieren",
+   "intents": {
+    "de": [
+     "Auszeichnungsregeln eines Ulysses-Blattes als XML exportieren"
+    ],
+    "en": [
+     "export markup rules of a Ulysses sheet as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "descendant::markup[parent::sheet and tag]",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Ulysses Style Preview and Theme Preview Content.xml"
+  ]
+ }
+}

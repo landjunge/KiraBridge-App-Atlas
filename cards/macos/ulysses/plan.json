@@ -1,0 +1,214 @@
+{
+ "sheet-body": {
+  "positive": [
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"1\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 1 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<string><p>Text 1 &amp; Ü</p><p>Ende</p></string>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"2\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 2 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<string><p>Text 2 &amp; Ü</p><p>Ende</p></string>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"3\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 3 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<string><p>Text 3 &amp; Ü</p><p>Ende</p></string>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"4\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 4 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<string><p>Text 4 &amp; Ü</p><p>Ende</p></string>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"5\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 5 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<string><p>Text 5 &amp; Ü</p><p>Ende</p></string>\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "source.xml": "<Other/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "source.xml",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sheet-markup": {
+  "positive": [
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"1\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 1 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<markup version=\"1\"><tag definition=\"heading\" pattern=\"#\"/></markup>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"2\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 2 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<markup version=\"2\"><tag definition=\"heading\" pattern=\"#\"/></markup>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"3\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 3 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<markup version=\"3\"><tag definition=\"heading\" pattern=\"#\"/></markup>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"4\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 4 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<markup version=\"4\"><tag definition=\"heading\" pattern=\"#\"/></markup>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<sheet version=\"1\"><markup version=\"5\"><tag definition=\"heading\" pattern=\"#\"/></markup><string><p>Text 5 &amp; Ü</p><p>Ende</p></string></sheet>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<markup version=\"5\"><tag definition=\"heading\" pattern=\"#\"/></markup>\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "source.xml": "<Other/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "source.xml",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
