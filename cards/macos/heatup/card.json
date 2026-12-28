@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.initialaudio.heatup3",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.initialaudio.HeatUp3",
+  "name": "Heat Up 3"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.6.3",
+    "build": "3.6.3"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "check",
+   "capability": "heatup.check",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Heat Up 3 Attack Decay Sustain Release in eigener Audio Unit setzen und prüfen",
+   "intents": {
+    "de": [
+     "Heat Up 3 Attack Decay Sustain Release in eigener Audio Unit setzen und prüfen"
+    ],
+    "en": [
+     "set and check Heat Up 3 Attack Decay Sustain Release in a separate audio unit"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "heatup-check",
+     "stdout": "{target}",
+     "args": [
+      "check",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "auval aumu Het3 Iaud 3.6.3"
+  ]
+ }
+}

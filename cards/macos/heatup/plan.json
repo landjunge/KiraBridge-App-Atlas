@@ -1,0 +1,108 @@
+{
+ "check": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "0 0 0 0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Attack 0%\nDecay 0%\nSustain 0%\nRelease 0%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "100 100 100 100",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Attack 100%\nDecay 100%\nSustain 100%\nRelease 100%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "23 45 67 89",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Attack 23%\nDecay 45%\nSustain 67%\nRelease 89%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": " 99 1 0 50 ",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Attack 99%\nDecay 1%\nSustain 0%\nRelease 50%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "5\n15\n25\n35",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Attack 5%\nDecay 15%\nSustain 25%\nRelease 35%\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "50 101 0 2",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
