@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "icontrols": "/Applications/iControls Pro Mapper.app",
     "hype": "/Applications/Hype4.app",
     "hybrid": "/Applications/Hybrid.app",
     "htmlguide": "/Applications/HTML5 and CSS QuickLook Guide.app",

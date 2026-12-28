@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 120 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 121 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -87,6 +87,8 @@ HTML5 and CSS QuickLook Guide 7.1.5 liest die Laufzeit aus dem MP4-Dateikopf ein
 Hybrid 1.0.0 liest anhand der VST-Nummer oder eines eindeutigen Parameternamens Bereich, Einheit und Standardwert aus der installierten Hybrid-Komponente. Bei mehrfach vorkommenden Namen die Nummer angeben. Die Karte liest keine laufende Sitzung.
 
 Hype4 4.1.17 liest aus exportiertem UTF-8-HTML bis 2 MiB die HYPE_document-IDs und je eine Skriptadresse als JSON. Die Karte lädt keine Ressourcen und führt kein JavaScript aus. Die Prüfung umfasst die Verweise im HTML, keine Aussage über Erreichbarkeit oder Wiedergabe.
+
+Mapper 0.2.1 liest vier Standardebenen einer .iControlsPro-Datei bis 16 KiB als JSON. Je Ebene enthält controls die Tags 1 bis 66 und 70 mit [MIDI-Kanal 1–16, Wertindex], dazu mode und status als Index. Kein MIDI-Versand.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 
