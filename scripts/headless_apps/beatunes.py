@@ -34,7 +34,7 @@ action = {"id": "header", "capability": "beatunes.header", "effect": "write",
                      "target": {"type": "output_file", "kind": "file"}},
           "routes": [{"id": "cli", "kind": "cli", "tool": "beatunes-report",
                       "stdout": "{target}", "args": ["header", "{source}"]}]}
-card = {"format": "kb-appcard/2", "id": "macos.com.tagtraum.beatunes", "version": 1,
+card = {"format": "kb-appcard/2", "id": "macos.com.tagtraum.beatunes", "version": 2,
         "platform": "macos", "app": {"id": "com.tagtraum.beatunes", "name": "beaTunes5"},
         "compat": {"builds": [{"version": "5.2.35", "build": "5.2.35"}], "archs": ["x86_64"],
                    "locales": ["de"]}, "layers": [], "actions": [action],

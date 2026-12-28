@@ -69,7 +69,7 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/automator/__init__.py", "tools/automator/filter.js")
         if app_id == "beatunes-report":
             patterns += ("tools/beatunes/__init__.py", "tools/beatunes/report.py",
-                         "tools/beatunes/WaveInfo.java")
+                         "tools/beatunes/run.pl", "tools/beatunes/WaveInfo.java")
         if app_id == "blender-solid":
             patterns += ("tools/blender/__init__.py", "tools/blender/export.py", "tools/blender/solid.py")
         if app_id == "books-epub":

@@ -166,7 +166,7 @@ Apple Books 7.6 erhält eine Karte zum Erstellen lokaler EPUB-Dateien mit Naviga
 
 Blender 4.5.13 erzeugt offline Quader und Zylinder als neue OBJ-Dateien. Die Maße sind ganze Blender-Einheiten von 1 bis 1000. Der Export verwendet eine leere Szene und öffnet keine Nutzerprojekte.
 
-beaTunes5 5.2.35 liest Abtastrate, Kanäle und Bittiefe lokaler WAV-Dateien bis 64 MiB mit seinem eigenen Audioleser. Der Adapter benötigt für den festen Java-Quelltext zusätzlich den lokalen Java-Compiler von Android Studio 2020.3.
+beaTunes5 5.2.35 liest Abtastrate, Kanäle und Bittiefe lokaler WAV-Dateien bis 64 MiB mit seinem eigenen Audioleser. Der Adapter benötigt für den festen Java-Quelltext zusätzlich den lokalen Java-Compiler von Android Studio 2020.3. Version 2 hält nur den kompilierten Helfer im temporären Verzeichnis vor. Vor jeder Wiederverwendung prüft sie den SHA-256-Wert und kopiert die geprüften Bytes in einen privaten Klassenpfad.
 
 Automator 2.10 filtert nichtleere Zeilen einer UTF-8-Datei bis 1 MiB nach Anfang, enthaltenem oder ausgeschlossenem Text. Dafür verwendet die Karte direkt Apples Aktion „Absätze filtern“. Sie öffnet keine Workflow-Dateien.
 
