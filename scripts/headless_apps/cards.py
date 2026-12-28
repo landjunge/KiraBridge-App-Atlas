@@ -559,7 +559,7 @@ def profile(aid, title, de, en, fact):
                      "profile_fact", ("kaputt.icc", "kein Profil\n", {}))
 
 
-card("colorsync-utility", "com.apple.ColorSyncUtility", "ColorSync-Dienstprogramm",
+card("colorsync-utility", "com.apple.ColorSyncUtility", "ColorSync Utility",
      ["Apple AppKit NSColorSpace"], [
     profile("name", "Namen eines Farbprofils lesen", ["wie heißt das Farbprofil"],
             ["read the name of a colour profile"], "name"),
@@ -567,7 +567,7 @@ card("colorsync-utility", "com.apple.ColorSyncUtility", "ColorSync-Dienstprogram
             ["read the colour model of a profile"], "model"),
     profile("components", "Farbkanäle eines Farbprofils zählen", ["wie viele Farbkanäle"],
             ["count the colour components of a profile"], "components"),
-])
+], version=2)
 
 
 def certificate(subject):

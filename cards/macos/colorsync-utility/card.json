@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.colorsyncutility",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.ColorSyncUtility",
-  "name": "ColorSync-Dienstprogramm"
+  "name": "ColorSync Utility"
  },
  "compat": {
   "builds": [
