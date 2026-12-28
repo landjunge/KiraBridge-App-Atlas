@@ -28,6 +28,20 @@ class Translation(unittest.TestCase):
         with self.assertRaises(jxa.Blocked):
             jxa.translate(CAL, {"command": "make", "class": "calendar"}, {"container": "K"})
 
+    def test_reminders_check_typed_creation_references(self):
+        for cls in ("list", "reminder"):
+            route = {"command": "exists", "class": cls}
+            ref = 'kbref:[{"class":"' + cls + '","id":"A"}]'
+            self.assertEqual(jxa.translate(REM, route, {"object": ref}),
+                             jxa.translate(REM, route, {"object": "A"}))
+        for bad in ("null", "[]", "broken", '[{"class":"list","id":"A"}]',
+                    '[{"class":"reminder","id":""}]', '[{"class":"reminder","id":1}]',
+                    '[{"class":"reminder","id":"A","name":"B"}]',
+                    '[{"class":"reminder","id":"A"},{"class":"reminder","id":"B"}]'):
+            with self.assertRaises(ValueError):
+                jxa.translate(REM, {"command": "delete", "class": "reminder"},
+                              {"object": "kbref:" + bad})
+
     def test_containers_of_reminders_and_lists(self):
         make = {"command": "make", "class": "reminder"}
         _, params = jxa.translate(REM, make, {"container": "L", "name": "n", "body": "b",

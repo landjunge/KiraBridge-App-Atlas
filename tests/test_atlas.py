@@ -260,6 +260,15 @@ class RobotTests(unittest.TestCase):
         with self.assertRaises(schema.CardError):
             schema.validate(card)
 
+    def test_reminders_uses_versioned_guide_offline(self):
+        with tempfile.TemporaryDirectory() as cache:
+            path = Path(cache) / "reminders.de.7.0-mac-15.0.html"
+            path.write_text('<a href="/guide/reminders/remn14bf0e77/7.0/mac/15.0">Listen</a>')
+            part, gap = handbook.load({"id": "com.apple.reminders", "version": "7.0"},
+                                      "de", "15.7", cache, fetch=False)
+            self.assertIsNone(gap)
+            self.assertEqual(["topic.remn14bf0e77"], [f["id"] for f in part["functions"]])
+
     def test_guide_topics_and_version(self):
         page = ("<a data-ss-analytics-link-text='Ordner' "
                 "href='https://support.apple.com/de-de/guide/notes/apd1234567/4.12/mac/15.0'>x</a>"

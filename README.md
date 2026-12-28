@@ -40,6 +40,8 @@ Die Textkarte v4 erfordert KiraBridge ab 0.8.0rc110 und den passenden Atlas-Adap
 
 Mit `python3 -m appatlas gaps /System/Applications/Notes.app --dist dist/macos --cache /tmp/atlas-guide` vergleicht der Robot Herstellerhandbuch, App Intents und Skriptwörterbuch mit vorhandenen Aktionen. `--offline` verwendet nur vorhandene Quellen. Ähnliche Bezeichnungen sind Prüfkandidaten. Eine identische ID allein belegt keine erfolgreiche Bedienung.
 
+Für Erinnerungen liest `python3 -m appatlas gaps /System/Applications/Reminders.app --dist dist/macos --cache /tmp/atlas-guide` auch das [Apple-Handbuch](https://support.apple.com/de-de/guide/reminders/welcome/mac). Ein Handbuchthema ohne passende Aktion bleibt zur Prüfung offen.
+
 Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
 
 `dist/windows/` enthält separat die vier [Windows-Pakete](docs/WINDOWS.md) für Rechner, Editor, Explorer und Paint samt eigenen Prüfsummen. Diese Pakete gehören ausschließlich in den Windows-Katalog.
@@ -71,3 +73,5 @@ Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.
 [Netzwerkpunkt Personal Use License 1.0](LICENSE) – kostenlose private Nutzung; geschäftliche Nutzung und Weiterverteilung benötigen eine gesonderte Erlaubnis. Source-available, keine Open-Source-Lizenz. Drittbestandteile behalten ihre eigenen Lizenzen.
 
 Free private use; business use and redistribution require separate permission. See the [German and English license terms](LICENSE).
+
+Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlegen die zurückgegebene `kbref:`-Referenz einer einzelnen Liste oder Erinnerung. Die Objektklasse muss zum Befehl passen.
