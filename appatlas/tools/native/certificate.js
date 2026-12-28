@@ -6,11 +6,18 @@ ObjC.import('Security');
 ObjC.bindFunction('SecCertificateCreateWithData', ['id', ['void *', 'id']]);
 ObjC.bindFunction('SecCertificateCopySubjectSummary', ['id', ['id']]);
 
+ObjC.import('stdlib');
+
+function fail(reason) {
+  $.NSFileHandle.fileHandleWithStandardError.writeData($(reason + '\n').dataUsingEncoding($.NSUTF8StringEncoding));
+  $.exit(1);
+}
+
 function run(argv) {
-  if (argv[0] !== 'subject') throw new Error('unknown operation');
+  if (argv.length !== 2 || argv[0] !== 'subject') fail('unknown operation');
   const data = $.NSData.dataWithContentsOfFile(argv[1]);
-  if (data.isNil()) throw new Error('cannot read the file');
+  if (data.isNil()) fail('cannot read the file');
   const certificate = $.SecCertificateCreateWithData(null, data);
-  if (!certificate || certificate.isNil()) throw new Error('not a DER certificate');
+  if (!certificate || certificate.isNil()) fail('not a DER certificate');
   return ObjC.unwrap($.SecCertificateCopySubjectSummary(certificate));
 }

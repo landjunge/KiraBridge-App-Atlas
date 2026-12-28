@@ -582,7 +582,7 @@ def certificate(subject):
 SUBJECTS = (("eins.der", "Atlas Pruefzertifikat"), ("zwei.cer", "Nordlicht Test 47"),
             ("umlaut.der", "Müller Büro Köln"), ("zeichen.der", "A & B (Test)"),
             ("lang.der", "Langer Name " * 4 + "Ende"))
-card("certificate-assistant", "com.apple.CertificateAssistant", "Zertifikatsassistent",
+card("certificate-assistant", "com.apple.CertificateAssistant", "Certificate Assistant",
      ["Apple Security SecCertificate"], [
     from_file("subject", "Inhaber einer Zertifikatsdatei lesen",
               ["auf wen ist das Zertifikat ausgestellt"], ["read the subject of a certificate file"],
@@ -590,4 +590,4 @@ card("certificate-assistant", "com.apple.CertificateAssistant", "Zertifikatsassi
               [(n, b64(certificate(s)), {}, {"with_source": True, "subject": s})
                for n, s in SUBJECTS], "certificate_subject",
               ("kaputt.der", "kein Zertifikat\n", {})),
-])
+], version=2)

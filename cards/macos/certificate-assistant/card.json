@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.certificateassistant",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.CertificateAssistant",
-  "name": "Zertifikatsassistent"
+  "name": "Certificate Assistant"
  },
  "compat": {
   "builds": [
