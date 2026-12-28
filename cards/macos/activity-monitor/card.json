@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.activitymonitor",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.ActivityMonitor",
-  "name": "Aktivitätsanzeige"
+  "name": "Activity Monitor"
  },
  "compat": {
   "builds": [
