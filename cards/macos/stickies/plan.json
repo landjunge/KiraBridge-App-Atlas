@@ -1,0 +1,264 @@
+{
+ "stickies-rtf-to-text": {
+  "positive": [
+   {
+    "files": {
+     "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Notiz \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.rtf",
+     "target": "A/ziel.txt"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.txt",
+      "is": "equals",
+      "text": "Notiz über Köln 47\nZweite Zeile 815\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Idee \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.rtf",
+     "target": "A/ziel.txt"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.txt",
+      "is": "equals",
+      "text": "Idee über Köln 47\nZweite Zeile 815\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Test \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.rtf",
+     "target": "A/ziel.txt"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.txt",
+      "is": "equals",
+      "text": "Test über Köln 47\nZweite Zeile 815\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Termin \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.rtf",
+     "target": "A/ziel.txt"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.txt",
+      "is": "equals",
+      "text": "Termin über Köln 47\nZweite Zeile 815\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Pause \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.rtf",
+     "target": "A/ziel.txt"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.txt",
+      "is": "equals",
+      "text": "Pause über Köln 47\nZweite Zeile 815\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "stickies-text-to-rtf": {
+  "positive": [
+   {
+    "files": {
+     "A/quelle.txt": "Notiz über Köln 47\nZweite Zeile 815\n",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.txt",
+     "target": "A/ziel.rtf"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "{\\rtf1"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Notiz \\'fcber K\\'f6ln 47"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Zweite Zeile 815"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.txt": "Idee über Köln 47\nZweite Zeile 815\n",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.txt",
+     "target": "A/ziel.rtf"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "{\\rtf1"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Idee \\'fcber K\\'f6ln 47"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Zweite Zeile 815"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.txt": "Test über Köln 47\nZweite Zeile 815\n",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.txt",
+     "target": "A/ziel.rtf"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "{\\rtf1"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Test \\'fcber K\\'f6ln 47"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Zweite Zeile 815"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.txt": "Termin über Köln 47\nZweite Zeile 815\n",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.txt",
+     "target": "A/ziel.rtf"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "{\\rtf1"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Termin \\'fcber K\\'f6ln 47"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Zweite Zeile 815"
+     }
+    ]
+   },
+   {
+    "files": {
+     "A/quelle.txt": "Pause über Köln 47\nZweite Zeile 815\n",
+     "B/kontrolle.txt": "bleibt\n"
+    },
+    "values": {
+     "source": "A/quelle.txt",
+     "target": "A/ziel.rtf"
+    },
+    "expect": [
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "{\\rtf1"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Pause \\'fcber K\\'f6ln 47"
+     },
+     {
+      "file": "A/ziel.rtf",
+      "is": "contains",
+      "text": "Zweite Zeile 815"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ }
+}
