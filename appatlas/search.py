@@ -395,7 +395,8 @@ LABELS = {  # parameter name: (German, English); property names fall back to PRO
     "version": ("Fassung", "version"), "width": ("Breite", "width"),
 }
 # How the object named by an app_object parameter is found; taken from the route translators.
-GERMAN_APPS = {"Contacts": "Kontakte", "Calendar": "Kalender", "Notes": "Notizen",
+GERMAN_APPS = {"Audio MIDI Setup": "Audio-MIDI-Setup",
+               "Contacts": "Kontakte", "Calendar": "Kalender", "Notes": "Notizen",
                "Reminders": "Erinnerungen", "Photos": "Fotos", "Shortcuts": "Kurzbefehle",
                "System Settings": "Systemeinstellungen", "Music": "Musik"}
 # Card titles written without umlauts. The cards stay as released; only the words shown here

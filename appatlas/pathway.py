@@ -76,7 +76,12 @@ def find_action(items, intent):
             if words and words <= known:
                 scored.append(((len(words & said), -len(said - words)), item, action))
     if not scored:
-        raise Stop(2, "keine Funktion zu dieser Absicht")
+        # CLI cards also publish exact phrases outside their generated search titles.
+        phrases = [(i, a) for i, a in rows if words and any(
+            norm(phrase) == norm(intent)
+            for phrases in a.get("intents", {}).values() for phrase in phrases)]
+        return only(2, phrases, "keine Funktion zu dieser Absicht",
+                    lambda found: sorted(a["id"] for _, a in found))
     # An action that takes names beats one that needs ids from elsewhere.
     named = [row for row in scored
              if row[2]["routes"][0].get("adapter") in SELF_CONFIRMING]

@@ -152,12 +152,12 @@ card("system-information", "com.apple.SystemProfiler", "Systeminformationen",
              ["was wurde installiert", "Installationsverlauf zeigen"],
              ["show install history"], "SPInstallHistoryDataType"),
 ])
-card("audio-midi-setup", "com.apple.audio.AudioMIDISetup", "Audio-MIDI-Setup",
+card("audio-midi-setup", "com.apple.audio.AudioMIDISetup", "Audio MIDI Setup",
      ["man system_profiler"], [
     profiler("audio-devices", "Audiogeräte auflisten",
              ["welche Audiogeräte gibt es", "Soundkarten auflisten"], ["list audio devices"],
              "SPAudioDataType"),
-])
+], version=2)
 card("wireless-diagnostics", "com.apple.wifi.diagnostics",
      "Diagnose für drahtlose Umgebungen", ["man system_profiler"], [
     profiler("airport-status", "WLAN-Angaben auslesen",

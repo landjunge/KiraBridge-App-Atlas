@@ -8,6 +8,7 @@ from pathlib import Path
 
 GUIDES = {"com.apple.Notes": "notes", "com.apple.finder": "mac-help",
           "com.apple.AddressBook": "contacts",
+          "com.apple.audio.AudioMIDISetup": "audio-midi-setup",
           "com.apple.TV": "tvapp-mac",
           "com.apple.iCal": "calendar", "com.apple.TextEdit": "textedit",
           "com.apple.Photos": "photos",
