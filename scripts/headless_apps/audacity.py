@@ -26,7 +26,7 @@ for mode, de, en, result in [
     negative = {"files": {"report.txt": "keep"}, "values": {"target": "report.txt"},
                 "expect": [{"file": "report.txt", "is": "equals", "text": "keep"}], "refused": True}
     plan[mode] = {"positive": cases, "negative": negative}
-card = {"format": "kb-appcard/2", "id": "macos.org.audacityteam.audacity4", "version": 1,
+card = {"format": "kb-appcard/2", "id": "macos.org.audacityteam.audacity4", "version": 2,
         "platform": "macos", "app": {"id": "org.audacityteam.audacity4", "name": "Audacity 4"},
         "compat": {"builds": [{"version": "4.0.2", "build": "263060743"}], "archs": ["x86_64"],
                    "locales": ["de"]}, "layers": [], "actions": actions,

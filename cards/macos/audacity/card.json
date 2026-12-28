@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.org.audacityteam.audacity4",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "org.audacityteam.audacity4",

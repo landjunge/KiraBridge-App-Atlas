@@ -104,6 +104,8 @@ iZotope RX 12 Audio Editor 12.0.0 liest Presets bis 8 MiB nach Inhalt. XML liefe
 
 Keka 1.5.1 erhält zwei lokale XZ-Dateiaktionen. Das Systemwerkzeug compression_tool komprimiert. Der LZMA-Adapter entpackt genau einen XZ-Datenstrom bis 16 MiB je Ein- und Ausgabe mit 64 MiB Dekodierlimit. Beide schreiben nur neue Dateien. Die Oberfläche und internen Sandbox-Helfer werden nicht gestartet.
 
+Audacity 4 v2 nutzt das mit macOS gelieferte Perl für die beiden festen Diagnosebefehle. Jeder Aufruf erhält einen eigenen temporären Ordner und ein Zeitlimit von zwölf Sekunden. Die Karte prüft die tatsächliche Programmausgabe.
+
 KieselWesen 0.1.0 exportiert aus einer JSON-Laufdatei bis 8 MiB einen Graphen mit Knoten-IDs, Kanten und Stärken. Die Karte lehnt doppelte oder fehlende Verweise ab und übernimmt keine Ereignisprotokolle, Vorschläge oder Lernhistorie.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.

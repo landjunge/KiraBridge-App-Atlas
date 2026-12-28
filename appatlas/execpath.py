@@ -62,7 +62,7 @@ def fingerprint(kind, app_id=None):
         if app_id == "anytrans-wav":
             patterns += ("tools/anytrans/__init__.py",)
         if app_id == "audacity-check":
-            patterns += ("tools/audacity/__init__.py", "tools/audacity/check.py")
+            patterns += ("tools/audacity/__init__.py", "tools/audacity/check.pl")
         if app_id == "fusion-report":
             patterns += ("tools/fusion/__init__.py", "tools/fusion/report.py")
         if app_id == "automator-filter":
