@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "htmlguide": "/Applications/HTML5 and CSS QuickLook Guide.app",
     "heatup": "/Applications/Heat Up 3.app",
     "gtrsolo": "/Applications/Waves/Applications V15/GTRSolo 3.5.app",
     "gtr": "/Applications/Waves/Applications V15/GTR 3.5.app",

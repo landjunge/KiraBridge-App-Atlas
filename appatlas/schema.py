@@ -474,6 +474,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local Heat Up 3 file is reviewed")
+            if tool == "guide-time":
+                need(route["args"] == ["duration", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local HTML5 Guide file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

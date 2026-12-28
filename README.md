@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 117 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 118 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -81,6 +81,8 @@ GitHub Desktop 3.6.3 wertet lokale Unified-Diff-Dateien bis 1 MiB mit dem enthal
 Grapher 2.7 gibt die installierte Gleichungsvorlage als Rohtext mit Platzhaltern aus. Eine Textdatei mit Dimension und englischer Bezeichnung wie `2D Polar Curve` wählt die Vorlage. Die Karte öffnet kein Fenster und berechnet keine Werte.
 
 Heat Up 3 Version 3.6.3 prüft die vier Master-ADSR-Regler 48 bis 51 in einer eigenen Audio Unit. Eingabe sind vier normierte ganzzahlige Prozentwerte in der Reihenfolge Attack, Decay, Sustain, Release. Die Karte liest die gesetzten Werte zurück und speichert einen Bericht. Es werden keine Zeiten in Millisekunden abgeleitet und keine Presets verändert.
+
+HTML5 and CSS QuickLook Guide 7.1.5 liest die Laufzeit aus dem MP4-Dateikopf einer installierten Lektion. Eingabe ist eine Textdatei mit der Nummer 1 bis 20 oder `all` für die Einzelzeiten und ihre Summe in Millisekunden. Die Kopfzeit kann durch Rundung geringfügig von der Spurdauer abweichen. Keine Wiedergabe.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 

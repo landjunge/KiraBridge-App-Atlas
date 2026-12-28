@@ -114,6 +114,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/grapher/__init__.py", "tools/grapher/form.py")
         if app_id == "heatup-check":
             patterns += ("tools/heatup/__init__.py", "tools/heatup/check.py")
+        if app_id == "guide-time":
+            patterns += ("tools/htmlguide/__init__.py", "tools/htmlguide/timeinfo.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
