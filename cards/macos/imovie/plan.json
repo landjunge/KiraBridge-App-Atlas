@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1920</width><height>1080</height><duration>30</duration><frameRate>30</frameRate><NTSC>0</NTSC></sceneSettings></scene></ozml>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Scene.motn",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "{\"width\": 1920, \"height\": 1080, \"duration\": 30, \"frameRate\": 30, \"NTSC\": 0}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1921</width><height>1080</height><duration>60</duration><frameRate>30</frameRate><NTSC>1</NTSC></sceneSettings></scene></ozml>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Scene.motn",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "{\"width\": 1921, \"height\": 1080, \"duration\": 60, \"frameRate\": 30, \"NTSC\": 1}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1922</width><height>1080</height><duration>90</duration><frameRate>30</frameRate><NTSC>0</NTSC></sceneSettings></scene></ozml>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Scene.motn",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "{\"width\": 1922, \"height\": 1080, \"duration\": 90, \"frameRate\": 30, \"NTSC\": 0}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1923</width><height>1080</height><duration>120</duration><frameRate>30</frameRate><NTSC>1</NTSC></sceneSettings></scene></ozml>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Scene.motn",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "{\"width\": 1923, \"height\": 1080, \"duration\": 120, \"frameRate\": 30, \"NTSC\": 1}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1924</width><height>1080</height><duration>150</duration><frameRate>30</frameRate><NTSC>0</NTSC></sceneSettings></scene></ozml>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Scene.motn",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "{\"width\": 1924, \"height\": 1080, \"duration\": 150, \"frameRate\": 30, \"NTSC\": 0}\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Scene.motn": "<!DOCTYPE ozxmlscene><ozml><scene><sceneSettings><width>1</width><width>1920</width><height>1080</height><duration>30</duration><frameRate>30</frameRate><NTSC>0</NTSC></sceneSettings></scene></ozml>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Scene.motn",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

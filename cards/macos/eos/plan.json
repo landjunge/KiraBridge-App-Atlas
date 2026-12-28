@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": " pan\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "ETC default | Pan | hint 0 | min -270 | max 270 | initial 0 | bidirectional true\nETC default | Pan | hint 1 | min -85 | max 85 | initial 0 | bidirectional true\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "Global Pan",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "ETC default | Global Pan | hint 0 | min -270 | max 270 | initial 0 | bidirectional true\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "Zoom",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "ETC default | Zoom | hint 0 | min 10 | max 50 | initial 10 | bidirectional false\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "Gobo Index/Speed",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "ETC default | Gobo Index/Speed | hint 0 | min 0 | max 360 | initial 0 | bidirectional false\nETC default | Gobo Index/Speed | hint 1 | min -300 | max 300 | initial 0 | bidirectional false\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "Color Temperature",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "ETC default | Color Temperature | hint 0 | min 2800 | max 7200 | initial 3200 | bidirectional false\nETC default | Color Temperature | hint 1 | min 3200 | max 5600 | initial 3200 | bidirectional false\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "Global Pa",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

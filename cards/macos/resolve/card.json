@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.blackmagic-design.davinciresolvelite",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.blackmagic-design.DaVinciResolveLite",
+  "name": "DaVinci Resolve"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "19.0.2",
+    "build": "19.0.20007"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "check",
+   "capability": "resolve.check",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Cube-LUT für DaVinci Resolve strukturell prüfen",
+   "intents": {
+    "de": [
+     "Cube-LUT für DaVinci Resolve strukturell prüfen"
+    ],
+    "en": [
+     "check Cube LUT structure for DaVinci Resolve"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "resolve-lut",
+     "stdout": "{target}",
+     "args": [
+      "check",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Resolve Developer LUT README"
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.bombich.ccc",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.bombich.ccc",
+  "name": "Carbon Copy Cloner"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "7.0.3",
+    "build": "8063"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "sizes",
+   "capability": "ccc.sizes",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Dateigröße und belegten Platz mit CCC prüfen",
+   "intents": {
+    "de": [
+     "Dateigröße und belegten Platz mit CCC prüfen"
+    ],
+    "en": [
+     "check file size and allocated bytes with CCC"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ccc-details",
+     "stdout": "{target}",
+     "args": [
+      "sizes",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "ccc v9 --details"
+  ]
+ }
+}

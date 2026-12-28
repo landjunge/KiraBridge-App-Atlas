@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.de.totalmotion.motiondesigner",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "de.totalmotion.motiondesigner",
+  "name": "Motion Designer"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.0.1",
+    "build": "1111"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "motiondesigner.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Motion Designer Dauer einzelner oder aller Videoeffekte lesen",
+   "intents": {
+    "de": [
+     "Motion Designer Dauer einzelner oder aller Videoeffekte lesen"
+    ],
+    "en": [
+     "inspect Motion Designer video clip durations by name or all"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "motiondesigner-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Motion Designer Footage Movies"
+  ]
+ }
+}

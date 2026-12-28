@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.etc.eoswelcomescreen",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.ETC.EosWelcomeScreen",
+  "name": "Eos Family Welcome Screen"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.3.11",
+    "build": "3.3.11.29"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "eos.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "ETC Eos Fixture-Standardwerte offline nachschlagen",
+   "intents": {
+    "de": [
+     "ETC Eos Fixture-Standardwerte offline nachschlagen"
+    ],
+    "en": [
+     "look up ETC Eos fixture defaults offline"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "eos-default",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Eos Family Feature_Defaults.txt 2.0.0.7"
+  ]
+ }
+}

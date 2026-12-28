@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.digidna.imazing3mac",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.DigiDNA.iMazing3Mac",
+  "name": "iMazing"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.0.4",
+    "build": "21081"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "imazing.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "iMazing Profilmanifest mit Domäne und Feldanzahl nachschlagen",
+   "intents": {
+    "de": [
+     "iMazing Profilmanifest mit Domäne und Feldanzahl nachschlagen"
+    ],
+    "en": [
+     "inspect iMazing profile manifest domain and field count"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "imazing-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "iMazing Profile Editor Manifests"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "PARAM_OSC1_OCT",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OSC1_OCT | Osc1 Octave | 0 | 4 | 5 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_OSC1_TYPE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OSC1_TYPE | Osc1 Type | 0 | 3 | 4 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_OSC1_TUNE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OSC1_TUNE | Tune | -12.0 | 12.0 | 1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_VCF_CRV",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_VCF_CRV | Crv | -50.00 | 50.00 | 0.01 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_STEP2_PITCH",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_STEP2_PITCH | 2 | -24.0 | 24.0 | 1 | linear\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OSC1_OCT_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

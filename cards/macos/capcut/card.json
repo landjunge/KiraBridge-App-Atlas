@@ -1,0 +1,144 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.lemon.lvoverseas",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.lemon.lvoverseas",
+  "name": "CapCut"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "8.3.0",
+    "build": "260"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "portrait",
+   "capability": "capcut.portrait",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "PNG für CapCut mittig auf 9:16 zuschneiden",
+   "intents": {
+    "de": [
+     "PNG für CapCut mittig auf 9:16 zuschneiden"
+    ],
+    "en": [
+     "center crop PNG for CapCut to 9:16"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "capcut-crop",
+     "stdout": "{target}",
+     "args": [
+      "portrait",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landscape",
+   "capability": "capcut.landscape",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "PNG für CapCut mittig auf 16:9 zuschneiden",
+   "intents": {
+    "de": [
+     "PNG für CapCut mittig auf 16:9 zuschneiden"
+    ],
+    "en": [
+     "center crop PNG for CapCut to 16:9"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "capcut-crop",
+     "stdout": "{target}",
+     "args": [
+      "landscape",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "capability": "capcut.square",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "PNG für CapCut mittig auf 1:1 zuschneiden",
+   "intents": {
+    "de": [
+     "PNG für CapCut mittig auf 1:1 zuschneiden"
+    ],
+    "en": [
+     "center crop PNG for CapCut to 1:1"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "capcut-crop",
+     "stdout": "{target}",
+     "args": [
+      "square",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "CapCut video_template_ratio.json and macOS sips"
+  ]
+ }
+}

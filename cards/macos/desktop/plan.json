@@ -1,0 +1,108 @@
+{
+ "stats": {
+  "positive": [
+   {
+    "files": {
+     "Input.patch": "diff --git a/test0.txt b/test0.txt\n--- a/test0.txt\n+++ b/test0.txt\n@@ -1 +1,1 @@\n-old\n+new\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Input.patch",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"file\": \"test0.txt\", \"added\": 1, \"removed\": 1}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input.patch": "diff --git a/Grüße0.txt b/Grüße0.txt\n--- a/Grüße0.txt\n+++ b/Grüße0.txt\n@@ -1 +1,2 @@\n-old\n+new\n+new\ndiff --git a/Grüße1.txt b/Grüße1.txt\n--- a/Grüße1.txt\n+++ b/Grüße1.txt\n@@ -1 +1,2 @@\n-old\n+new\n+new\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Input.patch",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"file\": \"Grüße0.txt\", \"added\": 2, \"removed\": 1}, {\"file\": \"Grüße1.txt\", \"added\": 2, \"removed\": 1}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input.patch": "diff --git a/two words0.txt b/two words0.txt\n--- a/two words0.txt\n+++ b/two words0.txt\n@@ -1 +1,3 @@\n-old\n+new\n+new\n+new\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Input.patch",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"file\": \"two words0.txt\", \"added\": 3, \"removed\": 1}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input.patch": "diff --git a/a-b0.txt b/a-b0.txt\n--- a/a-b0.txt\n+++ b/a-b0.txt\n@@ -1 +1,4 @@\n-old\n+new\n+new\n+new\n+new\ndiff --git a/a-b1.txt b/a-b1.txt\n--- a/a-b1.txt\n+++ b/a-b1.txt\n@@ -1 +1,4 @@\n-old\n+new\n+new\n+new\n+new\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Input.patch",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"file\": \"a-b0.txt\", \"added\": 4, \"removed\": 1}, {\"file\": \"a-b1.txt\", \"added\": 4, \"removed\": 1}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input.patch": "diff --git a/v20.txt b/v20.txt\n--- a/v20.txt\n+++ b/v20.txt\n@@ -1 +1,5 @@\n-old\n+new\n+new\n+new\n+new\n+new\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Input.patch",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"file\": \"v20.txt\", \"added\": 5, \"removed\": 1}]\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Input.patch": "diff --git malformed",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Input.patch",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

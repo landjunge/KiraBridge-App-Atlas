@@ -1,0 +1,107 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.jp.co.roland.boss-tone-studio-for-rc",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "jp.co.roland.BOSS-TONE-STUDIO-for-RC",
+  "name": "BOSS TONE STUDIO for RC"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.3.0",
+    "build": "7"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "check",
+   "capability": "boss.check",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "PCM-WAV für den RC-Import prüfen",
+   "intents": {
+    "de": [
+     "PCM-WAV für den RC-Import prüfen"
+    ],
+    "en": [
+     "check PCM WAV for RC import"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boss-wave",
+     "stdout": "{target}",
+     "args": [
+      "check",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convert",
+   "capability": "boss.convert",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "WAV für RC auf 44,1 kHz umwandeln",
+   "intents": {
+    "de": [
+     "WAV für RC auf 44,1 kHz umwandeln"
+    ],
+    "en": [
+     "convert WAV to 44.1 kHz for RC"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "boss-wave",
+     "stdout": "{target}",
+     "args": [
+      "convert",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "RC import_dialog.js and instrument.js"
+  ]
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "tasks": {
+  "positive": [
+   {
+    "files": {
+     "Test Datei.txt": "TODO Prüfung 0\nbody\nFIXME Lösung 0\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "1:TODO Prüfung 0\n3:FIXME Lösung 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\nTODO Prüfung 1\nbody\nFIXME Lösung 1\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "2:TODO Prüfung 1\n4:FIXME Lösung 1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\nTODO Prüfung 2\nbody\nFIXME Lösung 2\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "3:TODO Prüfung 2\n5:FIXME Lösung 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\ncontrol\nTODO Prüfung 3\nbody\nFIXME Lösung 3\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "4:TODO Prüfung 3\n6:FIXME Lösung 3\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\ncontrol\ncontrol\nTODO Prüfung 4\nbody\nFIXME Lösung 4\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "5:TODO Prüfung 4\n7:FIXME Lösung 4\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Test Datei.txt": "invalid",
+    "control": "keep"
+   },
+   "values": {
+    "source": "Test Datei.txt",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "conflicts": {
+  "positive": [
+   {
+    "files": {
+     "Test Datei.txt": "<<<<<<< Prüfung 0\nbody\n>>>>>>> Lösung 0\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "1:<<<<<<< Prüfung 0\n3:>>>>>>> Lösung 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\n<<<<<<< Prüfung 1\nbody\n>>>>>>> Lösung 1\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "2:<<<<<<< Prüfung 1\n4:>>>>>>> Lösung 1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\n<<<<<<< Prüfung 2\nbody\n>>>>>>> Lösung 2\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "3:<<<<<<< Prüfung 2\n5:>>>>>>> Lösung 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\ncontrol\n<<<<<<< Prüfung 3\nbody\n>>>>>>> Lösung 3\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "4:<<<<<<< Prüfung 3\n6:>>>>>>> Lösung 3\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Test Datei.txt": "control\ncontrol\ncontrol\ncontrol\n<<<<<<< Prüfung 4\nbody\n>>>>>>> Lösung 4\n",
+     "control": "keep"
+    },
+    "values": {
+     "source": "Test Datei.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "5:<<<<<<< Prüfung 4\n7:>>>>>>> Lösung 4\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Test Datei.txt": "invalid",
+    "control": "keep"
+   },
+   "values": {
+    "source": "Test Datei.txt",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

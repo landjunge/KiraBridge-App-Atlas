@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.imovieapp",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.iMovieApp",
+  "name": "iMovie"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.4.4",
+    "build": "445223"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "imovie.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "iMovie Motion-Vorlage auf Größe, Dauer und Bildrate prüfen",
+   "intents": {
+    "de": [
+     "iMovie Motion-Vorlage auf Größe, Dauer und Bildrate prüfen"
+    ],
+    "en": [
+     "inspect iMovie Motion template dimensions, duration and frame rate"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "imovie-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "iMovie MotionEffect sceneSettings"
+  ]
+ }
+}

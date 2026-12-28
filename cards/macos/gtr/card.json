@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.wavesaudio.gtr-3.5",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.WavesAudio.GTR 3.5",
+  "name": "GTR 3.5"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.5.79.262 Build 314286",
+    "build": "15.5.79.262 Build 314286"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "gtr.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Skalenstatus eines Waves GTR 3.5 Parameters nachschlagen",
+   "intents": {
+    "de": [
+     "Skalenstatus eines Waves GTR 3.5 Parameters nachschlagen"
+    ],
+    "en": [
+     "look up a Waves GTR 3.5 parameter scale status"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "gtr-scale",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Waves GTR 3.5 V15 ParamXML"
+  ]
+ }
+}

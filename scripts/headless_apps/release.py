@@ -15,6 +15,57 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "notability": "/Applications/Notability.app",
+    "mylio": "/Applications/Mylio.app",
+    "mpcexpansion": "/Applications/Utilities/MPC Expansion Builder.app",
+    "mpcbeats": "/Applications/MPC Beats.app",
+    "moviemator": "/Applications/MovieMator Video Editor.app",
+    "motiondesigner": "/Applications/Motion Designer.app",
+    "mamp": "/Applications/MAMP/MAMP.app",
+    "lyricsx": "/Applications/LyricsX.app",
+    "kiesel": "/Applications/KieselWesen.app",
+    "keka": "/Applications/Keka.app",
+    "rx12": "/Applications/iZotope RX 12 Audio Editor.app",
+    "iterm": "/Applications/iTerm.app",
+    "intromate": "/Applications/IntroMate.app",
+    "imovie": "/Applications/iMovie.app",
+    "imazing": "/Applications/iMazing.app",
+    "idle": "/Applications/Python 3.8/IDLE.app",
+    "icontrols": "/Applications/iControls Pro Mapper.app",
+    "hype": "/Applications/Hype4.app",
+    "hybrid": "/Applications/Hybrid.app",
+    "htmlguide": "/Applications/HTML5 and CSS QuickLook Guide.app",
+    "heatup": "/Applications/Heat Up 3.app",
+    "gtrsolo": "/Applications/Waves/Applications V15/GTRSolo 3.5.app",
+    "gtr": "/Applications/Waves/Applications V15/GTR 3.5.app",
+    "grapher": "/System/Applications/Utilities/Grapher.app",
+    "rhapsody": "/Applications/Waves/Applications V15/Grand Rhapsody.app",
+    "desktop": "/Applications/GitHub Desktop.app",
+    "garageband": "/Applications/GarageBand.app",
+    "flow-motion": "/Applications/Waves/Applications V15/Flow Motion.app",
+    "flstudio": "/Applications/FL Studio 20.app",
+    "ezmix": "/Applications/Toontrack/EZmix.app",
+    "eos": "/Applications/Eos Family Welcome Screen.app",
+    "element": "/Applications/Waves/Applications V15/Element.app",
+    "electric88": "/Applications/Waves/Applications V15/Electric88.app",
+    "electric200": "/Applications/Waves/Applications V15/Electric200.app",
+    "electric-grand": "/Applications/Waves/Applications V15/Electric Grand 80.app",
+    "djay": "/Applications/djay Pro.app",
+    "disk-utility": f"{TOOLS}/Disk Utility.app",
+    "resolve": "/Applications/DaVinci Resolve.app",
+    "cursor": "/Applications/Cursor.app",
+    "cuemix": "/Applications/CueMix FX.app",
+    "crossover": str(Path.home() / "Applications/CrossOver.app"),
+    "cr8": "/Applications/Waves/Applications V15/CR8 Sampler.app",
+    "waves-codex": "/Applications/Waves/Applications V15/CODEX.app",
+    "codecows": "/Applications/CodeCows.app",
+    "chess": f"{SYSTEM}/Chess.app",
+    "ccc": "/Applications/Carbon Copy Cloner.app",
+    "capcut": "/Applications/CapCut.app",
+    "boss": "/Applications/BOSS/RC/BOSS TONE STUDIO for RC.app",
+    "boop": "/Applications/Boop.app",
+    "books": f"{SYSTEM}/Books.app",
+    "blender": "/Applications/Blender.app",
     "beatunes": "/Applications/beaTunes5.app",
     "automator": f"{SYSTEM}/Automator.app",
     "fusion": None,
@@ -45,6 +96,12 @@ APPS = {
 
 
 def read(app, key):
+    if key == "CFBundleShortVersionString" and app == APPS["flstudio"]:
+        import plistlib
+        info = plistlib.loads((Path(app) / "Contents/Info.plist").read_bytes())
+        if info.get("CFBundleIdentifier") != "com.image-line.flstudio":
+            raise ValueError("Unexpected FL Studio installation")
+        return info.get(key, info["CFBundleVersion"])
     return subprocess.run(["/usr/bin/plutil", "-extract", key, "raw", "-o", "-",
                            f"{app}/Contents/Info.plist"],
                           capture_output=True, text=True, check=True).stdout.strip()
@@ -68,7 +125,7 @@ def main():
         card = json.loads(path.read_text(encoding="utf-8"))
         card["compat"]["builds"] = [{"version": version, "build": build}]
         path.write_text(json.dumps(card, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        report = release.release(path.parent, args.dist, version, build, runs=6 if folder == "authority" else 5)
+        report = release.release(path.parent, args.dist, version, build, runs=6 if folder in ("authority", "cuemix") else 5)
         complete &= not report["failed"]
         print(json.dumps(report, ensure_ascii=False), flush=True)
     return 0 if complete else 1

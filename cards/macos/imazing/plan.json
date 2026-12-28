@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Manifest.txt": "Configuration",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "General |  | 15\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.txt": "ManagedInstalls",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Munki | ManagedInstalls | 56\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.txt": "MunkiReport",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "MunkiReport | MunkiReport | 12\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.txt": "SupportCompanion",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Support Companion | SupportCompanion | 38\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Manifest.txt": "com.apple.dock",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Manifest.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Dock | com.apple.dock | 39\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Manifest.txt": "../Configuration",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Manifest.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

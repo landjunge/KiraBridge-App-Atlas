@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.mylollc.mylio",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "mylollc.Mylio",
+  "name": "Mylio"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "24.3.7758",
+    "build": "24.3.7758"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "mylio.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Mylio XMP Felder ohne Werte prüfen",
+   "intents": {
+    "de": [
+     "Mylio XMP Felder ohne Werte prüfen"
+    ],
+    "en": [
+     "inspect Mylio XMP fields without values"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mylio-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Mylio XMP sidecar declarations"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "PARAM_NEXT_PRESET",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_NEXT_PRESET | Next | 0 | 1 | 2 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_TEMPO",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_TEMPO | Tempo | 1 | 300 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_VU_LEFT",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_VU_LEFT | VU Left | -48.0 | 0.0 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_KEYBOARD",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_KEYBOARD |  | 0 | 127 | 1 | Toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_LOADING",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_LOADING | No scale\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

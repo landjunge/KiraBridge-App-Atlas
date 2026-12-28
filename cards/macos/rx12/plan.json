@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Preset.xml": "<RXEQ PresetVer=\"3\"></RXEQ>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "RXEQ v3: 0 Param\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.xml": "<RXEQ PresetVer=\"3\"><Param/></RXEQ>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "RXEQ v3: 1 Param\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.xml": "<RXEQ PresetVer=\"3\"><Param/><Param/></RXEQ>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "RXEQ v3: 2 Param\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.xml": "{\"actions\": {\"Type\": \"Array\", \"Value\": [{\"Type\": \"Base64\", \"Value\": \"e30=\"}, {\"Type\": \"Base64\", \"Value\": \"e30=\"}, {\"Type\": \"Base64\", \"Value\": \"e30=\"}]}}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Module Chain: 3 actions\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.xml": "{\"actions\": {\"Type\": \"Array\", \"Value\": [{\"Type\": \"Base64\", \"Value\": \"e30=\"}, {\"Type\": \"Base64\", \"Value\": \"e30=\"}, {\"Type\": \"Base64\", \"Value\": \"e30=\"}, {\"Type\": \"Base64\", \"Value\": \"e30=\"}]}}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.xml",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Module Chain: 4 actions\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Preset.xml": "<RXEQ/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Preset.xml",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

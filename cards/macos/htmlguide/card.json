@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.appomator.aom000712",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.appomator.AOM000712",
+  "name": "HTML5 and CSS QuickLook Guide"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "7.1.5",
+    "build": "8.0.2"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "duration",
+   "capability": "htmlguide.duration",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "HTML5 und CSS Laufzeit einer oder aller Lektionen lesen",
+   "intents": {
+    "de": [
+     "HTML5 und CSS Laufzeit einer oder aller Lektionen lesen"
+    ],
+    "en": [
+     "read one or all HTML5 and CSS lesson durations"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "guide-time",
+     "stdout": "{target}",
+     "args": [
+      "duration",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Installed lesson movie headers"
+  ]
+ }
+}

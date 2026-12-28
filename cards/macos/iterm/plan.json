@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Preset.txt": "Regular",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Regular: sRGB #101010 / sRGB #FAFAFA\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.txt": "Solarized Dark",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Solarized Dark: sRGB #839496 / sRGB #002B36\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.txt": "Tango Dark",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Tango Dark: default #FFFFFF / default #000000\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.txt": "Pastel (Dark Background)",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Pastel (Dark Background): default #BBBBBB / default #000000\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Preset.txt": "High Contrast",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Preset.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "High Contrast: sRGB #C7C7C7 / sRGB #000000\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Preset.txt": "Solarize",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Preset.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.izotope.rx12",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.izotope.RX12",
+  "name": "iZotope RX 12 Audio Editor"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.0.0",
+    "build": "12.0.0.1410"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "rx12.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "iZotope RX 12 Audio Editor Preset oder Modulkette prüfen",
+   "intents": {
+    "de": [
+     "iZotope RX 12 Audio Editor Preset oder Modulkette prüfen"
+    ],
+    "en": [
+     "inspect iZotope RX 12 Audio Editor preset or module chain"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "rx12-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "iZotope RX 12 Audio Editor Presets"
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.diskutility",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.DiskUtility",
+  "name": "Disk Utility"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "22.7",
+    "build": "2401"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "report",
+   "capability": "diskutility.report",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "DMG-Format und Größe ohne Einbinden prüfen",
+   "intents": {
+    "de": [
+     "DMG-Format und Größe ohne Einbinden prüfen"
+    ],
+    "en": [
+     "check DMG format and size without mounting"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "disk-image-info",
+     "stdout": "{target}",
+     "args": [
+      "report",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "macOS hdiutil imageinfo help"
+  ]
+ }
+}

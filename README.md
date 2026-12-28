@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 86 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 137 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -47,6 +47,110 @@ Die Karte für Ableton Live 12 Suite liest Spur- und Szenenzahlen sowie das manu
 Die Karte für Agent Authority 0.1.0 (Build 5) erstellt mit der installierten Engine Berichte über lokale JSON-Beobachtungen und JSONL-Workflow-Ereignisse. Quellordner, Quellenkennung und Ausgabeformat sind Pflicht. Bei Workflows kommt das Quellprogramm hinzu. Der Bericht ist eine Beobachtung und bestätigt keine Identität oder Rechte. Es gibt keinen automatischen Zugriff auf einen ThreadDesk-Speicher.
 
 Die Karte für [ALCOM](https://vrc-get.anatawa12.com/alcom/) schreibt die Unity-Version und die Paketliste eines ausgewählten Projekts in eine neue JSON-Datei. Geprüft mit vrc-get 1.9.2 unter `/usr/local/Cellar/vrc-get/1.9.2/bin/vrc-get`. Die Abfrage benötigt weder Unity noch einen Abruf der Paketquellen.
+
+Waves CODEX V15 liefert Beschriftung, Minimum, Maximum, Auflösung und Skalentyp für eine einzelne Parameter-ID wie PARAM_OSC1_OCT aus einer Textdatei. Die Abfrage liest die installierte ParamXML und erzeugt eine neue Berichtdatei ohne Audioausgabe.
+
+Waves CR8 Sampler V15 liefert Beschriftung, Minimum, Maximum, Auflösung und Skalentyp für eine einzelne Parameter-ID wie PARAM_OUT_GAIN aus einer Textdatei. Die Abfrage liest die installierte ParamXML und erzeugt eine neue Berichtsdatei ohne Audioausgabe.
+
+CrossOver 25.0.1 kann mit dem geprüften cabextract der Installation unter ~/Applications einzelne CAB-Dateien bis 16 MiB auflisten. Die Karte schreibt einen neuen Textbericht ohne Entpacken oder Start einer Windows-Umgebung.
+
+CueMix FX 1.7 liest für eine Zeile wie /reverb time den Typ und den internen Pfad aus dem installierten TouchOSC-Layout. Platzhalter im Pfad bleiben erhalten. Die Karte sendet keine OSC-Nachrichten.
+
+Cursor 3.17.14 sucht mit dem mitgelieferten ripgrep in einer einzelnen Textdatei nach TODO und FIXME oder Git-Konfliktmarkern. Treffer stehen mit Zeilennummern in einer neuen Datei. Ohne Treffer wird keine Datei angelegt.
+
+DaVinci Resolve 19.0.2 erhält eine lokale Strukturprüfung für .cube-Dateien bis 32 MiB. Sie prüft Größen, Eingabebereiche, endliche RGB-Werte und Zeilenzahlen bei 1D- und 3D-Tabellen mit optionalem 1D-Shaper. Das Projekt bleibt geschlossen.
+
+Das Festplattendienstprogramm erhält über hdiutil eine lokale Abfrage für unverschlüsselte einzelne UDIF-Dateien mit der Endung .dmg bis 128 MiB. Der Bericht enthält Format, Sektorzahl und logische Größe. Das Image wird nicht eingebunden.
+
+djay Pro 5.1.6 sucht in den mitgelieferten MIDI-Profilen nach einem Modellnamen aus einer Textdatei. Pro Treffer nennt der Bericht die Anzahl der Einträge in controls und outputs. Die Suche prüft keine angeschlossene Hardware.
+
+Waves Electric Grand 80 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
+
+Waves Electric200 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
+
+Waves Electric88 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
+
+Waves Element kann eine Parameter-ID der installierten Element2-Tabelle nachschlagen. Der Bericht unterscheidet vollständige Wertebereiche, OmitFromMap-Verweise und fehlende Skalen.
+
+FL Studio 20 liest aus lokalen FLP-Projektköpfen die gespeicherte Version, Kanalzahl, PPQ und Datenlänge. Die Karte prüft die Blocklänge und das erste Versionsfeld, ohne Plugins oder Projekte zu öffnen. Sie prüft keine Noten oder Effekte. Bei fehlender Kurzversion dient die Bundle-Version als Versionsangabe.
+
+GarageBand 10.4.13 liest aus der gewählten Datei `Alternatives/000/MetaData.plist` eines Band-Projekts Spurenanzahl, Abtastrate, Tempo, Takt und Tonart. Bei mehreren Alternativen die passende Nummer wählen. Die Karte schreibt einen separaten Bericht ohne Medienpfade.
+
+GitHub Desktop 3.6.3 wertet lokale Unified-Diff-Dateien bis 1 MiB mit dem enthaltenen Git im Statistikmodus aus. Der JSON-Bericht nennt pro Eintrag den Dateipfad und hinzugefügte und entfernte Zeilen. Binäre Änderungen erhalten null als Zähler. Die Karte wendet keinen Patch an.
+
+Grapher 2.7 gibt die installierte Gleichungsvorlage als Rohtext mit Platzhaltern aus. Eine Textdatei mit Dimension und englischer Bezeichnung wie `2D Polar Curve` wählt die Vorlage. Die Karte öffnet kein Fenster und berechnet keine Werte.
+
+Heat Up 3 Version 3.6.3 prüft die vier Master-ADSR-Regler 48 bis 51 in einer eigenen Audio Unit. Eingabe sind vier normierte ganzzahlige Prozentwerte in der Reihenfolge Attack, Decay, Sustain, Release. Die Karte liest die gesetzten Werte zurück und speichert einen Bericht. Es werden keine Zeiten in Millisekunden abgeleitet und keine Presets verändert.
+
+HTML5 and CSS QuickLook Guide 7.1.5 liest die Laufzeit aus dem MP4-Dateikopf einer installierten Lektion. Eingabe ist eine Textdatei mit der Nummer 1 bis 20 oder `all` für die Einzelzeiten und ihre Summe in Millisekunden. Die Kopfzeit kann durch Rundung geringfügig von der Spurdauer abweichen. Keine Wiedergabe.
+
+Hybrid 1.0.0 liest anhand der VST-Nummer oder eines eindeutigen Parameternamens Bereich, Einheit und Standardwert aus der installierten Hybrid-Komponente. Bei mehrfach vorkommenden Namen die Nummer angeben. Die Karte liest keine laufende Sitzung.
+
+Hype4 4.1.17 liest aus exportiertem UTF-8-HTML bis 2 MiB die HYPE_document-IDs und je eine Skriptadresse als JSON. Die Karte lädt keine Ressourcen und führt kein JavaScript aus. Die Prüfung umfasst die Verweise im HTML, keine Aussage über Erreichbarkeit oder Wiedergabe.
+
+Mapper 0.2.1 liest vier Standardebenen einer .iControlsPro-Datei bis 16 KiB als JSON. Je Ebene enthält controls die Tags 1 bis 66 und 70 mit [MIDI-Kanal 1–16, Wertindex], dazu mode und status als Index. Kein MIDI-Versand.
+
+IDLE 3.8.0 prüft UTF-8-Module bis 128 KiB auf Syntax und mehrdeutige Einrückung. Der lokale Systemparser nutzt den Grammatikmodus 3.8 als Näherung. Der Bericht enthält OK oder Fehlerart und Zeile. Der Quelltext wird weder importiert noch ausgeführt.
+
+iMazing 3.0.4 liest die mitgelieferten Manifeste des Profileditors. Eine Textdatei mit dem exakten Dateinamen ohne .plist (etwa com.apple.dock) liefert Titel, Domäne und Anzahl der Felder auf oberster Ebene. Die Karte öffnet keine Backups und installiert keine Profile.
+
+iMovie 10.4.4 liest die Szeneneinstellungen einer Motion-Vorlage bis 2 MiB (.motn, .moti, .motr, .moef) als JSON. Breite und Höhe in Pixeln, Dauer in Frames, nominale Bildrate und NTSC-Flag stammen direkt aus sceneSettings. Keine verknüpften Medien oder Mediatheken werden geöffnet.
+
+IntroMate 1.1.5 liest die Dauer der 19 mitgelieferten Videoeffekte in Millisekunden. Die Eingabedatei enthält den exakten Namen ohne .mov (etwa Smoke) oder all für alle Clips. Keine Wiedergabe.
+
+iTerm 3.6.6 liest die Standardfarben der elf integrierten Farbvorlagen. Eingabe als Textdatei mit exaktem Namen oder all. Ausgabe je Vorlage Vordergrund / Hintergrund als RGB-Hexwerte im angegebenen Farbraum (default bei fehlender Angabe). Keine Profiländerung oder Shell.
+
+iZotope RX 12 Audio Editor 12.0.0 liest Presets bis 8 MiB nach Inhalt. XML liefert Modul, Preset-Version und Anzahl der Param-Elemente. Bei JSON-Modulketten mit .xml-Endung zählt die Karte die Aktionsblöcke ohne sie zu öffnen oder auszuführen.
+
+Keka 1.5.1 erhält zwei lokale XZ-Dateiaktionen. Das Systemwerkzeug compression_tool komprimiert. Der LZMA-Adapter entpackt genau einen XZ-Datenstrom bis 16 MiB je Ein- und Ausgabe mit 64 MiB Dekodierlimit. Beide schreiben nur neue Dateien. Die Oberfläche und internen Sandbox-Helfer werden nicht gestartet.
+
+Audacity 4 v2 nutzt das mit macOS gelieferte Perl für die beiden festen Diagnosebefehle. Jeder Aufruf erhält einen eigenen temporären Ordner und ein Zeitlimit von zwölf Sekunden. Die Karte prüft die tatsächliche Programmausgabe.
+
+KieselWesen 0.1.0 exportiert aus einer JSON-Laufdatei bis 8 MiB einen Graphen mit Knoten-IDs, Kanten und Stärken. Die Karte lehnt doppelte oder fehlende Verweise ab und übernimmt keine Ereignisprotokolle, Vorschläge oder Lernhistorie.
+
+LyricsX 1.6.1 zählt führende Zeitmarken, Wiederholungen und Rücksprünge in UTF-8-Dateien (.lrc, .lrcx, bis 2 MiB). Die Ausgabe enthält keine Texte. Metadaten und globale Offsets bleiben unberücksichtigt.
+
+MAMP 6.6 vergleicht post_max_size mit upload_max_filesize und nennt memory_limit in Bytes. Für UTF-8-INI-Dateien bis 1 MiB mit eindeutigen positiven Ganzzahlen und optional K/M/G. Keine PATH- oder HOST-Abschnitte. Bei gleichen Grenzen kann der zusätzliche Platzbedarf für Formulardaten den Upload verhindern. Die Karte liest Dateiangaben, der laufende Server kann abweichen.
+
+Motion Designer 1.0.1 verwendet den MOV-Leser von IntroMate für die 19 eigenen Videoeffekte. Die Eingabedatei enthält den exakten Namen ohne .mov oder all. Die Ausgabe nennt die Dauer in Millisekunden.
+
+MovieMator Video Editor 3.2.0 zählt in MMP- und MLT-Dateien Quellen, Listen, Spuren, Einträge, Filter und Übergänge. Die Karte meldet fehlende interne Verweise von parent, entry und track. Sie öffnet keine Medien und lädt keine Plugins. UTF-8 bis 8 MiB.
+
+MPC Beats 2.12.1.42 zählt in XMM-Dateien Zuordnungspaare, verschiedene Ziele, Kanalwerte und umgekehrte Regler. UTF-8 bis 2 MiB. Initialisierungsnachrichten bleiben ungenutzt.
+
+MPC Expansion Builder 2.12.1.42 prüft acht Felder im Expansion-XML 1.0 und vergleicht Bild- und Ordnernamen mit der Kennung. UTF-8 bis 256 KiB. Der Bericht bestätigt keine Dateiexistenz und folgt keinen Pfaden.
+
+Mylio 24.3.7758 meldet in XMP-Dateien (UTF-8 bis 8 MiB) die Präsenz von sieben Feldern für Urheber, Stichwörter, Bewertung, Aufnahmezeit, GPS-Breite, GPS-Länge und Regionen. 1 bedeutet Feld vorhanden, auch bei leerem Inhalt. Keine Feldwerte oder Bilder im Bericht. Die Prüfung deckt nur diese Felder ab.
+
+Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im Verzeichnis eines .note-Archivs bis 32 MiB. Ein Stammordner mit Session.plist und metadata.plist ist erforderlich. Die Prüfung entpackt keine Inhalte und bestätigt keine Lesbarkeit der Notiz.
+
+EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
+
+Eos Family Welcome Screen 3.3.11 erhält eine Offline-Abfrage zu den mitgelieferten Fixture-Standardwerten. Eine Textdatei mit dem exakten Merkmal wie Pan liefert alle Varianten samt Hint. Die Werte beschreiben die lokalen Vorgaben für fehlende Kalibrierung. Die Karte verbindet sich mit keiner Show.
+
+Waves Flow Motion erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
+
+Waves GTR 3.5 liest für eine Kombination aus Modul und Parameter-ID wie GTRAmp PARAM_DRIVE den Skalenstatus aus den installierten V15-Tabellen. Module sind GTRToolRack, GTRAmp, GTRStomp, GTRTuner. Der Bericht ändert keine Einstellungen.
+
+Waves GTRSolo 3.5 liest für eine Kombination aus Modul und Parameter-ID wie GTRSoloToolRack PARAM_TEMPO den Skalenstatus aus den installierten V15-Tabellen. Module sind GTRSoloToolRack. Der Bericht ändert keine Einstellungen.
+
+Waves Grand Rhapsody kann eine Parameter-ID der installierten GrandRhapsody-Tabelle nachschlagen. Der Bericht unterscheidet vollständige Wertebereiche und fehlende Skalen.
+
+CodeCows 1.0.12 durchsucht den installierten Katalog nach einer Textzeile aus einer UTF-8-Datei mit 2 bis 120 Zeichen. Die neue Ergebnisdatei enthält Treffer mit Zeilennummern. Zwischenablage und Xcode bleiben unverändert.
+
+Schach 3.18 prüft mit Sjeng 1 bis 128 Koordinatenzüge ab Grundstellung, etwa e2e4 e7e5. Die neue Textdatei zeigt Reihen 8 bis 1 aus weißer Sicht. Großbuchstaben markieren Weiß, Kleinbuchstaben Schwarz und Punkte leere Felder.
+
+Carbon Copy Cloner 7.0.3 meldet logische und zugeordnete Bytes einer Datei über das mitgelieferte ccc. Der Bericht erfordert Übereinstimmung mit den Dateisystemdaten. Gemeinsam genutzte Blöcke können den tatsächlich freigebbaren Platz reduzieren.
+
+CapCut 8.3.0 liefert die Vorlagen für mittige PNG-Zuschnitte mit sips in 9:16, 16:9 und 1:1. Die Karte schreibt jeweils eine neue Bilddatei und öffnet keine Projekte. Eingabe bis 16 MiB und 16 Megapixel.
+
+BOSS TONE STUDIO for RC 1.3.0 erhält eine lokale Prüfung für RC-5, RC-500, RC-600 und RC-505mkII sowie eine Konvertierung nach 44,1 kHz PCM16. Der Adapter akzeptiert Mono- und Stereo-WAV mit 16 oder 24 Bit PCM bis 32 MiB und 8 bis 192 kHz. Die Konvertierung erfordert mindestens 50 ms und höchstens 8 Millionen Zielframes. Es erfolgt kein Gerätetransfer.
+
+Boop 1.4.0 verarbeitet UTF-8-Dateien bis 1 MiB mit zehn fest ausgewählten, lokal installierten Funktionen für Text, Markdown, URL-Komponenten und JSON. Eingaben werden als Text übergeben, das Ergebnis in eine neue Datei geschrieben.
+
+Apple Books 7.6 erhält eine Karte zum Erstellen lokaler EPUB-Dateien mit Navigation aus deutschem UTF-8-Text bis 1 MiB. Jede nichtleere Zeile wird zu einem Absatz. Die Mediathek bleibt unverändert.
+
+Blender 4.5.13 erzeugt offline Quader und Zylinder als neue OBJ-Dateien. Die Maße sind ganze Blender-Einheiten von 1 bis 1000. Der Export verwendet eine leere Szene und öffnet keine Nutzerprojekte.
 
 beaTunes5 5.2.35 liest Abtastrate, Kanäle und Bittiefe lokaler WAV-Dateien bis 64 MiB mit seinem eigenen Audioleser. Der Adapter benötigt für den festen Java-Quelltext zusätzlich den lokalen Java-Compiler von Android Studio 2020.3.
 

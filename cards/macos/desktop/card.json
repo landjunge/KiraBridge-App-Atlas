@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.github.githubclient",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.github.GitHubClient",
+  "name": "GitHub Desktop"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.6.3",
+    "build": "3.6.3"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "stats",
+   "capability": "desktop.stats",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "GitHub Desktop Patchstatistik je Datei als JSON speichern",
+   "intents": {
+    "de": [
+     "GitHub Desktop Patchstatistik je Datei als JSON speichern"
+    ],
+    "en": [
+     "save GitHub Desktop patch statistics per file as JSON"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "desktop-patch",
+     "stdout": "{target}",
+     "args": [
+      "stats",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "GitHub Desktop bundled git apply --numstat"
+  ]
+ }
+}

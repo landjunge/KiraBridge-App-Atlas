@@ -1,0 +1,74 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.ibooksx.epub",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.iBooksX",
+  "name": "Books"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "7.6",
+    "build": "6387"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "create",
+   "capability": "books.create",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Deutschen Text als EPUB für Bücher speichern",
+   "intents": {
+    "de": [
+     "Deutschen Text als EPUB für Bücher speichern"
+    ],
+    "en": [
+     "save German text as an EPUB for Books"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "book_title": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "books-epub",
+     "stdout": "{target}",
+     "args": [
+      "create",
+      "{source}",
+      "{book_title}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Books CFBundleDocumentTypes and EPUB 3"
+  ]
+ }
+}

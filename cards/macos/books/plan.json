@@ -1,0 +1,139 @@
+{
+ "create": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "Öl & Wasser\n\nDas Boot liegt am Steg.\n\nA < B & B > C",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Buch.epub",
+     "book_title": "Öl & Wasser"
+    },
+    "expect": [
+     {
+      "file": "Buch.epub",
+      "is": "epub_book",
+      "title": "Öl & Wasser",
+      "paragraphs": [
+       "Öl & Wasser",
+       "Das Boot liegt am Steg.",
+       "A < B & B > C"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Ein <Test>\n\nDas Boot liegt am Steg.\n\nA < B & B > C",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Buch.epub",
+     "book_title": "Ein <Test>"
+    },
+    "expect": [
+     {
+      "file": "Buch.epub",
+      "is": "epub_book",
+      "title": "Ein <Test>",
+      "paragraphs": [
+       "Ein <Test>",
+       "Das Boot liegt am Steg.",
+       "A < B & B > C"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Zwei Wege\n\nDas Boot liegt am Steg.\n\nA < B & B > C",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Buch.epub",
+     "book_title": "Zwei Wege"
+    },
+    "expect": [
+     {
+      "file": "Buch.epub",
+      "is": "epub_book",
+      "title": "Zwei Wege",
+      "paragraphs": [
+       "Zwei Wege",
+       "Das Boot liegt am Steg.",
+       "A < B & B > C"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Die Fähre\n\nDas Boot liegt am Steg.\n\nA < B & B > C",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Buch.epub",
+     "book_title": "Die Fähre"
+    },
+    "expect": [
+     {
+      "file": "Buch.epub",
+      "is": "epub_book",
+      "title": "Die Fähre",
+      "paragraphs": [
+       "Die Fähre",
+       "Das Boot liegt am Steg.",
+       "A < B & B > C"
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Notiz 5\n\nDas Boot liegt am Steg.\n\nA < B & B > C",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Buch.epub",
+     "book_title": "Notiz 5"
+    },
+    "expect": [
+     {
+      "file": "Buch.epub",
+      "is": "epub_book",
+      "title": "Notiz 5",
+      "paragraphs": [
+       "Notiz 5",
+       "Das Boot liegt am Steg.",
+       "A < B & B > C"
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": " ",
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Buch.epub",
+    "book_title": "Öl & Wasser"
+   },
+   "expect": [
+    {
+     "file": "Buch.epub",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

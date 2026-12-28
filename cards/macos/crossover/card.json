@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.codeweavers.crossover",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.codeweavers.CrossOver",
+  "name": "CrossOver"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "25.0.1",
+    "build": "25.0.1.38570"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "list",
+   "capability": "crossover.list",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "CAB-Inhalt mit CrossOver auflisten",
+   "intents": {
+    "de": [
+     "CAB-Inhalt mit CrossOver auflisten"
+    ],
+    "en": [
+     "list CAB contents with CrossOver"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "crossover-cab",
+     "stdout": "{target}",
+     "args": [
+      "list",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "CrossOver cabextract --help"
+  ]
+ }
+}

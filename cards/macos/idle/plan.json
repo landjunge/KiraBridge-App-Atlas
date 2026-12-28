@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Module.py": "x = 42",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Module.py",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OK\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Module.py": "def grüße(x):\n    return x\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Module.py",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OK\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Module.py": "x = 1\nif True\n    pass",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Module.py",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "SyntaxError line 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Module.py": "return 0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Module.py",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "SyntaxError line 1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Module.py": "if (n := 2):\n    pass",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Module.py",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OK\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Module.py": "bad\u0000input",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Module.py",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

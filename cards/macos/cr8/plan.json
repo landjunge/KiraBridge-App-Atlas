@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "PARAM_OUT_GAIN",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OUT_GAIN | Gain | -80 | 12 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_D_TUNE_FINE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_D_TUNE_FINE | FineTune | -100 | 100 | 1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_D_TUNE_COARSE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_D_TUNE_COARSE | Tune | -24 | 24 | 1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_SAMPLER_SWAP",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_SAMPLER_SWAP | Swap | 0 | 1 | 2 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_SAMPLER_ONSETS_GRAPH",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_SAMPLER_ONSETS_GRAPH | FormantGraph | 55.0 | 880.0 | 1 | logarithmic\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

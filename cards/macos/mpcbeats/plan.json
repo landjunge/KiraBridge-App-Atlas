@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Map.xmm": "<MidiLearnMap_><midiPreamble><message base64:payload=\"\"/></midiPreamble><pairing><Target_ Target_control=\"0\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"0\" Mapping_reverse=\"0\"/></pairing></MidiLearnMap_>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Map.xmm",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "pairs=1 targets=1 channel_values=1 reversed=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Map.xmm": "<MidiLearnMap_><midiPreamble><message base64:payload=\"\"/></midiPreamble><pairing><Target_ Target_control=\"0\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"0\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"1\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"1\" Mapping_reverse=\"1\"/></pairing></MidiLearnMap_>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Map.xmm",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "pairs=2 targets=2 channel_values=1 reversed=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Map.xmm": "<MidiLearnMap_><midiPreamble><message base64:payload=\"\"/></midiPreamble><pairing><Target_ Target_control=\"0\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"0\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"1\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"1\" Mapping_reverse=\"1\"/></pairing><pairing><Target_ Target_control=\"2\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"2\" Mapping_reverse=\"0\"/></pairing></MidiLearnMap_>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Map.xmm",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "pairs=3 targets=3 channel_values=1 reversed=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Map.xmm": "<MidiLearnMap_><midiPreamble><message base64:payload=\"\"/></midiPreamble><pairing><Target_ Target_control=\"0\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"0\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"1\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"1\" Mapping_reverse=\"1\"/></pairing><pairing><Target_ Target_control=\"2\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"2\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"3\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"3\" Mapping_reverse=\"1\"/></pairing></MidiLearnMap_>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Map.xmm",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "pairs=4 targets=4 channel_values=1 reversed=2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Map.xmm": "<MidiLearnMap_><midiPreamble><message base64:payload=\"\"/></midiPreamble><pairing><Target_ Target_control=\"0\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"0\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"1\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"1\" Mapping_reverse=\"1\"/></pairing><pairing><Target_ Target_control=\"2\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"2\" Mapping_reverse=\"0\"/></pairing><pairing><Target_ Target_control=\"3\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"3\" Mapping_reverse=\"1\"/></pairing><pairing><Target_ Target_control=\"4\"/><Mapping_ Mapping_channel=\"1\" Mapping_type=\"1\" Mapping_control=\"4\" Mapping_data1=\"4\" Mapping_reverse=\"0\"/></pairing></MidiLearnMap_>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Map.xmm",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "pairs=5 targets=5 channel_values=1 reversed=2\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Map.xmm": "<MidiLearnMap_><pairing/></MidiLearnMap_>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Map.xmm",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

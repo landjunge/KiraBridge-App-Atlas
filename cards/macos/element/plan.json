@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "PARAM_OSC1_OCT",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OSC1_OCT | OSC1_OCT | 0 | 4 | 5 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_OSC1_TUNE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_OSC1_TUNE | OSC1_TUNE | -12.0 | 12.0 | 1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_MOD1_DEST",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_MOD1_DEST | OmitFromMap 12\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_MOD6_DEST",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_MOD6_DEST | OmitFromMap 17\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "PARAM_LFO2_TYPE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "PARAM_LFO2_TYPE | No scale\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

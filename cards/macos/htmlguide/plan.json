@@ -1,0 +1,108 @@
+{
+ "duration": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Lesson 1: 110167 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "2",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Lesson 2: 136934 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "8",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Lesson 8: 327400 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "9",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Lesson 9: 65300 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "20",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Lesson 20: 228634 ms\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "21",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

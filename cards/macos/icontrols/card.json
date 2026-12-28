@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.landjunge.icontrolspromapper",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.landjunge.icontrolspromapper",
+  "name": "iControls Pro Mapper"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "0.2.1",
+    "build": "3"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "icontrols.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "iControls Pro Mapper Kanäle und Werte aller vier Ebenen prüfen",
+   "intents": {
+    "de": [
+     "iControls Pro Mapper Kanäle und Werte aller vier Ebenen prüfen"
+    ],
+    "en": [
+     "inspect channels and values of all four iControls Pro Mapper layers"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "icontrols-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "MappingDocument.swift and ControllerCatalog"
+  ]
+ }
+}

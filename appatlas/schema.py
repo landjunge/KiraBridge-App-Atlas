@@ -166,7 +166,17 @@ def validate(card):
     need(type(card["version"]) is int and card["version"] >= 1, "version: integer >= 1")
     need(card["platform"] in PLATFORMS, "platform: unsupported")
     keys(card["app"], ("id", "name"), where="app")
-    ident(card["app"]["id"], "app.id")
+    # Only the listed macOS card and bundle pairs may contain spaces in the bundle ID.
+    spaced = {
+        "macos.com.wavesaudio.cr8-sampler": "com.WavesAudio.CR8 Sampler",
+        "macos.com.wavesaudio.electric-grand-80": "com.WavesAudio.Electric Grand 80",
+        "macos.com.wavesaudio.gtr-3.5": "com.WavesAudio.GTR 3.5",
+        "macos.com.wavesaudio.gtrsolo-3.5": "com.WavesAudio.GTRSolo 3.5",
+        "macos.com.wavesaudio.grand-rhapsody": "com.WavesAudio.Grand Rhapsody",
+        "macos.com.wavesaudio.flow-motion": "com.WavesAudio.Flow Motion",
+    }
+    if card["platform"] != "macos" or card["id"] not in spaced or card["app"]["id"] != spaced[card["id"]]:
+        ident(card["app"]["id"], "app.id")
     text(card["app"]["name"], "app.name")
 
     compat = card["compat"]
@@ -330,7 +340,291 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new beaTunes header report is reviewed")
-            if tool == "ide-search":
+            if tool == "blender-solid":
+                modes = [["box", "{width}", "{depth}", "{height}"], ["cylinder", "{radius}", "{height}"]]
+                need(route["args"] in modes and route.get("stdout") == "{target}"
+                     and all(action["params"][v[1:-1]] == {"type": "integer", "min": 1, "max": 1000}
+                             for v in route["args"][1:])
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Blender solid is reviewed")
+            if tool == "books-epub":
+                need(route["args"] == ["create", "{source}", "{book_title}"] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action["params"].get("book_title") == {"type": "text"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local EPUB is reviewed")
+            if tool == "boop-text":
+                names = ("Upcase", "Downcase", "Trim", "ReverseLines", "MarkdownQuote",
+                         "RemoveDuplicates", "FormatJSON", "MinifyJSON", "URLEncode", "URLDecode")
+                need(route["args"] in [[m, "{source}"] for m in names] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Boop text file is reviewed")
+            if tool == "codex-parameter":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CODEX file is reviewed")
+            if tool == "waves-scale":
+                need(route["args"] in [[k, "{source}"] for k in ("grand80", "flow", "electric88", "electric200",)]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Waves file is reviewed")
+            if tool == "cr8-parameter":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CR8 Sampler file is reviewed")
+            if tool == "crossover-cab":
+                need(route["args"] == ["list", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CrossOver file is reviewed")
+            if tool == "cuemix-layout":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CueMix FX file is reviewed")
+            if tool == "resolve-lut":
+                need(route["args"] == ["check", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local DaVinci Resolve file is reviewed")
+            if tool == "disk-image-info":
+                need(route["args"] == ["report", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Disk Utility file is reviewed")
+            if tool == "djay-mapping":
+                need(route["args"] == ["search", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local djay Pro file is reviewed")
+            if tool == "element-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Element file is reviewed")
+            if tool == "eos-default":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Eos file is reviewed")
+            if tool == "ezmix-check":
+                need(route["args"] == ["check", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local EZmix file is reviewed")
+            if tool == "flp-header":
+                need(route["args"] == ["header", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local FL Studio file is reviewed")
+            if tool == "band-info":
+                need(route["args"] == ["info", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local GarageBand file is reviewed")
+            if tool == "desktop-patch":
+                need(route["args"] == ["stats", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local GitHub Desktop file is reviewed")
+            if tool == "gtr-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local GTR 3.5 file is reviewed")
+            if tool == "gtrsolo-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local GTRSolo 3.5 file is reviewed")
+            if tool == "rhapsody-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Grand Rhapsody file is reviewed")
+            if tool == "grapher-form":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Grapher file is reviewed")
+            if tool == "heatup-check":
+                need(route["args"] == ["check", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Heat Up 3 file is reviewed")
+            if tool == "guide-time":
+                need(route["args"] == ["duration", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local HTML5 Guide file is reviewed")
+            if tool == "hybrid-info":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Hybrid file is reviewed")
+            if tool == "hype-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Hype file is reviewed")
+            if tool == "icontrols-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local iControls file is reviewed")
+            if tool == "idle-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local IDLE file is reviewed")
+            if tool == "imazing-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local iMazing file is reviewed")
+            if tool == "imovie-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local iMovie file is reviewed")
+            if tool == "intromate-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local IntroMate file is reviewed")
+            if tool == "iterm-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local iTerm file is reviewed")
+            if tool == "rx12-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local iZotope RX 12 Audio Editor file is reviewed")
+            if tool == "keka-xz":
+                need(route["args"] == ["unpack", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Keka file is reviewed")
+            if tool == "kiesel-graph":
+                need(route["args"] == ["export", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local KieselWesen file is reviewed")
+            if tool == "lyricsx-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local LyricsX file is reviewed")
+            if tool == "mamp-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local MAMP file is reviewed")
+            if tool == "motiondesigner-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Motion Designer file is reviewed")
+            if tool == "moviemator-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local MovieMator Video Editor file is reviewed")
+            if tool == "mpcbeats-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local MPC Beats file is reviewed")
+            if tool == "mpcexpansion-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local MPC Expansion Builder file is reviewed")
+            if tool == "mylio-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Mylio file is reviewed")
+            if tool == "notability-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Notability file is reviewed")
+            if tool == "codecows-find":
+                need(route["args"] == ["find", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CodeCows file is reviewed")
+            if tool == "chess-board":
+                need(route["args"] == ["position", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Chess file is reviewed")
+            if tool == "ccc-details":
+                need(route["args"] == ["sizes", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CCC file is reviewed")
+            if tool == "capcut-crop":
+                need(route["args"] in [[m, "{source}"] for m in ("portrait", "landscape", "square")]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CapCut file is reviewed")
+            if tool == "boss-wave":
+                need(route["args"] in [[m, "{source}"] for m in ("check", "convert")]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local BOSS file is reviewed")
+            if tool in ("ide-search", "cursor-search"):
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]
                 need(route["args"] in modes and route.get("stdout") == "{target}"

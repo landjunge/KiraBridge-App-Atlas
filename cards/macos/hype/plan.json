@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "index.html": "<script src=\"outside.js\"></script><div id=\"document00\" class=\"main HYPE_document\"><div></div><script src=\"a.js\"></script></div>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "index.html",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"id\": \"document00\", \"scripts\": [\"a.js\"]}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "index.html": "<script src=\"outside.js\"></script><div id=\"document10\" class=\"main HYPE_document\"><div></div><script src=\"folder/x.js\"></script></div><div id=\"document11\" class=\"main HYPE_document\"><div></div><script src=\"folder/x.js\"></script></div>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "index.html",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"id\": \"document10\", \"scripts\": [\"folder/x.js\"]}, {\"id\": \"document11\", \"scripts\": [\"folder/x.js\"]}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "index.html": "<script src=\"outside.js\"></script><div id=\"document20\" class=\"main HYPE_document\"><div></div><script src=\"Ä.js\"></script></div>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "index.html",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"id\": \"document20\", \"scripts\": [\"Ä.js\"]}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "index.html": "<script src=\"outside.js\"></script><div id=\"document30\" class=\"main HYPE_document\"><div></div><script src=\"a.js?v=3\"></script></div><div id=\"document31\" class=\"main HYPE_document\"><div></div><script src=\"a.js?v=3\"></script></div>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "index.html",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"id\": \"document30\", \"scripts\": [\"a.js?v=3\"]}, {\"id\": \"document31\", \"scripts\": [\"a.js?v=3\"]}]\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "index.html": "<script src=\"outside.js\"></script><div id=\"document40\" class=\"main HYPE_document\"><div></div><script src=\"a%20b.js\"></script></div>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "index.html",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "[{\"id\": \"document40\", \"scripts\": [\"a%20b.js\"]}]\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "index.html": "<script src=\"outside.js\"></script><div id=\"document00\" class=\"main HYPE_document\"><div></div><script src=\"a.js\"></script></div><script src=\"outside.js\"></script><div id=\"document00\" class=\"main HYPE_document\"><div></div><script src=\"a.js\"></script></div>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "index.html",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

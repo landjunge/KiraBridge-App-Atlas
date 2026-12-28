@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "GTRSoloToolRack PARAM_TEMPO",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRSoloToolRack PARAM_TEMPO | Tempo | 40 | 1200 | 0.1 | logarithmic\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRSoloToolRack PARAM_SLOT1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRSoloToolRack PARAM_SLOT1 | No scale\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRSoloToolRack PARAM_SLOT0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRSoloToolRack PARAM_SLOT0 |  | 0 | 100 | 101 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRSoloToolRack PARAM_OVERSAMPLE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRSoloToolRack PARAM_OVERSAMPLE | HD OvrSmp | 0 | 1 | 2 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRSoloToolRack PARAM_OUT_VU_L",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRSoloToolRack PARAM_OUT_VU_L | Gain | -40.0 | 0.0 | 0.1 | linear\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

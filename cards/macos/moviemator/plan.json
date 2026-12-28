@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Example.mmp": "<producer id=\"clip\"><filter/></producer>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Example.mmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "producer producer=1 playlist=0 track=0 entry=0 filter=1 transition=0 missing=0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example.mmp": "<mlt parent=\"list\"><producer id=\"clip\"><filter/></producer><playlist id=\"list\"><entry producer=\"clip\"/></playlist><tractor><track producer=\"absent\"/><transition/></tractor></mlt>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Example.mmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "mlt producer=1 playlist=1 track=1 entry=1 filter=1 transition=1 missing=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example.mmp": "<mlt parent=\"list\"><producer id=\"clip\"><filter/></producer><playlist id=\"list\"><entry producer=\"clip\"/><entry producer=\"clip\"/></playlist><tractor><track producer=\"absent\"/><transition/></tractor></mlt>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Example.mmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "mlt producer=1 playlist=1 track=1 entry=2 filter=1 transition=1 missing=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example.mmp": "<mlt parent=\"list\"><producer id=\"clip\"><filter/></producer><playlist id=\"list\"><entry producer=\"clip\"/><entry producer=\"clip\"/><entry producer=\"clip\"/></playlist><tractor><track producer=\"absent\"/><transition/></tractor></mlt>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Example.mmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "mlt producer=1 playlist=1 track=1 entry=3 filter=1 transition=1 missing=1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Example.mmp": "<mlt parent=\"list\"><producer id=\"clip\"><filter/></producer><playlist id=\"list\"><entry producer=\"clip\"/><entry producer=\"clip\"/><entry producer=\"clip\"/><entry producer=\"clip\"/></playlist><tractor><track producer=\"absent\"/><transition/></tractor></mlt>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Example.mmp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "mlt producer=1 playlist=1 track=1 entry=4 filter=1 transition=1 missing=1\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Example.mmp": "<mlt>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Example.mmp",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

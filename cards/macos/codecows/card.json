@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.de.zeezide.cows.codecows",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "de.zeezide.cows.CodeCows",
+  "name": "CodeCows"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.0.12",
+    "build": "24"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "find",
+   "capability": "codecows.find",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "CodeCows-Katalog durchsuchen und Treffer speichern",
+   "intents": {
+    "de": [
+     "CodeCows-Katalog durchsuchen und Treffer speichern"
+    ],
+    "en": [
+     "search CodeCows catalog and save matches"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "codecows-find",
+     "stdout": "{target}",
+     "args": [
+      "find",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "CodeCows installed cows.txt"
+  ]
+ }
+}

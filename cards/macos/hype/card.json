@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.tumult.hype4",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.tumult.Hype4",
+  "name": "Hype4"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "4.1.17",
+    "build": "762"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "hype.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Hype4 Container und Skriptadressen im HTML-Export prüfen",
+   "intents": {
+    "de": [
+     "Hype4 Container und Skriptadressen im HTML-Export prüfen"
+    ],
+    "en": [
+     "inspect Hype4 containers and script links in exported HTML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "hype-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Hype4 IndexTemplate.html"
+  ]
+ }
+}

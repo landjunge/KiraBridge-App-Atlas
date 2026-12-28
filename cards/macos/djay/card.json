@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.algoriddim.djay-iphone-free",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.algoriddim.djay-iphone-free",
+  "name": "djay Pro"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "5.1.6",
+    "build": "58145"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "search",
+   "capability": "djay.search",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "MIDI-Controllerprofile in djay Pro suchen",
+   "intents": {
+    "de": [
+     "MIDI-Controllerprofile in djay Pro suchen"
+    ],
+    "en": [
+     "search djay Pro MIDI controller profiles"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "djay-mapping",
+     "stdout": "{target}",
+     "args": [
+      "search",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "djay Pro MIDI Mappings and manual"
+  ]
+ }
+}

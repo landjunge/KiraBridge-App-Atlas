@@ -1,0 +1,118 @@
+{
+ "header": {
+  "positive": [
+   {
+    "files": {
+     "Project.flp": {
+      "base64": "RkxoZAYAAAAAAAEAGABGTGR0DgAAAMcMMjAuOC40LjIwNzIA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Project.flp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "FL Studio 20.8.4.2072 | Channels 1 | PPQ 24 | Data bytes 14\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Project.flp": {
+      "base64": "RkxoZAYAAAAAAAIAMABGTGR0DgAAAMcMMjAuOC40LjIwNzIA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Project.flp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "FL Studio 20.8.4.2072 | Channels 2 | PPQ 48 | Data bytes 14\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Project.flp": {
+      "base64": "RkxoZAYAAAAAAAcAYABGTGR0DgAAAMcMMjAuOC40LjIwNzIA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Project.flp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "FL Studio 20.8.4.2072 | Channels 7 | PPQ 96 | Data bytes 14\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Project.flp": {
+      "base64": "RkxoZAYAAAAAAAwAwABGTGR0DgAAAMcMMjAuOC40LjIwNzIA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Project.flp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "FL Studio 20.8.4.2072 | Channels 12 | PPQ 192 | Data bytes 14\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Project.flp": {
+      "base64": "RkxoZAYAAAAAACwB4AFGTGR0DgAAAMcMMjAuOC40LjIwNzIA"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Project.flp",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "FL Studio 20.8.4.2072 | Channels 300 | PPQ 480 | Data bytes 14\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Project.flp": "FLhd",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Project.flp",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

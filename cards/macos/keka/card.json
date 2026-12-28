@@ -1,0 +1,112 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.aone.keka",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.aone.keka",
+  "name": "Keka"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.5.1",
+    "build": "5600"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "pack",
+   "title": "Keka Datei als XZ komprimieren",
+   "effect": "write",
+   "capability": "keka.pack",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Keka Datei als XZ komprimieren"
+    ],
+    "en": [
+     "compress a file to XZ for Keka"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "compression_tool",
+     "args": [
+      "-encode",
+      "-a",
+      "lzma",
+      "-i",
+      "{source}",
+      "-o",
+      "{target}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unpack",
+   "title": "Keka einzelne XZ-Datei entpacken",
+   "effect": "write",
+   "capability": "keka.unpack",
+   "on_existing": "fail",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "Keka einzelne XZ-Datei entpacken"
+    ],
+    "en": [
+     "decompress a single Keka XZ file"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "keka-xz",
+     "stdout": "{target}",
+     "args": [
+      "unpack",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Keka Info.plist XZ Archive",
+   "compression_tool -h"
+  ]
+ }
+}

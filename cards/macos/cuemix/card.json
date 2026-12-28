@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.motu.cuemixfx",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.motu.CueMixFX",
+  "name": "CueMix FX"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.7 11ea3df24",
+    "build": "1.7 11ea3df24"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "cuemix.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "CueMix FX Feld im TouchOSC-Layout suchen",
+   "intents": {
+    "de": [
+     "CueMix FX Feld im TouchOSC-Layout suchen"
+    ],
+    "en": [
+     "look up CueMix FX field in TouchOSC layout"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cuemix-layout",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "CueMix FX TouchOSC-iPad.layout_description"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "2D Polar Curve",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "|_matrix1x2_{{r};{|_theta_}}=|_matrix1x2_{{};{}}, t=0|_ellipsis_10\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "2d complex curve",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "x+iy=|_ellipsis_, t=0|_ellipsis_10\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "2D 1st Order Implicit",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "y'=|_ellipsis_, y(0)=|_ellipsis_\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "2D Explicit Cartesian",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "|_Delta_|_matrix1x2_{{x};{y}}=|_matrix1x2_{{};{}}\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "3D Explicit Cartesian",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "|_Delta_|_matrix1x3_{{x};{y};{z}}=|_matrix1x3_{{};{};{}}\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "Explicit Cartesian",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

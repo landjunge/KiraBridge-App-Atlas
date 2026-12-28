@@ -62,7 +62,7 @@ def fingerprint(kind, app_id=None):
         if app_id == "anytrans-wav":
             patterns += ("tools/anytrans/__init__.py",)
         if app_id == "audacity-check":
-            patterns += ("tools/audacity/__init__.py", "tools/audacity/check.py")
+            patterns += ("tools/audacity/__init__.py", "tools/audacity/check.pl")
         if app_id == "fusion-report":
             patterns += ("tools/fusion/__init__.py", "tools/fusion/report.py")
         if app_id == "automator-filter":
@@ -70,6 +70,102 @@ def fingerprint(kind, app_id=None):
         if app_id == "beatunes-report":
             patterns += ("tools/beatunes/__init__.py", "tools/beatunes/report.py",
                          "tools/beatunes/WaveInfo.java")
+        if app_id == "blender-solid":
+            patterns += ("tools/blender/__init__.py", "tools/blender/export.py", "tools/blender/solid.py")
+        if app_id == "books-epub":
+            patterns += ("tools/books/__init__.py", "tools/books/book.py")
+        if app_id == "boop-text":
+            patterns += ("tools/boop/__init__.py", "tools/boop/transform.js")
+        if app_id == "codex-parameter":
+            patterns += ("tools/waves_codex/__init__.py", "tools/waves_codex/parameter.py")
+        if app_id == "waves-scale":
+            patterns += ("tools/waves/__init__.py", "tools/waves/parameter.py")
+        if app_id == "cr8-parameter":
+            patterns += ("tools/cr8/__init__.py", "tools/cr8/parameter.py")
+        if app_id == "crossover-cab":
+            patterns += ("tools/crossover/__init__.py", "tools/crossover/catalog.py")
+        if app_id == "cuemix-layout":
+            patterns += ("tools/cuemix/__init__.py", "tools/cuemix/layout.py")
+        if app_id == "resolve-lut":
+            patterns += ("tools/resolve/__init__.py", "tools/resolve/cube.py")
+        if app_id == "disk-image-info":
+            patterns += ("tools/disk_utility/__init__.py", "tools/disk_utility/info.py")
+        if app_id == "djay-mapping":
+            patterns += ("tools/djay/__init__.py", "tools/djay/mapping.py")
+        if app_id == "element-scale":
+            patterns += ("tools/element/__init__.py", "tools/element/parameter.py")
+        if app_id == "eos-default":
+            patterns += ("tools/eos/__init__.py", "tools/eos/feature.py")
+        if app_id == "ezmix-check":
+            patterns += ("tools/ezmix/__init__.py", "tools/ezmix/check.py")
+        if app_id == "flp-header":
+            patterns += ("tools/flstudio/__init__.py", "tools/flstudio/header.py")
+        if app_id == "band-info":
+            patterns += ("tools/garageband/__init__.py", "tools/garageband/info.py")
+        if app_id == "desktop-patch":
+            patterns += ("tools/desktop/__init__.py", "tools/desktop/stats.py")
+        if app_id == "gtr-scale":
+            patterns += ("tools/gtr/__init__.py", "tools/gtr/parameter.py")
+        if app_id == "gtrsolo-scale":
+            patterns += ("tools/gtrsolo/__init__.py", "tools/gtrsolo/parameter.py")
+        if app_id == "rhapsody-scale":
+            patterns += ("tools/rhapsody/__init__.py", "tools/rhapsody/parameter.py")
+        if app_id == "grapher-form":
+            patterns += ("tools/grapher/__init__.py", "tools/grapher/form.py")
+        if app_id == "heatup-check":
+            patterns += ("tools/heatup/__init__.py", "tools/heatup/check.py")
+        if app_id == "guide-time":
+            patterns += ("tools/htmlguide/__init__.py", "tools/htmlguide/timeinfo.py")
+        if app_id == "hybrid-info":
+            patterns += ("tools/hybrid/__init__.py", "tools/hybrid/parameter.py")
+        if app_id == "hype-index":
+            patterns += ("tools/hype/__init__.py", "tools/hype/index.py")
+        if app_id == "icontrols-index":
+            patterns += ("tools/icontrols/__init__.py", "tools/icontrols/index.py")
+        if app_id == "idle-index":
+            patterns += ("tools/idle/__init__.py", "tools/idle/index.py")
+        if app_id == "imazing-index":
+            patterns += ("tools/imazing/__init__.py", "tools/imazing/index.py")
+        if app_id == "imovie-index":
+            patterns += ("tools/imovie/__init__.py", "tools/imovie/index.py")
+        if app_id == "intromate-index":
+            patterns += ("tools/intromate/__init__.py", "tools/intromate/index.py")
+        if app_id == "iterm-index":
+            patterns += ("tools/iterm/__init__.py", "tools/iterm/index.py")
+        if app_id == "rx12-index":
+            patterns += ("tools/rx12/__init__.py", "tools/rx12/index.py")
+        if app_id == "keka-xz":
+            patterns += ("tools/keka/__init__.py", "tools/keka/index.py")
+        if app_id == "kiesel-graph":
+            patterns += ("tools/kiesel/__init__.py", "tools/kiesel/index.py")
+        if app_id == "lyricsx-index":
+            patterns += ("tools/lyricsx/__init__.py", "tools/lyricsx/index.py")
+        if app_id == "mamp-index":
+            patterns += ("tools/mamp/__init__.py", "tools/mamp/index.py")
+        if app_id == "motiondesigner-index":
+            patterns += ("tools/motiondesigner/__init__.py", "tools/motiondesigner/index.py", "tools/intromate/index.py")
+        if app_id == "moviemator-index":
+            patterns += ("tools/moviemator/__init__.py", "tools/moviemator/index.py")
+        if app_id == "mpcbeats-index":
+            patterns += ("tools/mpcbeats/__init__.py", "tools/mpcbeats/index.py")
+        if app_id == "mpcexpansion-index":
+            patterns += ("tools/mpcexpansion/__init__.py", "tools/mpcexpansion/index.py")
+        if app_id == "mylio-index":
+            patterns += ("tools/mylio/__init__.py", "tools/mylio/index.py")
+        if app_id == "notability-index":
+            patterns += ("tools/notability/__init__.py", "tools/notability/index.py")
+        if app_id == "codecows-find":
+            patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
+        if app_id == "chess-board":
+            patterns += ("tools/chess/__init__.py", "tools/chess/board.py")
+        if app_id == "ccc-details":
+            patterns += ("tools/ccc/__init__.py", "tools/ccc/details.py")
+        if app_id == "capcut-crop":
+            patterns += ("tools/capcut/__init__.py", "tools/capcut/crop.py")
+        if app_id == "boss-wave":
+            patterns += ("tools/boss/__init__.py", "tools/boss/prepare.py")
+        if app_id == "cursor-search":
+            patterns += ("tools/cursor/__init__.py",)
         if app_id == "ide-search":
             patterns += ("tools/ide/__init__.py",)
         if app_id in ("studio-jar", "studio-javap"):

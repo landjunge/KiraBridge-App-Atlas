@@ -1,0 +1,108 @@
+{
+ "inspect": {
+  "positive": [
+   {
+    "files": {
+     "Clip.txt": "Afterburner",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Clip.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Afterburner: 2002 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Clip.txt": "Explode",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Clip.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Explode: 2000 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Clip.txt": "DrawedMask",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Clip.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "DrawedMask: 2167 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Clip.txt": "Sunburst",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Clip.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Sunburst: 10067 ms\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Clip.txt": "Particles_Masked",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Clip.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Particles_Masked: 10000 ms\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Clip.txt": "../Smoke",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Clip.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

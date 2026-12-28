@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.macvideostudio.moviemator-free",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.macvideostudio.moviemator-free",
+  "name": "MovieMator Video Editor"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.2.0",
+    "build": "3113"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "moviemator.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "MovieMator Video Editor Schnittliste und Verweise prüfen",
+   "intents": {
+    "de": [
+     "MovieMator Video Editor Schnittliste und Verweise prüfen"
+    ],
+    "en": [
+     "inspect MovieMator Video Editor timeline and references"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "moviemator-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "MovieMator Video Editor MLT and MMP"
+  ]
+ }
+}
