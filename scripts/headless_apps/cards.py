@@ -364,7 +364,8 @@ card("simulator", "com.apple.iphonesimulator", "Simulator", ["xcrun simctl help 
 
 # --- Preview ----------------------------------------------------------------------------------
 
-def pdf(words):
+def pdf(words, rotation=0):
+    turn = f"/Rotate {rotation} " if rotation else ""
     objects = ["<< /Type /Catalog /Pages 2 0 R >>", None,
                "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
     kids = []
@@ -372,7 +373,7 @@ def pdf(words):
         stream = f"BT /F1 24 Tf 72 700 Td ({word}) Tj ET"
         objects.append(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
         objects.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
-                       f"/Resources << /Font << /F1 3 0 R >> >> /Contents {len(objects)} 0 R >>")
+                       f"{turn}/Resources << /Font << /F1 3 0 R >> >> /Contents {len(objects)} 0 R >>")
         kids.append(f"{len(objects)} 0 R")
     objects[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>"
     out, offsets = b"%PDF-1.4\n", []
@@ -414,8 +415,8 @@ for first, second in (("brief", "zwei"), ("zwei", "brief"), ("bericht", "bericht
 ranges = (("zwei", 2, 2), ("bericht", 1, 2), ("woche", 3, 5), ("jahr", 1, 12), ("jahr", 12, 12))
 turns = (("brief", 1, 90), ("zwei", 2, 180), ("bericht", 2, 270), ("woche", 7, 90),
          ("jahr", 5, 180))
-pictures = (("brief", 1, 200), ("zwei", 2, 300), ("bericht", 3, 400), ("woche", 4, 595),
-            ("jahr", 11, 150))
+pictures = (("brief", 1, 200, 0), ("zwei", 2, 300, 90), ("bericht", 3, 400, 180), ("woche", 4, 595, 270),
+            ("jahr", 11, 150, 0))
 
 
 def turned(words, page, degrees):
@@ -458,12 +459,13 @@ card("preview", "com.apple.Preview", "Vorschau", ["Apple PDFKit"], [
             target="A/out.pdf", stdout=False),
     preview("render-page", "PDF-Seite als PNG-Bild sichern", ["PDF-Seite als Bild", "PDF in PNG wandeln"],
             ["render a PDF page as PNG"], ["render", "{source}", "{page}", "{width}", "{target}"],
-            [(f"{n}.pdf", PDFS[n][1], {"page": p, "width": w},
-              {"width": w, "height": int(w * 842 / 595 + 0.5)}) for n, p, w in pictures],
+            [(f"{n}.pdf", b64(pdf(PDFS[n][0], rotation)), {"page": p, "width": w},
+              {"width": w, "height": int(w * (595 / 842 if rotation % 180 else 842 / 595) + 0.5)})
+             for n, p, w, rotation in pictures],
             "png_picture", {"page": number(), "width": number(16, 4000, "px")},
             ("kurz.pdf", PDFS["brief"][1], {"page": 9, "width": 200}),
             target="A/out.png", stdout=False),
-])
+], version=2)
 
 
 # --- Dictionary, Font Book --------------------------------------------------------------------

@@ -84,7 +84,7 @@ Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
 
-Für Vorschau vergleicht der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/preview/welcome/mac) mit der Karte. Die sechs PDFKit-Aktionen zählen Seiten, lesen Text, verbinden Dateien, entnehmen oder drehen Seiten und exportieren eine Seite als PNG. Jede Aktion schreibt in eine eigene neue Datei.
+Für Vorschau vergleicht der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/preview/welcome/mac) mit der Karte. Die sechs PDFKit-Aktionen zählen Seiten, lesen Text, verbinden Dateien, entnehmen oder drehen Seiten und exportieren eine Seite als PNG. Jede Aktion schreibt in eine eigene neue Datei. Version 2 berücksichtigt beim PNG-Export die Seitendrehung. Der Testplan prüft die Maße und den sichtbaren Inhalt bei 0°, 90°, 180° und 270°.
 
 Für QuickTime Player liest der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/quicktime-player/welcome/mac). Die vier Kartenaktionen prüfen offene Dokumente. Bei einem Kürzungsversuch kann sich der Name ändern und die Dauer im Dokument veraltet sein. Die Dauer der exportierten Datei separat überprüfen. Kürzen und Export sind noch keine Kartenaktionen.
 
