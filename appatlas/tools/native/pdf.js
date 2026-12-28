@@ -46,7 +46,10 @@ const OPERATIONS = {
   },
   'render': (source, number, width, target) => {
     const one = page(open(source), number), box = one.boundsForBox(0), w = Number(width);
-    const h = Math.round(w * box.size.height / box.size.width);
+    // PDFKit rotates while drawing, but boundsForBox returns the unrotated media box.
+    const turned = Math.abs(Number(one.rotation)) % 180 === 90;
+    const scale = w / (turned ? box.size.height : box.size.width);
+    const h = Math.max(1, Math.round(scale * (turned ? box.size.width : box.size.height)));
     const bitmap = $.NSBitmapImageRep.alloc
       .initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(
         null, w, h, 8, 4, true, false, $.NSCalibratedRGBColorSpace, 0, 0);
@@ -56,7 +59,7 @@ const OPERATIONS = {
     $.NSColor.whiteColor.setFill;
     $.NSRectFill($.NSMakeRect(0, 0, w, h));
     const transform = $.NSAffineTransform.transform;
-    transform.scaleBy(w / box.size.width);
+    transform.scaleBy(scale);
     transform.concat;
     one.drawWithBoxToContext(0, context.CGContext);
     $.NSGraphicsContext.restoreGraphicsState;

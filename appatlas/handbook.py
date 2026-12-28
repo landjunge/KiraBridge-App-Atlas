@@ -14,6 +14,7 @@ GUIDES = {"com.apple.Notes": "notes", "com.apple.finder": "mac-help",
           "com.apple.Music": "music",
           "com.apple.mail": "mail",
           "com.apple.QuickTimePlayerX": "quicktime-player",
+          "com.apple.Preview": "preview",
           "com.apple.reminders": "reminders", "com.apple.logic10": "logicpro"}
 ATTRIBUTE = re.compile(r"""([a-z-]+)=(['"])(.*?)\2""", re.S)
 BODY = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
