@@ -10,11 +10,23 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from appatlas import release  # noqa: E402
+from appatlas import release
 
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "spkg": "/Applications/Suspicious Package.app",
+    "studioverse": "/Applications/Waves/Applications V15/StudioVerse Instruments.app",
+    "studioone": "/Applications/Studio One 7.app",
+    "stickies": f"{SYSTEM}/Stickies.app",
+    "shapr3d": "/Applications/Shapr3D.app",
+    "rodecentral": "/Applications/RODE Central.app",
+    "qlmarkdown": "/Applications/QLMarkdown.app",
+    "prsdallas": "/Applications/Waves/Applications V15/PRS Dallas.app",
+    "prsv9": "/Applications/Waves/Applications V15/PRS V9.app",
+    "prsarchon": "/Applications/Waves/Applications V15/PRS Archon.app",
+    "ovox": "/Applications/Waves/Applications V15/OVox.app",
+    "orbstack": "/Applications/OrbStack.app",
     "notability": "/Applications/Notability.app",
     "mylio": "/Applications/Mylio.app",
     "mpcexpansion": "/Applications/Utilities/MPC Expansion Builder.app",
@@ -121,6 +133,15 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
+        if folder in ("rodecentral", "stickies", "studioone"):
+            # This route runs only system tools. KiraBridge ranks it against macOS.
+            card_id = {"studioone": "com.presonus.studioone2",
+                       "stickies": "com.apple.Stickies", "rodecentral": "com.rode.rodecentral"}
+            if read(app, "CFBundleIdentifier") != card_id[folder]:
+                raise ValueError("Unexpected system tool target")
+            version, build = (subprocess.check_output(["/usr/bin/sw_vers", flag],
+                                                      text=True).strip()
+                              for flag in ("-productVersion", "-buildVersion"))
         path = Path("cards/macos") / folder / "card.json"
         card = json.loads(path.read_text(encoding="utf-8"))
         card["compat"]["builds"] = [{"version": version, "build": build}]

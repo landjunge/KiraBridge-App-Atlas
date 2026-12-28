@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "OVox PARAM_MORPH_GAIN",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OVox PARAM_MORPH_GAIN | CarrInp | -60 | 6 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "OVox PARAM_PREDICTOR_REL",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OVox PARAM_PREDICTOR_REL | ModRel | 0.1 | 10000.0 | 0.1 | logarithmic\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "OVox PARAM_SAMPLER_START_ABS",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OVox PARAM_SAMPLER_START_ABS | No scale\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "OVox PARAM_OSC_PRE_GAIN",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OVox PARAM_OSC_PRE_GAIN | OscPreMix | -60 | 20 | 0.1 | linearRanges 0 500 1000 -> -60 -5 20\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "OVox PARAM_SCALE_DELETE_PRESET",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "OVox PARAM_SCALE_DELETE_PRESET |  | 0 | 1000 | 1001 | toggle\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

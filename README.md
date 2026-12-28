@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 137 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 149 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -124,6 +124,20 @@ Mylio 24.3.7758 meldet in XMP-Dateien (UTF-8 bis 8 MiB) die Präsenz von sieben 
 
 Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im Verzeichnis eines .note-Archivs bis 32 MiB. Ein Stammordner mit Session.plist und metadata.plist ist erforderlich. Die Prüfung entpackt keine Inhalte und bestätigt keine Lesbarkeit der Notiz.
 
+OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, version oder help BEFEHL. Die Ausgabe ist die erste Zeile der lokalen Antwort. Nur die geprüfte orbctl-Datei wird verwendet. Keine Maschine wird gestartet oder geändert.
+
+Suspicious Package 4.6.1 meldet Signaturstatus und Komponenten einer lokalen flachen .pkg-Datei mit spkg. Der Bericht ist keine Freigabe zur Installation.
+
+Studio One 7 liest aus lokalen XML-Kopien den Titel einer Songvorlage oder die Befehle mit Tastenbelegung als XML-Fragmente. Plattformbedingungen in den Befehlsdateien bleiben erhalten. Die Karte schaltet keine Tastaturbelegung um.
+
+Stickies 10.3 liest den Text aus einer kopierten TXT.rtf und bereitet UTF-8-Text als neue RTF-Datei für den Import vor. Anhänge, Notizfenster und der persönliche Notizbestand bleiben unberührt. Die Karte nutzt die Dateiausgabe, da die Terminalausgabe bei gemischter Schreibrichtung Unicode-Steuerzeichen hinzufügen kann.
+
+Shapr3D 5.730.0 zählt Dateien sowie DWG- und PNG-Einträge unter drawings/ in lokalen .shapr-Archiven bis 32 MiB. Ein nicht leerer workspace-Eintrag ist erforderlich. Das Archiv bleibt gepackt. Geometrie und Lesbarkeit werden nicht geprüft.
+
+RØDE Central 2.0.103 exportiert die Geräteliste samt Funktionen aus einer lokalen Kopie von devices.json oder devices_mackie.json als XML-Plist. Die Einträge beschreiben Voreinstellungen und sagen nichts über angeschlossene Geräte aus.
+
+QLMarkdown 1.5.0 wandelt einfache UTF-8-Markdown-Dateien bis 256 KiB mit der lokalen CLI in HTML-Fragmente um. Überschriften, Absätze, Listen und Hervorhebungen sind möglich. Spitz öffnende und eckig öffnende Klammern sowie nicht unterstützte HTML-Elemente werden abgewiesen.
+
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 
 Eos Family Welcome Screen 3.3.11 erhält eine Offline-Abfrage zu den mitgelieferten Fixture-Standardwerten. Eine Textdatei mit dem exakten Merkmal wie Pan liefert alle Varianten samt Hint. Die Werte beschreiben die lokalen Vorgaben für fehlende Kalibrierung. Die Karte verbindet sich mit keiner Show.
@@ -133,6 +147,16 @@ Waves Flow Motion erhält eine lokale Abfrage für Parameter-ID, Beschriftung, G
 Waves GTR 3.5 liest für eine Kombination aus Modul und Parameter-ID wie GTRAmp PARAM_DRIVE den Skalenstatus aus den installierten V15-Tabellen. Module sind GTRToolRack, GTRAmp, GTRStomp, GTRTuner. Der Bericht ändert keine Einstellungen.
 
 Waves GTRSolo 3.5 liest für eine Kombination aus Modul und Parameter-ID wie GTRSoloToolRack PARAM_TEMPO den Skalenstatus aus den installierten V15-Tabellen. Module sind GTRSoloToolRack. Der Bericht ändert keine Einstellungen.
+
+Waves OVox liest für eine Kombination aus Modul und Parameter-ID wie OVox PARAM_MORPH_GAIN den Skalenstatus aus den installierten V15-Tabellen. Der Bericht ändert keine Einstellungen.
+
+Waves PRS Dallas unterstützt die Parameterabfrage über die gemeinsame Tabelle von PRS Supermodels.
+
+Waves PRS V9 unterstützt die Parameterabfrage über die gemeinsame Tabelle von PRS Supermodels.
+
+Waves PRS Archon liest für eine Parameter-ID wie PARAM_PREGAIN den Skalenstatus aus der gemeinsamen PRS-Supermodels-Tabelle. Die Tabelle enthält auch Parameter, die im einzelnen Verstärker nicht sichtbar sind. Der Bericht ändert keine Einstellungen.
+
+Waves StudioVerse Instruments liest für eine Kombination aus Modul und Parameter-ID wie Main PARAM_INPUT den Skalenstatus aus den installierten V15-Tabellen. Module sind Main, MIDI, Parallel, Xover. Der Bericht ändert keine Einstellungen.
 
 Waves Grand Rhapsody kann eine Parameter-ID der installierten GrandRhapsody-Tabelle nachschlagen. Der Bericht unterscheidet vollständige Wertebereiche und fehlende Skalen.
 
@@ -152,7 +176,7 @@ Apple Books 7.6 erhält eine Karte zum Erstellen lokaler EPUB-Dateien mit Naviga
 
 Blender 4.5.13 erzeugt offline Quader und Zylinder als neue OBJ-Dateien. Die Maße sind ganze Blender-Einheiten von 1 bis 1000. Der Export verwendet eine leere Szene und öffnet keine Nutzerprojekte.
 
-beaTunes5 5.2.35 liest Abtastrate, Kanäle und Bittiefe lokaler WAV-Dateien bis 64 MiB mit seinem eigenen Audioleser. Der Adapter benötigt für den festen Java-Quelltext zusätzlich den lokalen Java-Compiler von Android Studio 2020.3.
+beaTunes5 5.2.35 liest Abtastrate, Kanäle und Bittiefe lokaler WAV-Dateien bis 64 MiB mit seinem eigenen Audioleser. Der Adapter benötigt für den festen Java-Quelltext zusätzlich den lokalen Java-Compiler von Android Studio 2020.3. Version 2 hält nur den kompilierten Helfer im temporären Verzeichnis vor. Vor jeder Wiederverwendung prüft sie den SHA-256-Wert und kopiert die geprüften Bytes in einen privaten Klassenpfad.
 
 Automator 2.10 filtert nichtleere Zeilen einer UTF-8-Datei bis 1 MiB nach Anfang, enthaltenem oder ausgeschlossenem Text. Dafür verwendet die Karte direkt Apples Aktion „Absätze filtern“. Sie öffnet keine Workflow-Dateien.
 

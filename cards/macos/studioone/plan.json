@@ -1,0 +1,214 @@
+{
+ "template-title": {
+  "positive": [
+   {
+    "files": {
+     "source.xml": "<DocumentTemplate><Attribute id=\"Document:Title\" value=\"Test 1\"/></DocumentTemplate>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Attribute id=\"Document:Title\" value=\"Test 1\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<DocumentTemplate><Attribute id=\"Document:Title\" value=\"Test 2\"/></DocumentTemplate>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Attribute id=\"Document:Title\" value=\"Test 2\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<DocumentTemplate><Attribute id=\"Document:Title\" value=\"Test 3\"/></DocumentTemplate>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Attribute id=\"Document:Title\" value=\"Test 3\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<DocumentTemplate><Attribute id=\"Document:Title\" value=\"Test 4\"/></DocumentTemplate>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Attribute id=\"Document:Title\" value=\"Test 4\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<DocumentTemplate><Attribute id=\"Document:Title\" value=\"Test 5\"/></DocumentTemplate>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Attribute id=\"Document:Title\" value=\"Test 5\"/>\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "source.xml": "<Other/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "source.xml",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "assigned-keys": {
+  "positive": [
+   {
+    "files": {
+     "source.xml": "<Commands><Command category=\"Edit\" name=\"Edit 1\"><Key name=\"F1\"/></Command><Command name=\"Other\"/></Commands>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Command category=\"Edit\" name=\"Edit 1\"><Key name=\"F1\"/></Command>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Commands><Command category=\"Edit\" name=\"Edit 2\"><Key name=\"F2\"/></Command><Command name=\"Other\"/></Commands>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Command category=\"Edit\" name=\"Edit 2\"><Key name=\"F2\"/></Command>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Commands><Command category=\"Edit\" name=\"Edit 3\"><Key name=\"F3\"/></Command><Command name=\"Other\"/></Commands>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Command category=\"Edit\" name=\"Edit 3\"><Key name=\"F3\"/></Command>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Commands><Command category=\"Edit\" name=\"Edit 4\"><Key name=\"F4\"/></Command><Command name=\"Other\"/></Commands>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Command category=\"Edit\" name=\"Edit 4\"><Key name=\"F4\"/></Command>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Commands><Command category=\"Edit\" name=\"Edit 5\"><Key name=\"F5\"/></Command><Command name=\"Other\"/></Commands>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Command category=\"Edit\" name=\"Edit 5\"><Key name=\"F5\"/></Command>\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "source.xml": "<Other/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "source.xml",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

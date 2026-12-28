@@ -172,6 +172,10 @@ def validate(card):
         "macos.com.wavesaudio.electric-grand-80": "com.WavesAudio.Electric Grand 80",
         "macos.com.wavesaudio.gtr-3.5": "com.WavesAudio.GTR 3.5",
         "macos.com.wavesaudio.gtrsolo-3.5": "com.WavesAudio.GTRSolo 3.5",
+        "macos.com.wavesaudio.prs-dallas": "com.WavesAudio.PRS Dallas",
+        "macos.com.wavesaudio.prs-v9": "com.WavesAudio.PRS V9",
+        "macos.com.wavesaudio.prs-archon": "com.WavesAudio.PRS Archon",
+        "macos.com.wavesaudio.studioverse-instruments": "com.WavesAudio.StudioVerse Instruments",
         "macos.com.wavesaudio.grand-rhapsody": "com.WavesAudio.Grand Rhapsody",
         "macos.com.wavesaudio.flow-motion": "com.WavesAudio.Flow Motion",
     }
@@ -456,6 +460,24 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local GTRSolo 3.5 file is reviewed")
+            if tool == "ovox-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local OVox file is reviewed")
+            if tool == "prssupermodels-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local PRS Supermodels file is reviewed")
+            if tool == "studioverse-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local StudioVerse Instruments file is reviewed")
             if tool == "rhapsody-scale":
                 need(route["args"] == ["lookup", "{source}"]
                      and route.get("stdout") == "{target}"
@@ -594,6 +616,30 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local Notability file is reviewed")
+            if tool == "orbstack-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local OrbStack file is reviewed")
+            if tool == "qlmarkdown-render":
+                need(route["args"] == ["render", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local QLMarkdown file is reviewed")
+            if tool == "shapr3d-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Shapr3D file is reviewed")
+            if tool == "spkg-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Suspicious Package file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

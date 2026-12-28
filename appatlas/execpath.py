@@ -69,7 +69,7 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/automator/__init__.py", "tools/automator/filter.js")
         if app_id == "beatunes-report":
             patterns += ("tools/beatunes/__init__.py", "tools/beatunes/report.py",
-                         "tools/beatunes/WaveInfo.java")
+                         "tools/beatunes/run.pl", "tools/beatunes/WaveInfo.java")
         if app_id == "blender-solid":
             patterns += ("tools/blender/__init__.py", "tools/blender/export.py", "tools/blender/solid.py")
         if app_id == "books-epub":
@@ -108,6 +108,12 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/gtr/__init__.py", "tools/gtr/parameter.py")
         if app_id == "gtrsolo-scale":
             patterns += ("tools/gtrsolo/__init__.py", "tools/gtrsolo/parameter.py")
+        if app_id == "ovox-scale":
+            patterns += ("tools/ovox/__init__.py", "tools/ovox/parameter.py")
+        if app_id == "prssupermodels-scale":
+            patterns += ("tools/prssupermodels/__init__.py", "tools/prssupermodels/parameter.py")
+        if app_id == "studioverse-scale":
+            patterns += ("tools/studioverse/__init__.py", "tools/studioverse/parameter.py")
         if app_id == "rhapsody-scale":
             patterns += ("tools/rhapsody/__init__.py", "tools/rhapsody/parameter.py")
         if app_id == "grapher-form":
@@ -154,6 +160,14 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/mylio/__init__.py", "tools/mylio/index.py")
         if app_id == "notability-index":
             patterns += ("tools/notability/__init__.py", "tools/notability/index.py")
+        if app_id == "orbstack-index":
+            patterns += ("tools/orbstack/__init__.py", "tools/orbstack/index.py")
+        if app_id == "qlmarkdown-render":
+            patterns += ("tools/qlmarkdown/__init__.py", "tools/qlmarkdown/index.py")
+        if app_id == "shapr3d-index":
+            patterns += ("tools/shapr3d/__init__.py", "tools/shapr3d/index.py")
+        if app_id == "spkg-index":
+            patterns += ("tools/spkg/__init__.py", "tools/spkg/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

@@ -1,0 +1,119 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.stickies",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Stickies",
+  "name": "Stickies"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "stickies-rtf-to-text",
+   "title": "Text aus einer Stickies-Notizdatei TXT.rtf lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "rtf",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "stickies.rtf-to-text",
+   "on_existing": "fail",
+   "intents": {
+    "de": [
+     "Text aus einer Stickies-Notizdatei TXT.rtf lesen"
+    ],
+    "en": [
+     "read text from a Stickies TXT.rtf file"
+    ]
+   }
+  },
+  {
+   "id": "stickies-text-to-rtf",
+   "title": "RTF für einen Stickies-Import vorbereiten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "stickies.text-to-rtf",
+   "on_existing": "fail",
+   "intents": {
+    "de": [
+     "RTF für einen Stickies-Import vorbereiten"
+    ],
+    "en": [
+     "prepare RTF for import into Stickies"
+    ]
+   }
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Stickies bundled RTFD notes and public.rtf service"
+  ]
+ }
+}

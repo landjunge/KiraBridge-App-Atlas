@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.mothersruin.suspiciouspackageapp",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.mothersruin.SuspiciousPackageApp",
+  "name": "Suspicious Package"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "4.6.1",
+    "build": "1311.3"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "spkg.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Signaturstatus und Komponenten mit Suspicious Package prüfen",
+   "intents": {
+    "de": [
+     "Signaturstatus und Komponenten mit Suspicious Package prüfen"
+    ],
+    "en": [
+     "inspect signature status and components with Suspicious Package"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "spkg-index",
+     "args": [
+      "inspect",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "spkg command line help"
+  ]
+ }
+}
