@@ -119,14 +119,20 @@ def resolve(app, route, name, given, call, known):
             raise Stop(3, f"{name}: nur über eine Kennung der App erreichbar")
         return given
     cls = kind_of(route, name)
+    def card_id(value):
+        # app_object is text on the wire. The app translators restore the native number.
+        if app in ("com.apple.Music", "com.apple.TV", "com.apple.mail") and type(value) is int:
+            return str(value)
+        return value
+
     if given is None:
-        return default(cls, call, known, name)
+        return card_id(default(cls, call, known, name))
     if by == "name":
         return given  # the adapter refuses a missing or doubled name before it acts
     for key in ("id", "name"):
         reply = call("get", {"object": [{"class": cls, key: given}], "property": "id"})
         if reply["ok"]:
-            return reply["value"]
+            return card_id(reply["value"])
     raise Stop(3, f"{name}: kein Objekt {cls!r} mit diesem Namen oder dieser Kennung")
 
 

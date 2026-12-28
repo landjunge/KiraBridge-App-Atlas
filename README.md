@@ -78,6 +78,8 @@ Free private use; business use and redistribution require separate permission. S
 
 Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlegen die zurückgegebene `kbref:`-Referenz einer einzelnen Liste oder Erinnerung. Die Objektklasse muss zum Befehl passen.
 
+Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/music/welcome/mac) passend zur installierten Version. Das Inventar lässt sich ohne Wiedergabe oder Zugriff auf Titel erstellen. Bei Musik, TV und Mail gibt die Zielsuche numerische IDs als Text an die Karte weiter. Erst beim Aufruf der App wird daraus wieder eine Zahl.
+
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
 
 Für Kontakte vergleicht der Robot die Karte mit dem [Apple-Handbuch](https://support.apple.com/de-de/guide/contacts/welcome/mac). Nach dem Anlegen eines Details prüft er die ID des Eintrags zusammen mit der ID der Person. Eine Referenz auf eine andere Person wird nicht als Bestätigung gewertet.
