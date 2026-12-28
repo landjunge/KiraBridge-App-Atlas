@@ -1,0 +1,255 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.net.homeunix.hio.app.tabifyindents",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "net.homeunix.hio.app.TabifyIndents",
+  "name": "TabifyIndents"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.1",
+    "build": "2"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "tabs-2",
+   "capability": "tabify.tabs-2",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Tabs mit Tabbreite 2 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Tabs mit Tabbreite 2 umwandeln"
+    ],
+    "en": [
+     "convert indentation to tabs at tab width 2"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "tabs-2",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "tabs-4",
+   "capability": "tabify.tabs-4",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Tabs mit Tabbreite 4 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Tabs mit Tabbreite 4 umwandeln"
+    ],
+    "en": [
+     "convert indentation to tabs at tab width 4"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "tabs-4",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "tabs-8",
+   "capability": "tabify.tabs-8",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Tabs mit Tabbreite 8 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Tabs mit Tabbreite 8 umwandeln"
+    ],
+    "en": [
+     "convert indentation to tabs at tab width 8"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "tabs-8",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "spaces-2",
+   "capability": "tabify.spaces-2",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Leerzeichen mit Tabbreite 2 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Leerzeichen mit Tabbreite 2 umwandeln"
+    ],
+    "en": [
+     "convert indentation to spaces at tab width 2"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "spaces-2",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "spaces-4",
+   "capability": "tabify.spaces-4",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Leerzeichen mit Tabbreite 4 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Leerzeichen mit Tabbreite 4 umwandeln"
+    ],
+    "en": [
+     "convert indentation to spaces at tab width 4"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "spaces-4",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "spaces-8",
+   "capability": "tabify.spaces-8",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einrückung in Leerzeichen mit Tabbreite 8 umwandeln",
+   "intents": {
+    "de": [
+     "Einrückung in Leerzeichen mit Tabbreite 8 umwandeln"
+    ],
+    "en": [
+     "convert indentation to spaces at tab width 8"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tabify-index",
+     "args": [
+      "spaces-8",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "TabifyIndents Xcode extension command names"
+  ]
+ }
+}

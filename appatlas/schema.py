@@ -640,6 +640,13 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local Suspicious Package file is reviewed")
+            if tool == "tabify-index":
+                need(route["args"] in [[m, "{source}"] for m in
+                     ("tabs-2", "tabs-4", "tabs-8", "spaces-2", "spaces-4", "spaces-8")]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local TabifyIndents file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"
