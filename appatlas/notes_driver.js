@@ -152,8 +152,12 @@ function handle(q) {
               modified: p.modificationDate, locked: p.passwordProtected,
               text: p.passwordProtected ? '' : p.plaintext || '', body: p.body || ''}
     }
+    // A validated object path for subsequent reads on the general Apple Events card.
+    // The folder must be re-discovered after a move.
+    const ref = (folder, note) => 'kbref:' + JSON.stringify([
+      {class: 'folder', id: folder}, {class: 'note', id: note}])
     const brief = n => Object.assign({note: n.note, title: n.title.slice(0, 200),
-      folder: n.folder, modified: stamp(n.modified)},
+      folder: n.folder, ref: ref(n.folder_id, n.note), modified: stamp(n.modified)},
       n.text ? {preview: n.text.split('\n').slice(1).join(' ').trim().slice(0, 100)} : {})
     const newest = all => all.sort((a, b) => b.modified - a.modified)
     // Every title outside the trash, from one request: {title, k: folder, i: place in it}.
@@ -414,7 +418,7 @@ function handle(q) {
       const place = N.folders.byId(folder.id), made = N.Note({body: html(text)})
       place.notes.push(made)
       const now = whole(folder, place.notes.byId(made.id())) // only found if it is in this folder
-      return done(Object.assign({note: now.note, title: now.title, folder: folder.name},
+      return done(Object.assign({note: now.note, title: now.title, folder: folder.name, ref: ref(folder.id, now.note)},
         held(now.text)), plain(now.text) === plain(text) ? 'readback' : 'not_confirmed')
     }
 
@@ -433,7 +437,7 @@ function handle(q) {
       const place = N.folders.byId(f.found.id)
       const ids = place.notes.id()
       const rows = ids.slice(0, q.limit).map(id =>
-        ({note: id, title: place.notes.byId(id).name().slice(0, 200)}))
+        ({note: id, ref: ref(f.found.id, id), title: place.notes.byId(id).name().slice(0, 200)}))
       return done({folder: f.found.id, name: place.name(), total: ids.length,
         notes: rows, truncated: rows.length < ids.length})
     }
@@ -497,7 +501,7 @@ function handle(q) {
         const id = ids[r.k][r.i]
         known[id] = list[r.k].id
         return Object.assign({note: id, title: r.title.slice(0, 200), folder: list[r.k].name,
-          modified: dates[r.k][r.i], row: r}, where ? {where: where} : {})
+          modified: dates[r.k][r.i], ref: ref(list[r.k].id, id), row: r}, where ? {where: where} : {})
       }
       const told = n => {
         const place = passage(n.row, v.query)
@@ -531,7 +535,7 @@ function handle(q) {
     if (t.refusal) return t.refusal
     const note = t.object, was = t.found
     const now = () => whole({id: was.folder_id, name: was.folder}, note)
-    const same = n => ({note: n.note, title: n.title, folder: n.folder, modified: stamp(n.modified)})
+    const same = n => ({note: n.note, title: n.title, folder: n.folder, ref: ref(n.folder_id, n.note), modified: stamp(n.modified)})
     if (q.operation === 'attachments') {
       if (was.locked) return refuse('note_locked')
       const ids = note.attachments.id()
@@ -555,7 +559,7 @@ function handle(q) {
       const there = !gone(to.id, was.note) && (!moved || gone(was.folder_id, was.note))
       known[was.note] = to.id
       return done({note: was.note, title: was.title, folder: to.name,
-        previous_folder: was.folder}, there ? 'readback' : 'not_confirmed')
+        previous_folder: was.folder, ref: ref(to.id, was.note)}, there ? 'readback' : 'not_confirmed')
     }
     if (q.operation === 'delete') {
       changing = true

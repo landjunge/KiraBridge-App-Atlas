@@ -17,3 +17,14 @@ class Discovery(unittest.TestCase):
         self.assertFalse(rows[0]["mapped"])
         self.assertEqual(rows[1]["mapped"], ["notes/get.note.id"])
         self.assertFalse(rows[2]["mapped"] or rows[2]["review"])
+
+    def test_listing_folders_is_distinct_from_listing_their_notes(self):
+        from appatlas import package, pathway
+        from pathlib import Path
+        folder = Path(__file__).resolve().parents[1] / "dist/macos"
+        cards = [package.read(path) for path in folder.glob("macos.com.apple.notes*.kbcard")]
+        for query, expected in (("Ordner auflisten", "folders"),
+                                ("Notizen im Ordner auflisten", "list_folder"),
+                                ("Ordner erstellen", "create_folder"),
+                                ("leeren Ordner löschen", "delete_empty_folder")):
+            self.assertEqual(pathway.find_action(cards, query)[1]["id"], expected)

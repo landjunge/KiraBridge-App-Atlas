@@ -45,7 +45,7 @@ def card():
     app = discover.macos_app("/System/Applications/Notes.app")[0]
     host = discover.host()
     return {
-        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 2,
+        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 3,
         "platform": "macos", "app": {"id": "com.apple.Notes", "name": "Notes (Textnotizen)"},
         "compat": {"builds": [{"version": app["version"], "build": app["build"]}],
                    "archs": [host["arch"]], "locales": [host["locale"]]},
@@ -172,7 +172,11 @@ def main(out):
                 reply = run(name, folder=folder)
                 # Notes shortens long displayed names. Check the actual title and full body separately.
                 actual = run("read", note=note)["value"]
-                ok = ({"note": note, "title": actual["title"]} in reply["value"]["notes"]
+                row = next(r for r in reply["value"]["notes"] if r["note"] == note)
+                chain = json.loads(row["ref"].removeprefix("kbref:"))
+                ok = (row["title"] == actual["title"] and row["ref"] == actual["ref"]
+                      and chain == [{"class": "folder", "id": reply["value"]["folder"]},
+                                    {"class": "note", "id": note}]
                       and actual["text"].splitlines()[0] == title)
             return ok, reply["metrics"]["ms"]
         if name in ("create", "create_in"):
