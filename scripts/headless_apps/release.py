@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "studioone": "/Applications/Studio One 7.app",
     "stickies": f"{SYSTEM}/Stickies.app",
     "shapr3d": "/Applications/Shapr3D.app",
     "rodecentral": "/Applications/RODE Central.app",
@@ -130,9 +131,10 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
-        if folder in ("rodecentral", "stickies"):
+        if folder in ("rodecentral", "stickies", "studioone"):
             # This route runs only system tools. KiraBridge ranks it against macOS.
-            card_id = {"stickies": "com.apple.Stickies", "rodecentral": "com.rode.rodecentral"}
+            card_id = {"studioone": "com.presonus.studioone2",
+                       "stickies": "com.apple.Stickies", "rodecentral": "com.rode.rodecentral"}
             if read(app, "CFBundleIdentifier") != card_id[folder]:
                 raise ValueError("Unexpected system tool target")
             version, build = (subprocess.check_output(["/usr/bin/sw_vers", flag],

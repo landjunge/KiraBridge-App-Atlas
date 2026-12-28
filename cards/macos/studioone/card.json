@@ -1,0 +1,111 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.presonus.studioone2",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.presonus.studioone2",
+  "name": "Studio One 7"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "template-title",
+   "capability": "studioone.template-title",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Titel einer Studio One Songvorlage auslesen",
+   "intents": {
+    "de": [
+     "Titel einer Studio One Songvorlage auslesen"
+    ],
+    "en": [
+     "read the title of a Studio One song template"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "descendant::Attribute[parent::DocumentTemplate and @id=\"Document:Title\" and @value]",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "assigned-keys",
+   "capability": "studioone.assigned-keys",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Tastenbelegungen aus einer Studio One Befehlsdatei lesen",
+   "intents": {
+    "de": [
+     "Tastenbelegungen aus einer Studio One Befehlsdatei lesen"
+    ],
+    "en": [
+     "read key assignments from a Studio One command file"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "descendant::Command[parent::Commands and Key]",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Studio One 7 song template and keyboard scheme XML"
+  ]
+ }
+}
