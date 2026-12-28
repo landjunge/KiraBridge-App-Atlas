@@ -86,6 +86,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/cuemix/__init__.py", "tools/cuemix/layout.py")
         if app_id == "resolve-lut":
             patterns += ("tools/resolve/__init__.py", "tools/resolve/cube.py")
+        if app_id == "disk-image-info":
+            patterns += ("tools/disk_utility/__init__.py", "tools/disk_utility/info.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "disk-utility": f"{TOOLS}/Disk Utility.app",
     "resolve": "/Applications/DaVinci Resolve.app",
     "cursor": "/Applications/Cursor.app",
     "cuemix": "/Applications/CueMix FX.app",
