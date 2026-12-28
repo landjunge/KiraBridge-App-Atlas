@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 97 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 98 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -53,6 +53,8 @@ Waves CODEX V15 liefert Beschriftung, Minimum, Maximum, Auflösung und Skalentyp
 Waves CR8 Sampler V15 liefert Beschriftung, Minimum, Maximum, Auflösung und Skalentyp für eine einzelne Parameter-ID wie PARAM_OUT_GAIN aus einer Textdatei. Die Abfrage liest die installierte ParamXML und erzeugt eine neue Berichtsdatei ohne Audioausgabe.
 
 CrossOver 25.0.1 kann mit dem geprüften cabextract der Installation unter ~/Applications einzelne CAB-Dateien bis 16 MiB auflisten. Die Karte schreibt einen neuen Textbericht ohne Entpacken oder Start einer Windows-Umgebung.
+
+CueMix FX 1.7 liest für eine Zeile wie /reverb time den Typ und den internen Pfad aus dem installierten TouchOSC-Layout. Platzhalter im Pfad bleiben erhalten. Die Karte sendet keine OSC-Nachrichten.
 
 CodeCows 1.0.12 durchsucht den installierten Katalog nach einer Textzeile aus einer UTF-8-Datei mit 2 bis 120 Zeichen. Die neue Ergebnisdatei enthält Treffer mit Zeilennummern. Zwischenablage und Xcode bleiben unverändert.
 

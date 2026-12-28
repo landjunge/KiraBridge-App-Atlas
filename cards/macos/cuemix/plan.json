@@ -1,0 +1,125 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "/mixes name0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/mixes name0 | string | /in/fvInCS+0/in/namS\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "/outputs name0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/outputs name0 | string | /out/fvOutCS+0/out/namS\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "/channel_dynamics dynEn",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/channel_dynamics dynEn | float | /Dinout/fvDIOCS+0/dyn/en\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "/eq eqEn",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/eq eqEn | float | /Dinout/fvDIOCS+0/eq/en\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "/reverb time",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/reverb time | float | /rev/0/rva/time\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "/inputs name2",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "/inputs name2 | string | /in/fvInCS+2/in/namS\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "/eq dynEn",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
