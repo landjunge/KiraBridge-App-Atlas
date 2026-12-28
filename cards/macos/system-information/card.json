@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.systemprofiler",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.SystemProfiler",
-  "name": "Systeminformationen"
+  "name": "System Information"
  },
  "compat": {
   "builds": [
