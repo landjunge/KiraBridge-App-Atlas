@@ -1,3 +1,4 @@
+import os
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -13,6 +14,7 @@ class WaveReport(unittest.TestCase):
                 report.report(path)
         run.assert_not_called()
 
+    @unittest.skipUnless(os.name == "posix", "macOS reader needs POSIX file descriptors")
     def test_only_verified_bytes_in_private_classpath(self):
         import hashlib
         import tempfile
