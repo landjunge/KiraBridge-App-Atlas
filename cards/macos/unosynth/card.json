@@ -1,0 +1,72 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.ikmultimedia.unosynthproeditor",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.ikmultimedia.UNOSynthProEditor",
+  "name": "UNO Synth Pro Editor"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "controls",
+   "capability": "unosynth.controls",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Bedienelemente eines UNO Synth Pro Panels als XML exportieren",
+   "intents": {
+    "de": [
+     "Bedienelemente eines UNO Synth Pro Panels als XML exportieren"
+    ],
+    "en": [
+     "export UNO Synth Pro panel controls as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "descendant::*[parent::Panel and @Id and (self::JTKLambdaSlider or self::JTKLambdaButton or self::ComboBox or self::Label)]",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "UNO Synth Pro Editor panel XML"
+  ]
+ }
+}

@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "unosynth": "/Applications/UNO Synth Pro Editor.app",
     "unityhub": "/Applications/Unity Hub.app",
     "unity": "/Applications/Unity/Hub/Editor/6000.6.0f1/Unity.app",
     "ulysses": "/Applications/UlyssesMac.app",
@@ -140,9 +141,10 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
-        if folder in ("unity", "ulysses", "turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
+        if folder in ("unosynth", "unity", "ulysses", "turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
             # This route runs only system tools. KiraBridge ranks it against macOS.
-            card_id = {"unity": "com.unity3d.UnityEditor5.x",
+            card_id = {"unosynth": "com.ikmultimedia.UNOSynthProEditor",
+                       "unity": "com.unity3d.UnityEditor5.x",
                        "ulysses": "com.ulyssesapp.mac", "turtlebeach": "com.turtlebeach.efahformac",
                        "playgrounds": "com.apple.PlaygroundsMac",
                        "studioone": "com.presonus.studioone2",
