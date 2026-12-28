@@ -172,6 +172,7 @@ def validate(card):
         "macos.com.wavesaudio.electric-grand-80": "com.WavesAudio.Electric Grand 80",
         "macos.com.wavesaudio.gtr-3.5": "com.WavesAudio.GTR 3.5",
         "macos.com.wavesaudio.gtrsolo-3.5": "com.WavesAudio.GTRSolo 3.5",
+        "macos.com.wavesaudio.prs-archon": "com.WavesAudio.PRS Archon",
         "macos.com.wavesaudio.grand-rhapsody": "com.WavesAudio.Grand Rhapsody",
         "macos.com.wavesaudio.flow-motion": "com.WavesAudio.Flow Motion",
     }
@@ -462,6 +463,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local OVox file is reviewed")
+            if tool == "prssupermodels-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local PRS Supermodels file is reviewed")
             if tool == "rhapsody-scale":
                 need(route["args"] == ["lookup", "{source}"]
                      and route.get("stdout") == "{target}"
