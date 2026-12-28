@@ -1,6 +1,6 @@
 # KiraBridge App Atlas – Architekturentscheidung 23.12.2026
 
-Eigenständiges Werkzeug und eigenes privates Repository, unabhängig von KiraBridge. Der alte Bot-Entwicklungszweig wird nicht in KiraBridge gemergt. KiraBridge konsumiert nur die geprüften, importierbaren Kartenpakete und eine stabile Importschnittstelle.
+Eigenständiges Werkzeug und eigenes Repository mit öffentlich zugänglichem Quellcode, unabhängig von KiraBridge. Der alte Bot-Entwicklungszweig wird nicht in KiraBridge gemergt. KiraBridge konsumiert nur die geprüften, importierbaren Kartenpakete und eine stabile Importschnittstelle.
 
 - Gemeinsamer plattformneutraler Kern; native Runner/Adapter für macOS, Windows und Linux. Drei logisch getrennte Online-Kataloge mit je passenden App-Paketen, kein riesiger Komplettdownload. Die installierte Plattform bestimmt den verfügbaren Katalog; Karten zusätzlich nach App-Version, Architektur, Sprache, Fenstertyp/Layout kompatibel auswählen.
 - App-Paket: Name, Icon, Version/Kompatibilität, deklarative Aktionen und alternative Bedienwege, mehrere dynamische Layer für Hauptfenster, Dialoge, Editor/Plugin/Mixer, Ergebnisbelege, Herkunft, Prüfstatus. Nach Import lokal/offline nutzbar. Neue Karten unabhängig von KiraBridge-Releases. Werkzeuge → App-Karten: Meine Karten, Community, Prüfstatus/Updates.
@@ -61,3 +61,9 @@ python3 -m unittest discover -s tests
 `publish` und `update` verwalten signierte Kataloge (`--help`). Format und Importvertrag: [docs/IMPORT-INTERFACE.md](docs/IMPORT-INTERFACE.md). Was belegt und was offen ist: [docs/STAND.md](docs/STAND.md).
 
 Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.md).
+
+## Lizenz / License
+
+[Netzwerkpunkt Personal Use License 1.0](LICENSE) – kostenlose private Nutzung; geschäftliche Nutzung und Weiterverteilung benötigen eine gesonderte Erlaubnis. Source-available, keine Open-Source-Lizenz. Drittbestandteile behalten ihre eigenen Lizenzen.
+
+Free private use; business use and redistribution require separate permission. See the [German and English license terms](LICENSE).
