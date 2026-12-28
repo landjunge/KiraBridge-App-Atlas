@@ -291,6 +291,12 @@ def verify(card, action, route, values, reply, execute, before=None):
     params = {k: values[k] for k in reader["params"] if k in values}  # e.g. an event's calendar
     if "object" in reader["params"]:
         params["object"] = subject
+    if route["command"] == "make" and card.get("app", {}).get("id") == "com.apple.AddressBook":
+        from .apps.contacts import creation_target
+        try:
+            params = creation_target(route["class"], values.get("container"), subject)
+        except ValueError:
+            return method, False
     seen = execute(reader, way, params)
     if not seen["accepted"]:
         return method, False

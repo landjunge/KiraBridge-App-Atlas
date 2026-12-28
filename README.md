@@ -75,3 +75,5 @@ Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.
 Free private use; business use and redistribution require separate permission. See the [German and English license terms](LICENSE).
 
 Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlegen die zurückgegebene `kbref:`-Referenz einer einzelnen Liste oder Erinnerung. Die Objektklasse muss zum Befehl passen.
+
+Für Kontakte vergleicht der Robot die Karte mit dem [Apple-Handbuch](https://support.apple.com/de-de/guide/contacts/welcome/mac). Nach dem Anlegen eines Details prüft er die ID des Eintrags zusammen mit der ID der Person. Eine Referenz auf eine andere Person wird nicht als Bestätigung gewertet.

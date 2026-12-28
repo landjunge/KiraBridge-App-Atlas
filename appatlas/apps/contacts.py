@@ -4,6 +4,7 @@ Nothing is ever searched or enumerated outside its own test groups; "my card", a
 selection and settings are never addressed.
 """
 
+import json
 import time
 import uuid
 from datetime import datetime
@@ -61,6 +62,30 @@ def day(text):
         return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone().date()
     except (AttributeError, ValueError):
         return None
+
+
+def creation_target(cls, owner, subject):
+    """Match the returned reference to the requested parent before reading back."""
+    if not isinstance(subject, str) or not subject:
+        raise ValueError("missing Contacts identifier")
+    if subject.startswith("kbref:"):
+        chain = json.loads(subject[6:])
+        if not isinstance(chain, list) or not chain:
+            raise ValueError("invalid Contacts reference")
+        leaf = chain[-1]
+        if not isinstance(leaf, dict) or set(leaf) != {"class", "id"} or leaf["class"] != cls:
+            raise ValueError("wrong Contacts object type")
+        expected = [{"class": "person", "id": owner}] if cls in ITEMS else []
+        if chain[:-1] != expected:
+            raise ValueError("wrong Contacts owner")
+        subject = leaf["id"]
+        if not isinstance(subject, str) or not subject.strip() or subject.startswith("kbref:"):
+            raise ValueError("invalid Contacts identifier")
+    if cls in ITEMS:
+        if not isinstance(owner, str) or not owner:
+            raise ValueError("missing Contacts owner")
+        return {"object": owner, "item": subject}
+    return {"object": subject}
 
 
 def translate(route, values):

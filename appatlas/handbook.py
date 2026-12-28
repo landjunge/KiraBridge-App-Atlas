@@ -7,6 +7,7 @@ import urllib.request
 from pathlib import Path
 
 GUIDES = {"com.apple.Notes": "notes", "com.apple.finder": "mac-help",
+          "com.apple.AddressBook": "contacts",
           "com.apple.iCal": "calendar", "com.apple.TextEdit": "textedit",
           "com.apple.reminders": "reminders", "com.apple.logic10": "logicpro"}
 ATTRIBUTE = re.compile(r"""([a-z-]+)=(['"])(.*?)\2""", re.S)
