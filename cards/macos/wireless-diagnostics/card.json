@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.wifi.diagnostics",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.wifi.diagnostics",
-  "name": "Diagnose für drahtlose Umgebungen"
+  "name": "Wireless Diagnostics"
  },
  "compat": {
   "builds": [

@@ -395,7 +395,8 @@ LABELS = {  # parameter name: (German, English); property names fall back to PRO
     "version": ("Fassung", "version"), "width": ("Breite", "width"),
 }
 # How the object named by an app_object parameter is found; taken from the route translators.
-GERMAN_APPS = {"Print Center": "Druckzentrale",
+GERMAN_APPS = {"Wireless Diagnostics": "Diagnose für drahtlose Umgebungen",
+               "Print Center": "Druckzentrale",
                "Activity Monitor": "Aktivitätsanzeige",
                "System Information": "Systeminformationen",
                "ColorSync Utility": "ColorSync-Dienstprogramm",

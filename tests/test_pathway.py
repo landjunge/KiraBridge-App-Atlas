@@ -41,6 +41,15 @@ class StepTests(unittest.TestCase):
                     phrase = action["intents"][language][0]
                     self.assertEqual(pathway.find_action(cards, phrase)[1]["id"], action["id"])
 
+    def test_wireless_diagnostics_names(self):
+        for name in ("Wireless Diagnostics", "Diagnose für drahtlose Umgebungen", "com.apple.wifi.diagnostics"):
+            cards = pathway.find_app(ITEMS, name)
+            self.assertEqual(len(cards), 1)
+            for action in cards[0]["card"]["actions"]:
+                for language in ("de", "en"):
+                    phrase = action["intents"][language][0]
+                    self.assertEqual(pathway.find_action(cards, phrase)[1]["id"], action["id"])
+
     def test_activity_monitor_names(self):
         for name in ("Activity Monitor", "Aktivitätsanzeige", "com.apple.ActivityMonitor"):
             cards = pathway.find_app(ITEMS, name)
