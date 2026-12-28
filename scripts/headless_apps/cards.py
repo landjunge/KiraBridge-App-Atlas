@@ -334,13 +334,13 @@ def account(aid, title, de, en, key, category, numbers):
                      [(n, {key: n}) for n in numbers], 987654)
 
 
-card("directory-utility", "com.apple.DirectoryUtility", "Verzeichnisdienste",
+card("directory-utility", "com.apple.DirectoryUtility", "Directory Utility",
      ["Apple Collaboration CBIdentity"], [
     account("user-by-id", "Benutzername zu einer Nummer", ["welcher Benutzer hat diese UID"],
             ["look up a user name by id"], "uid", "user", (0, 1, 4, 13, 501)),
     account("group-by-id", "Gruppenname zu einer Nummer", ["welche Gruppe hat diese GID"],
             ["look up a group name by id"], "gid", "group", (0, 1, 2, 3, 4)),
-], version=2)
+], version=3)
 
 TEXTS = (("kurz.txt", "Nordlicht 47\n"), ("zeilen.txt", "Zeile\n" * 40),
          ("seiten.txt", "Seite um Seite\n" * 200), ("umlaute.txt", "Grüße aus Köln äöüß\n"),
