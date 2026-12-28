@@ -330,6 +330,13 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new beaTunes header report is reviewed")
+            if tool == "blender-solid":
+                modes = [["box", "{width}", "{depth}", "{height}"], ["cylinder", "{radius}", "{height}"]]
+                need(route["args"] in modes and route.get("stdout") == "{target}"
+                     and all(action["params"][v[1:-1]] == {"type": "integer", "min": 1, "max": 1000}
+                             for v in route["args"][1:])
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Blender solid is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]

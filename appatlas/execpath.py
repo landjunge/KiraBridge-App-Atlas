@@ -70,6 +70,8 @@ def fingerprint(kind, app_id=None):
         if app_id == "beatunes-report":
             patterns += ("tools/beatunes/__init__.py", "tools/beatunes/report.py",
                          "tools/beatunes/WaveInfo.java")
+        if app_id == "blender-solid":
+            patterns += ("tools/blender/__init__.py", "tools/blender/export.py", "tools/blender/solid.py")
         if app_id == "ide-search":
             patterns += ("tools/ide/__init__.py",)
         if app_id in ("studio-jar", "studio-javap"):
