@@ -170,6 +170,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/spkg/__init__.py", "tools/spkg/index.py")
         if app_id == "tabify-index":
             patterns += ("tools/tabify/__init__.py", "tools/tabify/index.py")
+        if app_id == "timemachine-index":
+            patterns += ("tools/timemachine/__init__.py", "tools/timemachine/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

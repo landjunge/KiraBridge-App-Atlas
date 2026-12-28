@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 151 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 152 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -127,6 +127,8 @@ Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im 
 OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, version oder help BEFEHL. Die Ausgabe ist die erste Zeile der lokalen Antwort. Nur die geprüfte orbctl-Datei wird verwendet. Keine Maschine wird gestartet oder geändert.
 
 TabifyIndents 1.1 hat einen separaten Dateiweg für UTF-8-Text bis 1 MiB. Er ersetzt führende Leerzeichen und Tabs mit Tabstopps bei 2, 4 oder 8 Spalten. Auch Einrückungen in mehrzeiligen Zeichenketten werden geändert. Es entsteht eine neue Datei.
+
+Time Machine 1.3 prüft mit tmutil isexcluded eine einzelne Datei. Der Bericht Included oder Excluded sagt nichts über bereits vorhandene Sicherungen aus. Für den Robot-Test muss TMPDIR in einem einbezogenen Ordner liegen.
 
 Swift Playground 4.7 liest aus Kopien von Manifest.plist die Kapitelliste und Swift-Version des Buchs, die Startseiten eines Kapitels oder den Namen einer Seite. Jede Abfrage schreibt eine neue XML-Plist und führt keinen Swift-Code aus.
 

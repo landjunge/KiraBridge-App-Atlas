@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "timemachine": "/System/Applications/Time Machine.app",
     "tabify": "/Applications/TabifyIndents.app",
     "playgrounds": "/Applications/Swift Playground.app",
     "spkg": "/Applications/Suspicious Package.app",
