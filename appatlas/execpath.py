@@ -142,6 +142,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/lyricsx/__init__.py", "tools/lyricsx/index.py")
         if app_id == "mamp-index":
             patterns += ("tools/mamp/__init__.py", "tools/mamp/index.py")
+        if app_id == "motiondesigner-index":
+            patterns += ("tools/motiondesigner/__init__.py", "tools/motiondesigner/index.py", "tools/intromate/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 131 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 132 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -111,6 +111,8 @@ KieselWesen 0.1.0 exportiert aus einer JSON-Laufdatei bis 8 MiB einen Graphen mi
 LyricsX 1.6.1 zählt führende Zeitmarken, Wiederholungen und Rücksprünge in UTF-8-Dateien (.lrc, .lrcx, bis 2 MiB). Die Ausgabe enthält keine Texte. Metadaten und globale Offsets bleiben unberücksichtigt.
 
 MAMP 6.6 vergleicht post_max_size mit upload_max_filesize und nennt memory_limit in Bytes. Für UTF-8-INI-Dateien bis 1 MiB mit eindeutigen positiven Ganzzahlen und optional K/M/G. Keine PATH- oder HOST-Abschnitte. Bei gleichen Grenzen kann der zusätzliche Platzbedarf für Formulardaten den Upload verhindern. Die Karte liest Dateiangaben, der laufende Server kann abweichen.
+
+Motion Designer 1.0.1 verwendet den MOV-Leser von IntroMate für die 19 eigenen Videoeffekte. Die Eingabedatei enthält den exakten Namen ohne .mov oder all. Die Ausgabe nennt die Dauer in Millisekunden.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 

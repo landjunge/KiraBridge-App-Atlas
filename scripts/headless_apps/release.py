@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "motiondesigner": "/Applications/Motion Designer.app",
     "mamp": "/Applications/MAMP/MAMP.app",
     "lyricsx": "/Applications/LyricsX.app",
     "kiesel": "/Applications/KieselWesen.app",
