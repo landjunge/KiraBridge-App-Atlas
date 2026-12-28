@@ -350,6 +350,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new Boop text file is reviewed")
+            if tool == "ccc-details":
+                need(route["args"] == ["sizes", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CCC file is reviewed")
             if tool == "capcut-crop":
                 need(route["args"] in [[m, "{source}"] for m in ("portrait", "landscape", "square")]
                      and route.get("stdout") == "{target}"

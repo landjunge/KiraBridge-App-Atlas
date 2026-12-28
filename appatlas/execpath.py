@@ -76,6 +76,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/books/__init__.py", "tools/books/book.py")
         if app_id == "boop-text":
             patterns += ("tools/boop/__init__.py", "tools/boop/transform.js")
+        if app_id == "ccc-details":
+            patterns += ("tools/ccc/__init__.py", "tools/ccc/details.py")
         if app_id == "capcut-crop":
             patterns += ("tools/capcut/__init__.py", "tools/capcut/crop.py")
         if app_id == "boss-wave":
