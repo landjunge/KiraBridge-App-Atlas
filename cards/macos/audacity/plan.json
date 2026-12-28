@@ -1,0 +1,192 @@
+{
+ "version": {
+  "positive": [
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Audacity4 4.0.2\nBuild: 263060743\nQt: 6.10.1 (built against 6.10.1)\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report mit Leerzeichen.txt"
+    },
+    "expect": [
+     {
+      "file": "Report mit Leerzeichen.txt",
+      "is": "equals",
+      "text": "Audacity4 4.0.2\nBuild: 263060743\nQt: 6.10.1 (built against 6.10.1)\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report Ümlaut é ß.txt"
+    },
+    "expect": [
+     {
+      "file": "Report Ümlaut é ß.txt",
+      "is": "equals",
+      "text": "Audacity4 4.0.2\nBuild: 263060743\nQt: 6.10.1 (built against 6.10.1)\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report (Kopie) 'x' & y.txt"
+    },
+    "expect": [
+     {
+      "file": "Report (Kopie) 'x' & y.txt",
+      "is": "equals",
+      "text": "Audacity4 4.0.2\nBuild: 263060743\nQt: 6.10.1 (built against 6.10.1)\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report langlanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglang.txt"
+    },
+    "expect": [
+     {
+      "file": "Report langlanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglang.txt",
+      "is": "equals",
+      "text": "Audacity4 4.0.2\nBuild: 263060743\nQt: 6.10.1 (built against 6.10.1)\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "report.txt": "keep"
+   },
+   "values": {
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "equals",
+     "text": "keep"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "nyquist": {
+  "positive": [
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Nyquist initialization passed\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report mit Leerzeichen.txt"
+    },
+    "expect": [
+     {
+      "file": "Report mit Leerzeichen.txt",
+      "is": "equals",
+      "text": "Nyquist initialization passed\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report Ümlaut é ß.txt"
+    },
+    "expect": [
+     {
+      "file": "Report Ümlaut é ß.txt",
+      "is": "equals",
+      "text": "Nyquist initialization passed\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report (Kopie) 'x' & y.txt"
+    },
+    "expect": [
+     {
+      "file": "Report (Kopie) 'x' & y.txt",
+      "is": "equals",
+      "text": "Nyquist initialization passed\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "control": "keep"
+    },
+    "values": {
+     "target": "Report langlanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglang.txt"
+    },
+    "expect": [
+     {
+      "file": "Report langlanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglanglang.txt",
+      "is": "equals",
+      "text": "Nyquist initialization passed\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "report.txt": "keep"
+   },
+   "values": {
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "equals",
+     "text": "keep"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
