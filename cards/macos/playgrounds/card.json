@@ -1,0 +1,193 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.playgroundsmac",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.PlaygroundsMac",
+  "name": "Swift Playground"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "chapters",
+   "capability": "playgrounds.chapters",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Kapitelliste aus dem Swift Playground Manifest lesen",
+   "intents": {
+    "de": [
+     "Kapitelliste aus dem Swift Playground Manifest lesen"
+    ],
+    "en": [
+     "read chapter list from a Swift Playground manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Chapters",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pages",
+   "capability": "playgrounds.pages",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Liste der Startseiten aus dem Swift Playground Manifest lesen",
+   "intents": {
+    "de": [
+     "Liste der Startseiten aus dem Swift Playground Manifest lesen"
+    ],
+    "en": [
+     "read initial user pages from a Swift Playground manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "InitialUserPages",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swift-version",
+   "capability": "playgrounds.swift-version",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Swift-Version aus dem Swift Playground Manifest lesen",
+   "intents": {
+    "de": [
+     "Swift-Version aus dem Swift Playground Manifest lesen"
+    ],
+    "en": [
+     "read Swift version from a Swift Playground manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "SwiftVersion",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "page-name",
+   "capability": "playgrounds.page-name",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Seitenname aus dem Swift Playground Manifest lesen",
+   "intents": {
+    "de": [
+     "Seitenname aus dem Swift Playground Manifest lesen"
+    ],
+    "en": [
+     "read page name from a Swift Playground manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Name",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "BlankWithModules book manifests"
+  ]
+ }
+}

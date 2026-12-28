@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.backup.launcher",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.backup.launcher",
+  "name": "Time Machine"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.3",
+    "build": "61"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "exclusion",
+   "capability": "timemachine.exclusion",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Prüfen, ob Time Machine eine Datei ausschließt",
+   "intents": {
+    "de": [
+     "Prüfen, ob Time Machine eine Datei ausschließt"
+    ],
+    "en": [
+     "check whether Time Machine excludes a file"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "timemachine-index",
+     "args": [
+      "inspect",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "tmutil help isexcluded"
+  ]
+ }
+}

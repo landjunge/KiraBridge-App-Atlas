@@ -1,0 +1,650 @@
+{
+ "tabs-2": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "  Ä0  =\t1\n   x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\tÄ0  =\t1\n\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "    Ä1  =\t1\r     x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\tÄ1  =\t1\r\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "      Ä2  =\t1\r\n       x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\tÄ2  =\t1\r\n\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "        Ä3  =\t1\n         x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿          Ä4  =\t1\r\n           x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "tabs-4": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "    Ä0  =\t1\n     x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\tÄ0  =\t1\n\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "        Ä1  =\t1\r         x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\tÄ1  =\t1\r\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "            Ä2  =\t1\r\n             x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\tÄ2  =\t1\r\n\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "                Ä3  =\t1\n                 x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿                    Ä4  =\t1\r\n                     x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "tabs-8": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "        Ä0  =\t1\n         x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\tÄ0  =\t1\n\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "                Ä1  =\t1\r                 x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\tÄ1  =\t1\r\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "                        Ä2  =\t1\r\n                         x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\tÄ2  =\t1\r\n\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "                                Ä3  =\t1\n                                 x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿                                        Ä4  =\t1\r\n                                         x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "spaces-2": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "\tÄ0  =\t1\n\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "  Ä0  =\t1\n   x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\tÄ1  =\t1\r\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "    Ä1  =\t1\r     x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\tÄ2  =\t1\r\n\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "      Ä2  =\t1\r\n       x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "        Ä3  =\t1\n         x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿          Ä4  =\t1\r\n           x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "spaces-4": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "\tÄ0  =\t1\n\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "    Ä0  =\t1\n     x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\tÄ1  =\t1\r\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "        Ä1  =\t1\r         x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\tÄ2  =\t1\r\n\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "            Ä2  =\t1\r\n             x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "                Ä3  =\t1\n                 x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿                    Ä4  =\t1\r\n                     x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "spaces-8": {
+  "positive": [
+   {
+    "files": {
+     "Code.txt": "\tÄ0  =\t1\n\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "        Ä0  =\t1\n         x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\tÄ1  =\t1\r\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "                Ä1  =\t1\r                 x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\tÄ2  =\t1\r\n\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "                        Ä2  =\t1\r\n                         x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "\t\t\t\tÄ3  =\t1\n\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "                                Ä3  =\t1\n                                 x"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Code.txt": "﻿\t\t\t\t\tÄ4  =\t1\r\n\t\t\t\t\t x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Code.txt",
+     "target": "Result.txt"
+    },
+    "expect": [
+     {
+      "file": "Result.txt",
+      "is": "equals",
+      "text": "﻿                                        Ä4  =\t1\r\n                                         x"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Code.txt": {
+     "base64": "/w=="
+    },
+    "other": "keep"
+   },
+   "values": {
+    "source": "Code.txt",
+    "target": "Result.txt"
+   },
+   "expect": [
+    {
+     "file": "Result.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

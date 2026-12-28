@@ -1,0 +1,2834 @@
+{
+ "export-i30-surround": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"i30_surround\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30_surround\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30_surround\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30_surround\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30_surround\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-i30": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"i30\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i30\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-i60": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"i60\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-i60-withoutmic": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"i60_withoutmic\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60_withoutmic\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60_withoutmic\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60_withoutmic\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"i60_withoutmic\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-raptor": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Raptor\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Raptor\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Raptor\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Raptor\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Raptor\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-laser": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Laser\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Laser\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Laser\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Laser\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Laser\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-viper": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Viper\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Viper\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Viper\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Viper\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Viper\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-reight": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Reight\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Reight\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Reight\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Reight\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Reight\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-jetta": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Jetta\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jetta\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jetta\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jetta\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jetta\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-s600xv2": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"S600Xv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Xv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Xv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Xv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Xv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-s600pv2": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"S600Pv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Pv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Pv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Pv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"S600Pv2\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "export-jaguar": {
+  "positive": [
+   {
+    "files": {
+     "Settings.plist": "{\"Jaguar\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jaguar\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jaguar\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jaguar\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "files": {
+     "Settings.plist": "{\"Jaguar\": [{\"name_item\": \"Modus 0\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 1\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 2\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 3\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}, {\"name_item\": \"Modus 4\", \"list_sub\": [\"An\", \"Aus\", \"Gr\\u00f6\\u00dfe\"]}], \"other\": []}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Settings.plist",
+     "target": "Report.plist"
+    },
+    "expect": [
+     {
+      "file": "Report.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": [
+       {
+        "name_item": "Modus 0",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 1",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 2",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 3",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       },
+       {
+        "name_item": "Modus 4",
+        "list_sub": [
+         "An",
+         "Aus",
+         "Größe"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Settings.plist": "{\"other\": []}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Settings.plist",
+    "target": "Report.plist"
+   },
+   "expect": [
+    {
+     "file": "Report.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

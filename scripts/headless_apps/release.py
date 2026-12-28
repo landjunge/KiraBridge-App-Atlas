@@ -15,6 +15,11 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "ulysses": "/Applications/UlyssesMac.app",
+    "turtlebeach": "/Applications/Turtle Beach.app",
+    "timemachine": "/System/Applications/Time Machine.app",
+    "tabify": "/Applications/TabifyIndents.app",
+    "playgrounds": "/Applications/Swift Playground.app",
     "spkg": "/Applications/Suspicious Package.app",
     "studioverse": "/Applications/Waves/Applications V15/StudioVerse Instruments.app",
     "studioone": "/Applications/Studio One 7.app",
@@ -133,9 +138,11 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
-        if folder in ("rodecentral", "stickies", "studioone"):
+        if folder in ("ulysses", "turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
             # This route runs only system tools. KiraBridge ranks it against macOS.
-            card_id = {"studioone": "com.presonus.studioone2",
+            card_id = {"ulysses": "com.ulyssesapp.mac", "turtlebeach": "com.turtlebeach.efahformac",
+                       "playgrounds": "com.apple.PlaygroundsMac",
+                       "studioone": "com.presonus.studioone2",
                        "stickies": "com.apple.Stickies", "rodecentral": "com.rode.rodecentral"}
             if read(app, "CFBundleIdentifier") != card_id[folder]:
                 raise ValueError("Unexpected system tool target")

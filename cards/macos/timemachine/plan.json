@@ -1,0 +1,110 @@
+{
+ "exclusion": {
+  "positive": [
+   {
+    "files": {
+     "Prüfung 0 – ß.txt": "",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Prüfung 0 – ß.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Included\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Prüfung 1 – ß.txt": "x",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Prüfung 1 – ß.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Included\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Prüfung 2 – ß.txt": "xx",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Prüfung 2 – ß.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Included\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Prüfung 3 – ß.txt": "xxx",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Prüfung 3 – ß.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Included\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Prüfung 4 – ß.txt": "xxxx",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Prüfung 4 – ß.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Included\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Prüfung 0 – ß.txt": "",
+    "other": "keep",
+    "Report.txt": "keep"
+   },
+   "values": {
+    "source": "Prüfung 0 – ß.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "equals",
+     "text": "keep"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
