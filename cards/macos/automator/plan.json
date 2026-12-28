@@ -1,0 +1,344 @@
+{
+ "prefix": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "Atlas Anfang\nKontrolle\nMitte Atlas\nAtlas Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Atlas"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Atlas Anfang\nAtlas Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Weg 2 Anfang\nKontrolle\nMitte Weg 2\nWeg 2 Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Weg 2"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Weg 2 Anfang\nWeg 2 Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Öl Anfang\nKontrolle\nMitte Öl\nÖl Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Öl"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Öl Anfang\nÖl Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "A&B Anfang\nKontrolle\nMitte A&B\nA&B Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "A&B"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "A&B Anfang\nA&B Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Kopie Anfang\nKontrolle\nMitte Kopie\nKopie Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Kopie"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kopie Anfang\nKopie Anfang\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt",
+    "term": "Atlas"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "contains": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "Atlas Anfang\nKontrolle\nMitte Atlas\nAtlas Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Atlas"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Atlas Anfang\nMitte Atlas\nAtlas Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Weg 2 Anfang\nKontrolle\nMitte Weg 2\nWeg 2 Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Weg 2"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Weg 2 Anfang\nMitte Weg 2\nWeg 2 Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Öl Anfang\nKontrolle\nMitte Öl\nÖl Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Öl"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Öl Anfang\nMitte Öl\nÖl Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "A&B Anfang\nKontrolle\nMitte A&B\nA&B Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "A&B"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "A&B Anfang\nMitte A&B\nA&B Anfang\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Kopie Anfang\nKontrolle\nMitte Kopie\nKopie Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Kopie"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kopie Anfang\nMitte Kopie\nKopie Anfang\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt",
+    "term": "Atlas"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "exclude": {
+  "positive": [
+   {
+    "files": {
+     "Text.txt": "Atlas Anfang\nKontrolle\nMitte Atlas\nAtlas Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Atlas"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kontrolle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Weg 2 Anfang\nKontrolle\nMitte Weg 2\nWeg 2 Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Weg 2"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kontrolle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Öl Anfang\nKontrolle\nMitte Öl\nÖl Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Öl"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kontrolle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "A&B Anfang\nKontrolle\nMitte A&B\nA&B Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "A&B"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kontrolle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Text.txt": "Kopie Anfang\nKontrolle\nMitte Kopie\nKopie Anfang",
+     "keep": "control"
+    },
+    "values": {
+     "source": "Text.txt",
+     "target": "Report.txt",
+     "term": "Kopie"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Kontrolle\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Text.txt": {
+     "base64": "/w=="
+    },
+    "keep": "control"
+   },
+   "values": {
+    "source": "Text.txt",
+    "target": "Report.txt",
+    "term": "Atlas"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
