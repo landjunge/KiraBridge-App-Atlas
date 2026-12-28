@@ -42,6 +42,8 @@ Mit `python3 -m appatlas gaps /System/Applications/Notes.app --dist dist/macos -
 
 Bei TextEdit erzeugt macOS das Skriptwörterbuch aus einer älteren Schnittstellenbeschreibung. Sobald der Robot Befehle oder Eigenschaften daraus liest, entfällt der Hinweis auf eine fehlende Schnittstelle. Ungeprüfte Menüs und fehlende Handbücher bleiben als Lücken sichtbar.
 
+Bei der TV-App liest der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/tvapp-mac/welcome/mac) ohne Zugriff auf die Mediathek. Zum Testen verwendet er eigene leere Wiedergabelisten.
+
 Für Erinnerungen liest `python3 -m appatlas gaps /System/Applications/Reminders.app --dist dist/macos --cache /tmp/atlas-guide` auch das [Apple-Handbuch](https://support.apple.com/de-de/guide/reminders/welcome/mac). Ein Handbuchthema ohne passende Aktion bleibt zur Prüfung offen.
 
 Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
