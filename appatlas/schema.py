@@ -300,6 +300,12 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool == "vrc-get":
+                need(route["args"] == ["info", "project", "--project", "{source}",
+                                       "--json-format", "1"] and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "directory"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a project report to a new file is reviewed")
             if tool == "uniq":  # a second file operand is where uniq writes
                 files = [n for arg in route["args"] for n in PLACEHOLDER.findall(arg)
                          if action["params"].get(n, {}).get("type") in ("input_file",

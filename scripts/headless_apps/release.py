@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "alcom": "/Applications/ALCOM.app",
     "authority": "/Applications/Agent Authority.app",
     "live-set": "/Applications/Ableton Live 12 Suite.app",
     "a2m": "/Applications/A2M Audio to MIDI.app",

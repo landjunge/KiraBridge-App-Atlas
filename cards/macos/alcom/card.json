@@ -1,0 +1,74 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.anatawa12.vrc-get-gui",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.anatawa12.vrc-get-gui",
+  "name": "ALCOM"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.1.8",
+    "build": "1.1.8"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "project.info",
+   "capability": "alcom.project.info",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Unity-Version und installierte Projektpakete als JSON speichern",
+   "intents": {
+    "de": [
+     "Unity-Version und installierte Projektpakete als JSON speichern"
+    ],
+    "en": [
+     "save Unity version and installed project packages as JSON"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vrc-get",
+     "stdout": "{target}",
+     "args": [
+      "info",
+      "project",
+      "--project",
+      "{source}",
+      "--json-format",
+      "1"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "vrc-get 1.9.2 info project --help"
+  ]
+ }
+}
