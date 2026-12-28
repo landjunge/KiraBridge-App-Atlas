@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "eos": "/Applications/Eos Family Welcome Screen.app",
     "element": "/Applications/Waves/Applications V15/Element.app",
     "electric88": "/Applications/Waves/Applications V15/Electric88.app",
     "electric200": "/Applications/Waves/Applications V15/Electric200.app",
