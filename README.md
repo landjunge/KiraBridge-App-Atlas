@@ -86,6 +86,10 @@ Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Die [Druckzentrale](https://support.apple.com/de-de/guide/mac-help/mchl33bd189d/mac) heißt auf Englisch „Print Center“. Auch „Druckzentrum“ funktioniert weiterhin. Die Karte erzeugt eine PDF-Vorschau aus einer Textdatei. Sie sendet keinen Druckauftrag.
 
+Der vollständige Aktionstitel aus der Suche funktioniert auch mit dem Zusatz „· System Events“. Neue Property-List-Einträge prüft die Karte über Datei, Schlüssel und Wert.
+
+Für System Events erzeugt der Robot im eigenen Testordner Finder-Aliasse und prüft beim Anlegen das Ziel. Der Pfadschutz von KiraBridge für symbolische Links bleibt aktiv.
+
 Die [Diagnose für drahtlose Umgebungen](https://support.apple.com/de-de/guide/mac-help/mchlf4de377f/mac) ist als „Wireless Diagnostics“ und unter ihrem deutschen Namen auffindbar. WLAN-Berichte können Netzwerknamen und Geräteadressen enthalten. Speichere sie in einem privaten Ordner.
 
 Die [Aktivitätsanzeige](https://support.apple.com/de-de/guide/activity-monitor/welcome/mac) ist auch als „Activity Monitor“ erreichbar. Für ein einzelnes Programm genügt die Prozessnummer. Die vollständige Prozessliste kann private Pfade enthalten.

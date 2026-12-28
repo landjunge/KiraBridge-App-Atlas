@@ -51,6 +51,22 @@ class Providers(unittest.TestCase):
             provider.cleanup()
             self.assertFalse(provider.base.exists())
 
+    @unittest.skipUnless(sys.platform == "darwin", "uses Foundation alias files")
+    def test_system_events_uses_an_alias_file_inside_its_fixture(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        provider = providers.SystemEvents(Path(tmp.name).resolve() / "base")
+        provider.setup()
+        self.addCleanup(provider.cleanup)
+        before = provider.snapshot()
+        provider.suffix = " Ümlaut 'x' & y"
+        alias = provider.item("alias")
+        self.assertFalse(alias.is_symlink())
+        self.assertTrue(alias.is_file())
+        self.assertEqual(provider.TYPES["alias"], "com.apple.alias-file")
+        self.assertEqual((alias.parent / "Ziel-47.txt").read_bytes(), b"Nordlicht 47\n")
+        self.assertEqual(provider.snapshot(), before)
+
     def test_only_test_file_classes_and_no_powerful_command(self):
         used = providers.SystemEvents.classes
         for cls in ("disk", "process", "login item", "UI element", "user", "domain"):

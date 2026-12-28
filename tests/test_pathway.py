@@ -41,6 +41,32 @@ class StepTests(unittest.TestCase):
                     phrase = action["intents"][language][0]
                     self.assertEqual(pathway.find_action(cards, phrase)[1]["id"], action["id"])
 
+    def test_catalogue_titles_resolve_in_both_languages(self):
+        items = pathway.find_app(ITEMS, "System Events")
+        index, = (ROOT / "dist/macos/search").glob("macos.com.apple.systemevents-*.json")
+        entries = json.loads(index.read_text(encoding="utf-8"))["actions"]
+        texts = {a["id"]: pathway.search.texts(items[0]["card"], a, a["routes"][0])
+                 for a in items[0]["card"]["actions"]}
+        with mock.patch.object(pathway.search, "texts", lambda c, a, r: texts[a["id"]]):
+            for entry in entries:
+                for title in entry["title"].values():
+                    self.assertEqual(pathway.find_action(items, title)[1]["id"], entry["id"])
+            with self.assertRaises(pathway.Stop):
+                pathway.find_action(items, "Datei: Name lesen · Andere App")
+
+    def test_system_events_create_item_checks_the_key_and_value(self):
+        card = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.systemevents")
+        action = next(a for a in card["actions"] if a["id"] == "script.make.property-list-item")
+        values = {"container": "/tmp/test.plist", "name": "Ä & B", "value": "new"}
+        for accepted, got, ok in [(True, "new", True), (True, "old", False), (False, "new", False)]:
+            read = mock.Mock(return_value={"accepted": accepted, "value": got})
+            self.assertEqual(pathway.verify(card, action, action["routes"][0], values, {}, read),
+                             ("readback", ok))
+            read.assert_called_once()
+            reader, _, params = read.call_args.args
+            self.assertEqual(reader["id"], "get.property-list-item.value")
+            self.assertEqual(params, {"object": values["container"], "item": values["name"]})
+
     def test_wireless_diagnostics_names(self):
         for name in ("Wireless Diagnostics", "Diagnose für drahtlose Umgebungen", "com.apple.wifi.diagnostics"):
             cards = pathway.find_app(ITEMS, name)
