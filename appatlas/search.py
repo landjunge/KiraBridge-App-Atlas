@@ -547,7 +547,7 @@ def texts(card, action, route):
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
-                    "ide-search", "anytrans-wav", "audacity-check"):
+                    "ide-search", "anytrans-wav", "audacity-check", "fusion-report"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -555,7 +555,8 @@ def texts(card, action, route):
                          "studio-javap": ["Android", "class", "Java"],
                          "ide-search": ["Antigravity IDE", "ripgrep"],
                          "anytrans-wav": ["AnyTrans", "WAV", "PCM"],
-                         "audacity-check": ["Audacity", "diagnostics"]}[tool]
+                         "audacity-check": ["Audacity", "diagnostics"],
+                         "fusion-report": ["Fusion 360", "F3D"]}[tool]
                 keys[lang] = words(keys[lang], extra, title[lang].split())
                 lead[lang] = title[lang] + "."
         if tool == "atlas-a2m":

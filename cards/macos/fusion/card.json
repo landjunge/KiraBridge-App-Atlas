@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.autodesk.fusion360",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.autodesk.fusion360",
+  "name": "Autodesk Fusion 360"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.0.9442",
+    "build": "2.0.9442"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "summary",
+   "capability": "fusion.summary",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "F3D-Datenstrompaare und PNG-Vorschauen zählen",
+   "intents": {
+    "de": [
+     "F3D-Datenstrompaare und PNG-Vorschauen zählen"
+    ],
+    "en": [
+     "count F3D stream pairs and PNG previews"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "fusion-report",
+     "stdout": "{target}",
+     "args": [
+      "summary",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Fusion OfflineTestData F3D layout"
+  ]
+ }
+}

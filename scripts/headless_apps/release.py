@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "fusion": None,
     "audacity": "/Applications/Audacity 4.app",
     "anytrans": "/Applications/AnyTrans.app",
     "ide-search": "/Applications/Antigravity IDE.app",
@@ -55,6 +56,11 @@ def main():
     complete = True
     for folder in args.folders:
         app = APPS[folder]
+        if folder == "fusion":
+            base = Path.home() / "Library/Application Support/Autodesk/webdeploy/production"
+            app, = base.glob("*/Autodesk Fusion 360.app")
+            if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
+                raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
         path = Path("cards/macos") / folder / "card.json"
         card = json.loads(path.read_text(encoding="utf-8"))
