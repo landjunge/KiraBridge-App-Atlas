@@ -138,6 +138,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/keka/__init__.py", "tools/keka/index.py")
         if app_id == "kiesel-graph":
             patterns += ("tools/kiesel/__init__.py", "tools/kiesel/index.py")
+        if app_id == "lyricsx-index":
+            patterns += ("tools/lyricsx/__init__.py", "tools/lyricsx/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
