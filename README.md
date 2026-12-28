@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 76 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 77 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -41,6 +41,8 @@ Die Textkarte v4 erfordert KiraBridge ab 0.8.0rc110 und den passenden Atlas-Adap
 Mit `python3 -m appatlas gaps /System/Applications/Notes.app --dist dist/macos --cache /tmp/atlas-guide` vergleicht der Robot Herstellerhandbuch, App Intents, Skriptwörterbuch und deklarierte AUv3-Erweiterungen mit vorhandenen Aktionen. `--offline` verwendet nur vorhandene Quellen. Ähnliche Bezeichnungen sind Prüfkandidaten. Eine identische ID allein belegt keine erfolgreiche Bedienung. Das Lesen der AUv3-Metadaten startet keinen Audio-Host. Die tatsächliche Verarbeitung von Audio und MIDI muss separat geprüft werden.
 
 Die Karte für A2M Audio to MIDI 1.1.0 nutzt eine eigene AUv3-Instanz ohne Mikrofon, Wiedergabe oder MIDI-Gerät. Für `midi.events` braucht sie die Swift-Werkzeuge, eine Mono- oder Stereo-WAV-Datei mit 48 kHz bis 30 Sekunden und einen freien Zielpfad. Die Ausgangswerte sind `gate=-62` dB, `gain=0` dB und `velocity=50`. Die Textdatei enthält pro Ereignis den Beginn des 512-Frame-Blocks, on/off, Notennummer und Anschlagstärke. Bei Stille bleibt nur die Kopfzeile. Zum Prüfen erzeugt `python3 scripts/headless_apps/a2m.py` fünf einzelne Testtöne und eine defekte Datei im Prüfplan.
+
+Die Karte für Ableton Live 12 Suite liest Spur- und Szenenzahlen sowie das manuelle Grundtempo aus einer ALS-Datei. Sie kann eine neue Kopie mit geändertem Grundtempo schreiben. Die Tempoautomation wird dabei erhalten und kann das hörbare Tempo bestimmen. Das Werkzeug prüft die Dateistruktur offline. Vor dem produktiven Einsatz die Kopie in Live öffnen und prüfen. [Handbuch zu Live-Sets](https://www.ableton.com/en/live-manual/12/managing-files-and-sets/).
 
 Bei TextEdit erzeugt macOS das Skriptwörterbuch aus einer älteren Schnittstellenbeschreibung. Sobald der Robot Befehle oder Eigenschaften daraus liest, entfällt der Hinweis auf eine fehlende Schnittstelle. Ungeprüfte Menüs und fehlende Handbücher bleiben als Lücken sichtbar.
 
