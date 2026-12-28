@@ -1,0 +1,283 @@
+{
+ "report": {
+  "positive": [
+   {
+    "files": {
+     "Input/event-0.json": "{\"source_id\": \"source-0\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-0\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.json",
+     "source_id": "source-0",
+     "format": "json"
+    },
+    "expect": [
+     {
+      "file": "Output/report.json",
+      "is": "contains",
+      "text": "event-0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/event-1.json": "{\"source_id\": \"source-1\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-1\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.text",
+     "source_id": "source-1",
+     "format": "text"
+    },
+    "expect": [
+     {
+      "file": "Output/report.text",
+      "is": "contains",
+      "text": "event-1"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/event-2.json": "{\"source_id\": \"source-2\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-2\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.html",
+     "source_id": "source-2",
+     "format": "html"
+    },
+    "expect": [
+     {
+      "file": "Output/report.html",
+      "is": "contains",
+      "text": "event-2"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/event-3.json": "{\"source_id\": \"source-3\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-3\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.json",
+     "source_id": "source-3",
+     "format": "json"
+    },
+    "expect": [
+     {
+      "file": "Output/report.json",
+      "is": "contains",
+      "text": "event-3"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/event-4.json": "{\"source_id\": \"source-4\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-4\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.text",
+     "source_id": "source-4",
+     "format": "text"
+    },
+    "expect": [
+     {
+      "file": "Output/report.text",
+      "is": "contains",
+      "text": "event-4"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/event-5.json": "{\"source_id\": \"source-5\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-5\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.html",
+     "source_id": "source-5",
+     "format": "html"
+    },
+    "expect": [
+     {
+      "file": "Output/report.html",
+      "is": "contains",
+      "text": "event-5"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Input/event-0.json": "{\"source_id\": \"source-0\", \"ordinal\": 1, \"schema_version\": \"agent-authority-observation-v1\", \"id\": \"event-0\", \"kind\": \"result\", \"reported_actor_type\": \"fixture\", \"task_key\": \"hidden-key\", \"content\": \"hidden-message\", \"metadata\": {\"source_authenticated\": true}}\n",
+    "Output/keep": "control"
+   },
+   "values": {
+    "source": "Input",
+    "target": "Output/report.json",
+    "source_id": "wrong-id",
+    "format": "json"
+   },
+   "expect": [
+    {
+     "file": "Output/report.json",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "workflow": {
+  "positive": [
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-0\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"kirabridge\", \"event_id\": \"event-0\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.json",
+     "source_id": "source-0",
+     "format": "json",
+     "producer": "kirabridge"
+    },
+    "expect": [
+     {
+      "file": "Output/report.json",
+      "is": "contains",
+      "text": "event-0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-1\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"threaddesk\", \"event_id\": \"event-1\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.text",
+     "source_id": "source-1",
+     "format": "text",
+     "producer": "threaddesk"
+    },
+    "expect": [
+     {
+      "file": "Output/report.text",
+      "is": "contains",
+      "text": "event-1"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-2\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"blockdesigner\", \"event_id\": \"event-2\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.html",
+     "source_id": "source-2",
+     "format": "html",
+     "producer": "blockdesigner"
+    },
+    "expect": [
+     {
+      "file": "Output/report.html",
+      "is": "contains",
+      "text": "event-2"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-3\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"4allpass\", \"event_id\": \"event-3\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.json",
+     "source_id": "source-3",
+     "format": "json",
+     "producer": "4allpass"
+    },
+    "expect": [
+     {
+      "file": "Output/report.json",
+      "is": "contains",
+      "text": "event-3"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-4\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"tollgate\", \"event_id\": \"event-4\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.text",
+     "source_id": "source-4",
+     "format": "text",
+     "producer": "tollgate"
+    },
+    "expect": [
+     {
+      "file": "Output/report.text",
+      "is": "contains",
+      "text": "event-4"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Input/segment-1.jsonl": "{\"source_id\": \"source-5\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"gnom-hub-v1\", \"event_id\": \"event-5\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+     "Output/keep": "control"
+    },
+    "values": {
+     "source": "Input",
+     "target": "Output/report.html",
+     "source_id": "source-5",
+     "format": "html",
+     "producer": "gnom-hub-v1"
+    },
+    "expect": [
+     {
+      "file": "Output/report.html",
+      "is": "contains",
+      "text": "event-5"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Input/segment-1.jsonl": "{\"source_id\": \"source-0\", \"ordinal\": 1, \"schema_version\": \"agent-authority-workflow-event-v1\", \"source_tool\": \"kirabridge\", \"event_id\": \"event-0\", \"event_type\": \"task.accepted\", \"timestamp\": \"2026-10-18T12:00:00Z\", \"project_id\": \"project-1\", \"workflow_id\": \"workflow-1\", \"task_id\": \"test:task\", \"original_task_id\": \"test:task\", \"bridge_task_id\": \"kb-task-1\", \"run_id\": \"run-1\", \"handoff_id\": \"handoff-1\", \"handoff_revision\": 1, \"source_revision\": 7}\n",
+    "Output/keep": "control"
+   },
+   "values": {
+    "source": "Input",
+    "target": "Output/report.json",
+    "source_id": "wrong-id",
+    "format": "json",
+    "producer": "kirabridge"
+   },
+   "expect": [
+    {
+     "file": "Output/report.json",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

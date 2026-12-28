@@ -1,0 +1,145 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.de.agentauthority.observer",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "de.agentauthority.observer",
+  "name": "Agent Authority"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "0.1.0",
+    "build": "5"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "report",
+   "capability": "authority.report",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Lokale JSON-Beobachtungen auswerten",
+   "intents": {
+    "de": [
+     "Lokale JSON-Beobachtungen auswerten"
+    ],
+    "en": [
+     "report on local JSON observations"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "source_id": {
+     "type": "text"
+    },
+    "format": {
+     "type": "choice",
+     "choices": [
+      "json",
+      "text",
+      "html"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-authority",
+     "stdout": "{target}",
+     "args": [
+      "report",
+      "{source}",
+      "{source_id}",
+      "{format}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workflow",
+   "capability": "authority.workflow",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Lokale Workflow-Ereignisse auswerten",
+   "intents": {
+    "de": [
+     "Lokale Workflow-Ereignisse auswerten"
+    ],
+    "en": [
+     "report on local workflow events"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "source_id": {
+     "type": "text"
+    },
+    "format": {
+     "type": "choice",
+     "choices": [
+      "json",
+      "text",
+      "html"
+     ]
+    },
+    "producer": {
+     "type": "choice",
+     "choices": [
+      "kirabridge",
+      "threaddesk",
+      "blockdesigner",
+      "4allpass",
+      "tollgate",
+      "gnom-hub-v1"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-authority",
+     "stdout": "{target}",
+     "args": [
+      "workflow",
+      "{source}",
+      "{source_id}",
+      "{producer}",
+      "{format}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Agent Authority CLI --help"
+  ]
+ }
+}

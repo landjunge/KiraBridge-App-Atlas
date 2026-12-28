@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "authority": "/Applications/Agent Authority.app",
     "live-set": "/Applications/Ableton Live 12 Suite.app",
     "a2m": "/Applications/A2M Audio to MIDI.app",
     "system-information": f"{TOOLS}/System Information.app",
@@ -54,7 +55,7 @@ def main():
         card = json.loads(path.read_text(encoding="utf-8"))
         card["compat"]["builds"] = [{"version": version, "build": build}]
         path.write_text(json.dumps(card, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        report = release.release(path.parent, args.dist, version, build, runs=5)
+        report = release.release(path.parent, args.dist, version, build, runs=6 if folder == "authority" else 5)
         complete &= not report["failed"]
         print(json.dumps(report, ensure_ascii=False), flush=True)
     return 0 if complete else 1
