@@ -305,6 +305,15 @@ class RobotTests(unittest.TestCase):
             self.assertIsNone(gap)
             self.assertEqual(["topic.qtpabc123456"], [f["id"] for f in part["functions"]])
 
+    def test_preview_guide_does_not_require_media_access(self):
+        with tempfile.TemporaryDirectory() as cache:
+            path = Path(cache) / "preview.de.11.0-mac-15.0.html"
+            path.write_text('<a href="/guide/preview/prvabc123456/11.0/mac/15.0">Seiten drehen</a>')
+            part, gap = handbook.load({"id": "com.apple.Preview", "version": "11.0"},
+                                      "de", "15.7", cache, fetch=False)
+            self.assertIsNone(gap)
+            self.assertEqual(["topic.prvabc123456"], [f["id"] for f in part["functions"]])
+
     def test_guide_topics_and_version(self):
         page = ("<a data-ss-analytics-link-text='Ordner' "
                 "href='https://support.apple.com/de-de/guide/notes/apd1234567/4.12/mac/15.0'>x</a>"
