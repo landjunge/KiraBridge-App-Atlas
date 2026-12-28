@@ -494,7 +494,7 @@ FAMILIES = (("Menlo", ["Menlo-Regular", "Menlo-Bold"]), ("Courier", ["Courier", 
             ("Avenir", ["Avenir-Book", "Avenir-Heavy"]))
 FACES = (("Menlo-Bold", "Menlo"), ("Courier-Oblique", "Courier"), ("Helvetica-Light", "Helvetica"),
          ("Times-Italic", "Times"), ("Avenir-Black", "Avenir"))
-card("font-book", "com.apple.FontBook", "Schriftsammlung", ["Apple AppKit NSFontManager"], [
+card("font-book", "com.apple.FontBook", "Font Book", ["Apple AppKit NSFontManager"], [
     plain("families-list", "Schriftfamilien auflisten", ["welche Schriften sind installiert"],
           ["list installed font families"], "atlas-fonts", ["families"], "font_families",
           [{"families": [f]} for f in ("Menlo", "Helvetica", "Avenir", "Courier New",
@@ -514,7 +514,7 @@ card("font-book", "com.apple.FontBook", "Schriftsammlung", ["Apple AppKit NSFont
               "font_path",
               [(face, {"face": face, "path": installed(face)}) for face, _ in FACES],
               "Gibtsnicht-Regular"),
-])
+], version=2)
 
 
 # --- ColorSync Utility, Certificate Assistant -------------------------------------------------

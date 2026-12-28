@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.fontbook",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.FontBook",
-  "name": "Schriftsammlung"
+  "name": "Font Book"
  },
  "compat": {
   "builds": [

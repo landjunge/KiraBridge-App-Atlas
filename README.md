@@ -84,6 +84,8 @@ Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
 
+Die [Schriftsammlung](https://support.apple.com/de-de/guide/font-book/welcome/mac) ist als „Font Book“ und unter ihrem deutschen Namen auffindbar. Die Karte liest Familien, Schnitte und Dateipfade. Sie ändert keine installierte Schrift.
+
 Lexikon unterscheidet leere Eingaben (`word required`) von fehlenden Einträgen (`no definition`). Beide Fälle lassen die Zieldatei unangetastet.
 
 Audio-MIDI-Setup ist auch als „Audio MIDI Setup“ auffindbar. Die Karte exportiert die Audiogeräte als JSON. Der Robot berücksichtigt das [Apple-Handbuch](https://support.apple.com/de-de/guide/audio-midi-setup/welcome/mac). Wenn die Suche über Titel und Stichwörter nichts findet, prüft Atlas auch die vollständigen Formulierungen aus der Karte. Mehrdeutige Treffer erfordern eine Auswahl.
