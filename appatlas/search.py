@@ -527,6 +527,13 @@ def texts(card, action, route):
         keys = {"de": words(re.findall(r"[\w-]{3,}", shown),
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
+        # File commands share sips routes but have their own Image Events vocabulary.
+        if card["id"] == "macos.com.apple.imageevents.files":
+            for lang in ("de", "en"):
+                phrases = action.get("intents", {}).get(lang, [])
+                if phrases:
+                    title[lang] = f"Image Events · {phrases[0]}"
+                    keys[lang] = words(keys[lang], [w for p in phrases for w in p.split()])
     description = {lang: lead[lang] + needs[lang] + writes[lang] for lang in ("de", "en")}
     return title, description, keys
 
