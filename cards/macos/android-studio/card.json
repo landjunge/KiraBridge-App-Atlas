@@ -1,0 +1,107 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.google.android.studio",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.google.android.studio",
+  "name": "Android Studio"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2020.3",
+    "build": "AI-203.7717.56.2031.7678000"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "archive",
+   "capability": "studio.archive",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Dateien in APK oder JAR auflisten",
+   "intents": {
+    "de": [
+     "Dateien in APK oder JAR auflisten"
+    ],
+    "en": [
+     "list APK or JAR entries"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "studio-jar",
+     "stdout": "{target}",
+     "args": [
+      "tf",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "declarations",
+   "capability": "studio.declarations",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Öffentliche Java-Deklarationen auflisten",
+   "intents": {
+    "de": [
+     "Öffentliche Java-Deklarationen auflisten"
+    ],
+    "en": [
+     "list public Java class declarations"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "studio-javap",
+     "stdout": "{target}",
+     "args": [
+      "-public",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled JDK jar and javap help"
+  ]
+ }
+}
