@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "turtlebeach": "/Applications/Turtle Beach.app",
     "timemachine": "/System/Applications/Time Machine.app",
     "tabify": "/Applications/TabifyIndents.app",
     "playgrounds": "/Applications/Swift Playground.app",
@@ -136,9 +137,10 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
-        if folder in ("rodecentral", "stickies", "studioone", "playgrounds"):
+        if folder in ("turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
             # This route runs only system tools. KiraBridge ranks it against macOS.
-            card_id = {"playgrounds": "com.apple.PlaygroundsMac",
+            card_id = {"turtlebeach": "com.turtlebeach.efahformac",
+                       "playgrounds": "com.apple.PlaygroundsMac",
                        "studioone": "com.presonus.studioone2",
                        "stickies": "com.apple.Stickies", "rodecentral": "com.rode.rodecentral"}
             if read(app, "CFBundleIdentifier") != card_id[folder]:

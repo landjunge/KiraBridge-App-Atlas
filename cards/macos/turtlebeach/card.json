@@ -1,0 +1,513 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.turtlebeach.efahformac",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.turtlebeach.efahformac",
+  "name": "Turtle Beach"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "export-i30-surround",
+   "capability": "turtlebeach.export-i30-surround",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Profil i30 surround als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Profil i30 surround als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach i30 surround profile as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "i30_surround",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-i30",
+   "capability": "turtlebeach.export-i30",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Profil i30 als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Profil i30 als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach i30 profile as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "i30",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-i60",
+   "capability": "turtlebeach.export-i60",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Profil i60 als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Profil i60 als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach i60 profile as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "i60",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-i60-withoutmic",
+   "capability": "turtlebeach.export-i60-withoutmic",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Profil i60 withoutmic als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Profil i60 withoutmic als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach i60 withoutmic profile as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "i60_withoutmic",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-raptor",
+   "capability": "turtlebeach.export-raptor",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Raptor als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Raptor als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Raptor menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Raptor",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-laser",
+   "capability": "turtlebeach.export-laser",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Laser als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Laser als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Laser menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Laser",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-viper",
+   "capability": "turtlebeach.export-viper",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Viper als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Viper als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Viper menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Viper",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-reight",
+   "capability": "turtlebeach.export-reight",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Reight als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Reight als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Reight menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Reight",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-jetta",
+   "capability": "turtlebeach.export-jetta",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Jetta als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Jetta als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Jetta menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Jetta",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-s600xv2",
+   "capability": "turtlebeach.export-s600xv2",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü S600Xv2 als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü S600Xv2 als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach S600Xv2 menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "S600Xv2",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-s600pv2",
+   "capability": "turtlebeach.export-s600pv2",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü S600Pv2 als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü S600Pv2 als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach S600Pv2 menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "S600Pv2",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-jaguar",
+   "capability": "turtlebeach.export-jaguar",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Turtle Beach Menü Jaguar als XML exportieren",
+   "intents": {
+    "de": [
+     "Turtle Beach Menü Jaguar als XML exportieren"
+    ],
+    "en": [
+     "export Turtle Beach Jaguar menu as XML"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "Jaguar",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Turtle Beach headset_data.plist and menu_list.plist"
+  ]
+ }
+}
