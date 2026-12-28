@@ -16,6 +16,7 @@ SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
     "prsdallas": "/Applications/Waves/Applications V15/PRS Dallas.app",
+    "prsv9": "/Applications/Waves/Applications V15/PRS V9.app",
     "prsarchon": "/Applications/Waves/Applications V15/PRS Archon.app",
     "ovox": "/Applications/Waves/Applications V15/OVox.app",
     "orbstack": "/Applications/OrbStack.app",
