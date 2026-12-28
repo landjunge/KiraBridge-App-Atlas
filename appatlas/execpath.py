@@ -166,6 +166,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/qlmarkdown/__init__.py", "tools/qlmarkdown/index.py")
         if app_id == "shapr3d-index":
             patterns += ("tools/shapr3d/__init__.py", "tools/shapr3d/index.py")
+        if app_id == "spkg-index":
+            patterns += ("tools/spkg/__init__.py", "tools/spkg/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
