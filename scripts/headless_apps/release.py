@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "iterm": "/Applications/iTerm.app",
     "intromate": "/Applications/IntroMate.app",
     "imovie": "/Applications/iMovie.app",
     "imazing": "/Applications/iMazing.app",

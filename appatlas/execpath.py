@@ -130,6 +130,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/imovie/__init__.py", "tools/imovie/index.py")
         if app_id == "intromate-index":
             patterns += ("tools/intromate/__init__.py", "tools/intromate/index.py")
+        if app_id == "iterm-index":
+            patterns += ("tools/iterm/__init__.py", "tools/iterm/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
