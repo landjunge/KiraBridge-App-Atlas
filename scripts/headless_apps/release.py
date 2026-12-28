@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "codecows": "/Applications/CodeCows.app",
     "chess": f"{SYSTEM}/Chess.app",
     "ccc": "/Applications/Carbon Copy Cloner.app",
     "capcut": "/Applications/CapCut.app",

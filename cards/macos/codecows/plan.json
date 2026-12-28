@@ -1,0 +1,108 @@
+{
+ "find": {
+  "positive": [
+   {
+    "files": {
+     "Suche ä.txt": "IN LOVE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Suche ä.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "97: Cow in love\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Suche ä.txt": " in Water\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Suche ä.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "219: Cow in water\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Suche ä.txt": "Cow walkIng",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Suche ä.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "1193: Cow walking\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Suche ä.txt": "cow computer",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Suche ä.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "5136: Cow Computer\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Suche ä.txt": "[Atlas].*ä",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Suche ä.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "No matches\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Suche ä.txt": "  ",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Suche ä.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
