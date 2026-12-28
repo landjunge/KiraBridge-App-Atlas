@@ -132,6 +132,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/intromate/__init__.py", "tools/intromate/index.py")
         if app_id == "iterm-index":
             patterns += ("tools/iterm/__init__.py", "tools/iterm/index.py")
+        if app_id == "rx12-index":
+            patterns += ("tools/rx12/__init__.py", "tools/rx12/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
