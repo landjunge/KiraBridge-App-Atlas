@@ -500,6 +500,8 @@ def texts(card, action, route):
         de_cls, en_cls = CLASSES[cls]
         if command in ("get", "set"):
             de_prop, en_prop = PROPERTIES[prop]
+            if cls == "image" and prop == "location":
+                de_prop = "Speicherort"
             title = {"de": f"{de_cls}: {de_prop} {de_verb}",
                      "en": f"{en_verb.capitalize()} {en_cls} {en_prop}"}
         else:

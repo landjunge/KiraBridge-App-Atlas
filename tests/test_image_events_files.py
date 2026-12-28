@@ -23,3 +23,10 @@ class ImageFilesTests(unittest.TestCase):
                 self.assertEqual("fail", action["on_existing"])
                 self.assertEqual("sips", action["routes"][0]["tool"])
         self.assertIs(existing, pathway.find_action(cards, "get.image.dimensions")[0])
+
+    def test_image_location_is_a_folder_not_a_calendar_venue(self):
+        item = package.read(ROOT / "dist/macos/macos.com.apple.imageevents-1.kbcard")
+        _, action = pathway.find_action([item], "Bild Speicherort lesen")
+        self.assertEqual("get.image.location", action["id"])
+        with self.assertRaises(pathway.Stop):
+            pathway.find_action([item], "Veranstaltungsort")
