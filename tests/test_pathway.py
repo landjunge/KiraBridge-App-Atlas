@@ -139,6 +139,33 @@ class ConfirmationTests(unittest.TestCase):
             Path(values["out"]).write_text("neuer Inhalt")
             self.assertEqual(check(old), ("output_file", True))
 
+    def test_contacts_creation_uses_only_the_matching_owner_and_detail(self):
+        card = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.AddressBook")
+        for action in card["actions"]:
+            if not action["id"].startswith("script.make."):
+                continue
+            route = action["routes"][0]
+            cls = route["class"]
+            nested = cls not in ("person", "group")
+            parent = [{"class": "person", "id": "P"}] if nested else []
+            expected = {"object": "P", "item": "N"} if nested else {"object": "N"}
+            leaf = {"class": cls, "id": "N"}
+
+            def check(ref):
+                return pathway.verify(card, action, route, {"container": "P"},
+                                      {"value": ref}, execute)
+
+            execute = mock.Mock(return_value={"accepted": True, "value": True})
+            for ref in ("N", "kbref:" + json.dumps(parent + [leaf])):
+                self.assertEqual(check(ref), ("exists", True))
+                self.assertEqual(execute.call_args.args[2], expected)
+            execute.reset_mock()
+            for bad in ("kbref:broken", "kbref:[]",
+                        "kbref:" + json.dumps([{"class": "person", "id": "X"}, leaf]),
+                        "kbref:" + json.dumps(parent + [{"class": "unknown", "id": "N"}])):
+                self.assertEqual(check(bad), ("exists", False))
+            execute.assert_not_called()
+
     def test_a_new_object_needs_an_actual_answer(self):
         make = {"kind": "apple_event", "command": "make", "class": "note"}
         for command, rejected, accepted in (("exists", (None, False, "false"), True),
