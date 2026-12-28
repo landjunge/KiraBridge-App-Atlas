@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 99 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 100 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -57,6 +57,8 @@ CrossOver 25.0.1 kann mit dem geprüften cabextract der Installation unter ~/App
 CueMix FX 1.7 liest für eine Zeile wie /reverb time den Typ und den internen Pfad aus dem installierten TouchOSC-Layout. Platzhalter im Pfad bleiben erhalten. Die Karte sendet keine OSC-Nachrichten.
 
 Cursor 3.17.14 sucht mit dem mitgelieferten ripgrep in einer einzelnen Textdatei nach TODO und FIXME oder Git-Konfliktmarkern. Treffer stehen mit Zeilennummern in einer neuen Datei. Ohne Treffer wird keine Datei angelegt.
+
+DaVinci Resolve 19.0.2 erhält eine lokale Strukturprüfung für .cube-Dateien bis 32 MiB. Sie prüft Größen, Eingabebereiche, endliche RGB-Werte und Zeilenzahlen bei 1D- und 3D-Tabellen mit optionalem 1D-Shaper. Das Projekt bleibt geschlossen.
 
 CodeCows 1.0.12 durchsucht den installierten Katalog nach einer Textzeile aus einer UTF-8-Datei mit 2 bis 120 Zeichen. Die neue Ergebnisdatei enthält Treffer mit Zeilennummern. Zwischenablage und Xcode bleiben unverändert.
 
