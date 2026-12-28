@@ -40,6 +40,8 @@ Die Textkarte v4 erfordert KiraBridge ab 0.8.0rc110 und den passenden Atlas-Adap
 
 Mit `python3 -m appatlas gaps /System/Applications/Notes.app --dist dist/macos --cache /tmp/atlas-guide` vergleicht der Robot Herstellerhandbuch, App Intents und Skriptwörterbuch mit vorhandenen Aktionen. `--offline` verwendet nur vorhandene Quellen. Ähnliche Bezeichnungen sind Prüfkandidaten. Eine identische ID allein belegt keine erfolgreiche Bedienung.
 
+Bei TextEdit erzeugt macOS das Skriptwörterbuch aus einer älteren Schnittstellenbeschreibung. Sobald der Robot Befehle oder Eigenschaften daraus liest, entfällt der Hinweis auf eine fehlende Schnittstelle. Ungeprüfte Menüs und fehlende Handbücher bleiben als Lücken sichtbar.
+
 Für Erinnerungen liest `python3 -m appatlas gaps /System/Applications/Reminders.app --dist dist/macos --cache /tmp/atlas-guide` auch das [Apple-Handbuch](https://support.apple.com/de-de/guide/reminders/welcome/mac). Ein Handbuchthema ohne passende Aktion bleibt zur Prüfung offen.
 
 Für `notes.text` v1 gilt das Archiv aus `650c75a` mit der Suche in Titel und Inhalt. Die ältere Variante aus `af033b4` trägt dieselbe Versionsnummer, aber einen anderen Hash. Beide Archive dürfen nicht unter derselben ID und Version überschrieben werden. Vor dem Import einen vorhandenen Bestand anhand von `SHA256SUMS` vergleichen und abweichende Kandidaten separat sichern. Die eigenständige Karte `macos.com.apple.notes` bleibt erhalten.
