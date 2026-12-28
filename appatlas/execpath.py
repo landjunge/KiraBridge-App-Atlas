@@ -67,6 +67,9 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/fusion/__init__.py", "tools/fusion/report.py")
         if app_id == "automator-filter":
             patterns += ("tools/automator/__init__.py", "tools/automator/filter.js")
+        if app_id == "beatunes-report":
+            patterns += ("tools/beatunes/__init__.py", "tools/beatunes/report.py",
+                         "tools/beatunes/WaveInfo.java")
         if app_id == "ide-search":
             patterns += ("tools/ide/__init__.py",)
         if app_id in ("studio-jar", "studio-javap"):
