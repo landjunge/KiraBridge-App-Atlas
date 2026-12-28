@@ -92,6 +92,8 @@ Für System Events erzeugt der Robot im eigenen Testordner Finder-Aliasse und pr
 
 Die [Diagnose für drahtlose Umgebungen](https://support.apple.com/de-de/guide/mac-help/mchlf4de377f/mac) ist als „Wireless Diagnostics“ und unter ihrem deutschen Namen auffindbar. WLAN-Berichte können Netzwerknamen und Geräteadressen enthalten. Speichere sie in einem privaten Ordner.
 
+Die [Verzeichnisdienste](https://support.apple.com/de-de/guide/directory-utility/welcome/mac) findest du auch als „Directory Utility“. Eine UID liefert den Benutzernamen, eine GID den Gruppennamen. Für unbekannte Nummern wird keine Ergebnisdatei angelegt.
+
 Die [Aktivitätsanzeige](https://support.apple.com/de-de/guide/activity-monitor/welcome/mac) ist auch als „Activity Monitor“ erreichbar. Für ein einzelnes Programm genügt die Prozessnummer. Die vollständige Prozessliste kann private Pfade enthalten.
 
 Die Karte für [Systeminformationen](https://support.apple.com/de-de/guide/system-information/welcome/mac) ist auch unter „System Information“ erreichbar. Die sechs lokalen JSON-Berichte können persönliche Gerätedaten enthalten. Wähle dafür einen privaten Zielordner.

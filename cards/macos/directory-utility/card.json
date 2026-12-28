@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.directoryutility",
- "version": 2,
+ "version": 3,
  "platform": "macos",
  "app": {
   "id": "com.apple.DirectoryUtility",
-  "name": "Verzeichnisdienste"
+  "name": "Directory Utility"
  },
  "compat": {
   "builds": [

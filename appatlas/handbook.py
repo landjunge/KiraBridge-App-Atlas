@@ -6,7 +6,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-GUIDES = {"com.apple.ActivityMonitor": "activity-monitor",
+GUIDES = {"com.apple.DirectoryUtility": "directory-utility",
+          "com.apple.ActivityMonitor": "activity-monitor",
           "com.apple.SystemProfiler": "system-information",
           "com.apple.ColorSyncUtility": "colorsync-utility",
           "com.apple.Notes": "notes", "com.apple.finder": "mac-help",
