@@ -32,6 +32,15 @@ class StepTests(unittest.TestCase):
             pathway.find_app(ITEMS, "Gibt es nicht")
         self.assertEqual(stop.exception.step, 1)
 
+    def test_system_information_names(self):
+        for name in ("System Information", "Systeminformationen", "com.apple.SystemProfiler"):
+            cards = pathway.find_app(ITEMS, name)
+            self.assertEqual(len(cards), 1)
+            for action in cards[0]["card"]["actions"]:
+                for language in ("de", "en"):
+                    phrase = action["intents"][language][0]
+                    self.assertEqual(pathway.find_action(cards, phrase)[1]["id"], action["id"])
+
     def test_audio_midi_setup_names(self):
         for query in ("Audio-MIDI-Setup", "Audio MIDI Setup", "com.apple.audio.AudioMIDISetup"):
             cards = pathway.find_app(ITEMS, query)

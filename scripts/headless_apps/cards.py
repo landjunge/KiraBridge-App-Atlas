@@ -133,7 +133,7 @@ def profiler(aid, title, de, en, kind):
                  f"profile_{aid.split('-')[0]}")
 
 
-card("system-information", "com.apple.SystemProfiler", "Systeminformationen",
+card("system-information", "com.apple.SystemProfiler", "System Information",
      ["man system_profiler"], [
     profiler("software-overview", "Systemversion auslesen",
              ["welche macOS-Version läuft", "Systemsoftware auslesen"],
@@ -151,7 +151,7 @@ card("system-information", "com.apple.SystemProfiler", "Systeminformationen",
     profiler("installs-history", "Installationsverlauf auslesen",
              ["was wurde installiert", "Installationsverlauf zeigen"],
              ["show install history"], "SPInstallHistoryDataType"),
-])
+], version=2)
 card("audio-midi-setup", "com.apple.audio.AudioMIDISetup", "Audio MIDI Setup",
      ["man system_profiler"], [
     profiler("audio-devices", "Audiogeräte auflisten",
