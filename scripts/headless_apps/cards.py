@@ -359,7 +359,12 @@ card("simulator", "com.apple.iphonesimulator", "Simulator", ["xcrun simctl help 
          ["list simulator device types"], "devicetypes"),
         ("runtimes-list", "Simulator-Laufzeiten auflisten",
          ["welche iOS-Versionen hat der Simulator"], ["list simulator runtimes"], "runtimes"))
-])
+] + [
+    plain("devices-list", "Simulator-Geräte mit Status auflisten",
+          ["welche Simulatorgeräte sind gestartet", "Status der Simulatorgeräte"],
+          ["list simulator devices and their state"], "simctl", ["list", "-j", "devices"],
+          "simulator_devices")
+], version=2)
 
 
 # --- Preview ----------------------------------------------------------------------------------

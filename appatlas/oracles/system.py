@@ -199,6 +199,33 @@ def simulator_entries(path, expect, root):
     return bool(entries)
 
 
+def simulator_devices(path, expect, root):
+    """Compare the complete default set with independent CoreSimulator metadata."""
+    base = Path.home() / "Library/Developer/CoreSimulator/Devices"
+    known = {}
+    for folder in base.glob("*/device.plist"):
+        if folder.is_symlink() or folder.parent.is_symlink():
+            return False
+        entry = plistlib.loads(folder.read_bytes())
+        if entry.get("isDeleted"):
+            continue
+        uid = entry["UDID"]
+        if uid != folder.parent.name or uid in known:
+            return False
+        known[uid] = (entry["runtime"], entry["deviceType"], entry["name"],
+                      {1: "Shutdown", 3: "Booted"}.get(entry["state"]))
+    seen = set()
+    for runtime, entries in json.loads(path.read_bytes())["devices"].items():
+        for item in entries:
+            uid = item["udid"]
+            if uid in seen or item["state"] not in ("Shutdown", "Booted"):
+                return False
+            if known.get(uid) != (runtime, item["deviceTypeIdentifier"], item["name"], item["state"]):
+                return False
+            seen.add(uid)
+    return bool(seen) and seen == known.keys()
+
+
 def process_path(path, expect, root):
     """The program of this process as the kernel tells it, without asking `ps`."""
     libc = ctypes.CDLL("/usr/lib/libSystem.dylib")
@@ -212,4 +239,4 @@ ORACLES = {f.__name__: f for f in (
     profile_installs, profile_audio, package_list, package_info, line_set, exact_text,
     process_table, vm_statistics, file_size_text, file_name_text, raw_deflate_of, xz_of,
     apple_archive_of, profile_airport, account_user, account_group, printable_pdf,
-    simulator_entries, process_path)}
+    simulator_entries, simulator_devices, process_path)}

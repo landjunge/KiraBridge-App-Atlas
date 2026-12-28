@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 74 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 75 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -83,6 +83,8 @@ Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlege
 Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/music/welcome/mac) passend zur installierten Version. Das Inventar lässt sich ohne Wiedergabe oder Zugriff auf Titel erstellen. Bei Musik, TV und Mail gibt die Zielsuche numerische IDs als Text an die Karte weiter. Erst beim Aufruf der App wird daraus wieder eine Zahl.
 
 Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/photos/welcome/mac) mit `python3 -m appatlas gaps /System/Applications/Photos.app --dist dist/macos --cache /tmp/atlas-guide`. Der Vergleich importiert keine Bilder und verändert keine Alben.
+
+Die Simulator-Karte exportiert Gerätetypen, Laufzeiten und den Status der eingerichteten Geräte als JSON. Der Statusbericht enthält lokale Gerätenamen, Kennungen und Pfade. Er bleibt in der gewählten Datei. Bei der Freigabe prüft Atlas die Zuordnung gegen die Metadaten von CoreSimulator. Die Karte startet und löscht keine Geräte.
 
 Bei Kurzbefehle vergleicht der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/shortcuts-mac/welcome/mac) mit dem Skriptwörterbuch. Die sechs Kartenaktionen verwalten Ordner und lesen deren Namen und ID. Zum Wiederfinden nach einer Umbenennung kann man die ID vor und nach der Änderung vergleichen. Nach dem Anlegen prüft der Atlas die Namensreferenz und die Existenz des Ordners. Nach dem Umbenennen muss der alte Name fehlen und der neue vorhanden sein. Das Ausführen eines Kurzbefehls ist eine eigene Aufgabe und wird von dieser Karte noch nicht unterstützt.
 

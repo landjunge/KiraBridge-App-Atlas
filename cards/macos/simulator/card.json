@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.iphonesimulator",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.iphonesimulator",
@@ -86,6 +86,41 @@
       "list",
       "-j",
       "runtimes"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "devices-list",
+   "title": "Simulator-Geräte mit Status auflisten",
+   "effect": "write",
+   "capability": "simulator.devices-list",
+   "on_existing": "fail",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "intents": {
+    "de": [
+     "welche Simulatorgeräte sind gestartet",
+     "Status der Simulatorgeräte"
+    ],
+    "en": [
+     "list simulator devices and their state"
+    ]
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "simctl",
+     "args": [
+      "list",
+      "-j",
+      "devices"
      ],
      "stdout": "{target}"
     }
