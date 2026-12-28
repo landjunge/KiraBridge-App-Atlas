@@ -260,6 +260,15 @@ class RobotTests(unittest.TestCase):
         with self.assertRaises(schema.CardError):
             schema.validate(card)
 
+    def test_tv_guide_does_not_require_media_access(self):
+        with tempfile.TemporaryDirectory() as cache:
+            path = Path(cache) / "tvapp-mac.de.1.5-mac-15.0.html"
+            path.write_text('<a href="/guide/tvapp-mac/atvabc123456/1.5/mac/15.0">Wiedergabelisten</a>')
+            part, gap = handbook.load({"id": "com.apple.TV", "version": "1.5.6"},
+                                      "de", "15.7", cache, fetch=False)
+            self.assertIsNone(gap)
+            self.assertEqual(["topic.atvabc123456"], [f["id"] for f in part["functions"]])
+
     def test_reminders_uses_versioned_guide_offline(self):
         with tempfile.TemporaryDirectory() as cache:
             path = Path(cache) / "reminders.de.7.0-mac-15.0.html"
