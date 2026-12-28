@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "vmware": "/Applications/VMware Fusion.app",
     "vlc": "/Applications/VLC.app",
     "vscode": "/Applications/Visual Studio Code.app",
     "videoeraser": "/Applications/VideoEraser.app",
