@@ -96,6 +96,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/element/__init__.py", "tools/element/parameter.py")
         if app_id == "eos-default":
             patterns += ("tools/eos/__init__.py", "tools/eos/feature.py")
+        if app_id == "ezmix-check":
+            patterns += ("tools/ezmix/__init__.py", "tools/ezmix/check.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

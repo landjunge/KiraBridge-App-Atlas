@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.toontrack.ezmixhost",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.toontrack.ezmixhost",
+  "name": "EZmix"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.2.1",
+    "build": "28906"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "check",
+   "capability": "ezmix.check",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "EZmix Shape1 Shape2 Output Input in eigener Audio Unit setzen und prüfen",
+   "intents": {
+    "de": [
+     "EZmix Shape1 Shape2 Output Input in eigener Audio Unit setzen und prüfen"
+    ],
+    "en": [
+     "set and check EZmix Shape1 Shape2 Output Input in a separate audio unit"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ezmix-check",
+     "stdout": "{target}",
+     "args": [
+      "check",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "auval aufx EZmx Toon 2.2.4"
+  ]
+ }
+}

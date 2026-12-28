@@ -1,0 +1,108 @@
+{
+ "check": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "0 0 0 0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Shape1 0%\nShape2 0%\nOutput 0%\nInput 0%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "100 100 100 100",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Shape1 100%\nShape2 100%\nOutput 100%\nInput 100%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "23 45 67 89",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Shape1 23%\nShape2 45%\nOutput 67%\nInput 89%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": " 99 1 0 50 ",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Shape1 99%\nShape2 1%\nOutput 0%\nInput 50%\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "5\n15\n25\n35",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Shape1 5%\nShape2 15%\nOutput 25%\nInput 35%\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "50 101 0 2",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
