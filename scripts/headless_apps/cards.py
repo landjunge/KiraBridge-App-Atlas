@@ -297,7 +297,7 @@ def programs():
     return found[:5]
 
 
-card("activity-monitor", "com.apple.ActivityMonitor", "Aktivitätsanzeige",
+card("activity-monitor", "com.apple.ActivityMonitor", "Activity Monitor",
      ["man ps", "man vm_stat"], [
     plain("processes-list", "Laufende Prozesse auflisten", ["was läuft gerade", "Prozessliste"],
           ["list running processes"], "ps", ["-A", "-o", "pid,comm"], "process_table"),
@@ -307,7 +307,7 @@ card("activity-monitor", "com.apple.ActivityMonitor", "Aktivitätsanzeige",
               [(p, {"pid": p}) for p in programs()], 99999),
     plain("memory-statistics", "Speicherstatistik auslesen", ["wie voll ist der Arbeitsspeicher"],
           ["show virtual memory statistics"], "vm_stat", ["-c", "1"], "vm_statistics"),
-])
+], version=2)
 
 FILES = (("probe.txt", "Nordlicht 47\n"), ("leer.txt", ""), ("gross.txt", "0123456789\n" * 5000),
          ("Ümlaut Datei.txt", "ä\n"), ("daten.bin", b64(bytes(range(256)))))
