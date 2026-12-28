@@ -1,0 +1,153 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.unity3d.unityeditor5.x",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.unity3d.UnityEditor5.x",
+  "name": "Unity"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "package-name",
+   "capability": "unity.package-name",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Paketname aus dem Unity Manifest lesen",
+   "intents": {
+    "de": [
+     "Paketname aus dem Unity Manifest lesen"
+    ],
+    "en": [
+     "read package name from a Unity manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "name",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "package-version",
+   "capability": "unity.package-version",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Paketversion aus dem Unity Manifest lesen",
+   "intents": {
+    "de": [
+     "Paketversion aus dem Unity Manifest lesen"
+    ],
+    "en": [
+     "read package version from a Unity manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "version",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dependencies",
+   "capability": "unity.dependencies",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Abhängigkeiten aus dem Unity Manifest lesen",
+   "intents": {
+    "de": [
+     "Abhängigkeiten aus dem Unity Manifest lesen"
+    ],
+    "en": [
+     "read dependencies from a Unity manifest"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "plutil",
+     "args": [
+      "-extract",
+      "dependencies",
+      "xml1",
+      "-o",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Unity Package Manager built-in package manifests"
+  ]
+ }
+}
