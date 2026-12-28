@@ -1,10 +1,11 @@
 """Shortcuts: only folders with a random name made here. No shortcut is listed or run.
 
-A folder has no lasting id here (make answers with a reference by name), so it is addressed by
-its unique name. The app's own answer is the only oracle.
+Creation returns a name reference. Verify an existing test folder ID against the CLI,
+retaining only the row for that exact generated name.
 """
 
 import subprocess
+import time
 import uuid
 
 from .. import jxa
@@ -19,11 +20,26 @@ def translate(route, values):
             params["at"] = [{"class": "folder", "name": values["container"]}]
         return command, params
     params = {"object": [{"class": "folder", "name": values["object"]}]}
-    if command == "set":
+    if command == "get" and route.get("property") in ("id", "name"):
+        params.update(property=route["property"])
+    elif command == "set":
         params.update(property=route["property"], value=values["value"])
     elif command not in ("exists", "delete"):
         raise jxa.Blocked(f"{command} is not translated")
     return command, params
+
+
+def observed(read, expected):
+    """Shortcuts can return before the folder change is visible. Repeat only the read."""
+    for delay in (0, 0.08, 0.2, 0.4):
+        if delay:
+            time.sleep(delay)
+        value = read()
+        if value is expected:
+            return True
+        if not isinstance(value, bool):
+            return False
+    return False
 
 
 class Shortcuts:
@@ -56,13 +72,21 @@ class Shortcuts:
         return reply
 
     def exists(self, name):
-        return self.call("exists", name)["value"] is True
+        reply = self.call("exists", name)
+        if reply.get("error") == "no such object":
+            return False
+        if not reply["ok"] or not isinstance(reply["value"], bool):
+            raise RuntimeError("unreadable folder state")
+        return reply["value"]
+
+    def visible(self, name, expected=True):
+        return observed(lambda: self.exists(name), expected)
 
     def make(self):
         name = self.new_name()
         self.made.append(name)
         reply = jxa.call(self.bundle, "make", {"class": "folder", "properties": {"name": name}})
-        if not reply["ok"] or not self.exists(name):
+        if not reply["ok"] or not self.visible(name):
             raise RuntimeError(f"could not make a test folder: {reply['error']}")
         return name
 
@@ -92,7 +116,7 @@ class Shortcuts:
         for name in self.made:
             if self.exists(name):
                 self.call("delete", name)
-                if self.exists(name):
+                if not self.visible(name, False):
                     left.append(name)
         if self.started:
             try:
@@ -105,14 +129,33 @@ class Shortcuts:
             raise RuntimeError(f"left behind: {left}")
 
     def expected(self, cls, prop, ref):
-        return None  # the name is the address itself
+        self.guard({"object": ref})
+        if cls != "folder":
+            return None
+        if prop == "name":
+            return (lambda value: value == ref), "app_readback"
+        if prop == "id":
+            def matches(value):
+                try:
+                    uuid.UUID(value)
+                except (TypeError, AttributeError, ValueError):
+                    return False
+                # A folder filter on "shortcuts list" selects its contents. Use --folders
+                # instead and never include unrelated names in receipts or diagnostics.
+                data = subprocess.run(["/usr/bin/shortcuts", "list", "--folders",
+                                       "--show-identifiers"], capture_output=True,
+                                      text=True, timeout=15, check=True)
+                return data.stdout.splitlines().count(f"{ref} ({value})") == 1
+
+            return matches, "app_readback"
+        return None
 
     def change(self, cls, prop, ref, number):
         if prop != "name":
             return None
         wanted = self.new_name()
         self.made.append(wanted)
-        return wanted, lambda: self.exists(wanted) and not self.exists(ref)
+        return wanted, lambda: self.visible(wanted) and self.visible(ref, False)
 
     def scenarios(self):
         route = {"class": "folder"}
@@ -121,11 +164,11 @@ class Shortcuts:
         def make(number):
             name = self.new_name()
             self.made.append(name)
-            return {"name": name}, lambda reply: self.exists(name)
+            return {"name": name}, lambda reply: self.visible(name)
 
         def delete(number):
             name = self.make()
-            return {"object": name}, lambda reply: not self.exists(name)
+            return {"object": name}, lambda reply: self.visible(name, False)
 
         def exists(number):
             return {"object": self.make()}, lambda reply: reply["value"] is True

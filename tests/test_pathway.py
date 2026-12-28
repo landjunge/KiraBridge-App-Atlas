@@ -230,3 +230,41 @@ class CardRuleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShortcutFolderTests(unittest.TestCase):
+    def check(self, aid, values, reply, answers):
+        card = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.shortcuts")
+        action = next(a for a in card["actions"] if a["id"] == aid)
+        seen = []
+
+        def observe(reader, route, params):
+            self.assertEqual("script.exists.folder", reader["id"])
+            seen.append(params["object"])
+            value = answers[0 if params["object"] != "B" else 1]
+            return {"accepted": value is not None, "value": value}
+
+        method, ok = pathway.verify(card, action, action["routes"][0], values,
+                                    {"value": reply}, observe)
+        return ok, list(dict.fromkeys(seen))
+
+    def test_creation_checks_name_and_independent_existence(self):
+        name = 'Ähre "B"'
+        for app in ("Kurzbefehle", "Shortcuts"):
+            ref = f'Application("{app}").folders.byName({json.dumps(name)})'
+            reply = {"stable": False, "reference": ref}
+            for value in (False, None, True):
+                self.assertEqual(self.check("make.folder", {"name": name}, reply, [value]),
+                                 (value is True, [name]))
+            for wrong in (ref + ".delete()", ref.replace("folders", "shortcuts"),
+                          ref.replace("B", "C"), ref.replace(app, "Other")):
+                result = self.check("make.folder", {"name": name},
+                                    {"stable": False, "reference": wrong}, [])
+                self.assertEqual(result, (False, []))
+
+    def test_rename_checks_both_keys(self):
+        for old, new in [(True, True), (False, False), (None, True), (False, None), (False, True)]:
+            ok, seen = self.check("set.folder.name", {"object": "A", "value": "B"}, None,
+                                  [old, new])
+            self.assertEqual(ok, old is False and new is True)
+            self.assertEqual(seen, ["A", "B"] if old is False else ["A"])
