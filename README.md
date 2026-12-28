@@ -73,3 +73,5 @@ Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.
 [Netzwerkpunkt Personal Use License 1.0](LICENSE) – kostenlose private Nutzung; geschäftliche Nutzung und Weiterverteilung benötigen eine gesonderte Erlaubnis. Source-available, keine Open-Source-Lizenz. Drittbestandteile behalten ihre eigenen Lizenzen.
 
 Free private use; business use and redistribution require separate permission. See the [German and English license terms](LICENSE).
+
+Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlegen die zurückgegebene `kbref:`-Referenz einer einzelnen Liste oder Erinnerung. Die Objektklasse muss zum Befehl passen.

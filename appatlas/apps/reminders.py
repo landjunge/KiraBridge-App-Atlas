@@ -5,6 +5,7 @@ harness; due dates lie in 2099. Lists are made and removed only in the account t
 first test list.
 """
 
+import json
 import time
 import uuid
 from datetime import datetime
@@ -25,6 +26,16 @@ def midnight(text):
 
 
 def ref_to(cls, ident):
+    # The bridge returns a typed reference after creation. Its serialized
+    # form is not an Apple ID. Accept only the exact single-object shape.
+    if isinstance(ident, str) and ident.startswith("kbref:"):
+        chain = json.loads(ident[6:])
+        if not (isinstance(chain, list) and len(chain) == 1
+                and isinstance(chain[0], dict) and set(chain[0]) == {"class", "id"}
+                and chain[0]["class"] == cls and isinstance(chain[0]["id"], str)
+                and chain[0]["id"].strip() and not chain[0]["id"].startswith("kbref:")):
+            raise ValueError("invalid Reminders reference")
+        ident = chain[0]["id"]
     return [{"class": cls, "id": ident}]
 
 
