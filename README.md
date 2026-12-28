@@ -94,6 +94,8 @@ Die [Diagnose für drahtlose Umgebungen](https://support.apple.com/de-de/guide/m
 
 Die [Verzeichnisdienste](https://support.apple.com/de-de/guide/directory-utility/welcome/mac) findest du auch als „Directory Utility“. Eine UID liefert den Benutzernamen, eine GID den Gruppennamen. Für unbekannte Nummern wird keine Ergebnisdatei angelegt.
 
+Der Zertifikatsassistent („Certificate Assistant“) liest den Inhabernamen aus einer DER-Datei. Die Karte importiert keine Zertifikate und greift auf keinen Schlüsselbund zu.
+
 Die [Aktivitätsanzeige](https://support.apple.com/de-de/guide/activity-monitor/welcome/mac) ist auch als „Activity Monitor“ erreichbar. Für ein einzelnes Programm genügt die Prozessnummer. Die vollständige Prozessliste kann private Pfade enthalten.
 
 Die Karte für [Systeminformationen](https://support.apple.com/de-de/guide/system-information/welcome/mac) ist auch unter „System Information“ erreichbar. Die sechs lokalen JSON-Berichte können persönliche Gerätedaten enthalten. Wähle dafür einen privaten Zielordner.
