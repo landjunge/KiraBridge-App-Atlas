@@ -55,6 +55,8 @@ def fingerprint(kind, app_id=None):
     if kind == "cli":
         if app_id == "atlas-liveset":
             patterns += ("tools/liveset/__init__.py", "tools/liveset/live.py")
+        if app_id == "atlas-authority":
+            patterns += ("tools/authority/__init__.py", "tools/authority/report.py")
         if app_id == "atlas-a2m":
             patterns += ("tools/audio/__init__.py", "tools/audio/a2m.swift")
         from .tools.inspect import TOOLS as later
