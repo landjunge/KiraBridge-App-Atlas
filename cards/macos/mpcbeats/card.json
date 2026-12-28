@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.akaipro.mpc",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.akaipro.mpc",
+  "name": "MPC Beats"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.12.1.42",
+    "build": "2.12 (2.12.1.42 v2.12)"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "mpcbeats.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "MPC Beats MIDI Learn Zuordnungen in XMM prüfen",
+   "intents": {
+    "de": [
+     "MPC Beats MIDI Learn Zuordnungen in XMM prüfen"
+    ],
+    "en": [
+     "inspect MPC Beats MIDI Learn assignments in XMM"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mpcbeats-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "MPC Beats Midi Learn XMM"
+  ]
+ }
+}

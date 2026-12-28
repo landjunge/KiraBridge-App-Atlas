@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 133 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 134 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -115,6 +115,8 @@ MAMP 6.6 vergleicht post_max_size mit upload_max_filesize und nennt memory_limit
 Motion Designer 1.0.1 verwendet den MOV-Leser von IntroMate für die 19 eigenen Videoeffekte. Die Eingabedatei enthält den exakten Namen ohne .mov oder all. Die Ausgabe nennt die Dauer in Millisekunden.
 
 MovieMator Video Editor 3.2.0 zählt in MMP- und MLT-Dateien Quellen, Listen, Spuren, Einträge, Filter und Übergänge. Die Karte meldet fehlende interne Verweise von parent, entry und track. Sie öffnet keine Medien und lädt keine Plugins. UTF-8 bis 8 MiB.
+
+MPC Beats 2.12.1.42 zählt in XMM-Dateien Zuordnungspaare, verschiedene Ziele, Kanalwerte und umgekehrte Regler. UTF-8 bis 2 MiB. Initialisierungsnachrichten bleiben ungenutzt.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 
