@@ -21,7 +21,7 @@ for title in ("Öl & Wasser", "Ein <Test>", "Zwei Wege", "Die Fähre", "Notiz 5"
                               "paragraphs": lines}]})
 negative = {"files": {"Text.txt": " ", "keep": "control"}, "values": cases[0]["values"],
             "expect": [{"file": "Buch.epub", "is": "absent"}], "refused": True}
-card = {"format": "kb-appcard/2", "id": "macos.com.apple.ibooksx", "version": 1,
+card = {"format": "kb-appcard/2", "id": "macos.com.apple.ibooksx.epub", "version": 1,
         "platform": "macos", "app": {"id": "com.apple.iBooksX", "name": "Books"},
         "compat": {"builds": [{"version": "0", "build": "0"}], "archs": ["x86_64"],
                    "locales": ["de"]}, "layers": [], "actions": [action],
