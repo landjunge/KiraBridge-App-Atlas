@@ -350,6 +350,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new Boop text file is reviewed")
+            if tool == "codex-parameter":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local CODEX file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"

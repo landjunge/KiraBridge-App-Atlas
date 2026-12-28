@@ -552,7 +552,7 @@ def texts(card, action, route):
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
                     "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
                     "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board",
-                    "codecows-find"):
+                    "codecows-find", "codex-parameter"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -567,6 +567,7 @@ def texts(card, action, route):
                          "blender-solid": ["Blender", "OBJ"],
                          "books-epub": ["Books", "Bücher", "EPUB"],
                          "boop-text": ["Boop", "Text"],
+                         "codex-parameter": ["Waves", "CODEX", "Parameter", "Skala"],
                          "codecows-find": ["CodeCows", "Suche", "Katalog", "search"],
                          "chess-board": ["Schach", "Chess", "Sjeng", "Züge"],
                          "ccc-details": ["CCC", "Dateigröße", "allocation"],

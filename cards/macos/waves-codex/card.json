@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.wavesaudio.codex",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.WavesAudio.CODEX",
+  "name": "CODEX"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.5.79.262 Build 314286",
+    "build": "15.5.79.262 Build 314286"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "codex.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Wertebereich eines Waves CODEX Parameters nachschlagen",
+   "intents": {
+    "de": [
+     "Wertebereich eines Waves CODEX Parameters nachschlagen"
+    ],
+    "en": [
+     "look up a Waves CODEX parameter range"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "codex-parameter",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Waves CODEX V15 ParamXML"
+  ]
+ }
+}
