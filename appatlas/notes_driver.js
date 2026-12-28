@@ -538,7 +538,8 @@ function handle(q) {
     const same = n => ({note: n.note, title: n.title, folder: n.folder, ref: ref(n.folder_id, n.note), modified: stamp(n.modified)})
     if (q.operation === 'attachments') {
       if (was.locked) return refuse('note_locked')
-      const ids = note.attachments.id()
+      // Notes may return the same attachment ID twice, even for one file.
+      const ids = Array.from(new Set(note.attachments.id()))
       return done({note: was.note, total: ids.length, truncated: ids.length > q.limit,
         attachments: ids.slice(0, q.limit).map(id =>
           ({attachment: id, name: note.attachments.byId(id).name()}))})
@@ -546,7 +547,7 @@ function handle(q) {
     if (q.operation === 'read') {
       if (was.locked) return refuse('note_locked')
       return done(Object.assign(same(was), {text: was.text.slice(0, q.text_limit),
-        truncated: was.text.length > q.text_limit, attachments: note.attachments.length}))
+        truncated: was.text.length > q.text_limit, attachments: new Set(note.attachments.id()).size}))
     }
     if (q.operation === 'move') {
       const f = folderNamed(v.folder)

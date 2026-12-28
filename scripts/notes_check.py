@@ -11,6 +11,7 @@ import json
 import platform
 import signal
 import statistics
+import tempfile
 import subprocess
 import sys
 import uuid
@@ -45,7 +46,7 @@ def card():
     app = discover.macos_app("/System/Applications/Notes.app")[0]
     host = discover.host()
     return {
-        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 3,
+        "format": "kb-appcard/2", "id": "macos.com.apple.notes.text", "version": 4,
         "platform": "macos", "app": {"id": "com.apple.Notes", "name": "Notes (Textnotizen)"},
         "compat": {"builds": [{"version": app["version"], "build": app["build"]}],
                    "archs": [host["arch"]], "locales": [host["locale"]]},
@@ -166,8 +167,22 @@ def main(out):
         if name in ("attachments", "list_folder"):
             note, title, _ = fresh(number)
             if name == "attachments":
-                reply = run(name, note=note)
-                ok = reply["value"]["note"] == note and reply["value"]["attachments"] == []
+                assert run(name, note=note)["value"]["attachments"] == []
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / f"{RUN}-{number}.txt"
+                    path.write_text(f"Test {number}", encoding="utf-8")
+                    # Fixture setup only. Use only a note ID created in this run.
+                    assert note in own
+                    script("const N=Application('Notes'); const n=N.folders.byName(%s).notes.byId(%s); "
+                           "N.make({new:'attachment',at:n,withData:Path(%s)}); '0'"
+                           % (json.dumps(folder), json.dumps(note), json.dumps(str(path))))
+                    reply = run(name, note=note)
+                    items = reply["value"]["attachments"]
+                    ok = (reply["value"]["note"] == note and reply["value"]["total"] == 1
+                          and len(items) == 1 and items[0]["name"] == path.name
+                          and bool(items[0]["attachment"])
+                          and run("read", note=note)["value"]["attachments"] == 1
+                          and refused("replace", note=note, text="blocked"))
             else:
                 reply = run(name, folder=folder)
                 # Notes shortens long displayed names. Check the actual title and full body separately.
