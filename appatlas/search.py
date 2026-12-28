@@ -372,6 +372,7 @@ LABELS = {  # parameter name: (German, English); property names fall back to PRO
     "last_page": ("letzte Seite", "last page"),
     "word": ("Wort", "word"),
     "term": ("Suchtext", "search text"),
+    "book_title": ("Buchtitel", "book title"),
     "radius": ("Radius", "radius"), "depth": ("Tiefe", "depth"),
     "gid": ("Gruppennummer", "group id"), "uid": ("Benutzernummer", "user id"),
     "pid": ("Prozessnummer", "process id"),
@@ -550,7 +551,7 @@ def texts(card, action, route):
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
                     "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
-                    "automator-filter", "beatunes-report", "blender-solid"):
+                    "automator-filter", "beatunes-report", "blender-solid", "books-epub"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -562,7 +563,8 @@ def texts(card, action, route):
                          "fusion-report": ["Fusion 360", "F3D"],
                          "automator-filter": ["Automator", "Filter Paragraphs"],
                          "beatunes-report": ["beaTunes", "WAV"],
-                         "blender-solid": ["Blender", "OBJ"]}[tool]
+                         "blender-solid": ["Blender", "OBJ"],
+                         "books-epub": ["Books", "Bücher", "EPUB"]}[tool]
                 keys[lang] = words(keys[lang], extra, title[lang].split())
                 lead[lang] = title[lang] + "."
         if tool == "atlas-a2m":

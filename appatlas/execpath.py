@@ -72,6 +72,8 @@ def fingerprint(kind, app_id=None):
                          "tools/beatunes/WaveInfo.java")
         if app_id == "blender-solid":
             patterns += ("tools/blender/__init__.py", "tools/blender/export.py", "tools/blender/solid.py")
+        if app_id == "books-epub":
+            patterns += ("tools/books/__init__.py", "tools/books/book.py")
         if app_id == "ide-search":
             patterns += ("tools/ide/__init__.py",)
         if app_id in ("studio-jar", "studio-javap"):
