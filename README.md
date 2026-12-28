@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 80 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 81 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -47,6 +47,8 @@ Die Karte für Ableton Live 12 Suite liest Spur- und Szenenzahlen sowie das manu
 Die Karte für Agent Authority 0.1.0 (Build 5) erstellt mit der installierten Engine Berichte über lokale JSON-Beobachtungen und JSONL-Workflow-Ereignisse. Quellordner, Quellenkennung und Ausgabeformat sind Pflicht. Bei Workflows kommt das Quellprogramm hinzu. Der Bericht ist eine Beobachtung und bestätigt keine Identität oder Rechte. Es gibt keinen automatischen Zugriff auf einen ThreadDesk-Speicher.
 
 Die Karte für [ALCOM](https://vrc-get.anatawa12.com/alcom/) schreibt die Unity-Version und die Paketliste eines ausgewählten Projekts in eine neue JSON-Datei. Geprüft mit vrc-get 1.9.2 unter `/usr/local/Cellar/vrc-get/1.9.2/bin/vrc-get`. Die Abfrage benötigt weder Unity noch einen Abruf der Paketquellen.
+
+Antigravity IDE 2.0.4 verwendet das mitgelieferte ripgrep, um TODO und FIXME oder Git-Konfliktmarker in einer einzelnen Textdatei zu finden. Der neue Bericht enthält Zeilennummern. Ohne Treffer entsteht keine Datei.
 
 Die Karte für Android Studio 2020.3 verwendet das mitgelieferte JDK zum Auflisten von APK- und JAR-Einträgen und zum Lesen öffentlicher Java-Deklarationen. Sie führt keine Klasse aus und extrahiert keine Dateien. Das Prüfskript erzeugt eigene Java-Schnittstellen.
 
