@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "boss": "/Applications/BOSS/RC/BOSS TONE STUDIO for RC.app",
     "boop": "/Applications/Boop.app",
     "books": f"{SYSTEM}/Books.app",
     "blender": "/Applications/Blender.app",

@@ -350,6 +350,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new Boop text file is reviewed")
+            if tool == "boss-wave":
+                need(route["args"] in [[m, "{source}"] for m in ("check", "convert")]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local BOSS file is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]
