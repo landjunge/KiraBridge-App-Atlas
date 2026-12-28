@@ -51,7 +51,8 @@ def find_app(cards, query):
     def names(card):
         name = card["app"]["name"]
         short = name.split(" (")[0]  # "Logic Pro (offenes Projekt)" is also "Logic Pro"
-        return {norm(n) for n in (card["app"]["id"], name, short,
+        legacy = ("Druckzentrum",) if card["app"]["id"] == "com.apple.printcenter" else ()
+        return {norm(n) for n in (card["app"]["id"], name, short, *legacy,
                                   search.GERMAN_APPS.get(short, short))}
 
     found = [item for item in cards if wanted in names(item["card"])]
