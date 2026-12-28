@@ -59,6 +59,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/authority/__init__.py", "tools/authority/report.py")
         if app_id == "vrc-get":
             patterns += ("tools/alcom/__init__.py",)
+        if app_id == "anytrans-wav":
+            patterns += ("tools/anytrans/__init__.py",)
         if app_id == "ide-search":
             patterns += ("tools/ide/__init__.py",)
         if app_id in ("studio-jar", "studio-javap"):

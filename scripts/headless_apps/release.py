@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "anytrans": "/Applications/AnyTrans.app",
     "ide-search": "/Applications/Antigravity IDE.app",
     "android-studio": "/Applications/Android Studio.app",
     "alcom": "/Applications/ALCOM.app",

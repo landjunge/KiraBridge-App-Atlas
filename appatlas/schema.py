@@ -300,6 +300,14 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool == "anytrans-wav":
+                mode = ("-nostdin -n -v error -protocol_whitelist file -f wav -i {source} -map "
+                        "0:a:0 -map_metadata -1 -ac 1 -ar 16000 -c:a pcm_s16le -f wav {target}")
+                need(route["args"] == mode.split() and "stdout" not in route
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action["params"].get("target") == {"type": "output_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local PCM file is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]

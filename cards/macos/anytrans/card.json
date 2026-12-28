@@ -1,0 +1,90 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.imobie.anytrans",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.imobie.AnyTrans",
+  "name": "AnyTrans"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "8.9",
+    "build": "8.9.0"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "wav.mono",
+   "capability": "anytrans.wav.mono",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "WAV in Mono mit 16 kHz und 16 Bit umwandeln",
+   "intents": {
+    "de": [
+     "WAV in Mono mit 16 kHz und 16 Bit umwandeln"
+    ],
+    "en": [
+     "convert WAV to 16 kHz 16-bit mono"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "anytrans-wav",
+     "args": [
+      "-nostdin",
+      "-n",
+      "-v",
+      "error",
+      "-protocol_whitelist",
+      "file",
+      "-f",
+      "wav",
+      "-i",
+      "{source}",
+      "-map",
+      "0:a:0",
+      "-map_metadata",
+      "-1",
+      "-ac",
+      "1",
+      "-ar",
+      "16000",
+      "-c:a",
+      "pcm_s16le",
+      "-f",
+      "wav",
+      "{target}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled FFmpeg help"
+  ]
+ }
+}
