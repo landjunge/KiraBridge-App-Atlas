@@ -86,6 +86,8 @@ Für Fotos lädt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/
 
 Die [Druckzentrale](https://support.apple.com/de-de/guide/mac-help/mchl33bd189d/mac) heißt auf Englisch „Print Center“. Auch „Druckzentrum“ funktioniert weiterhin. Die Karte erzeugt eine PDF-Vorschau aus einer Textdatei. Sie sendet keinen Druckauftrag.
 
+Die [Diagnose für drahtlose Umgebungen](https://support.apple.com/de-de/guide/mac-help/mchlf4de377f/mac) ist als „Wireless Diagnostics“ und unter ihrem deutschen Namen auffindbar. WLAN-Berichte können Netzwerknamen und Geräteadressen enthalten. Speichere sie in einem privaten Ordner.
+
 Die [Aktivitätsanzeige](https://support.apple.com/de-de/guide/activity-monitor/welcome/mac) ist auch als „Activity Monitor“ erreichbar. Für ein einzelnes Programm genügt die Prozessnummer. Die vollständige Prozessliste kann private Pfade enthalten.
 
 Die Karte für [Systeminformationen](https://support.apple.com/de-de/guide/system-information/welcome/mac) ist auch unter „System Information“ erreichbar. Die sechs lokalen JSON-Berichte können persönliche Gerätedaten enthalten. Wähle dafür einen privaten Zielordner.

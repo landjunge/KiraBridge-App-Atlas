@@ -159,11 +159,11 @@ card("audio-midi-setup", "com.apple.audio.AudioMIDISetup", "Audio MIDI Setup",
              "SPAudioDataType"),
 ], version=2)
 card("wireless-diagnostics", "com.apple.wifi.diagnostics",
-     "Diagnose für drahtlose Umgebungen", ["man system_profiler"], [
+     "Wireless Diagnostics", ["man system_profiler"], [
     profiler("airport-status", "WLAN-Angaben auslesen",
              ["WLAN-Status anzeigen", "welche WLAN-Schnittstellen gibt es"],
              ["show Wi-Fi information"], "SPAirPortDataType"),
-])
+], version=2)
 
 
 # --- Installer, Archive Utility --------------------------------------------------------------
