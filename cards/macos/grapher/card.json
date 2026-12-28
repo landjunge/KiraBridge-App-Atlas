@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.grapher",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.grapher",
+  "name": "Grapher"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.7",
+    "build": "1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "grapher.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Grapher Gleichungsvorlage für 2D oder 3D nachschlagen",
+   "intents": {
+    "de": [
+     "Grapher Gleichungsvorlage für 2D oder 3D nachschlagen"
+    ],
+    "en": [
+     "look up a 2D or 3D Grapher equation template"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grapher-form",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Grapher DefinitionTemplates.plist"
+  ]
+ }
+}
