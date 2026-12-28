@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "electric-grand": "/Applications/Waves/Applications V15/Electric Grand 80.app",
     "djay": "/Applications/djay Pro.app",
     "disk-utility": f"{TOOLS}/Disk Utility.app",
     "resolve": "/Applications/DaVinci Resolve.app",

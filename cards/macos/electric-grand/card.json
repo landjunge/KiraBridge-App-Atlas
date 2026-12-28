@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.wavesaudio.electric-grand-80",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.WavesAudio.Electric Grand 80",
+  "name": "Electric Grand 80"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.5.79.262 Build 314286",
+    "build": "15.5.79.262 Build 314286"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "waves.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Wertebereich für Electric Grand 80 nachschlagen",
+   "intents": {
+    "de": [
+     "Wertebereich für Electric Grand 80 nachschlagen"
+    ],
+    "en": [
+     "look up a Electric Grand 80 parameter range"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "waves-scale",
+     "stdout": "{target}",
+     "args": [
+      "grand80",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Waves Electric Grand 80 V15 ParamXML"
+  ]
+ }
+}

@@ -552,7 +552,8 @@ def texts(card, action, route):
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
                     "cursor-search", "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
                     "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board",
-                    "codecows-find", "codex-parameter", "cr8-parameter", "crossover-cab", "cuemix-layout", "resolve-lut", "disk-image-info", "djay-mapping"):
+                    "codecows-find", "codex-parameter", "cr8-parameter", "crossover-cab", "cuemix-layout", "resolve-lut", "disk-image-info", "djay-mapping",
+                    "waves-scale"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -569,6 +570,7 @@ def texts(card, action, route):
                          "books-epub": ["Books", "Bücher", "EPUB"],
                          "boop-text": ["Boop", "Text"],
                          "codex-parameter": ["Waves", "CODEX", "Parameter", "Skala"],
+                         "waves-scale": ["Waves", "Parameter", "Skala"],
                          "cr8-parameter": ["Waves", "CR8 Sampler", "Parameter", "Skala"],
                          "crossover-cab": ["CrossOver", "CAB", "Archive"],
                          "cuemix-layout": ["CueMix FX", "TouchOSC", "MOTU"],

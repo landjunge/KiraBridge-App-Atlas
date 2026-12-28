@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 102 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 103 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -63,6 +63,8 @@ DaVinci Resolve 19.0.2 erhält eine lokale Strukturprüfung für .cube-Dateien b
 Das Festplattendienstprogramm erhält über hdiutil eine lokale Abfrage für unverschlüsselte einzelne UDIF-Dateien mit der Endung .dmg bis 128 MiB. Der Bericht enthält Format, Sektorzahl und logische Größe. Das Image wird nicht eingebunden.
 
 djay Pro 5.1.6 sucht in den mitgelieferten MIDI-Profilen nach einem Modellnamen aus einer Textdatei. Pro Treffer nennt der Bericht die Anzahl der Einträge in controls und outputs. Die Suche prüft keine angeschlossene Hardware.
+
+Waves Electric Grand 80 erhält eine lokale Abfrage für Parameter-ID, Beschriftung, Grenzen, Auflösung und Skalentyp ohne Audioausgabe.
 
 CodeCows 1.0.12 durchsucht den installierten Katalog nach einer Textzeile aus einer UTF-8-Datei mit 2 bis 120 Zeichen. Die neue Ergebnisdatei enthält Treffer mit Zeilennummern. Zwischenablage und Xcode bleiben unverändert.
 
