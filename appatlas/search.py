@@ -355,6 +355,7 @@ LIVE_LABELS = {
     "preset": ("Preset", "preset"), "project": ("Logic-Projekt", "Logic project"),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
+    "bpm": ("Grundtempo in BPM", "manual tempo in BPM"),
     "gain": ("Eingangsverstärkung in dB", "input gain in dB"),
     "gate": ("Gate-Schwelle in dB", "gate threshold in dB"),
     "velocity": ("Anschlagstärke", "velocity gain"),
@@ -542,6 +543,11 @@ def texts(card, action, route):
         keys = {"de": words(re.findall(r"[\w-]{3,}", shown),
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
+        if tool == "atlas-liveset":
+            for lang in ("de", "en"):
+                title[lang] = action["intents"][lang][0]
+                keys[lang] = words(keys[lang], ["Ableton", "ALS"], title[lang].split())
+                lead[lang] = title[lang] + "."
         if tool == "atlas-a2m":
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]

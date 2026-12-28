@@ -1,0 +1,244 @@
+{
+ "summary": {
+  "positive": [
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE6WQywrCMBBFf6X0A5y0uBFioOjSIljpVmIc6GCbSJoUP9/0EdGFK1fD3Hs58+DFtUVndFKSNrZG25PR2zTLV+yS5Wy9SQU/0IAVOsHPVqp7L/gJnbd66kDwwt/I/NNA5FYKNcY6GlEoJc3jBN/jQAp3TVCCTk+0YS/sHmZMaS/bpJatx3ACY2ky0WcXljB8EeADfXTNGPiBWVx4fwOW14kXsS3mP0QBAAA="
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/report.txt"
+    },
+    "expect": [
+     {
+      "file": "Set/report.txt",
+      "is": "equals",
+      "text": "MidiTrack=0 AudioTrack=5 ReturnTrack=1 GroupTrack=0 Scene=1 BPM=100\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE5WQyQrCMBCGX6X0AZy0eBFioOjRIljpVWI70ME0kTQpPr7d4nbzNMv/883Cs6tCZ3SUkza2RNuR0ds4SVfskqRsvYkFP1CPBTrBz1ZWt07wnGqachD8hM5bHarM12T+LCBgiwo1hgjvCEHIJc2TBN9jTxXumqEz7vNAO6yH7d2MLu2likqpPA6XsCSOpimzCosZvgjwgT66ZjT8YtiMWVR4PQWWD4onhEQn8EsBAAA="
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/report.txt"
+    },
+    "expect": [
+     {
+      "file": "Set/report.txt",
+      "is": "equals",
+      "text": "MidiTrack=1 AudioTrack=4 ReturnTrack=1 GroupTrack=0 Scene=2 BPM=101\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE4WQywrCMBBFf6X0A5y0uBFioOjSIljpVmI70MGYSJoUP9++IlYXruZ1OXdmeHZV6IyOctLGlmhbMnobJ+mKXZKUrTex4AfqsEAn+NnK6tYKnlNNYw7L/ITOWx2qzNdk/hcQqEWFGkOE3whBkEuaTATfY0cV7pq+M6zyRNtvifeHGVTaSxWVUnnsD2JpHI1u0xRmMSwI8IE+umYQfGPYhJmn8P4NzI8UL4NWTz5SAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/report.txt"
+    },
+    "expect": [
+     {
+      "file": "Set/report.txt",
+      "is": "equals",
+      "text": "MidiTrack=2 AudioTrack=3 ReturnTrack=1 GroupTrack=0 Scene=3 BPM=102\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE3WQywrCMBBFf6X0A5y0uhFioOjSIljpVmI70KE1kTQpfr59RVTs6s7jcubBk1uDVqsgJaVNjqYlrXZhFK/YNYrZZhsKfqQOM7SCX4ws6lbwlEoaY1iOz2idUT5LXEn6bwIemhWo0CssK3hjKmniC37AjgrcV31l2OKJpl8W7w89uJSTTZDLxmF/F1uHwTh16sJshi8CfKBPthoMvxg2YeYuvF8E8z/FC3P9e3FZAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/report.txt"
+    },
+    "expect": [
+     {
+      "file": "Set/report.txt",
+      "is": "equals",
+      "text": "MidiTrack=3 AudioTrack=2 ReturnTrack=1 GroupTrack=0 Scene=4 BPM=103\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE42QyQrCMBCGX6X0AZy09CLEQNGjRbDSq8R2oIMxkTQpPr7dIupFT7P9883C84tCZ3RUkDa2QtuR0Zs4SVfsnKQsW8eC76nHEp3gJyvrayd4QQ1NPvznH9F5q0OU+4ZMCCAwyxo1Bgu/LYSGQtKMFnyHPdW4bYfMuMAD7bAz3u5mVGkvVVRJ5XE4j2VxNE2fq7CI4YMAb+iDa0fBN4bNmKUKr0/B8lbxBDaOLrdgAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/report.txt"
+    },
+    "expect": [
+     {
+      "file": "Set/report.txt",
+      "is": "equals",
+      "text": "MidiTrack=4 AudioTrack=1 ReturnTrack=1 GroupTrack=0 Scene=5 BPM=104\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Set/example.als": {
+     "base64": "H4sIAAAAAAACE7PxL8lILdK3AwBZcQK0CAAAAA=="
+    },
+    "Set/keep": "keep"
+   },
+   "values": {
+    "source": "Set/example.als",
+    "target": "Set/report.txt"
+   },
+   "expect": [
+    {
+     "file": "Set/report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "tempo": {
+  "positive": [
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE6WQywrCMBBFf6X0A5y0uBFioOjSIljpVmIc6GCbSJoUP9/0EdGFK1fD3Hs58+DFtUVndFKSNrZG25PR2zTLV+yS5Wy9SQU/0IAVOsHPVqp7L/gJnbd66kDwwt/I/NNA5FYKNcY6GlEoJc3jBN/jQAp3TVCCTk+0YS/sHmZMaS/bpJatx3ACY2ky0WcXljB8EeADfXTNGPiBWVx4fwOW14kXsS3mP0QBAAA="
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/out.als",
+     "bpm": 20
+    },
+    "expect": [
+     {
+      "file": "Set/out.als",
+      "is": "gzip_of",
+      "text": "<Ableton MinorVersion=\"12.0_12049\"><LiveSet><Tracks><ReturnTrack/><AudioTrack/><AudioTrack/><AudioTrack/><AudioTrack/><AudioTrack/></Tracks><Scenes><Scene/></Scenes><MainTrack><DeviceChain><Mixer><Tempo><Manual Value=\"20\" /></Tempo></Mixer></DeviceChain></MainTrack><Other><Manual Value=\"100\" /></Other></LiveSet></Ableton>"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE5WQyQrCMBCGX6X0AZy0eBFioOjRIljpVWI70ME0kTQpPr7d4nbzNMv/883Cs6tCZ3SUkza2RNuR0ds4SVfskqRsvYkFP1CPBTrBz1ZWt07wnGqachD8hM5bHarM12T+LCBgiwo1hgjvCEHIJc2TBN9jTxXumqEz7vNAO6yH7d2MLu2likqpPA6XsCSOpimzCosZvgjwgT66ZjT8YtiMWVR4PQWWD4onhEQn8EsBAAA="
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/out.als",
+     "bpm": 91
+    },
+    "expect": [
+     {
+      "file": "Set/out.als",
+      "is": "gzip_of",
+      "text": "<Ableton MinorVersion=\"12.0_12049\"><LiveSet><Tracks><MidiTrack/><ReturnTrack/><AudioTrack/><AudioTrack/><AudioTrack/><AudioTrack/></Tracks><Scenes><Scene/><Scene/></Scenes><MainTrack><DeviceChain><Mixer><Tempo><Manual Value=\"91\" /></Tempo></Mixer></DeviceChain></MainTrack><Other><Manual Value=\"100\" /></Other></LiveSet></Ableton>"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE4WQywrCMBBFf6X0A5y0uBFioOjSIljpVmI70MGYSJoUP9++IlYXruZ1OXdmeHZV6IyOctLGlmhbMnobJ+mKXZKUrTex4AfqsEAn+NnK6tYKnlNNYw7L/ITOWx2qzNdk/hcQqEWFGkOE3whBkEuaTATfY0cV7pq+M6zyRNtvifeHGVTaSxWVUnnsD2JpHI1u0xRmMSwI8IE+umYQfGPYhJmn8P4NzI8UL4NWTz5SAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/out.als",
+     "bpm": 128
+    },
+    "expect": [
+     {
+      "file": "Set/out.als",
+      "is": "gzip_of",
+      "text": "<Ableton MinorVersion=\"12.0_12049\"><LiveSet><Tracks><MidiTrack/><MidiTrack/><ReturnTrack/><AudioTrack/><AudioTrack/><AudioTrack/></Tracks><Scenes><Scene/><Scene/><Scene/></Scenes><MainTrack><DeviceChain><Mixer><Tempo><Manual Value=\"128\" /></Tempo></Mixer></DeviceChain></MainTrack><Other><Manual Value=\"100\" /></Other></LiveSet></Ableton>"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE3WQywrCMBBFf6X0A5y0uhFioOjSIljpVmI70KE1kTQpfr59RVTs6s7jcubBk1uDVqsgJaVNjqYlrXZhFK/YNYrZZhsKfqQOM7SCX4ws6lbwlEoaY1iOz2idUT5LXEn6bwIemhWo0CssK3hjKmniC37AjgrcV31l2OKJpl8W7w89uJSTTZDLxmF/F1uHwTh16sJshi8CfKBPthoMvxg2YeYuvF8E8z/FC3P9e3FZAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/out.als",
+     "bpm": 222
+    },
+    "expect": [
+     {
+      "file": "Set/out.als",
+      "is": "gzip_of",
+      "text": "<Ableton MinorVersion=\"12.0_12049\"><LiveSet><Tracks><MidiTrack/><MidiTrack/><MidiTrack/><ReturnTrack/><AudioTrack/><AudioTrack/></Tracks><Scenes><Scene/><Scene/><Scene/><Scene/></Scenes><MainTrack><DeviceChain><Mixer><Tempo><Manual Value=\"222\" /></Tempo></Mixer></DeviceChain></MainTrack><Other><Manual Value=\"100\" /></Other></LiveSet></Ableton>"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Set/example.als": {
+      "base64": "H4sIAAAAAAACE42QyQrCMBCGX6X0AZy09CLEQNGjRbDSq8R2oIMxkTQpPr7dIupFT7P9883C84tCZ3RUkDa2QtuR0Zs4SVfsnKQsW8eC76nHEp3gJyvrayd4QQ1NPvznH9F5q0OU+4ZMCCAwyxo1Bgu/LYSGQtKMFnyHPdW4bYfMuMAD7bAz3u5mVGkvVVRJ5XE4j2VxNE2fq7CI4YMAb+iDa0fBN4bNmKUKr0/B8lbxBDaOLrdgAQAA"
+     },
+     "Set/keep": "keep"
+    },
+    "values": {
+     "source": "Set/example.als",
+     "target": "Set/out.als",
+     "bpm": 999
+    },
+    "expect": [
+     {
+      "file": "Set/out.als",
+      "is": "gzip_of",
+      "text": "<Ableton MinorVersion=\"12.0_12049\"><LiveSet><Tracks><MidiTrack/><MidiTrack/><MidiTrack/><MidiTrack/><ReturnTrack/><AudioTrack/></Tracks><Scenes><Scene/><Scene/><Scene/><Scene/><Scene/></Scenes><MainTrack><DeviceChain><Mixer><Tempo><Manual Value=\"999\" /></Tempo></Mixer></DeviceChain></MainTrack><Other><Manual Value=\"100\" /></Other></LiveSet></Ableton>"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Set/example.als": {
+     "base64": "H4sIAAAAAAACE7PxL8lILdK3AwBZcQK0CAAAAA=="
+    },
+    "Set/keep": "keep"
+   },
+   "values": {
+    "source": "Set/example.als",
+    "target": "Set/out.als",
+    "bpm": 20
+   },
+   "expect": [
+    {
+     "file": "Set/out.als",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.ableton.live",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.ableton.live",
+  "name": "Ableton Live 12 Suite"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.0.5 (2024-05-22_05f438b234)",
+    "build": "12.0.5 (2024-05-22_05f438b234)"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "summary",
+   "capability": "liveset.summary",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Spuren, Szenen und Grundtempo eines Live-Sets lesen",
+   "intents": {
+    "de": [
+     "Spuren, Szenen und Grundtempo eines Live-Sets lesen"
+    ],
+    "en": [
+     "read track counts, scenes and manual tempo from a Live Set"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-liveset",
+     "stdout": "{target}",
+     "args": [
+      "summary",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tempo",
+   "capability": "liveset.tempo",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Live-Set mit neuem Grundtempo als Kopie speichern",
+   "intents": {
+    "de": [
+     "Live-Set mit neuem Grundtempo als Kopie speichern"
+    ],
+    "en": [
+     "save a Live Set copy with a new manual tempo"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "bpm": {
+     "type": "integer",
+     "min": 20,
+     "max": 999
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "atlas-liveset",
+     "stdout": "{target}",
+     "args": [
+      "tempo",
+      "{source}",
+      "{bpm}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Live 12 DefaultLiveSet schema"
+  ]
+ }
+}
