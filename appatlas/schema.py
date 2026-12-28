@@ -318,6 +318,13 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new Fusion archive report is reviewed")
+            if tool == "automator-filter":
+                need(route["args"] in [[m, "{source}", "{term}"] for m in ("prefix", "contains", "exclude")]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action["params"].get("term") == {"type": "text"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new Automator text report is reviewed")
             if tool == "ide-search":
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]

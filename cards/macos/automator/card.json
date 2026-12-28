@@ -1,0 +1,156 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.automator",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Automator",
+  "name": "Automator"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.10",
+    "build": "528"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "prefix",
+   "capability": "automator.prefix",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Zeilen mit bestimmtem Anfang auswählen",
+   "intents": {
+    "de": [
+     "Zeilen mit bestimmtem Anfang auswählen"
+    ],
+    "en": [
+     "select lines starting with text"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "term": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "automator-filter",
+     "stdout": "{target}",
+     "args": [
+      "prefix",
+      "{source}",
+      "{term}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contains",
+   "capability": "automator.contains",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Zeilen mit Suchtext auswählen",
+   "intents": {
+    "de": [
+     "Zeilen mit Suchtext auswählen"
+    ],
+    "en": [
+     "select lines containing text"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "term": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "automator-filter",
+     "stdout": "{target}",
+     "args": [
+      "contains",
+      "{source}",
+      "{term}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exclude",
+   "capability": "automator.exclude",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Zeilen mit Suchtext ausschließen",
+   "intents": {
+    "de": [
+     "Zeilen mit Suchtext ausschließen"
+    ],
+    "en": [
+     "exclude lines containing text"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "term": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "automator-filter",
+     "stdout": "{target}",
+     "args": [
+      "exclude",
+      "{source}",
+      "{term}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "AMBundleAction and Filter Paragraphs"
+  ]
+ }
+}
