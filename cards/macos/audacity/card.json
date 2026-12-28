@@ -1,0 +1,97 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.org.audacityteam.audacity4",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "org.audacityteam.audacity4",
+  "name": "Audacity 4"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "4.0.2",
+    "build": "263060743"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "version",
+   "capability": "audacity.version",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Audacity-Build und Qt-Version auslesen",
+   "intents": {
+    "de": [
+     "Audacity-Build und Qt-Version auslesen"
+    ],
+    "en": [
+     "read Audacity build and Qt version"
+    ]
+   },
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "audacity-check",
+     "stdout": "{target}",
+     "args": [
+      "version"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nyquist",
+   "capability": "audacity.nyquist",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Nyquist-Initialisierung prüfen",
+   "intents": {
+    "de": [
+     "Nyquist-Initialisierung prüfen"
+    ],
+    "en": [
+     "check Nyquist initialization"
+    ]
+   },
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "audacity-check",
+     "stdout": "{target}",
+     "args": [
+      "nyquist"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Audacity 4 --help"
+  ]
+ }
+}
