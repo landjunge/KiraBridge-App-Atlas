@@ -551,7 +551,7 @@ def texts(card, action, route):
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
                     "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
-                    "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details"):
+                    "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -566,6 +566,7 @@ def texts(card, action, route):
                          "blender-solid": ["Blender", "OBJ"],
                          "books-epub": ["Books", "Bücher", "EPUB"],
                          "boop-text": ["Boop", "Text"],
+                         "chess-board": ["Schach", "Chess", "Sjeng", "Züge"],
                          "ccc-details": ["CCC", "Dateigröße", "allocation"],
                          "capcut-crop": ["CapCut", "PNG", "Zuschnitt", "crop"],
                          "boss-wave": ["BOSS", "RC", "WAV"]}[tool]

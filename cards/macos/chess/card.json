@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.chess",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Chess",
+  "name": "Chess"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.18",
+    "build": "3.18"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "position",
+   "capability": "chess.position",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Schachzüge prüfen und Brettstellung speichern",
+   "intents": {
+    "de": [
+     "Schachzüge prüfen und Brettstellung speichern"
+    ],
+    "en": [
+     "check chess moves and save board position"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "chess-board",
+     "stdout": "{target}",
+     "args": [
+      "position",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Chess 3.18 Sjeng force mode"
+  ]
+ }
+}

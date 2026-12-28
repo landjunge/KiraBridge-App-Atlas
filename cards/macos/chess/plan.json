@@ -1,0 +1,108 @@
+{
+ "position": {
+  "positive": [
+   {
+    "files": {
+     "Züge.txt": "e2e4",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Züge.txt",
+     "target": "Board.txt"
+    },
+    "expect": [
+     {
+      "file": "Board.txt",
+      "is": "equals",
+      "text": "rnbqkbnr\npppppppp\n........\n........\n....P...\n........\nPPPP.PPP\nRNBQKBNR\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Züge.txt": "g1f3 b8c6",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Züge.txt",
+     "target": "Board.txt"
+    },
+    "expect": [
+     {
+      "file": "Board.txt",
+      "is": "equals",
+      "text": "r.bqkbnr\npppppppp\n..n.....\n........\n........\n.....N..\nPPPPPPPP\nRNBQKB.R\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Züge.txt": "e2e4 d7d5 e4d5",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Züge.txt",
+     "target": "Board.txt"
+    },
+    "expect": [
+     {
+      "file": "Board.txt",
+      "is": "equals",
+      "text": "rnbqkbnr\nppp.pppp\n........\n...P....\n........\n........\nPPPP.PPP\nRNBQKBNR\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Züge.txt": "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 e1g1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Züge.txt",
+     "target": "Board.txt"
+    },
+    "expect": [
+     {
+      "file": "Board.txt",
+      "is": "equals",
+      "text": "r.bqkb.r\npppp.ppp\n..n..n..\n....p...\n..B.P...\n.....N..\nPPPP.PPP\nRNBQ.RK.\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Züge.txt": "e2e4 a7a6 e4e5 d7d5 e5d6",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Züge.txt",
+     "target": "Board.txt"
+    },
+    "expect": [
+     {
+      "file": "Board.txt",
+      "is": "equals",
+      "text": "rnbqkbnr\n.pp.pppp\np..P....\n........\n........\n........\nPPPP.PPP\nRNBQKBNR\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Züge.txt": "e2e5",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Züge.txt",
+    "target": "Board.txt"
+   },
+   "expect": [
+    {
+     "file": "Board.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
