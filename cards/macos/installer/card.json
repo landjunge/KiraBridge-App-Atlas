@@ -1,11 +1,11 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.installer",
- "version": 1,
+ "version": 2,
  "platform": "macos",
  "app": {
   "id": "com.apple.installer",
-  "name": "Installationsprogramm"
+  "name": "Installer"
  },
  "compat": {
   "builds": [
