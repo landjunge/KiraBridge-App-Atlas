@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.org.sbarex.qlmarkdown",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "org.sbarex.QLMarkdown",
+  "name": "QLMarkdown"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.5.0",
+    "build": "51"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "render",
+   "capability": "qlmarkdown.render",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Markdown in einfaches HTML mit QLMarkdown umwandeln",
+   "intents": {
+    "de": [
+     "Markdown in einfaches HTML mit QLMarkdown umwandeln"
+    ],
+    "en": [
+     "render basic Markdown to HTML with QLMarkdown"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "qlmarkdown-render",
+     "stdout": "{target}",
+     "args": [
+      "render",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "QLMarkdown CLI help"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "render": {
+  "positive": [
+   {
+    "files": {
+     "Note.md": "# Test",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Note.md",
+     "target": "Result.html"
+    },
+    "expect": [
+     {
+      "file": "Result.html",
+      "is": "equals",
+      "text": "<h1>Test</h1>\n<!-- Generated with QLMarkdown by SBAREX -->\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Note.md": "Ä & 例",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Note.md",
+     "target": "Result.html"
+    },
+    "expect": [
+     {
+      "file": "Result.html",
+      "is": "equals",
+      "text": "<p>Ä &amp; 例</p>\n<!-- Generated with QLMarkdown by SBAREX -->\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Note.md": "**bold**",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Note.md",
+     "target": "Result.html"
+    },
+    "expect": [
+     {
+      "file": "Result.html",
+      "is": "equals",
+      "text": "<p><strong>bold</strong></p>\n<!-- Generated with QLMarkdown by SBAREX -->\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Note.md": "- one\n- two",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Note.md",
+     "target": "Result.html"
+    },
+    "expect": [
+     {
+      "file": "Result.html",
+      "is": "equals",
+      "text": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<!-- Generated with QLMarkdown by SBAREX -->\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Note.md": "*word*",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Note.md",
+     "target": "Result.html"
+    },
+    "expect": [
+     {
+      "file": "Result.html",
+      "is": "equals",
+      "text": "<p><em>word</em></p>\n<!-- Generated with QLMarkdown by SBAREX -->\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Note.md": "<script>bad</script>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Note.md",
+    "target": "Result.html"
+   },
+   "expect": [
+    {
+     "file": "Result.html",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

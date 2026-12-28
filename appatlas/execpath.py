@@ -160,6 +160,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/notability/__init__.py", "tools/notability/index.py")
         if app_id == "orbstack-index":
             patterns += ("tools/orbstack/__init__.py", "tools/orbstack/index.py")
+        if app_id == "qlmarkdown-render":
+            patterns += ("tools/qlmarkdown/__init__.py", "tools/qlmarkdown/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
