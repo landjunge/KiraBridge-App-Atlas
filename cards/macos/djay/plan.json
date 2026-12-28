@@ -1,0 +1,108 @@
+{
+ "search": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": " cdj-400\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Pioneer CDJ-400 | controls 28 | outputs 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "DDJ-400",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Pioneer DDJ-400 | controls 317 | outputs 2\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "FLX",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Pioneer DDJ-FLX4 | controls 322 | outputs 2\nPioneer DDJ-FLX6 | controls 726 | outputs 4\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "MP2015",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "Rane MP2015 | controls 0 | outputs 0\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "[Atlas].*ä",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "No matches\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "  ",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
