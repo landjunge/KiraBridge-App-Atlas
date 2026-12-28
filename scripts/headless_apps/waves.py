@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 MODELS = {
+    "electric200": ("electric200", "Electric200", "electric200"),
     "electric-grand": ("grand80", "Electric Grand 80", "electric-grand-80"),
 }
 slug = sys.argv[1]
@@ -40,6 +41,8 @@ tests = [
     ("PARAM_TEMPO_SOURCE", "Tempo Source | 0 | 1 | 2 | toggle"),
     ("PARAM_VU_LEFT", "VU Left | -48.0 | 0.0 | 0.1 | linear"),
 ]
+if mode == "electric200":
+    tests[-1] = ("PARAM_REFRESH_GUI", "dummy | 0 | 1 | 1 | toggle")
 negative = trial("PARAM_TEMPO_UNKNOWN", "")
 negative.update(refused=True, expect=[{"file": "Report.txt", "is": "absent"}])
 plan = {action["id"]: {"positive": [trial(*v) for v in tests], "negative": negative}}

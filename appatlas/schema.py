@@ -363,7 +363,7 @@ def validate_action(action, layers, second=False):
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local CODEX file is reviewed")
             if tool == "waves-scale":
-                need(route["args"] in [[k, "{source}"] for k in ("grand80",)]
+                need(route["args"] in [[k, "{source}"] for k in ("grand80", "electric200",)]
                      and route.get("stdout") == "{target}"
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
