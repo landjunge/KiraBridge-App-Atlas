@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "crossover": str(Path.home() / "Applications/CrossOver.app"),
     "cr8": "/Applications/Waves/Applications V15/CR8 Sampler.app",
     "waves-codex": "/Applications/Waves/Applications V15/CODEX.app",
     "codecows": "/Applications/CodeCows.app",

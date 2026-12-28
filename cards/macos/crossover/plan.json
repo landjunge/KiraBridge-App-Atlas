@@ -1,0 +1,118 @@
+{
+ "list": {
+  "positive": [
+   {
+    "files": {
+     "Sample.cab": {
+      "base64": "TVNDRgAAAABLAAAAAAAAACwAAAAAAAAAAwEBAAEAAAABAAAAQgAAAAEAAAABAAAAAAAAAAAAIVgAACAAQS50eHQAAAAAAAEAAQBh"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sample.cab",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "1 B | A.txt\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sample.cab": {
+      "base64": "TVNDRgAAAABUAAAAAAAAACwAAAAAAAAAAwEBAAEAAAABAAAASQAAAAEAAAADAAAAAAAAAAAAIVgAACAARXhhbXBsZSBGaWxlAAAAAAADAAMAYWFh"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sample.cab",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "3 B | Example File\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sample.cab": {
+      "base64": "TVNDRgAAAABWAAAAAAAAACwAAAAAAAAAAwEBAAEAAAABAAAARAAAAAEAAAAKAAAAAAAAAAAAIVgAACAAYi0zLmJpbgAAAAAACgAKAGFhYWFhYWFhYWE="
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sample.cab",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "10 B | b-3.bin\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sample.cab": {
+      "base64": "TVNDRgAAAABOAQAAAAAAACwAAAAAAAAAAwEBAAEAAAABAAAARwAAAAEAAAD/AAAAAAAAAAAAIVgAACAAdGVzdF80LmxvZwAAAAAA/wD/AGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ=="
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sample.cab",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "255 B | test_4.log\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Sample.cab": {
+      "base64": "TVNDRgAAAABMAgAAAAAAACwAAAAAAAAAAwEBAAEAAAABAAAARAAAAAEAAAAAAgAAAAAAAAAAIVgAACAAYy41LnR4dAAAAAAAAAIAAmFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+     },
+     "other": "keep"
+    },
+    "values": {
+     "source": "Sample.cab",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "512 B | c.5.txt\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Sample.cab": "invalid",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Sample.cab",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
