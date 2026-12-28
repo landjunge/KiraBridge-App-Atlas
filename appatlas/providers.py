@@ -427,6 +427,21 @@ def remove_test_folder(root, base):
         pass  # other runs still use it
 
 
+MAKE_ALIAS = """
+ObjC.import('Foundation')
+function run([source, dest]) {
+    const src = $.NSURL.fileURLWithPath(source), dst = $.NSURL.fileURLWithPath(dest)
+    const data = src.bookmarkDataWithOptionsIncludingResourceValuesForKeysRelativeToURLError(
+        $.NSURLBookmarkCreationSuitableForBookmarkFile, $(), $(), $())
+    if (!$.NSURL.writeBookmarkDataToURLOptionsError(data, dst, 0, $()))
+        throw Error('cannot create test alias')
+    const options = $.NSURLBookmarkResolutionWithoutUI | $.NSURLBookmarkResolutionWithoutMounting
+    const resolved = $.NSURL.URLByResolvingAliasFileAtURLOptionsError(dst, options, $())
+    if (!resolved || !resolved.isEqual(src)) throw Error('wrong alias target')
+}
+"""
+
+
 class SystemEvents:
     """Disk items, property lists and XML in its own test folder. Nothing else of System Events:
     no processes, user interface, keystrokes, login items, power commands or settings."""
@@ -441,7 +456,7 @@ class SystemEvents:
              "alias": "Verweis-47", "file package": "Paket-47.rtfd",
              "property list file": "Probe-47.plist", "XML file": "Probe-47.xml"}
     TYPES = {"disk item": "public.plain-text", "file": "public.plain-text",
-             "alias": "public.symlink", "file package": "com.apple.rtfd",
+             "alias": "com.apple.alias-file", "file package": "com.apple.rtfd",
              "property list file": "com.apple.property-list", "XML file": "public.xml"}
     TYPED = ("file", "property list file", "XML file")  # carry an HFS type and creator
     ITEM, TEXT = "text", "Nordlicht 47"
@@ -505,7 +520,10 @@ class SystemEvents:
             (path / "TXT.rtf").write_text("{\\rtf1 Nordlicht 47}")
         elif cls == "alias":
             (path.parent / "Ziel-47.txt").write_text("Nordlicht 47\n")
-            path.symlink_to(path.parent / "Ziel-47.txt")
+            # KiraBridge refuses symbolic links. Create a Finder alias beside its own target.
+            subprocess.run(["/usr/bin/osascript", "-l", "JavaScript", "-e", MAKE_ALIAS,
+                            str(path.parent / "Ziel-47.txt"), str(path)],
+                           check=True, capture_output=True, timeout=SETUP_TIMEOUT)
         elif cls == "property list file":
             path.write_bytes(plistlib.dumps({self.ITEM: self.TEXT, "zahl": 47}))
         elif cls == "XML file":

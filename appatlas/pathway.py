@@ -62,20 +62,31 @@ def find_app(cards, query):
 
 
 def find_action(items, intent):
-    """By action id, else the single action whose words cover the intent best."""
+    """Match the id, a unique catalogue title or the best matching words."""
     rows = [(item, action) for item in items for action in item["card"]["actions"]]
     exact = [(i, a) for i, a in rows if a["id"] == intent]
     if exact:
         return exact[0]
-    words = set(norm(intent).split())
+    # Search adds the app and sometimes the action id to duplicate catalogue titles.
+    # Only accept a suffix that belongs to this very row.
+    phrase = norm(intent)
+    words = set(phrase.split())
+    published = {}
     scored = []
     for item, action in rows:
+        app_name = norm(item["card"]["app"]["name"])
         title, _, keywords = search.texts(item["card"], action, action["routes"][0])
         for language in ("de", "en"):
-            said = set(norm(title[language]).split())
+            base = norm(title[language])
+            qualified = base + " · " + app_name
+            if phrase in (base, qualified, qualified + " · " + norm(action["id"])):
+                published[item["card"]["id"], action["id"]] = item, action
+            said = set(base.split())
             known = said | set(norm(" ".join(keywords[language])).split())
             if words and words <= known:
                 scored.append(((len(words & said), -len(said - words)), item, action))
+    if len(published) == 1 or (published and " · " in phrase):
+        return only(2, list(published.values()), "", lambda found: sorted(a["id"] for _, a in found))
     if not scored:
         # CLI cards also publish exact phrases outside their generated search titles.
         phrases = [(i, a) for i, a in rows if words and any(
@@ -214,6 +225,8 @@ def companion(card, route):
             return pick("exists")
         return pick("get", prop=route.get("property"))
     if command == "make":
+        if card.get("app", {}).get("id") == "com.apple.systemevents" and cls == "property list item":
+            return pick("get", prop="value")
         return pick("exists", "get")
     return pick("exists") if command == "delete" else None
 
@@ -340,6 +353,13 @@ def verify(card, action, route, values, reply, execute, before=None):
                 return method, False
             return "name_changed", (observed(lambda: exists(subject), False)
                                     and observed(lambda: exists(new), True))
+    if (card.get("app", {}).get("id") == "com.apple.systemevents"
+            and route["command"] == "make" and route.get("class") == "property list item"):
+        # The new item is addressed by the containing file and the key, not the reply ref.
+        if not values.get("container") or not values.get("name") or "value" not in values:
+            return "readback", False
+        seen = execute(reader, way, {"object": values["container"], "item": values["name"]})
+        return "readback", seen["accepted"] and seen.get("value") == values["value"]
     if route["command"] == "make" and subject is None:
         return method, False  # the app named nothing that could be looked at
     params = {k: values[k] for k in reader["params"] if k in values}  # e.g. an event's calendar
