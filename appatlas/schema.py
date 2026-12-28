@@ -410,7 +410,7 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local BOSS file is reviewed")
-            if tool == "ide-search":
+            if tool in ("ide-search", "cursor-search"):
                 patterns = (("TODO", "FIXME"), ("<<<<<<<", ">>>>>>>"))
                 modes = [["--no-config", "-n", "-F", "-e", a, "-e", b, "{source}"] for a, b in patterns]
                 need(route["args"] in modes and route.get("stdout") == "{target}"

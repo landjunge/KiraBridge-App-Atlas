@@ -1,0 +1,119 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.todesktop.230313mzl4w4u92",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.todesktop.230313mzl4w4u92",
+  "name": "Cursor"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.17.14",
+    "build": "3.17.14"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "tasks",
+   "capability": "ide.tasks",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "In Cursor TODO und FIXME mit Zeilennummern finden",
+   "intents": {
+    "de": [
+     "In Cursor TODO und FIXME mit Zeilennummern finden"
+    ],
+    "en": [
+     "find TODO and FIXME lines in Cursor"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cursor-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "TODO",
+      "-e",
+      "FIXME",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflicts",
+   "capability": "ide.conflicts",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "In Cursor Git-Konfliktmarker finden",
+   "intents": {
+    "de": [
+     "In Cursor Git-Konfliktmarker finden"
+    ],
+    "en": [
+     "find Git conflict markers in Cursor"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cursor-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "<<<<<<<",
+      "-e",
+      ">>>>>>>",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Cursor bundled ripgrep 15.1.0-cursor5 help"
+  ]
+ }
+}

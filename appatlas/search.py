@@ -550,7 +550,7 @@ def texts(card, action, route):
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
-                    "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
+                    "cursor-search", "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
                     "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board",
                     "codecows-find", "codex-parameter", "cr8-parameter", "crossover-cab", "cuemix-layout"):
             for lang in ("de", "en"):
@@ -558,6 +558,7 @@ def texts(card, action, route):
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
                          "vrc-get": ["ALCOM", "Unity", "VPM"], "studio-jar": ["Android", "APK", "JAR"],
                          "studio-javap": ["Android", "class", "Java"],
+                         "cursor-search": ["Cursor", "ripgrep"],
                          "ide-search": ["Antigravity IDE", "ripgrep"],
                          "anytrans-wav": ["AnyTrans", "WAV", "PCM"],
                          "audacity-check": ["Audacity", "diagnostics"],

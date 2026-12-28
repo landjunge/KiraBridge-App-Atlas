@@ -1,8 +1,10 @@
 """Generate source lines with distinct task or merge markers."""
 import json
+import sys
 from pathlib import Path
 
-folder = Path("cards/macos/ide-search")
+cursor = "--cursor" in sys.argv
+folder = Path("cards/macos") / ("cursor" if cursor else "ide-search")
 folder.mkdir(exist_ok=True)
 actions, plan = [], {}
 
@@ -40,5 +42,13 @@ card = {"format": "kb-appcard/2", "id": "macos.com.google.antigravity-ide", "ver
         "compat": {"builds": [{"version": "0", "build": "0"}], "archs": ["x86_64"],
                    "locales": ["de"]}, "layers": [], "actions": actions,
         "origin": {"author": "KiraBridge App Atlas", "sources": ["Bundled ripgrep 13 help"]}}
+if cursor:
+    card["id"] = "macos.com.todesktop.230313mzl4w4u92"
+    card["app"] = {"id": "com.todesktop.230313mzl4w4u92", "name": "Cursor"}
+    card["origin"]["sources"] = ["Cursor bundled ripgrep 15.1.0-cursor5 help"]
+    for action in actions:
+        action["routes"][0]["tool"] = "cursor-search"
+        action["title"] = "In Cursor " + action["title"]
+        action["intents"] = {"de": [action["title"]], "en": [action["intents"]["en"][0] + " in Cursor"]}
 for key, data in (("card", card), ("plan", plan)):
     (folder / f"{key}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
