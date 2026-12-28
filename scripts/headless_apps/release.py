@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "notability": "/Applications/Notability.app",
     "mylio": "/Applications/Mylio.app",
     "mpcexpansion": "/Applications/Utilities/MPC Expansion Builder.app",
     "mpcbeats": "/Applications/MPC Beats.app",

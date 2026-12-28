@@ -152,6 +152,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/mpcexpansion/__init__.py", "tools/mpcexpansion/index.py")
         if app_id == "mylio-index":
             patterns += ("tools/mylio/__init__.py", "tools/mylio/index.py")
+        if app_id == "notability-index":
+            patterns += ("tools/notability/__init__.py", "tools/notability/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.gingerlabs.notability",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.gingerlabs.Notability",
+  "name": "Notability"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "14.5.3",
+    "build": "5739"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "notability.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Notability Notizarchiv prüfen",
+   "intents": {
+    "de": [
+     "Notability Notizarchiv prüfen"
+    ],
+    "en": [
+     "inspect Notability note archive"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "notability-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Bundled Notability Welcome note archive layout"
+  ]
+ }
+}
