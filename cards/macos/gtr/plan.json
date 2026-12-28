@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "ID.txt": "GTRAmp PARAM_DRIVE",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRAmp PARAM_DRIVE | Drive | 0 | 10 | 0.1 | linear\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRStomp PARAM_SLOT1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRStomp PARAM_SLOT1 | No scale\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRToolRack PARAM_SLOT0",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRToolRack PARAM_SLOT0 |  | 0 | 100 | 101 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRTuner PARAM_BAND1_TYPE_L",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRTuner PARAM_BAND1_TYPE_L | Type | 0 | 6 | 7 | toggle\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ID.txt": "GTRAmp PARAM_OUT_GAIN",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ID.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "GTRAmp PARAM_OUT_GAIN | Level | -0.1 | 10 | 0.1 | linear\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ID.txt": "PARAM_OUT_GAIN_UNKNOWN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ID.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

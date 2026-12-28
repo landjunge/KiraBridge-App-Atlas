@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "gtr": "/Applications/Waves/Applications V15/GTR 3.5.app",
     "grapher": "/System/Applications/Utilities/Grapher.app",
     "rhapsody": "/Applications/Waves/Applications V15/Grand Rhapsody.app",
     "desktop": "/Applications/GitHub Desktop.app",

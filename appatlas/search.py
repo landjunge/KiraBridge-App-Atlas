@@ -553,7 +553,7 @@ def texts(card, action, route):
                     "cursor-search", "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
                     "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board",
                     "codecows-find", "codex-parameter", "cr8-parameter", "crossover-cab", "cuemix-layout", "resolve-lut", "disk-image-info", "djay-mapping",
-                    "waves-scale", "element-scale", "eos-default", "ezmix-check", "flp-header", "band-info", "desktop-patch", "rhapsody-scale", "grapher-form"):
+                    "waves-scale", "element-scale", "eos-default", "ezmix-check", "flp-header", "band-info", "desktop-patch", "rhapsody-scale", "grapher-form", "gtr-scale"):
             for lang in ("de", "en"):
                 title[lang] = action["intents"][lang][0]
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
@@ -584,6 +584,7 @@ def texts(card, action, route):
                          "ezmix-check": ["Toontrack", "EZmix", "Audio Unit"],
                          "eos-default": ["ETC", "Eos", "Fixture"],
                          "grapher-form": ["Grapher", "2D", "3D"],
+                         "gtr-scale": ["Waves", "GTR 3.5", "Skala"],
                          "rhapsody-scale": ["Waves", "Grand Rhapsody", "Skala"],
                          "codecows-find": ["CodeCows", "Suche", "Katalog", "search"],
                          "chess-board": ["Schach", "Chess", "Sjeng", "Züge"],
