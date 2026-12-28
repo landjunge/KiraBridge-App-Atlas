@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 137 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 138 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -123,6 +123,8 @@ MPC Expansion Builder 2.12.1.42 prüft acht Felder im Expansion-XML 1.0 und verg
 Mylio 24.3.7758 meldet in XMP-Dateien (UTF-8 bis 8 MiB) die Präsenz von sieben Feldern für Urheber, Stichwörter, Bewertung, Aufnahmezeit, GPS-Breite, GPS-Länge und Regionen. 1 bedeutet Feld vorhanden, auch bei leerem Inhalt. Keine Feldwerte oder Bilder im Bericht. Die Prüfung deckt nur diese Felder ab.
 
 Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im Verzeichnis eines .note-Archivs bis 32 MiB. Ein Stammordner mit Session.plist und metadata.plist ist erforderlich. Die Prüfung entpackt keine Inhalte und bestätigt keine Lesbarkeit der Notiz.
+
+OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, version oder help BEFEHL. Die Ausgabe ist die erste Zeile der lokalen Antwort. Nur die geprüfte orbctl-Datei wird verwendet. Keine Maschine wird gestartet oder geändert.
 
 EZmix 2.2.1 prüft in einer separaten Instanz der Toontrack Audio Unit 2.2.4 vier ganze Prozentwerte aus einer Textdatei (Shape1 Shape2 Output Input, je 0 bis 100). Die Karte setzt die Werte, liest sie zurück und schreibt einen neuen Bericht. Projekte und laufende Mixer bleiben unverändert.
 

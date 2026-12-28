@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.dev.kdrag0n.macvirt",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "dev.kdrag0n.MacVirt",
+  "name": "OrbStack"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "2.3.1",
+    "build": "25406"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "inspect",
+   "capability": "orbstack.inspect",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "OrbStack Status Version oder Befehlshilfe lesen",
+   "intents": {
+    "de": [
+     "OrbStack Status Version oder Befehlshilfe lesen"
+    ],
+    "en": [
+     "read OrbStack status version or command help"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "orbstack-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "orbctl help and version"
+  ]
+ }
+}
