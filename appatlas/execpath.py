@@ -104,6 +104,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/garageband/__init__.py", "tools/garageband/info.py")
         if app_id == "desktop-patch":
             patterns += ("tools/desktop/__init__.py", "tools/desktop/stats.py")
+        if app_id == "rhapsody-scale":
+            patterns += ("tools/rhapsody/__init__.py", "tools/rhapsody/parameter.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":

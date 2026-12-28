@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.wavesaudio.grand-rhapsody",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.WavesAudio.Grand Rhapsody",
+  "name": "Grand Rhapsody"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.5.79.262 Build 314286",
+    "build": "15.5.79.262 Build 314286"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "rhapsody.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Skalenstatus eines Waves Grand Rhapsody Parameters nachschlagen",
+   "intents": {
+    "de": [
+     "Skalenstatus eines Waves Grand Rhapsody Parameters nachschlagen"
+    ],
+    "en": [
+     "look up a Waves Grand Rhapsody parameter scale status"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "rhapsody-scale",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Waves Grand Rhapsody V15 ParamXML"
+  ]
+ }
+}

@@ -170,6 +170,7 @@ def validate(card):
     spaced = {
         "macos.com.wavesaudio.cr8-sampler": "com.WavesAudio.CR8 Sampler",
         "macos.com.wavesaudio.electric-grand-80": "com.WavesAudio.Electric Grand 80",
+        "macos.com.wavesaudio.grand-rhapsody": "com.WavesAudio.Grand Rhapsody",
         "macos.com.wavesaudio.flow-motion": "com.WavesAudio.Flow Motion",
     }
     if card["platform"] != "macos" or card["id"] not in spaced or card["app"]["id"] != spaced[card["id"]]:
@@ -441,6 +442,12 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local GitHub Desktop file is reviewed")
+            if tool == "rhapsody-scale":
+                need(route["args"] == ["lookup", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local Grand Rhapsody file is reviewed")
             if tool == "codecows-find":
                 need(route["args"] == ["find", "{source}"]
                      and route.get("stdout") == "{target}"
