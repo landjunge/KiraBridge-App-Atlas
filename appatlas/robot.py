@@ -24,6 +24,9 @@ def document(app_bundle, locale, cache, fetch):
                                   f"{verb} {cls}.{prop}", "detail": spec["type"],
                                   "sources": [source]})
     functions += [discover.function("script", name, source) for name in dictionary["commands"]]
+    # Legacy apps such as TextEdit supply a generated dictionary only.
+    if functions and discover.NO_INTERFACE in gaps:
+        gaps.remove(discover.NO_INTERFACE)
     parts = [p for p in parts if p["sources"][0]["kind"] != "scripting_dictionary"]
     parts.append({"sources": [{"kind": "scripting_dictionary", "name": source}],
                   "functions": functions})
