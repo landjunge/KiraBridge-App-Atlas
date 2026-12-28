@@ -355,6 +355,9 @@ LIVE_LABELS = {
     "preset": ("Preset", "preset"), "project": ("Logic-Projekt", "Logic project"),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
+    "gain": ("Eingangsverstärkung in dB", "input gain in dB"),
+    "gate": ("Gate-Schwelle in dB", "gate threshold in dB"),
+    "velocity": ("Anschlagstärke", "velocity gain"),
     "query": ("Suchtext", "search text"),
     "tab": ("Tab (front, Kennung, Titel oder Adresse)", "tab (front, reference, title or address)"),
     "degrees": ("Drehung in Grad", "rotation in degrees"),
@@ -539,6 +542,12 @@ def texts(card, action, route):
         keys = {"de": words(re.findall(r"[\w-]{3,}", shown),
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
+        if tool == "atlas-a2m":
+            for lang in ("de", "en"):
+                title[lang] = action["intents"][lang][0]
+                keys[lang] = words(keys[lang], ["A2M"], title[lang].split())
+            lead = {"de": "Offline mit A2M, WAV mit 48 kHz bis 30 Sekunden.",
+                    "en": "Offline with A2M, 48 kHz WAV up to 30 seconds."}
         # File commands share sips routes but have their own Image Events vocabulary.
         if card["id"] == "macos.com.apple.imageevents.files":
             for lang in ("de", "en"):

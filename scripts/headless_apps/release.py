@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "a2m": "/Applications/A2M Audio to MIDI.app",
     "system-information": f"{TOOLS}/System Information.app",
     "audio-midi-setup": f"{TOOLS}/Audio MIDI Setup.app",
     "wireless-diagnostics": f"{CORE}/Applications/Wireless Diagnostics.app",
