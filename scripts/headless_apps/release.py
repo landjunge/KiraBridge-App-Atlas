@@ -15,6 +15,7 @@ from appatlas import release  # noqa: E402
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "imovie": "/Applications/iMovie.app",
     "imazing": "/Applications/iMazing.app",
     "idle": "/Applications/Python 3.8/IDLE.app",
     "icontrols": "/Applications/iControls Pro Mapper.app",

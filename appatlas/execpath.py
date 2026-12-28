@@ -126,6 +126,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/idle/__init__.py", "tools/idle/index.py")
         if app_id == "imazing-index":
             patterns += ("tools/imazing/__init__.py", "tools/imazing/index.py")
+        if app_id == "imovie-index":
+            patterns += ("tools/imovie/__init__.py", "tools/imovie/index.py")
         if app_id == "codecows-find":
             patterns += ("tools/codecows/__init__.py", "tools/codecows/find.py")
         if app_id == "chess-board":
