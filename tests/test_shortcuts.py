@@ -38,10 +38,6 @@ class Folders(unittest.TestCase):
         self.assertIn("run", Shortcuts.excluded)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class FolderVisibility(unittest.TestCase):
     @mock.patch("appatlas.apps.shortcuts.time.sleep")
     def test_only_a_stale_boolean_is_polled(self, sleep):
@@ -56,3 +52,30 @@ class FolderVisibility(unittest.TestCase):
         read = mock.Mock(return_value=True)
         self.assertFalse(observed(read, False))
         self.assertEqual(read.call_count, 4)
+
+    @mock.patch("appatlas.apps.shortcuts.subprocess.run")
+    def test_exact_folder_id_and_name(self, run):
+        provider = Shortcuts()
+        name = provider.new_name()
+        identifier = "11111111-2222-4333-8444-555555555555"
+        match, _ = provider.expected("folder", "id", name)
+        run.return_value.stdout = f"{name} B ({identifier})\n"
+        self.assertFalse(match(identifier))
+        run.return_value.stdout += f"{name} ({identifier})\n"
+        self.assertTrue(match(identifier))
+        self.assertFalse(match("missing"))
+        self.assertEqual(run.call_args.args[0],
+                         ["/usr/bin/shortcuts", "list", "--folders", "--show-identifiers"])
+        match, _ = provider.expected("folder", "name", name)
+        self.assertTrue(match(name))
+        self.assertFalse(match(name + " B"))
+        with self.assertRaises(RuntimeError):
+            provider.expected("folder", "id", "other")
+        for prop in ("id", "name"):
+            cmd, values = jxa.translate(APP, {"command": "get", "class": "folder",
+                                               "property": prop}, {"object": name})
+            self.assertEqual((cmd, values["property"]), ("get", prop))
+
+
+if __name__ == "__main__":
+    unittest.main()

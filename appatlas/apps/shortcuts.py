@@ -1,7 +1,7 @@
 """Shortcuts: only folders with a random name made here. No shortcut is listed or run.
 
-A folder has no lasting id here (make answers with a reference by name), so it is addressed by
-its unique name. The app's own answer is the only oracle.
+Creation returns a name reference. Verify an existing test folder ID against the CLI,
+retaining only the row for that exact generated name.
 """
 
 import subprocess
@@ -20,7 +20,9 @@ def translate(route, values):
             params["at"] = [{"class": "folder", "name": values["container"]}]
         return command, params
     params = {"object": [{"class": "folder", "name": values["object"]}]}
-    if command == "set":
+    if command == "get" and route.get("property") in ("id", "name"):
+        params.update(property=route["property"])
+    elif command == "set":
         params.update(property=route["property"], value=values["value"])
     elif command not in ("exists", "delete"):
         raise jxa.Blocked(f"{command} is not translated")
@@ -127,7 +129,26 @@ class Shortcuts:
             raise RuntimeError(f"left behind: {left}")
 
     def expected(self, cls, prop, ref):
-        return None  # the name is the address itself
+        self.guard({"object": ref})
+        if cls != "folder":
+            return None
+        if prop == "name":
+            return (lambda value: value == ref), "app_readback"
+        if prop == "id":
+            def matches(value):
+                try:
+                    uuid.UUID(value)
+                except (TypeError, AttributeError, ValueError):
+                    return False
+                # A folder filter on "shortcuts list" selects its contents. Use --folders
+                # instead and never include unrelated names in receipts or diagnostics.
+                data = subprocess.run(["/usr/bin/shortcuts", "list", "--folders",
+                                       "--show-identifiers"], capture_output=True,
+                                      text=True, timeout=15, check=True)
+                return data.stdout.splitlines().count(f"{ref} ({value})") == 1
+
+            return matches, "app_readback"
+        return None
 
     def change(self, cls, prop, ref, number):
         if prop != "name":
