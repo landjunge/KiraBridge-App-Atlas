@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.polymath.shortvideomaker",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "polymath.ShortVideoMaker",
+  "name": "VideoEraser"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "7.8.35",
+    "build": "2"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lookup",
+   "capability": "videoeraser.lookup",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Einträge eines VideoEraser Effekts oder einer Bewegung zählen",
+   "intents": {
+    "de": [
+     "Einträge eines VideoEraser Effekts oder einer Bewegung zählen"
+    ],
+    "en": [
+     "count entries of a VideoEraser effect or motion"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "videoeraser-info",
+     "stdout": "{target}",
+     "args": [
+      "lookup",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "VideoEraser EffectData.json and MotionData.json"
+  ]
+ }
+}

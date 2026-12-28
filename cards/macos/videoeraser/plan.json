@@ -1,0 +1,108 @@
+{
+ "lookup": {
+  "positive": [
+   {
+    "files": {
+     "Query.txt": "effect:Transition",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "effect | Transition | 116\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "motion:Transition",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "motion | Transition | 110\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "effect:hair waves",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "effect | Hair Waves | 37\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "motion:Sparkle",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "motion | Sparkle | 28\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "Query.txt": "effect:Coffee",
+     "other": "keep"
+    },
+    "values": {
+     "source": "Query.txt",
+     "target": "Found.txt"
+    },
+    "expect": [
+     {
+      "file": "Found.txt",
+      "is": "equals",
+      "text": "effect | Coffee | 22\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "Query.txt": "motion:HALLOWEEN",
+    "other": "keep"
+   },
+   "values": {
+    "source": "Query.txt",
+    "target": "Found.txt"
+   },
+   "expect": [
+    {
+     "file": "Found.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

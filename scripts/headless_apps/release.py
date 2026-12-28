@@ -15,6 +15,7 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "videoeraser": "/Applications/VideoEraser.app",
     "velvet": "/Applications/Velvet.app",
     "unosynth": "/Applications/UNO Synth Pro Editor.app",
     "unityhub": "/Applications/Unity Hub.app",

@@ -122,6 +122,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/heatup/__init__.py", "tools/heatup/check.py")
         if app_id == "guide-time":
             patterns += ("tools/htmlguide/__init__.py", "tools/htmlguide/timeinfo.py")
+        if app_id == "videoeraser-info":
+            patterns += ("tools/videoeraser/__init__.py", "tools/videoeraser/parameter.py")
         if app_id == "velvet-info":
             patterns += ("tools/velvet/__init__.py", "tools/velvet/parameter.py")
         if app_id == "hybrid-info":
