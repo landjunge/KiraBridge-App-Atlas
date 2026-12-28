@@ -4,7 +4,10 @@ import sys
 from pathlib import Path
 
 cursor = "--cursor" in sys.argv
-folder = Path("cards/macos") / ("cursor" if cursor else "ide-search")
+vscode = "--vscode" in sys.argv
+if cursor and vscode:
+    raise SystemExit("select one editor")
+folder = Path("cards/macos") / ("vscode" if vscode else "cursor" if cursor else "ide-search")
 folder.mkdir(exist_ok=True)
 actions, plan = [], {}
 
@@ -50,5 +53,13 @@ if cursor:
         action["routes"][0]["tool"] = "cursor-search"
         action["title"] = "In Cursor " + action["title"]
         action["intents"] = {"de": [action["title"]], "en": [action["intents"]["en"][0] + " in Cursor"]}
+if vscode:
+    card["id"] = "macos.com.microsoft.vscode"
+    card["app"] = {"id": "com.microsoft.VSCode", "name": "Visual Studio Code"}
+    card["origin"]["sources"] = ["Visual Studio Code bundled ripgrep 15.0.0 help"]
+    for action in actions:
+        action["routes"][0]["tool"] = "vscode-search"
+        action["title"] = "In Visual Studio Code " + action["title"]
+        action["intents"] = {"de": [action["title"]], "en": [action["intents"]["en"][0] + " in Visual Studio Code"]}
 for key, data in (("card", card), ("plan", plan)):
     (folder / f"{key}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

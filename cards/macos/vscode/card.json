@@ -1,0 +1,119 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.microsoft.vscode",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.microsoft.VSCode",
+  "name": "Visual Studio Code"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "1.143.1",
+    "build": "1.143.1"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "tasks",
+   "capability": "ide.tasks",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "In Visual Studio Code TODO und FIXME mit Zeilennummern finden",
+   "intents": {
+    "de": [
+     "In Visual Studio Code TODO und FIXME mit Zeilennummern finden"
+    ],
+    "en": [
+     "find TODO and FIXME lines in Visual Studio Code"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vscode-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "TODO",
+      "-e",
+      "FIXME",
+      "{source}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflicts",
+   "capability": "ide.conflicts",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "In Visual Studio Code Git-Konfliktmarker finden",
+   "intents": {
+    "de": [
+     "In Visual Studio Code Git-Konfliktmarker finden"
+    ],
+    "en": [
+     "find Git conflict markers in Visual Studio Code"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vscode-search",
+     "stdout": "{target}",
+     "args": [
+      "--no-config",
+      "-n",
+      "-F",
+      "-e",
+      "<<<<<<<",
+      "-e",
+      ">>>>>>>",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Visual Studio Code bundled ripgrep 15.0.0 help"
+  ]
+ }
+}
