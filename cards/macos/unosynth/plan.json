@@ -1,0 +1,108 @@
+{
+ "controls": {
+  "positive": [
+   {
+    "files": {
+     "source.xml": "<Panel><Other Id=\"Ignored\"/><JTKLambdaSlider Id=\"Osc1\" X=\"1\"/><Label/></Panel>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<JTKLambdaSlider Id=\"Osc1\" X=\"1\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Panel><Other Id=\"Ignored\"/><JTKLambdaButton Id=\"Osc2\" X=\"2\"/><Label/></Panel>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<JTKLambdaButton Id=\"Osc2\" X=\"2\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Panel><Other Id=\"Ignored\"/><ComboBox Id=\"Osc3\" X=\"3\"/><Label/></Panel>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<ComboBox Id=\"Osc3\" X=\"3\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Panel><Other Id=\"Ignored\"/><Label Id=\"Osc4\" X=\"4\"/><Label/></Panel>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<Label Id=\"Osc4\" X=\"4\"/>\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "source.xml": "<Panel><Other Id=\"Ignored\"/><JTKLambdaSlider Id=\"Osc5\" X=\"5\"/><Label/></Panel>",
+     "other": "keep"
+    },
+    "values": {
+     "source": "source.xml",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "<JTKLambdaSlider Id=\"Osc5\" X=\"5\"/>\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "source.xml": "<Other/>",
+    "other": "keep"
+   },
+   "values": {
+    "source": "source.xml",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

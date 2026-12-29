@@ -1,0 +1,108 @@
+{
+ "verify-editor": {
+  "positive": [
+   {
+    "files": {
+     "ProjectVersion.txt": "m_EditorVersion: 2022.3.22f1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ProjectVersion.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Verified Unity Editor 2022.3.22f1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ProjectVersion.txt": "m_EditorVersion: 6000.6.0f1",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ProjectVersion.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Verified Unity Editor 6000.6.0f1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ProjectVersion.txt": "m_EditorVersion: 2022.3.22f1\nm_EditorVersionWithRevision: 2022.3.22f1 (abcdef123456)",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ProjectVersion.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Verified Unity Editor 2022.3.22f1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ProjectVersion.txt": "m_EditorVersion: 6000.6.0f1\nm_EditorVersionWithRevision: 6000.6.0f1 (abcdef123456)",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ProjectVersion.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Verified Unity Editor 6000.6.0f1\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "ProjectVersion.txt": "﻿m_EditorVersion: 2022.3.22f1\r\nm_EditorVersionWithRevision: 2022.3.22f1 (abcdef123456)",
+     "other": "keep"
+    },
+    "values": {
+     "source": "ProjectVersion.txt",
+     "target": "Report.txt"
+    },
+    "expect": [
+     {
+      "file": "Report.txt",
+      "is": "equals",
+      "text": "Verified Unity Editor 2022.3.22f1\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "ProjectVersion.txt": "m_EditorVersion: 6000.0.987f1",
+    "other": "keep"
+   },
+   "values": {
+    "source": "ProjectVersion.txt",
+    "target": "Report.txt"
+   },
+   "expect": [
+    {
+     "file": "Report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

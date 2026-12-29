@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 154 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 157 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -128,11 +128,17 @@ OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, versi
 
 TabifyIndents 1.1 hat einen separaten Dateiweg für UTF-8-Text bis 1 MiB. Er ersetzt führende Leerzeichen und Tabs mit Tabstopps bei 2, 4 oder 8 Spalten. Auch Einrückungen in mehrzeiligen Zeichenketten werden geändert. Es entsteht eine neue Datei.
 
+UNO Synth Pro Editor 1.0.0 exportiert Regler, Schaltflächen, Auswahllisten und Beschriftungen mit ID aus einer Panel-XML-Datei als XML-Fragmente in Dateireihenfolge. Die Werte am Gerät bleiben unberührt.
+
+Unity liest Paketnamen, Versionen und Abhängigkeiten aus package.json. Das Feld dependencies lässt sich auch aus Packages/manifest.json exportieren. Der Editor bleibt geschlossen.
+
 Ulysses 34.3 exportiert aus einer Kopie der Content.xml eines Blattes den strukturierten Inhalt oder die Auszeichnungsregeln als separate XML-Datei.
 
 Turtle Beach 3.4.9 exportiert vier einzelne Profile aus einer Kopie von headset_data.plist und acht einzelne Menüs aus menu_list.plist als XML. Das angeschlossene Gerät bleibt unverändert.
 
 Time Machine 1.3 prüft mit tmutil isexcluded eine einzelne Datei. Der Bericht Included oder Excluded sagt nichts über bereits vorhandene Sicherungen aus. Für den Robot-Test muss TMPDIR in einem einbezogenen Ordner liegen.
+
+Unity Hub 3.21.1 prüft die in ProjectVersion.txt verlangte Editorversion mit editors verify. Die Prüfung startet weder Editor noch Installation.
 
 Swift Playground 4.7 liest aus Kopien von Manifest.plist die Kapitelliste und Swift-Version des Buchs, die Startseiten eines Kapitels oder den Namen einer Seite. Jede Abfrage schreibt eine neue XML-Plist und führt keinen Swift-Code aus.
 

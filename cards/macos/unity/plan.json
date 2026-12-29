@@ -1,0 +1,355 @@
+{
+ "package-name": {
+  "positive": [
+   {
+    "files": {
+     "package.json": "{\"name\": \"com.example.package1\", \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "com.example.package1"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"name\": \"com.example.package2\", \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "com.example.package2"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"name\": \"com.example.package3\", \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "com.example.package3"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"name\": \"com.example.package4\", \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "com.example.package4"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"name\": \"com.example.package5\", \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "com.example.package5"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "package.json": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "package.json",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "package-version": {
+  "positive": [
+   {
+    "files": {
+     "package.json": "{\"version\": \"1.1.0\", \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "1.1.0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"version\": \"1.2.0\", \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "1.2.0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"version\": \"1.3.0\", \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "1.3.0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"version\": \"1.4.0\", \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "1.4.0"
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"version\": \"1.5.0\", \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": "1.5.0"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "package.json": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "package.json",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "dependencies": {
+  "positive": [
+   {
+    "files": {
+     "package.json": "{\"dependencies\": {\"com.example.dep0\": \"1.0.0\"}, \"extra\": 1}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": {
+       "com.example.dep0": "1.0.0"
+      }
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"dependencies\": {\"com.example.dep0\": \"1.0.0\", \"com.example.dep1\": \"1.0.0\"}, \"extra\": 2}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": {
+       "com.example.dep0": "1.0.0",
+       "com.example.dep1": "1.0.0"
+      }
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"dependencies\": {\"com.example.dep0\": \"1.0.0\", \"com.example.dep1\": \"1.0.0\", \"com.example.dep2\": \"1.0.0\"}, \"extra\": 3}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": {
+       "com.example.dep0": "1.0.0",
+       "com.example.dep1": "1.0.0",
+       "com.example.dep2": "1.0.0"
+      }
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"dependencies\": {\"com.example.dep0\": \"1.0.0\", \"com.example.dep1\": \"1.0.0\", \"com.example.dep2\": \"1.0.0\", \"com.example.dep3\": \"1.0.0\"}, \"extra\": 4}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": {
+       "com.example.dep0": "1.0.0",
+       "com.example.dep1": "1.0.0",
+       "com.example.dep2": "1.0.0",
+       "com.example.dep3": "1.0.0"
+      }
+     }
+    ]
+   },
+   {
+    "files": {
+     "package.json": "{\"dependencies\": {\"com.example.dep0\": \"1.0.0\", \"com.example.dep1\": \"1.0.0\", \"com.example.dep2\": \"1.0.0\", \"com.example.dep3\": \"1.0.0\", \"com.example.dep4\": \"1.0.0\"}, \"extra\": 5}",
+     "other": "keep"
+    },
+    "values": {
+     "source": "package.json",
+     "target": "Found.plist"
+    },
+    "expect": [
+     {
+      "file": "Found.plist",
+      "is": "plist_of",
+      "format": "xml",
+      "value": {
+       "com.example.dep0": "1.0.0",
+       "com.example.dep1": "1.0.0",
+       "com.example.dep2": "1.0.0",
+       "com.example.dep3": "1.0.0",
+       "com.example.dep4": "1.0.0"
+      }
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "package.json": "{\"other\": 1}",
+    "other": "keep"
+   },
+   "values": {
+    "source": "package.json",
+    "target": "Found.plist"
+   },
+   "expect": [
+    {
+     "file": "Found.plist",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}
