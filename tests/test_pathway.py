@@ -372,6 +372,27 @@ class ShortcutFolderTests(unittest.TestCase):
             self.assertEqual(seen, ["A", "B"] if old is False else ["A"])
 
 
+class ReminderDayTests(unittest.TestCase):
+    def test_only_all_day_checks_local_midnight(self):
+        from datetime import datetime, timedelta, timezone
+
+        card = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.reminders")
+        day = datetime(2026, 6, 7).astimezone()
+        midnight = day.astimezone(timezone.utc)
+        wanted = (day + timedelta(hours=10)).isoformat()
+        for value, matches in [(midnight.isoformat(), True), (day.isoformat(), True),
+                               ((midnight + timedelta(days=1)).isoformat(), False),
+                               ((midnight - timedelta(days=1)).isoformat(), False),
+                               ((midnight + timedelta(seconds=1)).isoformat(), False),
+                               (None, False), ("2026-06-07", False), ("bad", False)]:
+            for prop in ("allday-due-date", "due-date"):
+                action = next(a for a in card["actions"] if a["id"] == "set.reminder." + prop)
+                read = mock.Mock(return_value={"accepted": True, "value": value})
+                params = {"object": "Test", "value": wanted}
+                result = pathway.verify(card, action, action["routes"][0], params, {}, read)
+                self.assertEqual(result, ("readback", matches and prop == "allday-due-date"))
+
+
 class MailSignatureTests(unittest.TestCase):
     def test_only_mail_signature_content_allows_one_added_space(self):
         mail = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.mail")
