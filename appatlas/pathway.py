@@ -394,6 +394,18 @@ def verify(card, action, route, values, reply, execute, before=None):
             # Mail returns one extra ASCII space for plain signature text.
             wanted = values["value"]
             return method, isinstance(wanted, str) and value in (wanted, wanted + " ")
+        if (card.get("app", {}).get("id") == "com.apple.Notes"
+                and route.get("class") == "note" and route.get("property") == "body"
+                and isinstance(values["value"], str) and isinstance(value, str)):
+            # Notes serializes a single plain H1 as a bold 24px span.
+            # Compare the escaped text verbatim. Never discard unknown markup.
+            title = re.fullmatch(r"<div><h1>([^<>\r\n]+)</h1></div>", values["value"])
+            if title:
+                rendered = f'<div><b><span style="font-size: 24px">{title[1]}</span></b></div>'
+                # Notes can omit the semicolon before an ASCII space.
+                alternate = rendered.replace("&amp; ", "&amp ")
+                if value in (rendered, rendered + "\n", alternate, alternate + "\n"):
+                    return method, True
         return method, same(values["value"], value)
     if method == "absent":
         return method, value is False

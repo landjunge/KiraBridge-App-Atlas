@@ -34,6 +34,8 @@ alias python3="$PWD/build/venv/bin/python"
 
 `dist/macos/` enthält 163 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
+Beim Schreiben einer einzelnen HTML-Überschrift in Notizen erkennt die Rückleseprüfung auch die von der App erzeugte Darstellung in fetter 24-Pixel-Schrift. Zusätzliche Absätze und geänderter Text bleiben unbestätigt.
+
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
 Die Textkarte v4 erfordert KiraBridge ab 0.8.0rc110 und den passenden Atlas-Adapter. Sie erstellt Ordner im Standardaccount, listet deren Inhalt sowie Accounts und Anhangnamen auf und benennt eigene Ordner per ID um. Löschen erfordert einen leeren, ungeteilten Ordner auf oberster Ebene, seine ID und den exakten Namen. Der Standardordner ist geschützt. Anhänge werden anhand ihrer ID gezählt. Gleichnamige Dateien mit verschiedenen IDs bleiben getrennt. Für gezielte Folgeabfragen gibt die Karte bei einer Suche oder beim Lesen eine Ordner und Notiz verbindende Referenz `ref` aus. Diese passt als `object` zur Apple-Events-Karte. Nach einem Verschieben gilt die neu ausgegebene Referenz. Der native Prüflauf ist von der Abnahme über ChatGPT getrennt.

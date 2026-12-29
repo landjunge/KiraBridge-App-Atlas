@@ -408,3 +408,23 @@ class MailSignatureTests(unittest.TestCase):
             if text == "A " and accepted:
                 other = dict(mail, app={"id": "test.other"})
                 self.assertEqual(pathway.verify(other, *args), ("readback", False))
+
+
+class NoteHeadingTests(unittest.TestCase):
+    def test_only_exact_notes_heading_rendering_matches(self):
+        action = next(a for a in NOTES["actions"] if a["id"] == "set.note.body")
+        raw = "<div><h1>Küste &amp; Meer</h1></div>"
+        html = '<div><b><span style="font-size: 24px">Küste &amp; Meer</span></b></div>'
+        for got, match in [(html.replace("&amp; ", "&amp "), True),
+                           (html.replace("&amp; ", "&amp"), False), (html, True), (html + "\n", True), (raw, True), (None, False),
+                           (html + "<div>Extra</div>", False), (html + "\n\n", False),
+                           (html.replace("Meer", "See"), False), (html.replace("24", "18"), False)]:
+            read = mock.Mock(return_value={"accepted": True, "value": got})
+            args = (action, action["routes"][0], {"object": "Test", "value": raw}, {}, read)
+            self.assertEqual(pathway.verify(NOTES, *args), ("readback", match))
+            if got == html:
+                self.assertEqual(pathway.verify(dict(NOTES, app={"id": "test"}), *args),
+                                 ("readback", False))
+                args[2]["value"] = raw.replace("Meer", "<i>Meer</i>")
+                read.return_value["value"] = html.replace("Meer", "<i>Meer</i>")
+                self.assertEqual(pathway.verify(NOTES, *args), ("readback", False))
