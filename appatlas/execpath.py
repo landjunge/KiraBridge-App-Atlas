@@ -188,6 +188,8 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/capcut/__init__.py", "tools/capcut/crop.py")
         if app_id == "boss-wave":
             patterns += ("tools/boss/__init__.py", "tools/boss/prepare.py")
+        if app_id == "vscode-search":
+            patterns += ("tools/vscode/__init__.py",)
         if app_id == "cursor-search":
             patterns += ("tools/cursor/__init__.py",)
         if app_id == "ide-search":

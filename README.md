@@ -32,7 +32,7 @@ alias python3="$PWD/build/venv/bin/python"
 
 ## Fertige Karten
 
-`dist/macos/` enthält 159 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
+`dist/macos/` enthält 160 Pakete mit `SHA256SUMS` und dem Suchindex in `search/`. Die unsignierten Belege gelten für den jeweiligen App-Build, die Architektur, Sprache und den konkreten Adaptercode. Sie ersetzen die Abnahme über KiraBridge nicht.
 
 Die Karten für Notizen nach Namen (`macos.com.apple.notes.text`, Version 4, 18 Aktionen) und Safari-Tabs (`macos.com.apple.safari.tabs`, 7 Aktionen) ergänzen die bisherigen Apple-Events-Karten. Für jede Aktion liegen fünf native Durchläufe vor. Logic Live v8 enthält 48 Aktionen mit je einem nativen Durchlauf. Weitere 15 [Apple-Apps ohne Bildschirmfokus](docs/HEADLESS-APPS.md) liefern 41 Funktionen. Die übrigen Entwürfe sind keine installierbaren Pakete.
 
@@ -127,6 +127,8 @@ Notability 14.5.3 zählt Dateien, PDFs unter PDFs/ und Dateien unter Images/ im 
 OrbStack 2.3.1 liest aus einer ASCII-Datei bis 64 Byte die Anfrage status, version oder help BEFEHL. Die Ausgabe ist die erste Zeile der lokalen Antwort. Nur die geprüfte orbctl-Datei wird verwendet. Keine Maschine wird gestartet oder geändert.
 
 TabifyIndents 1.1 hat einen separaten Dateiweg für UTF-8-Text bis 1 MiB. Er ersetzt führende Leerzeichen und Tabs mit Tabstopps bei 2, 4 oder 8 Spalten. Auch Einrückungen in mehrzeiligen Zeichenketten werden geändert. Es entsteht eine neue Datei.
+
+Visual Studio Code 1.143.1 nutzt das mitgelieferte ripgrep 15 für TODO, FIXME und Git-Konfliktmarker in einer einzelnen Datei. Das Ergebnis enthält Zeilennummern. Ohne Treffer entsteht keine Datei.
 
 VideoEraser 7.8.35 zählt Einträge im lokalen Effekt- oder Bewegungskatalog. Die Suchdatei enthält etwa `effect:Transition` oder `motion:Transition`. Bei mehrdeutigen Namen ist die genaue Großschreibung erforderlich.
 

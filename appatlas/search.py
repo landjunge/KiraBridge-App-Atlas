@@ -550,7 +550,7 @@ def texts(card, action, route):
                             re.findall(r"[\w-]{3,}", action["title"]), [tool]),
                 "en": words(plain.split(), action.get("capability", "").split("."), [tool])}
         if tool in ("atlas-liveset", "atlas-authority", "vrc-get", "studio-jar", "studio-javap",
-                    "cursor-search", "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
+                    "vscode-search", "cursor-search", "ide-search", "anytrans-wav", "audacity-check", "fusion-report",
                     "automator-filter", "beatunes-report", "blender-solid", "books-epub", "boop-text", "boss-wave", "capcut-crop", "ccc-details", "chess-board",
                     "codecows-find", "codex-parameter", "cr8-parameter", "crossover-cab", "cuemix-layout", "resolve-lut", "disk-image-info", "djay-mapping",
                     "waves-scale", "element-scale", "eos-default", "ezmix-check", "flp-header", "band-info", "desktop-patch", "rhapsody-scale", "grapher-form", "gtr-scale", "gtrsolo-scale", "heatup-check", "guide-time", "videoeraser-info", "velvet-info", "hybrid-info", "hype-index", "icontrols-index", "idle-index", "imazing-index", "imovie-index", "intromate-index", "iterm-index", "rx12-index", "keka-xz", "kiesel-graph", "lyricsx-index", "mamp-index", "motiondesigner-index", "moviemator-index", "mpcbeats-index", "mpcexpansion-index", "mylio-index", "notability-index", "orbstack-index", "ovox-scale", "prssupermodels-scale", "qlmarkdown-render", "shapr3d-index", "studioverse-scale", "spkg-index", "tabify-index", "timemachine-index", "unityhub-index"):
@@ -559,6 +559,7 @@ def texts(card, action, route):
                 extra = {"atlas-liveset": ["Ableton", "ALS"], "atlas-authority": ["Agent", "Authority"],
                          "vrc-get": ["ALCOM", "Unity", "VPM"], "studio-jar": ["Android", "APK", "JAR"],
                          "studio-javap": ["Android", "class", "Java"],
+                         "vscode-search": ["Visual Studio Code", "VS Code", "ripgrep"],
                          "cursor-search": ["Cursor", "ripgrep"],
                          "ide-search": ["Antigravity IDE", "ripgrep"],
                          "anytrans-wav": ["AnyTrans", "WAV", "PCM"],
