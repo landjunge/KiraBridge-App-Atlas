@@ -375,6 +375,19 @@ def verify(card, action, route, values, reply, execute, before=None):
     if not seen["accepted"]:
         return method, False
     value = seen.get("value")
+    if (method == "readback" and card.get("app", {}).get("id") == "com.apple.reminders"
+            and route.get("class") == "reminder" and route.get("property") == "allday due date"):
+        # The app stores local midnight, potentially on the previous UTC date.
+        try:
+            requested = datetime.fromisoformat(values["value"])
+            observed = datetime.fromisoformat(value)
+            if requested.tzinfo is None or observed.tzinfo is None:
+                return method, False
+            local = observed.astimezone()
+            return method, (requested.astimezone().date() == local.date()
+                            and local.time() == datetime.min.time())
+        except (ValueError, TypeError, OverflowError, OSError):
+            return method, False
     if method == "readback":
         if (card.get("app", {}).get("id") == "com.apple.mail"
                 and route.get("class") == "signature" and route.get("property") == "content"):

@@ -256,6 +256,8 @@ Websites (Seitenzustände, Abläufe, Abnahme): [docs/WEBSITES.md](docs/WEBSITES.
 
 Free private use; business use and redistribution require separate permission. See the [German and English license terms](LICENSE).
 
+Bei ganztägigen Fälligkeiten prüft die Karte den gewählten Kalendertag und Mitternacht in der Zeitzone des Mac. Bei Fälligkeiten mit Uhrzeit muss der Zeitpunkt übereinstimmen.
+
 Die Karte für Erinnerungen akzeptiert für die Ergebnisprüfung nach dem Anlegen die zurückgegebene `kbref:`-Referenz einer einzelnen Liste oder Erinnerung. Die Objektklasse muss zum Befehl passen.
 
 Für Musik nutzt der Robot das [Apple-Handbuch](https://support.apple.com/de-de/guide/music/welcome/mac) passend zur installierten Version. Das Inventar lässt sich ohne Wiedergabe oder Zugriff auf Titel erstellen. Bei Musik, TV und Mail gibt die Zielsuche numerische IDs als Text an die Karte weiter. Erst beim Aufruf der App wird daraus wieder eine Zahl.
