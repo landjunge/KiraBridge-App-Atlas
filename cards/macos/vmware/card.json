@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.vmware.fusion",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.vmware.fusion",
+  "name": "VMware Fusion"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "13.0.0",
+    "build": "20802013"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "capacity",
+   "capability": "vmware.capacity",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Virtuelle Kapazität einer VMware Fusion VMDK in Bytes lesen",
+   "intents": {
+    "de": [
+     "Virtuelle Kapazität einer VMware Fusion VMDK in Bytes lesen"
+    ],
+    "en": [
+     "read declared VMware Fusion VMDK capacity in bytes"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vmware-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "VMware Fusion vmware-vdiskmanager type 0 images"
+  ]
+ }
+}

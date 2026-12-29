@@ -1,0 +1,111 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.sugarmo.xcformat",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.sugarmo.XCFormat",
+  "name": "XCFormat"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "swift-rules",
+   "capability": "xcformat.swift-rules",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Swift-Regelzeilen einer XCFormat YAML-Datei exportieren",
+   "intents": {
+    "de": [
+     "Swift-Regelzeilen einer XCFormat YAML-Datei exportieren"
+    ],
+    "en": [
+     "export Swift rule lines from an XCFormat YAML file"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-E",
+      "-e",
+      "^-[[:blank:]]+[a-zA-Z0-9_]+[[:blank:]]*$",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  },
+  {
+   "id": "assignments",
+   "capability": "xcformat.assignments",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Uncrustify-Zuweisungen aus XCFormat Konfiguration exportieren",
+   "intents": {
+    "de": [
+     "Uncrustify-Zuweisungen aus XCFormat Konfiguration exportieren"
+    ],
+    "en": [
+     "export Uncrustify assignments from an XCFormat configuration"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-E",
+      "-e",
+      "^[a-zA-Z0-9_]+[[:blank:]]*=",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "XCFormat 1.2.7 swiftformat.yaml and uncrustify.cfg"
+  ]
+ }
+}

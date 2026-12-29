@@ -665,6 +665,18 @@ def validate_action(action, layers, second=False):
                      and action["params"].get("source") == {"type": "input_file", "kind": "file"}
                      and action.get("on_existing") == "fail" and action.get("effect") == "write",
                      f"{where}: only a new local Time Machine file is reviewed")
+            if tool == "vlc-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local VLC file is reviewed")
+            if tool == "vmware-index":
+                need(route["args"] == ["inspect", "{source}"]
+                     and route.get("stdout") == "{target}"
+                     and action["params"].get("source") == {"type": "input_file", "kind": "file"}
+                     and action.get("on_existing") == "fail" and action.get("effect") == "write",
+                     f"{where}: only a new local VMware Fusion file is reviewed")
             if tool == "unityhub-index":
                 need(route["args"] == ["inspect", "{source}"]
                      and route.get("stdout") == "{target}"

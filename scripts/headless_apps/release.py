@@ -15,6 +15,9 @@ from appatlas import release
 SYSTEM, TOOLS = "/System/Applications", "/System/Applications/Utilities"
 CORE = "/System/Library/CoreServices"
 APPS = {
+    "xcformat": "/Applications/XCFormat.app",
+    "vmware": "/Applications/VMware Fusion.app",
+    "vlc": "/Applications/VLC.app",
     "vscode": "/Applications/Visual Studio Code.app",
     "videoeraser": "/Applications/VideoEraser.app",
     "velvet": "/Applications/Velvet.app",
@@ -144,9 +147,10 @@ def main():
             if read(app, "CFBundleIdentifier") != "com.autodesk.fusion360":
                 raise ValueError("Unexpected Fusion installation")
         version, build = read(app, "CFBundleShortVersionString"), read(app, "CFBundleVersion")
-        if folder in ("unosynth", "unity", "ulysses", "turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
+        if folder in ("xcformat", "unosynth", "unity", "ulysses", "turtlebeach", "rodecentral", "stickies", "studioone", "playgrounds"):
             # This route runs only system tools. KiraBridge ranks it against macOS.
-            card_id = {"unosynth": "com.ikmultimedia.UNOSynthProEditor",
+            card_id = {"xcformat": "com.sugarmo.XCFormat",
+                       "unosynth": "com.ikmultimedia.UNOSynthProEditor",
                        "unity": "com.unity3d.UnityEditor5.x",
                        "ulysses": "com.ulyssesapp.mac", "turtlebeach": "com.turtlebeach.efahformac",
                        "playgrounds": "com.apple.PlaygroundsMac",

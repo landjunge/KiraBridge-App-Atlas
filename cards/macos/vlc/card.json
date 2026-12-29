@@ -1,0 +1,70 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.org.videolan.vlc",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "org.videolan.vlc",
+  "name": "VLC"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "3.0.24",
+    "build": "3.0.24"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "duration",
+   "capability": "vlc.duration",
+   "effect": "write",
+   "on_existing": "fail",
+   "title": "Mediendauer mit VLC in Millisekunden lesen",
+   "intents": {
+    "de": [
+     "Mediendauer mit VLC in Millisekunden lesen"
+    ],
+    "en": [
+     "read media duration in milliseconds with VLC"
+    ]
+   },
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "vlc-index",
+     "stdout": "{target}",
+     "args": [
+      "inspect",
+      "{source}"
+     ]
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "VLC bundled libvlc_media.h local parse and duration"
+  ]
+ }
+}

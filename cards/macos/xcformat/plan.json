@@ -1,0 +1,214 @@
+{
+ "swift-rules": {
+  "positive": [
+   {
+    "files": {
+     "config.txt": "rules:\n# - disabled\n- braces\noptions:\n  linebreaks: lf\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "- braces\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "rules:\n# - disabled\n- consecutiveSpaces\noptions:\n  linebreaks: lf\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "- consecutiveSpaces\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "rules:\n# - disabled\n- ranges\noptions:\n  linebreaks: lf\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "- ranges\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "rules:\n# - disabled\n- elseOnSameLine\noptions:\n  linebreaks: lf\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "- elseOnSameLine\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "rules:\n# - disabled\n- duplicateImports\noptions:\n  linebreaks: lf\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "- duplicateImports\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "config.txt": "# disabled = 1\n",
+    "other": "keep"
+   },
+   "values": {
+    "source": "config.txt",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "assignments": {
+  "positive": [
+   {
+    "files": {
+     "config.txt": "# disabled = 1\nindent_columns = 1  # number\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "indent_columns = 1  # number\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "# disabled = 1\nindent_columns = 2  # number\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "indent_columns = 2  # number\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "# disabled = 1\nindent_columns = 3  # number\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "indent_columns = 3  # number\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "# disabled = 1\nindent_columns = 4  # number\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "indent_columns = 4  # number\n"
+     }
+    ]
+   },
+   {
+    "files": {
+     "config.txt": "# disabled = 1\nindent_columns = 5  # number\n",
+     "other": "keep"
+    },
+    "values": {
+     "source": "config.txt",
+     "target": "report.txt"
+    },
+    "expect": [
+     {
+      "file": "report.txt",
+      "is": "equals",
+      "text": "indent_columns = 5  # number\n"
+     }
+    ]
+   }
+  ],
+  "negative": {
+   "files": {
+    "config.txt": "# disabled = 1\n",
+    "other": "keep"
+   },
+   "values": {
+    "source": "config.txt",
+    "target": "report.txt"
+   },
+   "expect": [
+    {
+     "file": "report.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

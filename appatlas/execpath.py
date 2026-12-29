@@ -176,6 +176,10 @@ def fingerprint(kind, app_id=None):
             patterns += ("tools/tabify/__init__.py", "tools/tabify/index.py")
         if app_id == "timemachine-index":
             patterns += ("tools/timemachine/__init__.py", "tools/timemachine/index.py")
+        if app_id == "vlc-index":
+            patterns += ("tools/vlc/__init__.py", "tools/vlc/index.py")
+        if app_id == "vmware-index":
+            patterns += ("tools/vmware/__init__.py", "tools/vmware/index.py")
         if app_id == "unityhub-index":
             patterns += ("tools/unityhub/__init__.py", "tools/unityhub/index.py")
         if app_id == "codecows-find":
