@@ -376,6 +376,11 @@ def verify(card, action, route, values, reply, execute, before=None):
         return method, False
     value = seen.get("value")
     if method == "readback":
+        if (card.get("app", {}).get("id") == "com.apple.mail"
+                and route.get("class") == "signature" and route.get("property") == "content"):
+            # Mail returns one extra ASCII space for plain signature text.
+            wanted = values["value"]
+            return method, isinstance(wanted, str) and value in (wanted, wanted + " ")
         return method, same(values["value"], value)
     if method == "absent":
         return method, value is False

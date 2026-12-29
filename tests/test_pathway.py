@@ -370,3 +370,20 @@ class ShortcutFolderTests(unittest.TestCase):
                                   [old, new])
             self.assertEqual(ok, old is False and new is True)
             self.assertEqual(seen, ["A", "B"] if old is False else ["A"])
+
+
+class MailSignatureTests(unittest.TestCase):
+    def test_only_mail_signature_content_allows_one_added_space(self):
+        mail = next(i["card"] for i in ITEMS if i["card"]["app"]["id"] == "com.apple.mail")
+        action = next(a for a in mail["actions"] if a["id"] == "set.signature.content")
+        for text, accepted, matches in [("A", True, True), ("A ", True, True),
+                                        ("A  ", True, False), (" A", True, False),
+                                        ("B ", True, False), ("A ", False, False),
+                                        (None, True, False), ("A\n", True, False)]:
+            read = mock.Mock(return_value={"accepted": accepted, "value": text})
+            args = (action, action["routes"][0], {"object": "Test", "value": "A"}, {}, read)
+            self.assertEqual(pathway.verify(mail, *args), ("readback", matches))
+            self.assertEqual(read.call_args.args[2], {"object": "Test"})
+            if text == "A " and accepted:
+                other = dict(mail, app={"id": "test.other"})
+                self.assertEqual(pathway.verify(other, *args), ("readback", False))
