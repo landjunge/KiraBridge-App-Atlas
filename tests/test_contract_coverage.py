@@ -5,7 +5,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from appatlas import contracts, coverage, package, refinement, schema, site
+from appatlas import contracts, coverage, package, refinement, schema, site, verify
 from appatlas.contracts import catalog
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +28,17 @@ def function(name):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_first_sample_precedes_sorting_and_is_not_a_repeat(self):
+        samples = [80, 5, 2, 1, 3]
+        self.assertEqual(verify.timing_metrics(samples),
+                         {"cold_ms": 80, "p50_ms": 2.5, "p95_ms": 5})
+        self.assertEqual(samples, [80, 5, 2, 1, 3])
+        self.assertEqual(verify.timing_metrics([1.23], precision=2),
+                         {"cold_ms": 1.23, "p50_ms": 1.23, "p95_ms": 1.23})
+        for invalid in ([], [None], [True], [-1], [float("inf")], [3, float("nan")]):
+            with self.assertRaises(schema.CardError):
+                verify.timing_metrics(invalid)
+
     def test_inventory_and_all_bound_companions(self):
         result = coverage.report(ROOT)
         self.assertEqual(result["new_execution_evidence"], 0)

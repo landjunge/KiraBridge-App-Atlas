@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from appatlas import (  # noqa: E402
     discover, execpath, logic_adapter, logic_automation, logic_effects, logic_live,
-    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema)
+    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema, verify)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
 ABSENT = "Atlas-gibt-es-nicht"
@@ -625,7 +625,7 @@ def main(project, window, plugin, out, only="", prior=""):
             continue  # setup only: its earlier receipt stands
         if set(cases.values()) != {"pass"}:
             continue
-        ms = round(ms, 2)
+        metrics = verify.timing_metrics([ms], precision=2)
         receipts.append({
             "format": "kb-receipt/1", "mode": "native", "action": name, "route": route["id"],
             "digest": schema.action_digest(card, action, route),
@@ -634,7 +634,7 @@ def main(project, window, plugin, out, only="", prior=""):
             "host": {k: host[k] for k in ("platform", "os", "arch", "locale", "version", "build")},
             "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "python": platform.python_version(), "runs": 1, "passed": 1, "variants": 1,
-            "cases": cases, "metrics": {"p50_ms": ms, "p95_ms": ms}, "ack_reliable": True,
+            "cases": cases, "metrics": metrics, "ack_reliable": True,
             "path": execpath.fingerprint("adapter", logic_adapter.ADAPTER),
             "adapter": {"library": "app-atlas", "adapter": logic_adapter.ADAPTER,
                         "sha256": logic_adapter.fingerprint()}})

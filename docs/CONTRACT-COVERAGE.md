@@ -60,6 +60,10 @@ Die **Beleglage** wird davon getrennt bewertet.
 * Webstufen laut Profilen sind 109 Übungsseite, 11 ChatGPT, vier Live und ein Entwurf (`kleinanzeigen/suche.verwalten`). Die zwölf Webfunktionen mit Masken behalten ihre exportierten Bindungen. Der Abgleich hat keine Website bedient.
 * 143 reguläre Quellmanifeste enthalten 523 identische und 20 weitere Aktionen. Acht Entwurfsmanifeste enthalten 67 identische und 29 weitere Aktionen. Darunter sind `export_track`, `bounce_project` und `bounce_track`. Die drei Teilstände mit 67 identischen Aktionen zählen nicht zusätzlich. Alle diese Manifeste verwenden Format 2. Die 61 separaten Synthesizerprofile verwenden `kb-synthcard/1`. Die [Liste außerhalb der Pakete](../evidence/contract-coverage-20261230.json) benennt die Kandidaten, ohne sie zu importieren.
 
+### Künftige Zeitangaben
+
+Die fünf betroffenen Prüfskripte verwenden jetzt dieselbe Berechnung wie der [Prüfkern](../appatlas/verify.py). `cold_ms` erfasst den ersten gemessenen positiven Aufruf der jeweiligen Aktion, bevor die Zeiten sortiert werden. Bei mehreren Aufrufen zählen für Median und p95 nur die Wiederholungen. Bei einem einzelnen Aufruf stehen alle drei Felder für dieselbe Beobachtung. Die Zahl der Läufe bleibt eins. Diese Adapterzeit sagt weder einen frischen Programmstart noch die Gesamtdauer eines ChatGPT-Auftrags aus. Die historischen 92 Lücken bleiben erhalten.
+
 ## Suchprüfung und Reproduktion
 
 Der Vergleich verwendet auf beiden Seiten denselben [KiraBridge-Quellstand](https://github.com/landjunge/KiraBridge/commit/3afefe57c99342bea9cd0f5058219f2e8d705889), identische Pakete und einen leeren lokalen Ergänzungsindex. Geändert wurden die Begleitdateien. Die Prüfung umfasst vorhandene positive Fälle zu den betroffenen macOS-Karten und Windows sowie die Desktop-Gegenproben aus den fünf Dateien `evidence/search-*.json`. Richtige Ersttreffer stiegen von **65 auf 70 von 74**. Beide Fassungen enthielten sich in **25 von 25** Gegenproben. Kein zuvor richtiger Fall ging verloren. Vier Windows-Anfragen blieben offen.

@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from appatlas import discover, execpath, jxa, package, photokit, robot, runners, schema  # noqa: E402
+from appatlas import discover, execpath, jxa, package, photokit, robot, runners, schema, verify  # noqa: E402
 
 PHOTOS = "/System/Applications/Photos.app"
 DRAFT = ROOT / "cards/drafts/photos-photokit/card.json"
@@ -96,7 +96,8 @@ class Check:
                      for k in ("platform", "os", "arch", "locale", "version", "build")},
             "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "python": platform.python_version(), "runs": 1, "passed": 1, "variants": 1,
-            "cases": cases, "metrics": {"p50_ms": ms, "p95_ms": ms}, "ack_reliable": True,
+            "cases": cases, "metrics": verify.timing_metrics([ms], precision=2),
+            "ack_reliable": True,
             "path": execpath.fingerprint("adapter"),
             "adapter": {"library": self.library, "adapter": "macos.photos",
                         "sha256": self.fingerprint}})
