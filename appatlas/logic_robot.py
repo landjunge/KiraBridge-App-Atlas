@@ -236,6 +236,8 @@ def windows_clear(app):
     if not windows:
         return False
     for window in windows:
+        if live.attr(window, "AXRole") == "AXHelpTag":
+            continue
         if any(live.attr(c, "AXRole") == "AXSheet" for c in live.kids(window)):
             return False
         if live.attr(window, "AXSubrole") != "AXStandardWindow":

@@ -45,3 +45,45 @@ Die 9.706 Hilfseinträge belegen keine vollständige Ausführung von Logic.
 Die Mermaid-Referenz wird erst nach dieser Abnahme aus den nachgewiesenen
 Karten und Übergängen erzeugt. Eine vollständige Logic-Referenz ist noch nicht
 abgenommen. Kein Diagramm stellt diesen Zwischenstand als vollständig dar.
+
+## Persönliche Agentensitzung
+
+`python3.11 -m appatlas personal --owner BENUTZER --folder /ABSOLUT/KARTENORDNER`
+öffnet eine lokale JSON-Lines-Sitzung. Jeder Aufruf enthält `id`, `operation` und
+`args`; jede Antwort dieselbe Kennung, Erfolg und RAM-Generation. `catalog`
+liefert die genaue Argumentliste. Die Sitzung hält Karten im selben Prozess.
+
+Die Operationen `create`, `get`, `find`, `edit`, `note`, `describe`, `routes`,
+`save`, `export`, `load`, `import`, `merge` und `workflow` stehen zur Verfügung.
+`describe` liefert den vollständigen Aktionsvertrag, aktuelle Routenzustände,
+Farben und den Robot-Hinweis in einer Antwort. `edit`, `note` und `merge`
+verlangen zusätzlich zur Kartenprüfsumme die RAM-Revision aus `get`. Damit
+kann auch eine neue Notiz keine unbemerkt gleichzeitig bearbeitete Notiz ersetzen.
+
+Die persönliche Suche benutzt einen invertierten RAM-Index. Beim Ändern werden
+alte Worte entfernt und neue synchron aufgenommen. Sie ergänzt die persönliche
+Bearbeitung; die KiraBridge-Katalogsuche aus #732 bleibt eigenständig.
+
+Snapshots werden zunächst vollständig geschrieben und synchronisiert. Erst dann
+wird der nächste freie Versionsname exklusiv angelegt. Nach einem Schreibfehler
+erscheint keine teilweise geschriebene Versionsdatei. `load` ersetzt keine bereits
+im RAM bearbeitete Karte stillschweigend. Der persönliche Ordner muss als
+kanonischer Pfad ohne symbolische Links angegeben sein.
+
+## Native Teilabnahme am 30.12.2026
+
+Nach Schließen des Musikprojekts wurde eine neue Kopie der mitgelieferten
+Mehrspurvorlage geöffnet. Auf einer eigens angelegten Instrumentenspur bestand
+Studio Piano sechs native Einzelprüfungen einschließlich aller fünf ausgewählten
+numerischen Parameter. Zielwert, Nachbarregler und Rückstellung wurden kontrolliert.
+Das Paket liegt lokal unter `out/native-reference/piano/`, SHA-256
+`2f6e805aa1e646b75fbb1f3b47a4ebf41579806231e1b8c0d98bf4adf3b5d7e4`.
+Es ist einmal nativ geprüft und wurde nicht veröffentlicht.
+
+Die Exportprobe verwendet eine zweite Projektkopie und eine eigens erzeugte
+zweisekündige PCM-Stilledatei. Audioimport setzt den Fokus auf eine Audiospur
+voraus; bei Instrumentenfokus war der Menüeintrag deaktiviert. Export und Bounce
+sind noch nicht als bestanden belegt. Ein direkter Hilfsskriptaufruf ohne initialisierte
+AX-Schreibsignaturen endete vor einer bestätigten UI-Wirkung mit einem Prozessfehler.
+Der anschließend gelesene Zustand zeigte keinen geöffneten Dateidialog. Nach
+Initialisierung und expliziter Audiospurbindung ließ sich der Dialog öffnen.

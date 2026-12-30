@@ -35,6 +35,9 @@ def parser():
     p = argparse.ArgumentParser(prog="appatlas")
     p.add_argument("--library", default=str(Path.home() / ".kirabridge-app-atlas"))
     sub = p.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("personal", help="caller-owned RAM card session over JSON lines")
+    s.add_argument("--owner", required=True)
+    s.add_argument("--folder", type=Path, required=True)
     s = sub.add_parser("gaps", help="compare documentation and installed interfaces with cards")
     s.add_argument("app")
     s.add_argument("--dist", required=True, help="directory of .kbcard archives")
@@ -176,6 +179,10 @@ def walk_path(args, host):
 
 
 def execute(args):
+    if args.command == "personal":
+        from .personal_cli import serve
+        serve(args.owner, args.folder, sys.stdin, sys.stdout)
+        return None, True
     if args.command == "robot":
         from . import robot_cli
         return robot_cli.execute(args)
@@ -293,6 +300,8 @@ def main(argv=None):
             subprocess.SubprocessError, runners.Blocked, runners.Uncertain, RuntimeError) as exc:
         print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
         return 1
+    if result is None:
+        return 0 if ok else 1
     print(result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if ok else 1
 

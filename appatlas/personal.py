@@ -5,6 +5,7 @@ import json
 import os
 import re
 import threading
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -58,6 +59,7 @@ class Workspace:
         self.owner = owner
         self._cards = {}
         self._index = {}
+        self._postings = {}
         self._lock = threading.RLock()
         self.generation = 0
 
@@ -66,10 +68,12 @@ class Workspace:
         key = card["id"]
         with self._lock:
             current = self._cards.get(key)
-            schema.need(expected is None or current and current["digest"] == expected,
+            schema.need(current is None and expected is None
+                        or current is not None and current["digest"] == expected,
                         "card changed")
             entry = {"card": card, "receipts": copy.deepcopy(list(receipts)),
-                     "notes": copy.deepcopy(notes or {}), "digest": schema.digest(card)}
+                     "notes": copy.deepcopy(notes or {}), "digest": schema.digest(card),
+                     "revision": 1 if current is None else current["revision"] + 1}
             # Index the JSON contract and advisory robot notes. They never become instructions.
             entries = {}
             for action in card["actions"]:
@@ -77,6 +81,14 @@ class Workspace:
                 note = entry["notes"].get(aid, "")
                 schema.need(isinstance(note, str), "note must be text")
                 entries[aid] = tokens(json.dumps([card["app"], action, note], ensure_ascii=False))
+            for aid, old_words in self._index.get(key, {}).items():
+                for word in old_words:
+                    self._postings[word].discard((key, aid))
+                    if not self._postings[word]:
+                        del self._postings[word]
+            for aid, words in entries.items():
+                for word in words:
+                    self._postings.setdefault(word, set()).add((key, aid))
             self._cards[key] = entry
             self._index[key] = entries
             self.generation += 1
@@ -86,31 +98,40 @@ class Workspace:
         with self._lock:
             return copy.deepcopy(self._cards[key])
 
-    def edit(self, key, card, *, expected):
+    def edit(self, key, card, *, expected, revision=None):
         schema.need(key == card["id"], "edit cannot change identity")
-        old = self.get(key)
-        return self.put(card, receipts=old["receipts"], notes=old["notes"], expected=expected)
+        with self._lock:
+            old = self.get(key)
+            schema.need(revision is None or old["revision"] == revision, "card revision changed")
+            return self.put(card, receipts=old["receipts"], notes=old["notes"], expected=expected)
 
-    def note(self, key, action, text, *, expected):
-        old = self.get(key)
-        schema.need(action in self._index[key], "unknown action")
-        notes = {**old["notes"], action: text}
-        return self.put(old["card"], receipts=old["receipts"], notes=notes, expected=expected)
+    def note(self, key, action, text, *, expected, revision=None):
+        with self._lock:
+            old = self.get(key)
+            schema.need(revision is None or old["revision"] == revision, "card revision changed")
+            schema.need(action in self._index[key], "unknown action")
+            notes = {**old["notes"], action: text}
+            return self.put(old["card"], receipts=old["receipts"], notes=notes, expected=expected)
 
     def find(self, query, *, limit=10):
+        schema.need(isinstance(query, str) and type(limit) is int and limit > 0,
+                    "expected query text and positive limit")
         wanted = tokens(query)
         if not wanted:
             return []
         with self._lock:
+            groups = sorted((self._postings.get(word, set()) for word in wanted), key=len)
+            matches = set(groups[0]).intersection(*groups[1:])
             found = []
-            for key, actions in self._index.items():
-                for aid, words in actions.items():
-                    if wanted <= words:
-                        entry = self._cards[key]
-                        found.append({"card": key, "action": aid, "digest": entry["digest"],
-                                      "note": entry["notes"].get(aid, ""),
-                                      "generation": self.generation})
-            return sorted(found, key=lambda x: (x["card"], x["action"]))[:limit]
+            for key, aid in sorted(matches)[:limit]:
+                entry = self._cards[key]
+                action = next(a for a in entry["card"]["actions"] if a["id"] == aid)
+                found.append({"card": key, "action": aid, "digest": entry["digest"],
+                              "title": action["title"], "effect": action["effect"],
+                              "capability": action["capability"],
+                              "note": entry["notes"].get(aid, ""),
+                              "generation": self.generation, "revision": entry["revision"]})
+            return found
 
     def routes(self, key, aid, host):
         item = self.get(key)
@@ -124,6 +145,18 @@ class Workspace:
                 "tested_once", "reported", "native_verified", "approved")
         return sorted(rows, key=lambda x: (not x["usable_evidence"], x["priority"],
                                           not x["ack_reliable"], x.get("p95_ms", float("inf"))))
+
+    def describe(self, key, aid, host):
+        with self._lock:
+            item = self.get(key)
+            action = next(a for a in item["card"]["actions"] if a["id"] == aid)
+            rows = self.routes(key, aid, host)
+            return {"card": key, "version": item["card"]["version"],
+                    "revision": item["revision"], "generation": self.generation,
+                    "action": action, "routes": rows, "note": item["notes"].get(aid, ""),
+                    "contract_digest": schema.action_digest(item["card"], action,
+                                                            action["routes"][0]),
+                    "execution_authorized": False}
 
     def import_package(self, raw, *, expected_sha256):
         schema.need(schema.digest(raw) == expected_sha256, "package hash mismatch")
@@ -155,30 +188,34 @@ class Workspace:
                    if p.name.startswith(prefix) and p.name[len(prefix):-5].isdigit()
                    and p.name.endswith(".json")]
         number = max(numbers, default=0) + 1
-        while True:
-            path = folder / f"{prefix}{number:06d}.json"
-            body = {"format": "kb-personal-card/1", "owner": self.owner, "revision": number,
-                    **item}
-            try:
-                fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-                break
-            except FileExistsError:
-                number += 1
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(schema.canonical(body))
-            stream.flush()
-            os.fsync(stream.fileno())
-        return path
+        # Publish only fully written bytes. A process crash cannot expose a partial snapshot.
+        fd, temporary = tempfile.mkstemp(prefix=".snapshot-", dir=folder)
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                body = {**item, "format": "kb-personal-card/1", "owner": self.owner}
+                stream.write(schema.canonical(body))
+                stream.flush()
+                os.fsync(stream.fileno())
+            while True:
+                path = folder / f"{prefix}{number:06d}.json"
+                try:
+                    os.link(temporary, path)
+                    break
+                except FileExistsError:
+                    number += 1
+            return path
+        finally:
+            os.unlink(temporary)
 
     export = save
 
-    def load(self, path):
+    def load(self, path, *, expected=None):
         """Restore only this owner's snapshot. Schema and digest precede RAM mutation."""
         body = json.loads(Path(path).read_bytes())
         schema.need(body['format'] == 'kb-personal-card/1' and body['owner'] == self.owner,
                     'snapshot belongs to another owner')
         schema.need(schema.digest(body['card']) == body['digest'], 'snapshot changed')
-        return self.put(body['card'], receipts=body['receipts'], notes=body['notes'])
+        return self.put(body['card'], receipts=body['receipts'], notes=body['notes'], expected=expected)
 
     def workflow(self, steps, host):
         """Resolve an ordered declarative recipe against current cards and evidence."""
