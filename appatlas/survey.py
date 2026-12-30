@@ -12,11 +12,18 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def windows(path):
+def windows(path, installation=None):
     """Read Appx package contracts or the file version exposed by App Adapters."""
     path = Path(path)
     if path.suffix.lower() == ".exe":
         need(path.is_file(), "missing executable")
+        if installation is not None:
+            need(installation.platform == "win32" and Path(installation.path).resolve() == path.resolve()
+                 and isinstance(installation.app_id, str) and installation.app_id.strip(),
+                 "executable and installed application disagree")
+            return ({"id": installation.app_id, "name": installation.name or path.stem,
+                     "version": installation.version or "?", "build": installation.build or "?"},
+                    [], ["installed identity only, no package contracts or UIA inspection"])
         version = build = "?"
         try:
             from kirabridge_app_adapters.installs import win_install
@@ -167,7 +174,7 @@ def desktop(path, *, cache=None, fetch=False, manual=None, maps=(), introspectio
             gaps.append("D-Bus XML supplied, runtime binding unverified")
     elif path.name.lower() == "appxmanifest.xml" or path.suffix.lower() == ".exe":
         platform = "windows"
-        app, parts, gaps = windows(path)
+        app, parts, gaps = windows(path, installation)
     else:
         raise schema.CardError("expected .app, .desktop, .exe, AppxManifest.xml or site.json")
     need(platform == "linux" or not introspection, "D-Bus input requires Linux")

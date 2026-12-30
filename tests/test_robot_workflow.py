@@ -102,6 +102,24 @@ class Changes(unittest.TestCase):
         self.assertEqual(updated["removed"], report["open"])
         self.assertEqual(updated["counts"]["with_current_receipt"], 0)
 
+    def test_installed_windows_identity_is_bound_to_the_executable(self):
+        from types import SimpleNamespace
+
+        exe = self.root / "explorer.exe"
+        exe.write_bytes(b"fixture")
+        install = SimpleNamespace(platform="win32", path=str(exe), app_id="Microsoft.Windows.Explorer",
+                                  name="Explorer", version="1", build="2")
+        with patch.object(survey, "interfaces", return_value=[]):
+            report = survey.scan(exe, ROOT / "dist", installation=install)
+            self.assertEqual(report["target"]["id"], install.app_id)
+            self.assertEqual(report["app"]["build"], "2")
+            self.assertEqual(report["packages"][0]["id"], "windows.microsoft.windows.explorer")
+            self.assertGreater(report["counts"]["registered"], 0)
+            self.assertEqual(report["new_trials"], 0)
+            install.path = str(self.root / "different.exe")
+            with self.assertRaises(schema.CardError):
+                survey.scan(exe, ROOT / "dist", installation=install)
+
     def test_scoped_windows_manifest_and_linux_dbus(self):
         path = self.root / "AppxManifest.xml"
         path.write_text('<Package xmlns="urn:demo"><Identity Name="Example" Version="1.2"/>'
