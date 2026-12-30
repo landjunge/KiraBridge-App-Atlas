@@ -216,8 +216,15 @@ def proof(site, function, level, passed, seen, bridge_version, ms=None, basis="r
 def keep(loaded, entry):
     folder = loaded["ordner"] / "belege"
     folder.mkdir(exist_ok=True)
-    path = folder / f"{digest(entry)}.json"
-    with path.open("x", encoding="utf-8") as file:
+    key = digest(entry)
+    try:
+        stream = (folder / f"{key}.json").open("x", encoding="utf-8")
+    except FileExistsError:
+        # Two observations may share a clock tick and duration. Preserve both
+        # without changing the timestamp or repeating the website operation.
+        stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder,
+                                             prefix=key + "-", suffix=".json", delete=False)
+    with stream as file:
         json.dump(entry, file, ensure_ascii=False, indent=1)
         file.write("\n")
     loaded["belege"].append(entry)

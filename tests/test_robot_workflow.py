@@ -186,6 +186,19 @@ class Changes(unittest.TestCase):
         self.assertNotEqual(row["state"], "approved")
         self.assertEqual(result["new_trials"], 0)
 
+    def test_equal_observations_in_one_clock_tick_remain_append_only(self):
+        loaded = site.load("discord")
+        loaded.update(ordner=self.root, belege=[])
+        function = loaded["site"]["funktionen"][0]
+        with patch.object(webbot, "stamp", return_value="2026-01-02T00:00:00Z"):
+            for _ in range(3):
+                webbot.record(loaded, function["id"], "chatgpt", False,
+                              "Ergebnis separat kontrolliert", "x", ms=0)
+        paths = list((self.root / "belege").glob("*.json"))
+        self.assertEqual(len(paths), 3)
+        self.assertEqual([survey.read(p) for p in paths], loaded["belege"])
+        self.assertEqual(len({p.read_bytes() for p in paths}), 1)
+
     def test_release_refuses_same_version_before_dispatch(self):
         manifest = ROOT / "cards/macos/cp"
         card = survey.read(manifest / "card.json")
