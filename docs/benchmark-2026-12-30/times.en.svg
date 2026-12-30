@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">KiraBridge and native Codex Computer Use</title>
+  <desc id="desc">Elapsed times with different outcomes. No overall speedup.</desc>
+  <rect x="0" y="0" width="1040" height="650" rx="18" fill="#f6f8fc"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="32" y="43" fill="#12243e" font-size="31" font-weight="700" text-anchor="start">KiraBridge and native Codex Computer Use</text>
+  <text x="32" y="77" fill="#425571" font-size="21" font-weight="400" text-anchor="start">30 Dec 2026    /    macOS    /    One run per method   ·   Shorter bars mean less time.</text>
+  <text x="200" y="116" fill="#425571" font-size="19" font-weight="400" text-anchor="middle">0 s</text>
+  <rect x="200" y="168" width="1" height="80" rx="0" fill="#889bb2"/>
+  <rect x="200" y="363" width="1" height="80" rx="0" fill="#889bb2"/>
+  <text x="360" y="116" fill="#425571" font-size="19" font-weight="400" text-anchor="middle">100 s</text>
+  <rect x="360" y="168" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <rect x="360" y="363" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <text x="520" y="116" fill="#425571" font-size="19" font-weight="400" text-anchor="middle">200 s</text>
+  <rect x="520" y="168" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <rect x="520" y="363" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <text x="680" y="116" fill="#425571" font-size="19" font-weight="400" text-anchor="middle">300 s</text>
+  <rect x="680" y="168" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <rect x="680" y="363" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <text x="840" y="116" fill="#425571" font-size="19" font-weight="400" text-anchor="middle">400 s</text>
+  <rect x="840" y="168" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <rect x="840" y="363" width="1" height="80" rx="0" fill="#cfdaeb"/>
+  <text x="32" y="152" fill="#12243e" font-size="26" font-weight="700" text-anchor="start">Finder</text>
+  <text x="1008" y="152" fill="#12243e" font-size="23" font-weight="700" text-anchor="end">Time difference   ≥ 123.598 s   /   ≥ 58.74%</text>
+  <text x="32" y="194" fill="#ae216a" font-size="21" font-weight="700" text-anchor="start">KiraBridge</text>
+  <rect x="200" y="171" width="138.8992" height="30" rx="4" fill="#ae216a"/>
+  <text x="353.8992" y="194" fill="#12243e" font-size="22" font-weight="700" text-anchor="start">86.812 s</text>
+  <text x="32" y="237" fill="#215cb4" font-size="21" font-weight="700" text-anchor="start">Codex CUA</text>
+  <rect x="200" y="214" width="336.656" height="30" rx="4" fill="#215cb4"/>
+  <text x="551.656" y="237" fill="#12243e" font-size="22" font-weight="700" text-anchor="start">≥ 210.410 s</text>
+  <text x="32" y="278" fill="#425571" font-size="20" font-weight="400" text-anchor="start">Both copies present. Partial CUA result. Labels missing and start time incomplete.</text>
+  <rect x="32" y="297" width="976" height="1" rx="0" fill="#c7d4e4"/>
+  <text x="32" y="347" fill="#12243e" font-size="26" font-weight="700" text-anchor="start">Apple Notes</text>
+  <text x="1008" y="347" fill="#12243e" font-size="23" font-weight="700" text-anchor="end">Time difference   303.740 s   /   76.83%</text>
+  <text x="32" y="389" fill="#ae216a" font-size="21" font-weight="700" text-anchor="start">KiraBridge</text>
+  <rect x="200" y="366" width="146.5824" height="30" rx="4" fill="#ae216a"/>
+  <text x="361.5824" y="389" fill="#12243e" font-size="22" font-weight="700" text-anchor="start">91.614 s</text>
+  <text x="32" y="432" fill="#215cb4" font-size="21" font-weight="700" text-anchor="start">Codex CUA</text>
+  <rect x="200" y="409" width="632.5664" height="30" rx="4" fill="#215cb4"/>
+  <text x="847.5664" y="432" fill="#12243e" font-size="22" font-weight="700" text-anchor="start">395.354 s</text>
+  <text x="32" y="473" fill="#425571" font-size="20" font-weight="400" text-anchor="start">CUA could not move the notes. One MCP text change lacked confirmation.</text>
+  <rect x="32" y="492" width="976" height="1" rx="0" fill="#c7d4e4"/>
+  <text x="32" y="529" fill="#12243e" font-size="23" font-weight="700" text-anchor="start">Web   /   No direct comparison</text>
+  <text x="32" y="563" fill="#425571" font-size="20" font-weight="400" text-anchor="start">eBay   ·   MCP 57.946 s including a mock auction. CUA 281.998 s including browser setup.</text>
+  <text x="32" y="594" fill="#425571" font-size="20" font-weight="400" text-anchor="start">Kleinanzeigen   ·   MCP 42.510 s. CUA stopped at the 40.920 s precheck due to an overlay.</text>
+  <text x="32" y="633" fill="#12243e" font-size="21" font-weight="700" text-anchor="start">Percentages use CUA time as the baseline. The runs had different outcomes.</text>
+  </g>
+</svg>

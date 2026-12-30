@@ -206,7 +206,7 @@ def validate(card):
     need(isinstance(card["actions"], list) and card["actions"], "actions: required")
     unique(card["actions"], "actions")
     for action in card["actions"]:
-        validate_action(action, layers, card["format"] == FORMAT_2)
+        validate_action(action, layers, card["format"] == FORMAT_2, card=card)
     return card
 
 
@@ -243,7 +243,7 @@ def validate_adapter_route(action, route, where):
                  f"{where}: {name} must be a parameter placeholder")
 
 
-def validate_action(action, layers, second=False):
+def validate_action(action, layers, second=False, *, card=None):
     where = f"action {action.get('id')}"
     required = ("id", "title", "params", "routes") + (("capability", "effect") if second else ())
     keys(action, required, ("layer", "effect") + (("intents", "on_existing") if second else ()),
@@ -314,6 +314,16 @@ def validate_action(action, layers, second=False):
                 when, switch = REQUIRED.get(tool, (set(), None))
                 if switch and (when is None or when & set(route["args"])):
                     need(switch in route["args"], f"{where}: {tool} requires {switch}")
+            if tool in ("linux-copy", "linux-cat"):
+                output = tool == "linux-cat"
+                need(card and card["platform"] == "linux" and card["app"]["id"] == tool
+                     and second and action["capability"] == "file.copy"
+                     and route["args"] == (["{source}"] if output else ["{source}", "{target}"])
+                     and (route.get("stdout") == "{target}" if output else "stdout" not in route)
+                     and action["params"] == {"source": {"type": "input_file", "kind": "file"},
+                                             "target": {"type": "output_file", "kind": "file"}}
+                     and action.get("effect") == "write" and action.get("on_existing") == "fail",
+                     f"{where}: only a single file copy to a new target is reviewed")
             if tool == "anytrans-wav":
                 mode = ("-nostdin -n -v error -protocol_whitelist file -f wav -i {source} -map "
                         "0:a:0 -map_metadata -1 -ac 1 -ar 16000 -c:a pcm_s16le -f wav {target}")

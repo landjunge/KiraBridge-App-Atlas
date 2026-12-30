@@ -279,14 +279,6 @@ def _strip(element, keep_elements=False):
     return strip
 
 
-def _matching_header(rows, names, number, name):
-    """Match only a unique visible track and strip with the same position and name."""
-    matches = [row for row in rows if row["name"] == name]
-    if (name and names.count(name) == 1 and len(matches) == 1
-            and matches[0]["number"] == number and names[number - 1] == name):
-        return matches[0]
-
-
 def mixer(project=None):
     app = logic()
     name, window = project_window(app, project)
@@ -298,18 +290,6 @@ def mixer(project=None):
         raise LogicError("mixer_not_open")
     best = max(areas, key=lambda a: len(kids(a)))
     strips = [_strip(s) for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
-    # Some Logic releases leave the mixer mute button at "aus" even after AXPress.
-    try:
-        headers = tracks(name)["tracks"]
-    except LogicError as exc:
-        if str(exc) != "track_list_not_visible":
-            raise
-        headers = []
-    names = [s["name"] for s in strips]
-    for number, item in enumerate(strips, 1):
-        header = _matching_header(headers, names, number, item["name"])
-        if header and type(header["mute"]) is bool:
-            item["mute"] = header["mute"]
     # Faders follow automation and controller data: compare two readings only at one position.
     now = transport(project)
     return {"project": name, "playhead": {k: now.get(k) for k in ("bar", "beat", "playing")},

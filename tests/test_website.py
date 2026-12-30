@@ -151,7 +151,9 @@ class Bot(unittest.TestCase):
             self.assertEqual(len(opened), len(set(opened)))
             again = site.report(site.load(REFERENCE, root))
             levels = {f["funktion"]: f["stufe"] for f in again["funktionen"]}
-            self.assertEqual(levels["anzeigen.liste"], "live")
+            self.assertFalse(result["funktionsnachweis"])
+            self.assertEqual(result["basis"], "simulated")
+            self.assertEqual(levels["anzeigen.liste"], "entwurf")
             self.assertEqual(levels["anzeige.neu"], "entwurf")
             self.assertFalse(again["abgenommen"])
 
@@ -162,7 +164,10 @@ class Bot(unittest.TestCase):
             missing = Fake(loaded, **{"anzeige.ausfuellen": {"ok": False, "hinweis": "weg"}})
             self.assertFalse(webbot.check(loaded, missing, "e1")["bestanden"])
             rows = {f["funktion"]: f for f in site.report(loaded)["funktionen"]}
-            self.assertEqual(rows["anzeige.ausfuellen"]["gescheitert"], ["live"])
+            self.assertEqual(rows["anzeige.ausfuellen"]["gescheitert"], [])
+            observed = [b for b in loaded["belege"] if b["funktion"] == "anzeige.ausfuellen"]
+            self.assertEqual([b["bestanden"] for b in observed], [True, False])
+            self.assertTrue(all(b["basis"] == "simulated" for b in observed))
 
     def test_an_empty_list_proves_nothing(self):
         with workspace() as root:

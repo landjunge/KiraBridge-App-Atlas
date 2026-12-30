@@ -3,6 +3,7 @@
 A surface card is the layout a card layer may refer to. It holds names, meanings and relative
 places, never values, addresses with numbers or a place that may be clicked unseen."""
 
+import math
 import re
 
 from .schema import ident, keys, need, text
@@ -16,7 +17,8 @@ HOST = re.compile(rf"{LABEL}(?:\.{LABEL})*(?::\d{{1,5}})?")
 
 
 def number(value, where, low=None):
-    need(type(value) in (int, float) and (low is None or value >= low), f"{where}: number")
+    need(type(value) in (int, float) and math.isfinite(value)
+         and (low is None or value >= low), f"{where}: number")
 
 
 def validate(card):
