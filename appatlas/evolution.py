@@ -13,8 +13,11 @@ from .schema import digest, need
 VERSION = "kb-learning-cycle/1"
 
 
-def corpus(dist, sites):
-    from kirabridge.appcards import search
+def corpus(dist, sites, *, descriptions_only=False):
+    if descriptions_only:
+        from . import search
+    else:
+        from kirabridge.appcards import search
 
     rows, pairs, offered, probes = {}, {}, [], []
     for system in schema.PLATFORMS:
@@ -51,10 +54,15 @@ def corpus(dist, sites):
                     and data["card"]["package_sha256"] == item["sha256"],
                     "stale search companion",
                 )
-            meta = search.enrichment(card, data)
+            if descriptions_only:
+                meta = {a["id"]: a for a in data.get("actions", [])}
+            else:
+                meta = search.enrichment(card, data)
             docs = []
             for action in card["actions"]:
-                doc = search.document(card, action, meta.get(action["id"], {}))
+                entry = meta.get(action["id"], {})
+                doc = ({"action": action, "entry": entry, "title": entry.get("title", {})}
+                       if descriptions_only else search.document(card, action, entry))
                 docs.append(doc)
                 row = refinement.desktop(item, doc)
                 key = row["key"]

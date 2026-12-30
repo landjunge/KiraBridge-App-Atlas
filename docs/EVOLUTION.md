@@ -49,7 +49,9 @@ Die Prüfsätze enthalten Plattform, gegebenenfalls App oder Website, eine bewus
 
 Bei einem bekannten Fehlgriff darf das System einen passenden Ausdruck aus dem kontrollierten Wortschatz der Zielaktion übernehmen. Jede so geänderte Aktion muss bei mindestens einer beschrifteten Nutzeraufgabe auf Platz eins vorrücken. Beim Vergleich mit Grundindex und vorheriger gültiger Ergänzung werden Rückschritte und neue falsche Antworten auf Negativfälle verworfen. Ein Treffer ändert keine Berechtigung. Neue Karten ohne geeignetes Nutzerbeispiel erhalten Vertrags- und Strukturprüfungen, jedoch keinen behaupteten Gewinn für natürliche Sprache. Fehlende Einträge und unbekannte Objekte müssen gezielt ergänzt werden. Der Roboter lernt mit jedem Aufruf aus den übergebenen Ergebnissen. Er betreibt keinen Hintergrunddienst.
 
-## Messergebnisse vom 30. Dezember 2026
+## Frühere Messergebnisse vom 30. Dezember 2026
+
+Der spätere [Bestandsabgleich](CONTRACT-COVERAGE.md) erklärt die 15 offenen Ergebnisse dieses Laufs und weist die heutigen Lücken je Funktion aus. Die folgenden Zahlen gehören weiterhin zum damaligen Stand.
 
 [Einzelergebnisse und Prüfsummen](../evidence/evolution-20261230.json) beziehen sich auf Atlas `70bde508` mit der lokalen Erweiterung und den KiraBridge-Vergleich `b934f009` gegen [5335478b](https://github.com/landjunge/KiraBridge/commit/5335478b5ae3e0bf5206a4c7235c927a22ecbd61). Die öffentliche Sammlung umfasst 1.166 macOS-Aktionen, 23 Windows-Aktionen und 125 Webfunktionen. Alle erhielten Verträge. Von 339 ursprünglich untypisierten Wertergebnissen konnten 324 fachlich abgeleitet werden. 15 blieben ungeklärt. Die vorgeschlagenen Typen beschreiben den fachlichen Wert. Ein neuer Abgleich der tatsächlichen Rückgabedaten steht aus. Insgesamt weisen 1.075 Verträge mindestens eine Lücke aus, darunter 502 Fälle zur genauen Bedeutung von Ausgabedateien.
 

@@ -1,6 +1,6 @@
 """Apple events, application adapters and file tools have different target lifetimes."""
 
-from . import core
+from . import core, inputs, properties
 
 # Semantic types. A native adapter may encode dates or identifiers differently.
 BOOLEAN = {
@@ -95,6 +95,8 @@ def _property(c, app, cls, prop):
             output.update(value_type="calendar_day", timezone="local_calendar",
                           basis="date_without_time")
             core.terms(c, "Fälligkeit ohne Uhrzeit", "all-day due date")
+            c["lookup"] = {"de": "Fälligkeitstag"}
+            core.terms(c, "Fälligkeitstag")
         elif prop == "due date":
             core.terms(c, "Fälligkeitszeitpunkt mit Uhrzeit", "due date and time")
         if "due date" in prop:
@@ -121,6 +123,7 @@ def _property(c, app, cls, prop):
     elif prop in {"id", "uid", "container", "parent"}:
         output["value_type"] = "object_id"
     c["result"] = output
+    properties.describe(c, app, cls, prop)
 
 
 def _apple_event(c, app, route):
@@ -133,6 +136,7 @@ def _apple_event(c, app, route):
                       "remove": "remove_membership", "add": "add_membership"}.get(command, command)
     before.append("verify_apple_events_permission")
     _reference(c, app, route)
+    inputs.apple(c, app, cls, prop)
     if "name" in c["inputs"]:
         c["inputs"]["name"]["format"] = "object_name"
     if app in ("com.apple.iCal", "com.apple.reminders"):
@@ -145,8 +149,13 @@ def _apple_event(c, app, route):
         core.result(c, "value", "boolean", missing="distinguish_absent_from_access_failure")
         after.append("independent_object_lookup")
     elif command == "make":
-        if c["result"]["kind"] == "unknown":
-            core.result(c, "value")
+        if app == "com.apple.mail" and cls == "to recipient":
+            core.result(c, "state_change", "draft_recipient", source="apps/mail.py")
+            before.append("snapshot_draft_recipient_addresses")
+            after.append("same_draft_has_requested_recipient_added_once")
+            properties.lookup(c, "Adressaten ergänzen", "add draft recipient")
+        else:
+            core.result(c, "value", "object_id")
         after.append("unique_new_object_in_expected_container")
     else:
         core.result(c, "state_change")
@@ -224,6 +233,8 @@ def _note_move(c):
 
 def _notes(c, op):
     before, after = c["verification"]["before"], c["verification"]["after"]
+    inputs.formats(c, {"name": "folder_name", "title": "note_title", "query": "search_text"},
+                   max_characters=500)
     if "note" in c["inputs"]:
         by = "id_or_title_fragment" if c["effect"] == "read" else "id_or_exact_title"
         core.reference(c, "note", "note", by, "account", "folder")
@@ -274,6 +285,7 @@ def _adapter(c, app, action, route):
     if adapter == "macos.notes" and app == "com.apple.Notes":
         _notes(c, op)
     elif adapter == "macos.safari" and app == "com.apple.Safari":
+        inputs.formats(c, {"query": "tab_search_text"}, max_characters=2000)
         if op in {"tabs", "find"}:
             core.result(c, "list", "tab")
         if op == "read":
@@ -285,6 +297,11 @@ def _adapter(c, app, action, route):
             c["inputs"]["url"]["format"] = "http_or_https"
         after.append("verify_tab_identity_and_url_or_confirm_closure")
     elif adapter == "macos.photos" and app == "com.apple.Photos":
+        inputs.formats(c, {"name": "album_name"})
+        if op in {"status", "asset", "album_assets"}:
+            core.result(c, "list" if op == "album_assets" else "value", "object")
+        elif op in {"album_create", "import"}:
+            core.result(c, "list" if op == "import" else "value", "object_id")
         for name in sorted(c["references"].keys() & {"id", "ids", "album"}):
             c["references"][name].update(object_class="album" if name == "album" else "asset",
                                          by="adapter_id", scope=["photo_library"])
@@ -296,7 +313,13 @@ def _adapter(c, app, action, route):
             kind, unit = {"tempo": ("number", "BPM"), "sample_rate": ("integer", "Hz"),
                           "track_count": ("integer", "count")}[op]
             core.result(c, "value", kind, unit=unit, basis="saved_project")
+        elif op in {"key", "time_signature", "missing_files", "track_list"}:
+            core.result(c, "list" if op == "track_list" else "value", "object",
+                        basis="saved_project")
     elif adapter == "macos.logic.live" and app == "com.apple.logic10":
+        inputs.formats(c, inputs.LOGIC)
+        if "level_db" in c["inputs"]:
+            c["inputs"]["level_db"]["unit"] = "dB"
         before.append("verify_accessibility_permission")
         if "project" in c["inputs"]:
             before.append("bind_open_project_and_window")
@@ -319,10 +342,61 @@ def _adapter(c, app, action, route):
         c["gaps"].append("adapter.semantics")
 
 
-def describe(c, app, action, route):
+def _file_checks(c, action, route, rule):
+    verification = c["verification"]
+    before, after = verification["before"], verification["after"]
+    verification["output_plan"] = rule
+    after.append("validate_output_against_applicable_plan_checks_and_requested_inputs")
+    if "writes_output_path" in c["side_effects"]:
+        if c["effect"] == "read":
+            # The manifest says read. Preserve the discrepancy until the route is reviewed.
+            c["safety"]["authorization"] = "resolve_output_write_before_use"
+            if route.get("stdout") == "{target}":
+                c["side_effects"].append("stdout_saved_as_new_file")
+        return
+    tool, args = route["tool"], route["args"]
+    before.append("snapshot_source_bytes_and_identity")
+    if tool == "plutil" and args == ["-convert", "xml1", "{source}"]:
+        core.result(c, "file", "file", format="xml_plist", destination="source")
+        c["side_effects"].append("replaces_original")
+        before.append("confirm_replacement_of_source")
+        after.append("same_plist_values_in_xml_at_original_path")
+    elif tool in {"bzip2", "gzip"}:
+        suffix = ".bz2" if tool == "bzip2" else ".gz"
+        if "-S" in args:
+            suffix = ".{suffix}"
+        destination = "strip_suffix" if "-d" in args else "append_suffix"
+        core.result(c, "file", "file", destination=destination, suffix=suffix)
+        c["side_effects"].append("creates_derived_file")
+        before.extend(["require_known_suffix_and_distinct_output", "destination_absent"])
+        after.append("decompressed_bytes_match_uncompressed_bytes")
+        if "-k" in args:
+            after.append("source_unchanged")
+        else:
+            c["side_effects"].append("removes_original")
+            before.append("confirm_removal_of_source")
+            after.append("old_source_absent")
+    else:
+        c["gaps"].append("effect.implicit_output")
+
+
+def describe(c, app, action, route, rule=None):
     if route["kind"] == "apple_event":
         _apple_event(c, app, route)
     elif route["kind"] == "adapter":
         _adapter(c, app, action, route)
     else:
-        core.generic(c, action, route)
+        core.generic(c, action, route, output_plan=rule)
+        if route["kind"] == "cli":
+            inputs.cli(c, route)
+            if rule:
+                _file_checks(c, action, route, rule)
+            if app == "org.blenderfoundation.blender":
+                for key in c["inputs"].keys() & {"height", "width", "depth", "radius"}:
+                    c["inputs"][key]["unit"] = "blender_unit"
+    for ref in c["references"].values():
+        if ref["lifetime"] == "unknown" and ref["by"] in {
+            "id", "adapter_id", "name", "id_or_exact_title", "id_or_title_fragment", "id_or_name"
+        }:
+            ref.update(lifetime="single_resolution_only", lifetime_basis="conservative_policy")
+            c["verification"]["before"].append("resolve_again_in_same_scope_and_compare_identity")

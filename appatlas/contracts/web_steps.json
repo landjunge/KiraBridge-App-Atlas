@@ -1,0 +1,1859 @@
+{
+  "bindings": {
+    "alibaba/alibaba.bedingungen": "cda0c34d8d37d3262b9d73886a804f32cfc461ed55eb86c841868ae2b20c7161",
+    "alibaba/alibaba.grenzen": "16f248a7f501567ddd4c0b40e8ef665e09dc1482facc32d32938e8fc79a6f390",
+    "alibaba/alibaba.oeffnen": "12f044fc9caee00e19a294523746df191437233ab057dcf2552a2c2aaee1996d",
+    "alibaba/alibaba.suchen": "a5509edf28c2e5377788af3740c28e4f576d421b801b347765775c9538ff1577",
+    "alibaba/alibaba.text": "2e1ec8f7c5ed47e9489f899dc5413b72184bfdba0c38382577efa5ee7ccab41e",
+    "aliexpress/aliexpress.bedingungen": "caa7f0db0e3b9fc09a35faa7cc52a7dd5edfa9be828de521d656caa52b0ab518",
+    "aliexpress/aliexpress.grenzen": "c97a993d66c11cf8224d58375a773f265858b602a09cf5aa15f4b540e75a57f3",
+    "aliexpress/aliexpress.oeffnen": "940c1ccea2478baab0654f3570339253854f68e6366fdfc09e73bbc31e62b1ac",
+    "aliexpress/aliexpress.suchen": "11616cf276af5979d62991f6a3e234e15bfd6a5669748c8f2a904926188db13b",
+    "aliexpress/aliexpress.text": "e05ddf9feabd1d349269bba5c1db09612938a144f744419b6bd9c517cc050748",
+    "amazon/amazon.bedingungen": "add63cafb5e45b673c4c0ebc4b01b28fecaa687db58bacc88724d44aba07b578",
+    "amazon/amazon.grenzen": "bb285adb23a81d00798f2873b4fb8d6a8813bb2e4c52dabca4ab2422b9d1ae42",
+    "amazon/amazon.oeffnen": "0af7d13fb7afd584c2185ccff567f12ed3c0568b58f3790eb6ca26806b7c1f93",
+    "amazon/amazon.suchen": "4a640ef36256d7c54c251f2784cf42a4467cfe37fd9c28f3ee4a9f7ddcbe3e7e",
+    "amazon/amazon.text": "ccd4f7cd2939bbfaa6bc286ddad7a8bc1046b210c41e4ec2b81396697eda8ff4",
+    "angebote/angebote.suchen": "1540348ff2f86d82019e68a21700d797312f52e66472404e2391c2449575ad18",
+    "backmarket/backmarket.bedingungen": "cfdbd591ecaeed9c569270f1852c6083a09647995f320c0a5bc38f7fd2d47b8a",
+    "backmarket/backmarket.grenzen": "4f9abc3b45ddc0c517738e5636d36174ea111a78386563b12470c9b305d90ec8",
+    "backmarket/backmarket.oeffnen": "290021f6444a9b87c23a16492a155b26f7d09c0b7b93a19ffa4648cb258c9f5d",
+    "backmarket/backmarket.suchen": "4d63860a6515fde410e5ebac5f88b458e4e10ad327153f993fc8cb12a218f65e",
+    "backmarket/backmarket.text": "8c6ed73fffe0b03f81eed6e6ee680bf2eaad4f9ee03a6b6bda38f3d272dbe553",
+    "buyzoxs/buyzoxs.bedingungen": "f2cf7aab7deccdd4d21659f09bc5e183512348e37b6aa0a22ef07707b4900242",
+    "buyzoxs/buyzoxs.grenzen": "1f595773edbff41ab0eed7824843dba4ad323416de7e90a17b3b27a7fdc8e4d1",
+    "buyzoxs/buyzoxs.oeffnen": "bddc4485b7ebe3a55ef4f244658b629e285a84fbf491931fa2c734809985ad5b",
+    "buyzoxs/buyzoxs.suchen": "540fafea5d0cf1f7002746be2f83e6f387756831b88ceff4e277efe8b0fe65ca",
+    "buyzoxs/buyzoxs.text": "bdbaf20d8aa4a370d9208164a864fe6bc6d06a3fd228e9466a2ad36eb3291488",
+    "discord/discord.grenzen": "8b517c7752a4c7c499501da7cdcf3ff3bc45f6bd6d9edc410a30a102fa62b6ec",
+    "discord/discord.nachricht": "5e79d75062d3f24b9ef76a922055c3d36bcf4b43a4bbbdd4ce095f18bd753a7e",
+    "discord/discord.oeffnen": "0d7d62d5cd8dde6406489675d552c3db7ad02f568acdc578610fb7fbde822c90",
+    "discord/discord.orte": "237e7675e6fab7ad94602bc36cbcadb35fba83703f87e24b2440db6bf62ffafc",
+    "discord/discord.stand": "b8850dd353b42c5af53938c63b4eddad6556eec7be02d2a2d21eac8a749f719b",
+    "ebay/ebay.gebot": "4230649183b87e4b2b858cfc4cf7b4287ae1a3a0f5b191b24bd94c2f310ed07f",
+    "ebay/ebay.grenzen": "bbe29f24a6e0ccc74e2628b880bb01bc55da6c2b71b0928f2062beb4fb003383",
+    "ebay/ebay.oeffnen": "3bddba347c3bfe1c7bb123e8ab5c67b73c284c04e48e35a97d567651d2bce0d1",
+    "ebay/ebay.suchen": "7ba0e230308705e525ada6e22643bf16bce40551413a743652bf677acf85064b",
+    "ebay/ebay.text": "bbebe66104ba8d38df44d44f38e3dc5a65417e384b50ab941d5f13c3f0543fde",
+    "ebay/ebay.uebung": "f8d2196b18158666ede2e10b1e087d0a661b93d50eee9fd1a3817b7a53a7f5b9",
+    "facebook/facebook.grenzen": "b87c0e63302bf53820ba922cae1f79aef12c356a5c57ada69ea7710e136b93e0",
+    "facebook/facebook.oeffnen": "b831b2c594db01f7e36c36d06e80b7ea351fdf7757712dab0e17b1faad3f0ceb",
+    "facebook/facebook.suchen": "206573b6e3d3787c3a64e8e4a3e4bdbe6f850bda24ec082e4e769ef69cf843c0",
+    "facebook/facebook.text": "f1850b5dbf08ee104ab5b4bb4a10a8c823aad7f34fcc66c91b4f4b6b0ea97873",
+    "github/github.entwurf": "a99dc23441fe8b9d3563b8f3a7d853c6ed2f6101dd4971b65ac972bb122227ea",
+    "github/github.grenzen": "79e9e18ccb7f8052cf245361864d15ad716d0bb8314eb2110e52a890cd09353f",
+    "github/github.lesen": "6991a6106d034c65f7f1a659949002fee3eb8091f90003d07aeb4a7fea4322fd",
+    "github/github.oeffnen": "7423eaf18ea80ad2845942e67682566114129d5f533eb38b18ddf659f78a23ce",
+    "github/github.stand": "b27ac7790bb5fc77d0371a5fde8de630c528f1e8f89e03db5d8259600bdaa7c9",
+    "github/github.suchen": "93bcc15f9da0c250519e057221ee81390b95f7e1cd6ad4263bcda189a59740d9",
+    "github/github.text": "4be21012724020c68ba7d7ca52437e1c8c4240de3dcbc8f11d8b10f16a4edc6c",
+    "instagram/instagram.grenzen": "ba042af2e1da6d9924e1cd68cfc4b1c0910e21d7b8318415a4f13243fb624f99",
+    "instagram/instagram.oeffnen": "1d3419b92263be5f90ab4f1f771ba3e1237664a68348fc0e26d2d3b19529bc1d",
+    "instagram/instagram.suchen": "1c9e77e21b0af69aa40f069c1bc8e1c08cfb1971bb7554d12ea8b18fd42bce1b",
+    "instagram/instagram.text": "88cfbab231bf364ce24b3bc1fd67c0acabbf70c5e9f799fc5ba2c75898f20d8f",
+    "kleinanzeigen/anzeige.ausfuellen": "f8442635f92f0a252fcf82d8a51d95de399408775516513df43df3b59942ab44",
+    "kleinanzeigen/anzeige.neu": "781b016ebc9050327776e95284351cde93c75883e414a582b49e8a6092214be0",
+    "kleinanzeigen/anzeigen.bearbeiten": "7845197a3890e925c062590d2fbdf65ff974d2dc72646aa7f2ebadd3b3f6a1da",
+    "kleinanzeigen/anzeigen.entfernen": "9e7341c38d431218de9e8c6ffdad34d3b95dfce8a406e7c424f5e7029080283c",
+    "kleinanzeigen/anzeigen.liste": "bd708f435a8138b3754c82983eea702351b567e06c66fe6f78b53aa6e0feef37",
+    "kleinanzeigen/anzeigen.reservieren": "4680431ed5a6a46f977d19b5de52c48290a4f175343834bdf697e19d9c06a8e3",
+    "kleinanzeigen/anzeigen.reservierung_aufheben": "fc50b4cbaaed5d3b7d6b8c37a0eeb5f06da0fd74234fede01c12839790da1ade",
+    "kleinanzeigen/anzeigen.verlaengern": "da60c2d6ecfc24c2cee069ebaa47115765f303cf681afb23ebef55bcc2b69805",
+    "kleinanzeigen/entwurf.verwalten": "61aa63761313156370d3f7cc862b162583d0ef4e6c5af942d5b4346ce16cd9d3",
+    "kleinanzeigen/entwurf.vorschau": "a1e7282ae84ae9ba02b2d58fbc312fdcfd0a50c7338a3314a071cd1f63dd9e36",
+    "kleinanzeigen/nachrichten.antworten": "48cbccf6cc5679c3eae3c025c3abb7f36246423cdbb7310f85ed89dbeb027263",
+    "kleinanzeigen/nachrichten.lesen": "8358de07f4fe4f8dc6f2684a0b1fe9b1b93512aab5014ed7d0280d433a5613a3",
+    "kleinanzeigen/schablone.karte": "e085a1488a2434932d728fa78b1f634dcd207600f4e3f73c8c276901a4dc0b6d",
+    "kleinanzeigen/schablone.schalten": "c6d7023fba661974900c58cb0d519f4bc617e8a4c857d8584162a3b359dfa3da",
+    "kleinanzeigen/schablone.stand": "5bed4f5383e07072f0570944b8254729cb5312c60ff71780ed1fbf3bdd2e7176",
+    "kleinanzeigen/suche.schnaeppchen": "8ceeb36e6c031c43d4432aef100c553fc45a9a62c48dcbb31d35d270817aee17",
+    "kleinanzeigen/suche.treffer": "105f48fdfa0ade8d23b8fc8dd69391e9ef5fe1135f5374fe975794a97da24e44",
+    "kleinanzeigen/suche.verwalten": "c56f043b0ef9e8699e6af681c2e9db7a97ed498a0d880804d837d9e3ea5146d4",
+    "lapstore/lapstore.bedingungen": "f3ae5acf52796554af51ce34dd0ed8b197f4a3d14e0b34a75938308b5dc79096",
+    "lapstore/lapstore.grenzen": "f6c4f3b3ff6d1182683e95ae8249a6a070d52409e73d0cbe870831749095b6b4",
+    "lapstore/lapstore.oeffnen": "35b6c54bedc7b8c1266b1abac4418018b2f787a16585702adb0eb0002a11df8b",
+    "lapstore/lapstore.suchen": "e3d2245a579c46e377f3fcb791542cd9442704339675f7c75f4952dd8b4a63a9",
+    "lapstore/lapstore.text": "89d0083efecd9d16a526ce06943c47d4524d994d85b36dc08fad629c5a7d5aa6",
+    "linkedin/linkedin.grenzen": "213524ad169f9209259d4795a9f2eb4832a8609444d10629fb88968c9862544b",
+    "linkedin/linkedin.oeffnen": "b463da620d4a0a04562ef47a107dee46084bc91cee7f364b2f2a58a421b83c91",
+    "linkedin/linkedin.stand": "38551571d281dcb7b438e01254c2739939366c612f9a08ba3c582797b4987f3d",
+    "linkedin/linkedin.suchen": "273a190bd80c9cdb092e2e887dd67ce7718eaca753735aa6a365875d2380fa78",
+    "linkedin/linkedin.text": "bd8a7886c60bda9066f6bbe974c4ae3445e70e7827e5470bf497625058d8dc79",
+    "openrouter/openrouter.grenzen": "e32525ac7deabd8546911bb403e19a919ba4b9320e7026c2e8b26a0de5001f6d",
+    "openrouter/openrouter.kosten": "e68243e5d53e12369c6dab4db05ada80f239996d4857950d572d90267dc3d243",
+    "openrouter/openrouter.modelle": "397e4cc6b9133cadcd5d2cd8db649125aabc5d51711058f5d94ad5b99610f588",
+    "openrouter/openrouter.oeffnen": "adbdca1e99c74a29fd515944f7e9c915b060c1063244ace3765d3e9d750d8ad2",
+    "openrouter/openrouter.suchen": "826e2162a6ade4d64771d7004cabe17fb2975f1606d57c64ccc61714f57455c0",
+    "openrouter/openrouter.text": "5b77ff95ab88aa00b4787ea6287fb8ff8cc31411e3cbdc74d1d32facae288f09",
+    "quoka/quoka.grenzen": "a13b6c67258a239c6cb11236b67bac0992a8ef82206cd3a8c71a3a87a87de4ee",
+    "quoka/quoka.oeffnen": "d167c2fed7f69c62d3c3c8c973b440be24d2bd1dc9f79e01aeb7d8f4133326c6",
+    "quoka/quoka.suchen": "2503fe799fdf5435f3f38b57d4c5636f62468374f4ee75ee1679e814a852f16f",
+    "quoka/quoka.text": "6879e87adac4c492de2686a8787525a0f0f973ce36cba819bfb10a24c54da78d",
+    "rebuy/rebuy.bedingungen": "3c18ff04eabca1539f279c76f54bf25366430b0f91e5e0a6b765b444611d70f5",
+    "rebuy/rebuy.grenzen": "fff00e54b5d84b2a1123532917295c64bedd304254e8cf041a2728a30a0c2d6f",
+    "rebuy/rebuy.oeffnen": "a4901aef1a6fed9498f5bfcf65e983adceb1491700c90964d479a2c494ace485",
+    "rebuy/rebuy.suchen": "65a0454e21d94a0981a321fd3f489dae819f81eb39afbc3b61b16a9f33c7dd85",
+    "rebuy/rebuy.text": "ccece3e793c8abe3fa418f4e65e3672b68c1c115755bec6406bae2ae6092cd34",
+    "reddit/reddit.entwurf": "a9b5e5bcbf8a3fb9d64e10db8642c33da02cb219b2284451bba8d53115fdf60c",
+    "reddit/reddit.grenzen": "18bad429681567abea4891f7a7fa69bb3f77a5790aef97bed199941ab5d8eee7",
+    "reddit/reddit.oeffnen": "f773b6eca977606f45f6e07cf7cc61ef999aafdcbffbc98ad4ac7aa60dec353a",
+    "reddit/reddit.stand": "ace7464fe3fe8b30e62a76f8a134c9dca03a6d84fc849fa979ee0d84a0799492",
+    "reddit/reddit.suchen": "53de92898e04b390f0012cc7a139a33ca4c49eb9afb8121ffa57ededb5137bfe",
+    "reddit/reddit.text": "ef492cd156d2b1145ae3b66ae448c35003ae2a1b605a7e0e66f7dfdbbe565eb8",
+    "refurbed/refurbed.bedingungen": "29088fa4ccdb340fc77a12d26011cf60f9548add30884a7faaae5fadd24aa891",
+    "refurbed/refurbed.grenzen": "3dd5c4c453d3b8b576aa8320d91ba785a7a219af2ef11c45f574df229849f597",
+    "refurbed/refurbed.oeffnen": "a6f7bd6f80a57b31e109f73ace92688acbdc005f51186b9702d097a159f4d0f2",
+    "refurbed/refurbed.suchen": "9a1a88ff955f967c7b3a8c552376eef6b021218b75d01a16dff0419c12d48cd3",
+    "refurbed/refurbed.text": "64413e6f4338e8401c8bd0a1fd144ae510f32e800db24a2b264b4119d43d4b38",
+    "reverb/reverb.grenzen": "70c85a49258a65892760e7d6acb47408584c2477ba8c6913bcff4d98e2e416c8",
+    "reverb/reverb.oeffnen": "d50c7523558f5815928eac9938f70bb8dda329f0d5ecedaf06c5d4c38a2ed66c",
+    "reverb/reverb.suchen": "1844511c13a64231559e020633a57aeff1203bae5bd0c2e619cf7cbfce5991b5",
+    "reverb/reverb.text": "16e0b22045026feb6fabac2ab7e85ab20a7b4e642b57f2fb7a111fa4450ada4b",
+    "suno/suno.grenzen": "907988020d110d118c7478b6547ee6419fffed7f98779c83b8eba9583775b7c0",
+    "suno/suno.oeffnen": "e3a1d4c534e62526a2523018dd758f1427da93d7a4a222235fa5455041d9fe28",
+    "suno/suno.text": "0191d53b2b1f46157ea60d13f8fe6beeb1944c58d23e490e4bebb2c0d0d1e800",
+    "telegram/telegram.entwurf": "ba6f482c85e76ec1ace195547cc452880cd4f4189cd99425b07eecb312381360",
+    "telegram/telegram.grenzen": "26958bfc451048c15d68ed3cc699fbd27faedb950308f901ac52f06b30f71dd0",
+    "telegram/telegram.oeffnen": "2e2790579b04874e95cc00c9854f553a8ad2dd2d1bc6430ecb6e29497dff1c15",
+    "telegram/telegram.text": "60cef5521d23894b28eaec5b267dee0ff4911f6425734b3aa3147e5d7e638d76",
+    "tiktok/tiktok.grenzen": "a27d5013b412aa0c5aa8b9f7516a0e2b12942a00a4e69ad32ee892939720a29e",
+    "tiktok/tiktok.oeffnen": "406856bac581fd0e2cf8749eea59ec579ef1cf3311d02098ebb11f0ff4250bd9",
+    "tiktok/tiktok.suchen": "f56d5795ff8df9e3945dae416b66763480a3f3860437acc2bdd97f1ed9b77bb4",
+    "tiktok/tiktok.text": "e9347b3eb859f77c66dbb8e928980b1fd38ce284073494cd928a2dc283561478",
+    "youtube/youtube.grenzen": "ce8dbc14eaa4442a5caf5fdc76b0108eff26804c402ad387e45ba9bdf84dc8e6",
+    "youtube/youtube.oeffnen": "f0b1e333ad4ec2e87dc87a49a7451d325e64ded48f5bf1fcf49effc8356afca0",
+    "youtube/youtube.suchen": "9952357bae7c28ac5126232360a8434fede9eb1285e1fbed808688626b209b77",
+    "youtube/youtube.text": "e34e7b6a378eee8dfb41d9f5046215dacfa1eb43ecc5934d5c5a288306a3ccc4"
+  },
+  "steps": {
+    "alibaba.bedingungen": {
+      "effect": "lesen",
+      "id": "alibaba.bedingungen",
+      "inputs": {}
+    },
+    "alibaba.grenzen": {
+      "effect": "lesen",
+      "id": "alibaba.grenzen",
+      "inputs": {}
+    },
+    "alibaba.oeffnen": {
+      "effect": "bedienen",
+      "id": "alibaba.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, bestellungen, nachrichten, warenkorb oder ein Link von Alibaba; leer = start",
+          "required": false
+        }
+      }
+    },
+    "alibaba.suchen": {
+      "effect": "bedienen",
+      "id": "alibaba.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "alibaba.text": {
+      "effect": "bedienen",
+      "id": "alibaba.text",
+      "inputs": {
+        "art": {
+          "meaning": "anfrage, nachricht; leer = anfrage",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "aliexpress.bedingungen": {
+      "effect": "lesen",
+      "id": "aliexpress.bedingungen",
+      "inputs": {}
+    },
+    "aliexpress.grenzen": {
+      "effect": "lesen",
+      "id": "aliexpress.grenzen",
+      "inputs": {}
+    },
+    "aliexpress.oeffnen": {
+      "effect": "bedienen",
+      "id": "aliexpress.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, bestellungen, warenkorb, nachrichten, hilfe oder ein Link von AliExpress; leer = start",
+          "required": false
+        }
+      }
+    },
+    "aliexpress.suchen": {
+      "effect": "bedienen",
+      "id": "aliexpress.suchen",
+      "inputs": {
+        "hoechstens": {
+          "meaning": "höchster Preis in der Währung, die AliExpress dem Menschen zeigt",
+          "required": false
+        },
+        "mindestens": {
+          "meaning": "kleinster Preis",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "aliexpress.text": {
+      "effect": "bedienen",
+      "id": "aliexpress.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "amazon.bedingungen": {
+      "effect": "lesen",
+      "id": "amazon.bedingungen",
+      "inputs": {}
+    },
+    "amazon.grenzen": {
+      "effect": "lesen",
+      "id": "amazon.grenzen",
+      "inputs": {}
+    },
+    "amazon.oeffnen": {
+      "effect": "bedienen",
+      "id": "amazon.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, retourenkauf, bestellungen, warenkorb, wunschliste, nachrichten, hilfe, zustande, renewed oder ein Link von Amazon; leer = start",
+          "required": false
+        }
+      }
+    },
+    "amazon.suchen": {
+      "effect": "bedienen",
+      "id": "amazon.suchen",
+      "inputs": {
+        "bereich": {
+          "meaning": "retourenkauf, b-ware; leer = alles",
+          "required": false
+        },
+        "hoechstens": {
+          "meaning": "höchster Preis in Euro",
+          "required": false
+        },
+        "mindestens": {
+          "meaning": "kleinster Preis in Euro",
+          "required": false
+        },
+        "sortierung": {
+          "meaning": "preis, neu; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "amazon.text": {
+      "effect": "bedienen",
+      "id": "amazon.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "anfragen.lesen": {
+      "effect": "bedienen",
+      "id": "anfragen.lesen",
+      "inputs": {
+        "anfrage": {
+          "meaning": "Kennung aus anfragen.liste",
+          "required": true
+        }
+      }
+    },
+    "anfragen.liste": {
+      "effect": "lesen",
+      "id": "anfragen.liste",
+      "inputs": {}
+    },
+    "angebote.suchen": {
+      "effect": "lesen",
+      "id": "angebote.suchen",
+      "inputs": {
+        "ausschluss": {
+          "meaning": "Wörter, die nicht vorkommen dürfen, durch Komma getrennt",
+          "required": false
+        },
+        "maengel": {
+          "meaning": "keine, optisch (nur Gebrauchsspuren) oder alle; leer = optisch",
+          "required": false
+        },
+        "marktradar": {
+          "meaning": "ja = Importzeilen bzw. privat eingerichteter MarketRadar-Kanal; nein = kein Import",
+          "required": false
+        },
+        "preis_bis": {
+          "meaning": "höchster Preis in Euro einschließlich Versand",
+          "required": false
+        },
+        "quellen": {
+          "meaning": "Marktplätze durch Komma getrennt; leer = alle",
+          "required": false
+        },
+        "suche": {
+          "meaning": "nur das Produkt, z. B. iPhone oder ThinkPad T14",
+          "required": true
+        }
+      }
+    },
+    "antwort.entwerfen": {
+      "effect": "schreiben",
+      "id": "antwort.entwerfen",
+      "inputs": {
+        "antwort": {
+          "meaning": "vorhandenen Entwurf ersetzen, z. B. a1",
+          "required": false
+        },
+        "text": {
+          "meaning": "Antworttext",
+          "required": true
+        }
+      }
+    },
+    "antwort.senden": {
+      "effect": "freigabe",
+      "id": "antwort.senden",
+      "inputs": {
+        "antwort": {
+          "meaning": "z. B. a1",
+          "required": true
+        }
+      }
+    },
+    "anzeige.ausfuellen": {
+      "effect": "bedienen",
+      "id": "anzeige.ausfuellen",
+      "inputs": {
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        },
+        "neu": {
+          "meaning": "true: ein schon beschriebenes Formular verwerfen und frisch öffnen",
+          "required": false
+        }
+      }
+    },
+    "anzeige.veroeffentlichen": {
+      "effect": "freigabe",
+      "id": "anzeige.veroeffentlichen",
+      "inputs": {
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        }
+      }
+    },
+    "anzeigen.bearbeiten": {
+      "effect": "bedienen",
+      "id": "anzeigen.bearbeiten",
+      "inputs": {
+        "anzeige": {
+          "meaning": "Nummer aus anzeigen.liste",
+          "required": true
+        }
+      }
+    },
+    "anzeigen.entfernen": {
+      "effect": "freigabe",
+      "id": "anzeigen.entfernen",
+      "inputs": {
+        "anzeige": {
+          "meaning": "Nummer",
+          "required": true
+        }
+      }
+    },
+    "anzeigen.liste": {
+      "effect": "lesen",
+      "id": "anzeigen.liste",
+      "inputs": {
+        "zustand": {
+          "meaning": "z. B. aktiv oder reserviert",
+          "required": false
+        }
+      }
+    },
+    "anzeigen.reservieren": {
+      "effect": "freigabe",
+      "id": "anzeigen.reservieren",
+      "inputs": {
+        "anzeige": {
+          "meaning": "Nummer",
+          "required": true
+        }
+      }
+    },
+    "anzeigen.reservierung_aufheben": {
+      "effect": "freigabe",
+      "id": "anzeigen.reservierung_aufheben",
+      "inputs": {
+        "anzeige": {
+          "meaning": "Nummer",
+          "required": true
+        }
+      }
+    },
+    "anzeigen.verlaengern": {
+      "effect": "freigabe",
+      "id": "anzeigen.verlaengern",
+      "inputs": {
+        "anzeige": {
+          "meaning": "Nummer",
+          "required": true
+        }
+      }
+    },
+    "backmarket.bedingungen": {
+      "effect": "lesen",
+      "id": "backmarket.bedingungen",
+      "inputs": {}
+    },
+    "backmarket.grenzen": {
+      "effect": "lesen",
+      "id": "backmarket.grenzen",
+      "inputs": {}
+    },
+    "backmarket.oeffnen": {
+      "effect": "bedienen",
+      "id": "backmarket.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, zustande, garantie, verkaufen, hilfe oder ein Link von Back Market; leer = start",
+          "required": false
+        }
+      }
+    },
+    "backmarket.suchen": {
+      "effect": "bedienen",
+      "id": "backmarket.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "backmarket.text": {
+      "effect": "bedienen",
+      "id": "backmarket.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "buyzoxs.bedingungen": {
+      "effect": "lesen",
+      "id": "buyzoxs.bedingungen",
+      "inputs": {}
+    },
+    "buyzoxs.grenzen": {
+      "effect": "lesen",
+      "id": "buyzoxs.grenzen",
+      "inputs": {}
+    },
+    "buyzoxs.oeffnen": {
+      "effect": "bedienen",
+      "id": "buyzoxs.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, notebooks, macbooks, macbook pro, vorteile, agb, refurbishing oder ein Link von buyZOXS; leer = start",
+          "required": false
+        }
+      }
+    },
+    "buyzoxs.suchen": {
+      "effect": "bedienen",
+      "id": "buyzoxs.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "buyzoxs.text": {
+      "effect": "bedienen",
+      "id": "buyzoxs.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "discord.grenzen": {
+      "effect": "lesen",
+      "id": "discord.grenzen",
+      "inputs": {}
+    },
+    "discord.merken": {
+      "effect": "schreiben",
+      "id": "discord.merken",
+      "inputs": {
+        "link": {
+          "meaning": "Discord-Link des Kanals oder Servers",
+          "required": true
+        },
+        "name": {
+          "meaning": "wie der Mensch den Ort nennt, z. B. Community Ankündigungen",
+          "required": true
+        }
+      }
+    },
+    "discord.nachricht": {
+      "effect": "bedienen",
+      "id": "discord.nachricht",
+      "inputs": {
+        "ort": {
+          "meaning": "gemerkter Name oder Link; wird geöffnet. Leer = nichts öffnen",
+          "required": false
+        },
+        "teil": {
+          "meaning": "bei langem Text: welcher Teil in die Zwischenablage soll, ab 1",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text der Nachricht",
+          "required": true
+        }
+      }
+    },
+    "discord.oeffnen": {
+      "effect": "bedienen",
+      "id": "discord.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "gemerkter Name oder Discord-Link; leer = Startseite mit Freunden und Direktnachrichten",
+          "required": false
+        }
+      }
+    },
+    "discord.orte": {
+      "effect": "lesen",
+      "id": "discord.orte",
+      "inputs": {}
+    },
+    "discord.stand": {
+      "effect": "lesen",
+      "id": "discord.stand",
+      "inputs": {}
+    },
+    "discord.vergessen": {
+      "effect": "schreiben",
+      "id": "discord.vergessen",
+      "inputs": {
+        "ort": {
+          "meaning": "Name oder Kennung aus discord.orte",
+          "required": true
+        }
+      }
+    },
+    "ebay.gebot_aendern": {
+      "effect": "schreiben",
+      "id": "ebay.gebot_aendern",
+      "inputs": {
+        "auftrag": {
+          "meaning": "Kennung aus ebay.gebote, z. B. b1",
+          "required": true
+        },
+        "ende": {
+          "meaning": "neues Auktionsende",
+          "required": false
+        },
+        "hoechstgebot": {
+          "meaning": "neues Limit in Euro",
+          "required": false
+        },
+        "sekunden_vorher": {
+          "meaning": "neuer Vorlauf, 20 bis 3600",
+          "required": false
+        },
+        "versand": {
+          "meaning": "neue Versandkosten in Euro",
+          "required": false
+        }
+      }
+    },
+    "ebay.gebot_planen": {
+      "effect": "schreiben",
+      "id": "ebay.gebot_planen",
+      "inputs": {
+        "artikel": {
+          "meaning": "Artikelnummer oder Artikellink",
+          "required": true
+        },
+        "ende": {
+          "meaning": "Auktionsende laut Artikelseite, z. B. 2026-12-31 20:15:30",
+          "required": true
+        },
+        "hoechstgebot": {
+          "meaning": "Limit des Menschen in Euro ohne Versand, z. B. 25,50; nie selbst festlegen",
+          "required": true
+        },
+        "name": {
+          "meaning": "kurze Bezeichnung des Artikels",
+          "required": false
+        },
+        "sekunden_vorher": {
+          "meaning": "wie lange vor dem Ende, 20 bis 3600; leer = 90",
+          "required": false
+        },
+        "versand": {
+          "meaning": "Versandkosten in Euro laut Artikelseite, 0 = kostenlos",
+          "required": false
+        }
+      }
+    },
+    "ebay.gebot_stoppen": {
+      "effect": "schreiben",
+      "id": "ebay.gebot_stoppen",
+      "inputs": {
+        "auftrag": {
+          "meaning": "Kennung aus ebay.gebote, z. B. b1",
+          "required": true
+        }
+      }
+    },
+    "ebay.gebote": {
+      "effect": "lesen",
+      "id": "ebay.gebote",
+      "inputs": {}
+    },
+    "ebay.grenzen": {
+      "effect": "lesen",
+      "id": "ebay.grenzen",
+      "inputs": {}
+    },
+    "ebay.oeffnen": {
+      "effect": "bedienen",
+      "id": "ebay.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, mein, beobachtet, gebote, kaeufe, verkaeufe, gespeichert, nachrichten, verkaufen, Artikelnummer oder Artikellink; leer = Startseite",
+          "required": false
+        }
+      }
+    },
+    "ebay.suchen": {
+      "effect": "bedienen",
+      "id": "ebay.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "auktion oder sofortkauf; leer = beides",
+          "required": false
+        },
+        "preis_ab": {
+          "meaning": "niedrigster Preis in Euro",
+          "required": false
+        },
+        "preis_bis": {
+          "meaning": "höchster Preis in Euro",
+          "required": false
+        },
+        "sortierung": {
+          "meaning": "endet (bald endende zuerst), preis (mit Versand, günstigste zuerst) oder neueste",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird, z. B. Lego Technic 8880",
+          "required": true
+        },
+        "zustand": {
+          "meaning": "neu oder gebraucht; leer = alles",
+          "required": false
+        }
+      }
+    },
+    "ebay.text": {
+      "effect": "bedienen",
+      "id": "ebay.text",
+      "inputs": {
+        "art": {
+          "meaning": "titel (höchstens 80 Zeichen), beschreibung oder nachricht; leer = beschreibung",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "ebay.uebung": {
+      "effect": "schreiben",
+      "id": "ebay.uebung",
+      "inputs": {
+        "dauer": {
+          "meaning": "Sekunden bis zum Ende, 15 bis 600; leer = 60",
+          "required": false
+        },
+        "gegner": {
+          "meaning": "Höchstgebot eines erfundenen Mitbietenden in Euro; leer = vier Fünftel des Limits",
+          "required": false
+        },
+        "hoechstgebot": {
+          "meaning": "Limit in Euro, z. B. 25,50",
+          "required": true
+        },
+        "sekunden_vorher": {
+          "meaning": "wie lange vor dem Ende geboten wird, 2 bis 60; leer = 10",
+          "required": false
+        }
+      }
+    },
+    "entwurf.aendern": {
+      "effect": "schreiben",
+      "id": "entwurf.aendern",
+      "inputs": {
+        "art": {
+          "meaning": "Angebot | Gesuch",
+          "required": false
+        },
+        "beschreibung": {
+          "meaning": "Text der Anzeige",
+          "required": false
+        },
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        },
+        "fotos": {
+          "meaning": "Liste ganzer Pfade oder ein Ordner; das erste ist das Titelbild",
+          "required": false
+        },
+        "kategorie": {
+          "meaning": "Weg wie auf der Seite: 'Elektronik > Audio & Hifi'",
+          "required": false
+        },
+        "ort": {
+          "meaning": "Ort oder Stadtteil",
+          "required": false
+        },
+        "plz": {
+          "meaning": "fünf Ziffern",
+          "required": false
+        },
+        "preis": {
+          "meaning": "ganze Euro",
+          "required": false
+        },
+        "preisart": {
+          "meaning": "Festpreis | VB | Zu verschenken",
+          "required": false
+        },
+        "status": {
+          "meaning": "'entwurf' gibt einen Entwurf nach unklarem Ausgang wieder frei",
+          "required": false
+        },
+        "titel": {
+          "meaning": "höchstens 65 Zeichen",
+          "required": false
+        },
+        "versand": {
+          "meaning": "Versand möglich | Nur Abholung",
+          "required": false
+        },
+        "zustand": {
+          "meaning": "Neu | Sehr Gut | Gut | In Ordnung | Defekt",
+          "required": false
+        }
+      }
+    },
+    "entwurf.anlegen": {
+      "effect": "schreiben",
+      "id": "entwurf.anlegen",
+      "inputs": {
+        "art": {
+          "meaning": "Angebot | Gesuch",
+          "required": false
+        },
+        "beschreibung": {
+          "meaning": "Text der Anzeige",
+          "required": false
+        },
+        "fotos": {
+          "meaning": "Liste ganzer Pfade oder ein Ordner; das erste ist das Titelbild",
+          "required": false
+        },
+        "kategorie": {
+          "meaning": "Weg wie auf der Seite: 'Elektronik > Audio & Hifi'",
+          "required": false
+        },
+        "ort": {
+          "meaning": "Ort oder Stadtteil",
+          "required": false
+        },
+        "plz": {
+          "meaning": "fünf Ziffern",
+          "required": false
+        },
+        "preis": {
+          "meaning": "ganze Euro",
+          "required": false
+        },
+        "preisart": {
+          "meaning": "Festpreis | VB | Zu verschenken",
+          "required": false
+        },
+        "titel": {
+          "meaning": "höchstens 65 Zeichen",
+          "required": true
+        },
+        "versand": {
+          "meaning": "Versand möglich | Nur Abholung",
+          "required": false
+        },
+        "zustand": {
+          "meaning": "Neu | Sehr Gut | Gut | In Ordnung | Defekt",
+          "required": false
+        }
+      }
+    },
+    "entwurf.lesen": {
+      "effect": "lesen",
+      "id": "entwurf.lesen",
+      "inputs": {
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        }
+      }
+    },
+    "entwurf.liste": {
+      "effect": "lesen",
+      "id": "entwurf.liste",
+      "inputs": {
+        "status": {
+          "meaning": "entwurf, eingereicht, unklar, online",
+          "required": false
+        }
+      }
+    },
+    "entwurf.loeschen": {
+      "effect": "schreiben",
+      "id": "entwurf.loeschen",
+      "inputs": {
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        }
+      }
+    },
+    "entwurf.vorschau": {
+      "effect": "bedienen",
+      "id": "entwurf.vorschau",
+      "inputs": {
+        "entwurf": {
+          "meaning": "z. B. e1",
+          "required": true
+        }
+      }
+    },
+    "facebook.grenzen": {
+      "effect": "lesen",
+      "id": "facebook.grenzen",
+      "inputs": {}
+    },
+    "facebook.oeffnen": {
+      "effect": "bedienen",
+      "id": "facebook.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: seite: der Name aus der Adresse der Seite",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, nachrichten, benachrichtigungen, profil, seiten, business, planer, gruppen, veranstaltungen, marketplace, gespeichert, aktivitaten, einstellungen, hilfe, storungen, seite oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "facebook.suchen": {
+      "effect": "bedienen",
+      "id": "facebook.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "beitrage, personen, seiten, gruppen, videos, veranstaltungen; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "facebook.text": {
+      "effect": "bedienen",
+      "id": "facebook.text",
+      "inputs": {
+        "art": {
+          "meaning": "beitrag, kommentar, nachricht, bio; leer = beitrag",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "freigabe.stand": {
+      "effect": "lesen",
+      "id": "freigabe.stand",
+      "inputs": {
+        "freigabe": {
+          "meaning": "z. B. g1",
+          "required": true
+        }
+      }
+    },
+    "github.entwurf": {
+      "effect": "bedienen",
+      "id": "github.entwurf",
+      "inputs": {
+        "text": {
+          "meaning": "Beschreibung in Markdown",
+          "required": false
+        },
+        "titel": {
+          "meaning": "Titel des Issues",
+          "required": true
+        },
+        "ziel": {
+          "meaning": "das Repository als besitzer/name",
+          "required": true
+        }
+      }
+    },
+    "github.grenzen": {
+      "effect": "lesen",
+      "id": "github.grenzen",
+      "inputs": {}
+    },
+    "github.lesen": {
+      "effect": "lesen",
+      "id": "github.lesen",
+      "inputs": {
+        "art": {
+          "meaning": "überblick, issues, pull requests, releases; leer = überblick",
+          "required": false
+        },
+        "repository": {
+          "meaning": "besitzer/name, z. B. python/cpython",
+          "required": true
+        }
+      }
+    },
+    "github.oeffnen": {
+      "effect": "bedienen",
+      "id": "github.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: repository: das Repository als besitzer/name; issues von: das Repository als besitzer/name; pull requests von: das Repository als besitzer/name; diskussionen von: das Repository als besitzer/name; actions von: das Repository als besitzer/name; releases von: das Repository als besitzer/name; profil: der Benutzername",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, benachrichtigungen, issues, pull requests, diskussionen, sterne, neues repository, entdecken, einstellungen, abrechnung, hilfe, repository, issues von, pull requests von, diskussionen von, actions von, releases von, profil oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "github.stand": {
+      "effect": "lesen",
+      "id": "github.stand",
+      "inputs": {}
+    },
+    "github.suchen": {
+      "effect": "bedienen",
+      "id": "github.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "repositories, code, issues, pull requests, diskussionen, nutzer; leer = alles",
+          "required": false
+        },
+        "repository": {
+          "meaning": "nur dort suchen: das Repository als besitzer/name",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "github.text": {
+      "effect": "bedienen",
+      "id": "github.text",
+      "inputs": {
+        "art": {
+          "meaning": "kommentar, issue, titel, bio; leer = kommentar",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "instagram.grenzen": {
+      "effect": "lesen",
+      "id": "instagram.grenzen",
+      "inputs": {}
+    },
+    "instagram.oeffnen": {
+      "effect": "bedienen",
+      "id": "instagram.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: profil: der Nutzername mit @, auch der eigene; reels von: der Nutzername mit @; gespeichert: der eigene Nutzername; hashtag: der Hashtag",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, nachrichten, entdecken, reels, profil bearbeiten, aktivitaten, business, hilfe, storungen, profil, reels von, gespeichert, hashtag oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "instagram.suchen": {
+      "effect": "bedienen",
+      "id": "instagram.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "instagram.text": {
+      "effect": "bedienen",
+      "id": "instagram.text",
+      "inputs": {
+        "art": {
+          "meaning": "beitrag, kommentar, nachricht, bio; leer = beitrag",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "lapstore.bedingungen": {
+      "effect": "lesen",
+      "id": "lapstore.bedingungen",
+      "inputs": {}
+    },
+    "lapstore.grenzen": {
+      "effect": "lesen",
+      "id": "lapstore.grenzen",
+      "inputs": {}
+    },
+    "lapstore.oeffnen": {
+      "effect": "bedienen",
+      "id": "lapstore.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, notebooks, apple, lenovo, pcs, monitore, tablets, ersatzteile, netzteile, akkus, zubehor, zustande, versandkosten, verkaufen, warenkorb, hilfe oder ein Link von LapStore; leer = start",
+          "required": false
+        }
+      }
+    },
+    "lapstore.suchen": {
+      "effect": "bedienen",
+      "id": "lapstore.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "lapstore.text": {
+      "effect": "bedienen",
+      "id": "lapstore.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "linkedin.grenzen": {
+      "effect": "lesen",
+      "id": "linkedin.grenzen",
+      "inputs": {}
+    },
+    "linkedin.oeffnen": {
+      "effect": "bedienen",
+      "id": "linkedin.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: person: der letzte Teil der Profil-Adresse; unternehmen: der letzte Teil der Adresse der Unternehmensseite; unternehmen verwalten: der letzte Teil der Adresse der eigenen Unternehmensseite",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, nachrichten, benachrichtigungen, netzwerk, einladungen, jobs, profil, meine beitrage, gespeichert, artikel schreiben, einstellungen, hilfe, person, unternehmen, unternehmen verwalten oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "linkedin.stand": {
+      "effect": "lesen",
+      "id": "linkedin.stand",
+      "inputs": {}
+    },
+    "linkedin.suchen": {
+      "effect": "bedienen",
+      "id": "linkedin.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "beitrage, personen, unternehmen, gruppen, veranstaltungen, jobs; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "linkedin.text": {
+      "effect": "bedienen",
+      "id": "linkedin.text",
+      "inputs": {
+        "art": {
+          "meaning": "beitrag, kommentar, nachricht, einladung, slogan, info; leer = beitrag",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "openrouter.grenzen": {
+      "effect": "lesen",
+      "id": "openrouter.grenzen",
+      "inputs": {}
+    },
+    "openrouter.kosten": {
+      "effect": "lesen",
+      "id": "openrouter.kosten",
+      "inputs": {
+        "anzahl": {
+          "meaning": "wie oft; leer = 1",
+          "required": false
+        },
+        "ausgabe": {
+          "meaning": "Token der Ausgabe",
+          "required": true
+        },
+        "eingabe": {
+          "meaning": "Token der Eingabe",
+          "required": true
+        },
+        "modell": {
+          "meaning": "Kennung aus openrouter.modelle, z. B. openai/gpt-5",
+          "required": true
+        }
+      }
+    },
+    "openrouter.modelle": {
+      "effect": "lesen",
+      "id": "openrouter.modelle",
+      "inputs": {
+        "bilder": {
+          "meaning": "ja = nur Modelle, die Bilder verstehen",
+          "required": false
+        },
+        "kontext": {
+          "meaning": "kleinste Kontextlänge in Token",
+          "required": false
+        },
+        "kostenlos": {
+          "meaning": "ja = nur kostenlose Modelle (:free)",
+          "required": false
+        },
+        "sortierung": {
+          "meaning": "preis, kontext oder neu; leer = preis",
+          "required": false
+        },
+        "suche": {
+          "meaning": "Teil von Name oder Kennung, z. B. claude; leer = alle",
+          "required": false
+        }
+      }
+    },
+    "openrouter.oeffnen": {
+      "effect": "bedienen",
+      "id": "openrouter.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: modell: die Modell-Kennung wie openai/gpt-5 aus openrouter.modelle",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, modelle, ranglisten, chat, verbrauch, guthaben, schlussel, einstellungen, datenschutz, preise, doku, status, modell oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "openrouter.suchen": {
+      "effect": "bedienen",
+      "id": "openrouter.suchen",
+      "inputs": {
+        "kostenlos": {
+          "meaning": "ja; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "openrouter.text": {
+      "effect": "bedienen",
+      "id": "openrouter.text",
+      "inputs": {
+        "art": {
+          "meaning": "prompt; leer = prompt",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "quoka.grenzen": {
+      "effect": "lesen",
+      "id": "quoka.grenzen",
+      "inputs": {}
+    },
+    "quoka.oeffnen": {
+      "effect": "bedienen",
+      "id": "quoka.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, anzeigen, nachrichten, profil, kontakt, hilfe, richtlinien, preise, sicherheit oder der Link einer Anzeige; leer = Startseite",
+          "required": false
+        }
+      }
+    },
+    "quoka.suchen": {
+      "effect": "bedienen",
+      "id": "quoka.suchen",
+      "inputs": {
+        "bundesland": {
+          "meaning": "Bundesland der Stadt, z. B. Bayern",
+          "required": false
+        },
+        "rubrik": {
+          "meaning": "alles moegliche, auto, bekanntschaften, hobby, immobilien, jobs, musik, sport, tiere; leer = alle",
+          "required": false
+        },
+        "stadt": {
+          "meaning": "Stadt, nur zusammen mit bundesland",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird, z. B. E-Gitarre; leer nur mit rubrik, stadt oder verschenken",
+          "required": false
+        },
+        "verschenken": {
+          "meaning": "ja = nur Sachen zu verschenken",
+          "required": false
+        }
+      }
+    },
+    "quoka.text": {
+      "effect": "bedienen",
+      "id": "quoka.text",
+      "inputs": {
+        "art": {
+          "meaning": "titel, beschreibung oder nachricht; leer = beschreibung",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "rebuy.bedingungen": {
+      "effect": "lesen",
+      "id": "rebuy.bedingungen",
+      "inputs": {}
+    },
+    "rebuy.grenzen": {
+      "effect": "lesen",
+      "id": "rebuy.grenzen",
+      "inputs": {}
+    },
+    "rebuy.oeffnen": {
+      "effect": "bedienen",
+      "id": "rebuy.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, notebooks, macbook air, macbook pro, ipads, iphones, smartphones, tablets, elektronik, verkaufen, kaufe, verkaufe, wunschliste, kaufalarm, warenkorb, hilfe oder ein Link von Rebuy; leer = start",
+          "required": false
+        }
+      }
+    },
+    "rebuy.suchen": {
+      "effect": "bedienen",
+      "id": "rebuy.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "rebuy.text": {
+      "effect": "bedienen",
+      "id": "rebuy.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "reddit.entwurf": {
+      "effect": "bedienen",
+      "id": "reddit.entwurf",
+      "inputs": {
+        "text": {
+          "meaning": "Text des Beitrags; bleibt das Feld leer, reddit.text nutzen",
+          "required": false
+        },
+        "titel": {
+          "meaning": "Titel des Beitrags",
+          "required": true
+        },
+        "ziel": {
+          "meaning": "der Name der Community wie r/synthesizers",
+          "required": true
+        }
+      }
+    },
+    "reddit.grenzen": {
+      "effect": "lesen",
+      "id": "reddit.grenzen",
+      "inputs": {}
+    },
+    "reddit.oeffnen": {
+      "effect": "bedienen",
+      "id": "reddit.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: community: der Name der Community wie r/synthesizers; neues in: der Name der Community; regeln von: der Name der Community; nutzer: der Nutzername wie u/name",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, beliebt, benachrichtigungen, nachrichten, chat, profil, gespeichert, einstellungen, beitrag erstellen, hilfe, community, neues in, regeln von, nutzer oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "reddit.stand": {
+      "effect": "lesen",
+      "id": "reddit.stand",
+      "inputs": {}
+    },
+    "reddit.suchen": {
+      "effect": "bedienen",
+      "id": "reddit.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "beitrage, communitys, kommentare, nutzer; leer = alles",
+          "required": false
+        },
+        "community": {
+          "meaning": "nur dort suchen: der Name der Community wie r/synthesizers",
+          "required": false
+        },
+        "sortierung": {
+          "meaning": "neu, beliebt, kommentare; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        },
+        "zeit": {
+          "meaning": "tag, woche, monat, jahr; leer = alles",
+          "required": false
+        }
+      }
+    },
+    "reddit.text": {
+      "effect": "bedienen",
+      "id": "reddit.text",
+      "inputs": {
+        "art": {
+          "meaning": "beitrag, titel, kommentar, nachricht; leer = beitrag",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "refurbed.bedingungen": {
+      "effect": "lesen",
+      "id": "refurbed.bedingungen",
+      "inputs": {}
+    },
+    "refurbed.grenzen": {
+      "effect": "lesen",
+      "id": "refurbed.grenzen",
+      "inputs": {}
+    },
+    "refurbed.oeffnen": {
+      "effect": "bedienen",
+      "id": "refurbed.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, laptops, macbooks, smartphones, iphones, tablets, ipads, konsolen, kameras, laptop-zubehor, computer-zubehor, zustande, verkaufen, lieferstatus, ruckgabe, warenkorb, hilfe oder ein Link von Refurbed; leer = start",
+          "required": false
+        }
+      }
+    },
+    "refurbed.suchen": {
+      "effect": "bedienen",
+      "id": "refurbed.suchen",
+      "inputs": {
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "refurbed.text": {
+      "effect": "bedienen",
+      "id": "refurbed.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "reverb.grenzen": {
+      "effect": "lesen",
+      "id": "reverb.grenzen",
+      "inputs": {}
+    },
+    "reverb.oeffnen": {
+      "effect": "bedienen",
+      "id": "reverb.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, stobern, verkaufen, meine angebote, verkaufe, kaufe, nachrichten, preisguide, gebuhren, hilfe oder ein Link von Reverb; leer = start",
+          "required": false
+        }
+      }
+    },
+    "reverb.suchen": {
+      "effect": "bedienen",
+      "id": "reverb.suchen",
+      "inputs": {
+        "hoechstens": {
+          "meaning": "höchster Preis in der Währung, die Reverb dem Menschen zeigt",
+          "required": false
+        },
+        "mindestens": {
+          "meaning": "kleinster Preis",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        },
+        "zustand": {
+          "meaning": "gebraucht, sehr gut, neu; leer = alles",
+          "required": false
+        }
+      }
+    },
+    "reverb.text": {
+      "effect": "bedienen",
+      "id": "reverb.text",
+      "inputs": {
+        "art": {
+          "meaning": "beschreibung, titel, nachricht; leer = beschreibung",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "schablone.erfassen": {
+      "effect": "schreiben",
+      "id": "schablone.erfassen",
+      "inputs": {}
+    },
+    "schablone.karte": {
+      "effect": "lesen",
+      "id": "schablone.karte",
+      "inputs": {
+        "fenster": {
+          "meaning": "windows.inspect, windows.list oder windows.window.list (ein Fenster oder vollständige Liste), alternativ {x, y, breite, hoehe}",
+          "required": false
+        },
+        "reiter": {
+          "meaning": "erwartete Nummer aus schablone.stand, ohne Reiterwechsel",
+          "required": false
+        },
+        "suche": {
+          "meaning": "nur Elemente mit diesem Wort in Kennung oder Funktion",
+          "required": false
+        }
+      }
+    },
+    "schablone.schalten": {
+      "effect": "bedienen",
+      "id": "schablone.schalten",
+      "inputs": {
+        "an": {
+          "meaning": "true oder false",
+          "required": true
+        },
+        "reiter": {
+          "meaning": "Nummer aus schablone.stand; sonst der Tab, in dem gerade gearbeitet wird",
+          "required": false
+        }
+      }
+    },
+    "schablone.stand": {
+      "effect": "lesen",
+      "id": "schablone.stand",
+      "inputs": {}
+    },
+    "suche.anlegen": {
+      "effect": "schreiben",
+      "id": "suche.anlegen",
+      "inputs": {
+        "ausschluss": {
+          "meaning": "Wörter, durch Komma getrennt",
+          "required": false
+        },
+        "begriffe": {
+          "meaning": "Suchwörter",
+          "required": true
+        },
+        "marktpreis": {
+          "meaning": "üblicher Preis, wenn bekannt",
+          "required": false
+        },
+        "preis_bis": {
+          "meaning": "ganze Euro",
+          "required": false
+        },
+        "preis_von": {
+          "meaning": "ganze Euro",
+          "required": false
+        }
+      }
+    },
+    "suche.liste": {
+      "effect": "lesen",
+      "id": "suche.liste",
+      "inputs": {}
+    },
+    "suche.loeschen": {
+      "effect": "schreiben",
+      "id": "suche.loeschen",
+      "inputs": {
+        "suche": {
+          "meaning": "z. B. s1",
+          "required": true
+        }
+      }
+    },
+    "suche.oeffnen": {
+      "effect": "bedienen",
+      "id": "suche.oeffnen",
+      "inputs": {
+        "suche": {
+          "meaning": "z. B. s1",
+          "required": true
+        }
+      }
+    },
+    "suno.grenzen": {
+      "effect": "lesen",
+      "id": "suno.grenzen",
+      "inputs": {}
+    },
+    "suno.oeffnen": {
+      "effect": "bedienen",
+      "id": "suno.oeffnen",
+      "inputs": {
+        "ort": {
+          "meaning": "start, erstellen, bibliothek, entdecken, guthaben, preise, neuigkeiten, hilfe, richtlinien oder ein Link von Suno; leer = start",
+          "required": false
+        }
+      }
+    },
+    "suno.text": {
+      "effect": "bedienen",
+      "id": "suno.text",
+      "inputs": {
+        "art": {
+          "meaning": "songtext, stil, titel; leer = songtext",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "telegram.entwurf": {
+      "effect": "bedienen",
+      "id": "telegram.entwurf",
+      "inputs": {
+        "text": {
+          "meaning": "Text der Nachricht",
+          "required": true
+        },
+        "ziel": {
+          "meaning": "der öffentliche Name der Person oder des Bots mit @",
+          "required": true
+        }
+      }
+    },
+    "telegram.grenzen": {
+      "effect": "lesen",
+      "id": "telegram.grenzen",
+      "inputs": {}
+    },
+    "telegram.oeffnen": {
+      "effect": "bedienen",
+      "id": "telegram.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: chat: der öffentliche Name mit @; kanalvorschau: der öffentliche Name des Kanals mit @",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, andere ansicht, hilfe, premium, apps, chat, kanalvorschau oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "telegram.text": {
+      "effect": "bedienen",
+      "id": "telegram.text",
+      "inputs": {
+        "art": {
+          "meaning": "nachricht, bildunterschrift, bio; leer = nachricht",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "tiktok.grenzen": {
+      "effect": "lesen",
+      "id": "tiktok.grenzen",
+      "inputs": {}
+    },
+    "tiktok.oeffnen": {
+      "effect": "bedienen",
+      "id": "tiktok.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: profil: der Nutzername mit @; hashtag: der Hashtag",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, folge ich, entdecken, live, nachrichten, studio, hochladen, inhalte, analytics, kommentare, einstellungen, hilfe, profil, hashtag oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "tiktok.suchen": {
+      "effect": "bedienen",
+      "id": "tiktok.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "videos, nutzer, live; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "tiktok.text": {
+      "effect": "bedienen",
+      "id": "tiktok.text",
+      "inputs": {
+        "art": {
+          "meaning": "beschreibung, kommentar, nachricht, bio; leer = beschreibung",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    },
+    "treffer.aufnehmen": {
+      "effect": "schreiben",
+      "id": "treffer.aufnehmen",
+      "inputs": {
+        "suche": {
+          "meaning": "z. B. s1",
+          "required": true
+        },
+        "text": {
+          "meaning": "Text oder HTML der Mail",
+          "required": true
+        }
+      }
+    },
+    "treffer.liste": {
+      "effect": "lesen",
+      "id": "treffer.liste",
+      "inputs": {
+        "nur": {
+          "meaning": "z. B. Schnäppchen",
+          "required": false
+        },
+        "suche": {
+          "meaning": "z. B. s1",
+          "required": true
+        }
+      }
+    },
+    "vergleich.hinzufuegen": {
+      "effect": "schreiben",
+      "id": "vergleich.hinzufuegen",
+      "inputs": {
+        "preis": {
+          "meaning": "ganze Euro",
+          "required": true
+        },
+        "quelle": {
+          "meaning": "woher der Preis stammt",
+          "required": false
+        },
+        "suche": {
+          "meaning": "z. B. s1",
+          "required": true
+        }
+      }
+    },
+    "youtube.grenzen": {
+      "effect": "lesen",
+      "id": "youtube.grenzen",
+      "inputs": {}
+    },
+    "youtube.oeffnen": {
+      "effect": "bedienen",
+      "id": "youtube.oeffnen",
+      "inputs": {
+        "name": {
+          "meaning": "nur dazu: kanal: der Kanal-Name mit @; studio inhalte: die Kanal-ID, sie beginnt mit UC und steht in der Adresse von YouTube Studio; studio analytics: die Kanal-ID, sie beginnt mit UC und steht in der Adresse von YouTube Studio; studio kommentare: die Kanal-ID, sie beginnt mit UC und steht in der Adresse von YouTube Studio; studio anpassen: die Kanal-ID, sie beginnt mit UC und steht in der Adresse von YouTube Studio",
+          "required": false
+        },
+        "ort": {
+          "meaning": "start, abos, verlauf, playlists, spater ansehen, mein youtube, kanal wechseln, konto, studio, hochladen, hilfe, kanal, studio inhalte, studio analytics, studio kommentare, studio anpassen oder ein Link; leer = start",
+          "required": false
+        }
+      }
+    },
+    "youtube.suchen": {
+      "effect": "bedienen",
+      "id": "youtube.suchen",
+      "inputs": {
+        "art": {
+          "meaning": "videos, kanale, playlists; leer = alles",
+          "required": false
+        },
+        "suche": {
+          "meaning": "was gesucht wird",
+          "required": true
+        }
+      }
+    },
+    "youtube.text": {
+      "effect": "bedienen",
+      "id": "youtube.text",
+      "inputs": {
+        "art": {
+          "meaning": "beschreibung, titel, kommentar, tags, kanalbeschreibung; leer = beschreibung",
+          "required": false
+        },
+        "text": {
+          "meaning": "fertiger Text",
+          "required": true
+        }
+      }
+    }
+  }
+}

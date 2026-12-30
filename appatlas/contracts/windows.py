@@ -19,12 +19,24 @@ MATH = {
     "reciprocal": ("Kehrwert berechnen", "one divided by a number"),
 }
 
+LOOKUP = {
+    ("windows.calculator", "subtract"): "Restbetrag",
+    ("windows.calculator", "multiply"): "Zahlen malnehmen",
+    ("windows.calculator", "reciprocal"): "Multiplikationsinverse",
+    ("windows.explorer", "list"): "Verzeichnisinhalt",
+    ("windows.explorer", "reveal"): "Speicherort zeigen",
+    ("windows.paint", "rotate_right"): "Rechtsdrehung",
+}
+
 
 def describe(c, app, action, route):
     adapter = route.get("adapter")
     if route["kind"] != "adapter" or adapter not in APPS or APPS[adapter] != app:
         return core.generic(c, action, route)
     op = route["operation"]
+    if phrase := LOOKUP.get((adapter, op)):
+        c["lookup"] = {"de": phrase}
+        core.terms(c, phrase)
     before, after = c["verification"]["before"], c["verification"]["after"]
     if adapter in {"windows.notepad", "windows.calculator"}:
         c["interfaces"] = ["uia"]

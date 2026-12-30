@@ -9,6 +9,11 @@ from . import competition, schema, survey
 def arguments(sub):
     robot = sub.add_parser("robot", help="discover gaps and compare safe routes, without installing")
     commands = robot.add_subparsers(dest="job", required=True)
+    coverage = commands.add_parser("coverage", help="audit public contracts and search offline")
+    coverage.add_argument("--root", type=Path, default=Path("."))
+    coverage.add_argument("--paired", action="store_true", help="also check KiraBridge source indexes")
+    coverage.add_argument("--previous-dist", type=Path, help="prior dist for scoped lookup checks")
+    coverage.add_argument("--out", type=Path, help="new report file, default stdout")
     improve = commands.add_parser("improve", help="refine contracts and test discovery offline")
     improve.add_argument("--dist", type=Path, default=Path("dist"))
     improve.add_argument("--sites", type=Path, default=Path("sites"))
@@ -80,6 +85,15 @@ def plans(folder):
 
 
 def execute(args):
+    if args.job == "coverage":
+        from .coverage import report
+        data = report(args.root, paired=args.paired, previous=args.previous_dist)
+        if not args.out:
+            return data, True
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        competition.write(args.out.parent, args.out.name, data)
+        return {"out": str(args.out), "coverage": data["coverage"],
+                "sha256": schema.digest(args.out.read_bytes())}, True
     if args.job == "improve":
         from .evolution import improve
         return improve(args)

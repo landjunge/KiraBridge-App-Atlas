@@ -80,7 +80,8 @@ def desktop(item, doc):
         "metadata": digest(meta),
         "routes": {r["id"]: action_digest(card, action, r) for r in action["routes"]},
     }
-    return record(key, card["platform"], source, contracts.desktop(card, action, meta))
+    body = contracts.desktop(card, action, meta, receipts=item.get("receipts"))
+    return record(key, card["platform"], source, body)
 
 
 def website(entry):

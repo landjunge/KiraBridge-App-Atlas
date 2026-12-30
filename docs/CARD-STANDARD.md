@@ -51,6 +51,10 @@ Strukturierte Rückgabewerte statt Ergebnisdateien bei Leseaktionen, stabile Obj
 
 ## Ergänzung kb-action-contract/1
 
+Der [Bestandsabgleich](CONTRACT-COVERAGE.md) dokumentiert die Quellen und die offenen Nachweise. `python -m appatlas robot coverage` prüft das öffentliche Archiv und die Suchdateien ohne App-Start. Jeder Wert und jede Liste braucht einen fachlichen Werttyp. Eine Zustandsänderung kann ohne Rückgabewert auskommen. Für alternative Schritte gilt das Ergebnis des gewählten Schritts. Eine reine Leseanfrage deckt keine als Bedienung oder Schreiben beschriebenen Folgeschritte ab.
+
+Eine Referenz ohne nachgewiesene längere Gültigkeit gilt für eine Auflösung. Der Aufrufer prüft bei Wiederverwendung Geltungsbereich und Identität erneut. Bei einer Dateiausgabe beschreibt der Vertrag auch die zum Prüfplan gehörenden Inhaltskontrollen und den Verbleib der Quelle. Eine geänderte Planbindung oder Schrittfolge lässt die entsprechende Lücke wieder erscheinen. Eine abgeleitete Regel verändert weder das Paket noch den Ausführungscode.
+
 Zum Paket gehört eine separat ableitbare fachliche Beschreibung pro Aktion. Der [Vertragskern](../appatlas/contracts/) hält Auswirkungen, Objektbezug, Formate und Einheiten, Erfolgsbedingungen, Verhalten bei Mehrdeutigkeit oder unbekanntem Ergebnis sowie fehlendes Wissen fest. Die Zuordnung folgt dem [Verfahren zur Weiterentwicklung](EVOLUTION.md). Website-Funktionen verwenden denselben Kern mit einer eigenen Plattformkomponente. Bei veränderter Aktion, Maske oder Beschreibung ist die frühere Ergänzung für den neuen Stand ungültig.
 
 Jeder Änderungslauf enthält eine Suchprüfung. Für neue Suchbegriffe braucht es einen belegten Gewinn an der betroffenen Zielaktion und einen Vergleich mit bisherigen Antworten einschließlich der Anfragen ohne zulässigen Treffer. Eine bessere Auffindbarkeit erhöht keinen Ausführungsreifegrad. Einen geänderten Bedienweg erst nach unabhängiger Kontrolle am passenden Ziel als geprüft ausweisen. Bei unbekanntem Schreibausgang den Vorzustand und den aktuellen Stand desselben Objekts vergleichen. Keine selbstständige Wiederholung.
