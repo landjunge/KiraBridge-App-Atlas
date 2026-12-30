@@ -6,6 +6,7 @@ which request. The layout itself is in one `kb-surface/1` map per state. Receipt
 function was really tried. Everything here is data; nothing here operates a page."""
 
 import json
+from datetime import datetime
 from fnmatch import fnmatchcase
 from pathlib import Path
 
@@ -143,6 +144,7 @@ def load(name, root=ROOT):
     for path in sorted((folder / "karten").glob("*.json")):
         card = surface.validate(json.loads(path.read_text("utf-8")))
         need(card["flaeche"]["id"] == site["host"], f"{path.name}: another website")
+        need(card["id"] not in maps, "duplicate surface id")
         maps[card["id"]] = card
     proofs = [check_proof(json.loads(p.read_text("utf-8")), site)
               for p in sorted((folder / "belege").glob("*.json"))]
@@ -151,9 +153,10 @@ def load(name, root=ROOT):
 
 def check_proof(proof, site):
     keys(proof, ("format", "website", "funktion", "digest", "stufe", "bestanden", "am",
-                 "kirabridge", "beobachtet"), ("ms",), "beleg")
+                 "kirabridge", "beobachtet"), ("ms", "probe_digest", "basis"), "beleg")
     need(proof["format"] == PROOF and proof["website"] == site["id"], "beleg: another website")
     need(proof["stufe"] in LEVELS, "beleg: stufe")
+    need(proof.get("basis", "recorded") in ("recorded", "response", "simulated"), "beleg: basis")
     need(type(proof["bestanden"]) is bool, "beleg: bestanden")
     text(proof["beobachtet"], "beleg.beobachtet", 600)
     need(not surface.PRIVATE.search(proof["beobachtet"]), "beleg: looks personal")
@@ -164,9 +167,15 @@ def standing(site, function, proofs):
     """The highest level passed with this very definition; the newest trial of a level counts."""
     wanted, newest = function_digest(site, function), {}
     for proof in proofs:
-        if proof["funktion"] == function["id"] and proof["digest"] == wanted:
+        # Automated shape checks do not certify a result. A failed real probe still blocks.
+        if proof.get("basis") == "simulated" or (proof.get("basis") == "response"
+                                                 and proof["bestanden"]):
+            continue
+        if (proof["funktion"] == function["id"] and proof["digest"] == wanted
+                and ("probe_digest" not in proof or proof["probe_digest"] == digest(function["probe"]))):
             old = newest.get(proof["stufe"])
-            if not old or proof["am"] >= old["am"]:
+            if not old or (datetime.fromisoformat(proof["am"]), not proof["bestanden"]) >= (
+                    datetime.fromisoformat(old["am"]), not old["bestanden"]):
                 newest[proof["stufe"]] = proof
     passed = [level for level in LEVELS if level in newest and newest[level]["bestanden"]]
     return {"stufe": passed[-1] if passed else "entwurf",
@@ -223,9 +232,36 @@ def upcoming(root=ROOT):
     return {"website": None, "wartet_auf": []}
 
 
+def _map_references(loaded):
+    """Resolve the declared states once. Export symbolic aliases, never matched page text."""
+    site = loaded["site"]
+    needed = {name for f in site["funktionen"] for name in f["zustaende"]}
+    references = {}
+    for state in site["zustaende"]:
+        name = state["id"]
+        if name not in needed:
+            continue
+        key = ident(state["karte"], f"{name}.karte")
+        card = loaded["karten"].get(key)
+        need(card is not None, f"{name}: missing surface {key}")
+        surface.validate(card)
+        need(card["id"] == key and card["flaeche"]["art"] == "website"
+             and card["flaeche"]["id"] == site["host"], f"{name}: wrong surface")
+        # inspect uses one() for every pattern, then checks the geometry of the areas.
+        faults = inspect(state, card["elemente"])["fehler"]
+        need(not faults, f"{name}: {', '.join(faults)}")
+        anchors = sorted(state["anker"])
+        need(not any(surface.PRIVATE.search(i) for i in [name, key, *anchors]),
+             f"{name}: private surface reference")
+        references[name] = {"zustand": name, "karte": key, "version": card["version"],
+                            "sha256": digest(card), "anker": anchors, "host": site["host"]}
+    return references
+
+
 def export(loaded):
     """What KiraBridge takes over: how to find a function and which steps serve it."""
     site = loaded["site"]
+    references = _map_references(loaded)
     functions = []
     for f in site["funktionen"]:
         entry = {"id": f["id"], "titel": f["titel"], "worte": f["worte"], "wirkung": f["wirkung"],
@@ -233,6 +269,8 @@ def export(loaded):
                  "geprueft": standing(site, f, loaded["belege"])["stufe"]}
         if "hinweis" in f:
             entry["hinweis"] = f["hinweis"]
+        if f["zustaende"]:
+            entry["masken"] = [references[name] for name in f["zustaende"]]
         functions.append(entry)
     return {"format": "kb-sitefunctions/1", "website": site["id"], "name": site["name"],
             "version": site["version"], "rubrik": section(site["id"], loaded["ordner"].parent),

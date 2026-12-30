@@ -418,6 +418,7 @@ class NoteHeadingTests(unittest.TestCase):
         for got, match in [(html.replace("&amp; ", "&amp "), True),
                            (html.replace("&amp; ", "&amp"), False), (html, True), (html + "\n", True), (raw, True), (None, False),
                            (html + "<div>Extra</div>", False), (html + "\n\n", False),
+                           (raw + "\n\n", False),
                            (html.replace("Meer", "See"), False), (html.replace("24", "18"), False)]:
             read = mock.Mock(return_value={"accepted": True, "value": got})
             args = (action, action["routes"][0], {"object": "Test", "value": raw}, {}, read)

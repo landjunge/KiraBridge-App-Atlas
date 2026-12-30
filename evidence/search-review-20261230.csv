@@ -1,0 +1,35 @@
+platform,app_filter,query,expected,before_5335478b,after
+macos,com.apple.Notes,Leg die Notiz in den Ordner Archiv.,move,list_folder,move
+macos,com.apple.Notes,File this note under Travel in Notes,move,,move
+macos,com.apple.Notes,Verschiebe die Notiz nach Projektarchiv.,move,move,move
+macos,com.apple.Notes,Ersetze den gesamten Text meiner Notiz durch den neuen Inhalt,replace,create,replace
+macos,com.apple.Notes,Append a paragraph to the existing note,append,append,append
+macos,com.apple.Notes,Such in Apple Notizen nach „Garantiebeleg“.,find,find,find
+macos,com.apple.Notes,Zeig mir meine Notizordner mit der Zahl der Notizen pro Ordner.,folders,folders,folders
+macos,com.apple.Notes,Which accounts are connected to Notes?,accounts,accounts,accounts
+macos,com.apple.finder,Welche Etikettennummer hat der Ordner?,get.folder.label-index,,get.folder.label-index
+macos,com.apple.finder,Lies das Finder-Etikett der Datei aus,get.file.label-index,get.file.class,get.file.label-index
+macos,com.apple.finder,Ist diese Datei schreibgeschützt?,get.file.locked,get.file.locked,get.file.locked
+macos,com.apple.finder,Was ist auf der Platte für diese Datei belegt?,get.file.physical-size,get.file.physical-size,get.file.physical-size
+windows,Microsoft.Windows.Explorer,Move the signed contract into the Archive folder using File Explorer.,file.move,file.move,file.move
+windows,Microsoft.Windows.Explorer,Öffne im Explorer den Ordner mit den Urlaubsfotos.,folder.open,folder.open,folder.open
+windows,Microsoft.Windows.Explorer,Make a backup copy of the spreadsheet in my Documents folder.,file.copy,folder.create,file.copy
+windows,Microsoft.Windows.Explorer,Verschiebe diese Datei in den Archivordner.,file.move,file.move,file.move
+windows,Microsoft.Windows.Explorer,Please do not move the document into the archive.,,,
+macos,com.apple.Notes,Bitte die Notiz nicht verschieben,,,
+macos,com.apple.Notes,Lege eine neue Notiz im Ordner Archiv an,create_in,create_in,create_in
+macos,com.apple.Notes,Welche Notizen liegen im Ordner Archiv?,list_folder,list_folder,list_folder
+macos,com.apple.finder,Welche Farbe soll das Etikett bekommen?,,get.file.label-index,
+macos,com.apple.finder,Lösche den Ordner auf keinen Fall,,,
+web,,Kleinanzeigen ändere den Preis meines lokalen Anzeigenentwurfs auf 85 Euro,entwurf.verwalten,anzeigen.bearbeiten,entwurf.verwalten
+web,,Kleinanzeigen lösche nur meinen lokalen Entwurf,entwurf.verwalten,entwurf.verwalten,entwurf.verwalten
+web,,Kleinanzeigen show a preview of my local draft,entwurf.vorschau,entwurf.vorschau,entwurf.vorschau
+web,,Kleinanzeigen change the price of my draft listing,entwurf.verwalten,anzeigen.bearbeiten,entwurf.verwalten
+web,,"Kleinanzeigen Entwurf für mein Fahrrad anzeigen, nicht veröffentlichen",entwurf.verwalten,anzeige.ausfuellen,entwurf.verwalten
+web,,Kleinanzeigen zeige meine laufenden Anzeigen,anzeigen.liste,anzeigen.liste,anzeigen.liste
+web,,Kleinanzeigen ändere den Preis meiner veröffentlichten Anzeige,anzeigen.bearbeiten,anzeigen.bearbeiten,anzeigen.bearbeiten
+web,,eBay suche gebrauchte Fahrräder bis 150 Euro nach Preis inklusive Versand,ebay.suchen,ebay.suchen,ebay.suchen
+web,,eBay suche TEST Fahrrad gebraucht bis 150 EUR,ebay.suchen,ebay.uebung,ebay.suchen
+web,,eBay Titelentwurf für TEST Herrenrad vorbereiten,ebay.text,ebay.uebung,ebay.text
+web,,eBay Testauktion mit fiktivem Gegenspieler üben,ebay.uebung,ebay.uebung,ebay.uebung
+web,,Kleinanzeigen zeige meine Anfragen,nachrichten.lesen,nachrichten.lesen,nachrichten.lesen

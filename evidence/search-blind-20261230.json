@@ -1,0 +1,275 @@
+[
+  {
+    "platform": "macos",
+    "query": "Welche Tonart ist im gespeicherten Logic-Projekt hinterlegt?",
+    "expected": [
+      "macos.com.apple.logic10.project/key"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Drop a marker at bar 33 in the Logic Pro session I have open.",
+    "expected": [
+      "macos.com.apple.logic10.live/create_marker"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Die vierte Spur heißt noch „Audio 4“. Benenn sie in Logic Pro in „Chor“ um.",
+    "expected": [
+      "macos.com.apple.logic10.live/rename_track"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Take the current Safari tab to https://example.org instead.",
+    "expected": [
+      "macos.com.apple.safari.tabs/navigate"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Der Reiter mit der alten Speisekarte kann zu.",
+    "expected": [
+      "macos.com.apple.safari.tabs/close"
+    ],
+    "app": "com.apple.Safari"
+  },
+  {
+    "platform": "macos",
+    "query": "How much space does this file actually occupy on disk?",
+    "expected": [
+      "macos.com.apple.finder/get.file.physical-size"
+    ],
+    "app": "com.apple.finder"
+  },
+  {
+    "platform": "macos",
+    "query": "Dupliziere die Vorlage im Finder, damit ich an der Kopie weiterarbeiten kann.",
+    "expected": [
+      "macos.com.apple.finder/script.duplicate"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Put the selected picture in my existing “Portfolio” album in Apple Photos.",
+    "expected": [
+      "macos.com.apple.photos.photokit/album-add"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Exportiere das Originalfoto aus Apple Fotos in den Ordner für den Druck.",
+    "expected": [
+      "macos.com.apple.photos.photokit/export"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Start a new note under Travel with the packing checklist.",
+    "expected": [
+      "macos.com.apple.notes.text/create_in"
+    ],
+    "app": "com.apple.Notes"
+  },
+  {
+    "platform": "macos",
+    "query": "In Apple Notizen soll im Protokoll statt „Raum A“ jetzt „Raum B“ stehen.",
+    "expected": [
+      "macos.com.apple.notes.text/edit"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "When did I check off the reminder to return the books?",
+    "expected": [
+      "macos.com.apple.reminders/get.reminder.completion-date"
+    ],
+    "app": "com.apple.reminders"
+  },
+  {
+    "platform": "windows",
+    "query": "Ich habe zweimal denselben Betrag auf der Rechnung. Addiere im Windows-Rechner 14,50 und 14,50.",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.add"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Calculate the area of a square whose sides are 12 cm long.",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.square"
+    ],
+    "app": "Microsoft.WindowsCalculator"
+  },
+  {
+    "platform": "windows",
+    "query": "Wie lautet der Kehrwert von 0,25 im Windows-Taschenrechner?",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.reciprocal"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "In File Explorer, rename the meeting recording to March-review.wav.",
+    "expected": [
+      "windows.microsoft.windows.explorer/file.rename"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Wo liegt die heruntergeladene Installationsdatei? Markier sie mir im Explorer.",
+    "expected": [
+      "windows.microsoft.windows.explorer/file.reveal"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Send the outdated draft to the Recycle Bin.",
+    "expected": [
+      "windows.microsoft.windows.explorer/file.recycle"
+    ],
+    "app": "Microsoft.Windows.Explorer"
+  },
+  {
+    "platform": "windows",
+    "query": "Bring das Titelbild in Paint auf genau 1200 mal 630 Pixel.",
+    "expected": [
+      "windows.microsoft.paint/image.resize"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Crop the image down to the rectangle around the signature.",
+    "expected": [
+      "windows.microsoft.paint/image.crop"
+    ],
+    "app": "Microsoft.Paint"
+  },
+  {
+    "platform": "windows",
+    "query": "Zeig mir im Windows-Editor den Inhalt der Datei einkauf.txt.",
+    "expected": [
+      "windows.microsoft.windowsnotepad/file.read_text"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Replace the contents of the old text file with the final guest list and save it in Notepad.",
+    "expected": [
+      "windows.microsoft.windowsnotepad/file.write_text"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Bring mich bei Amazon direkt zur Übersicht meiner Bestellungen.",
+    "expected": [
+      "amazon/amazon.oeffnen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Look for sound engineers based in Glasgow on LinkedIn.",
+    "expected": [
+      "linkedin/linkedin.suchen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Antworte der Interessentin bei Kleinanzeigen, dass sie das Regal am Samstag abholen kann.",
+    "expected": [
+      "kleinanzeigen/nachrichten.antworten"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Search the OpenRouter catalog for models with “vision” in the name.",
+    "expected": [
+      "openrouter/openrouter.suchen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Prüf bitte die Beschreibung für mein YouTube-Video und leg mir den Text bereit.",
+    "expected": [
+      "youtube/youtube.text"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Which features on Suno require a paid plan?",
+    "expected": [
+      "suno/suno.grenzen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Öffne meine Benachrichtigungen auf GitHub.",
+    "expected": [
+      "github/github.oeffnen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Can you find clips about restoring vintage radios?",
+    "expected": [
+      "tiktok/tiktok.suchen"
+    ],
+    "app": "tiktok"
+  },
+  {
+    "platform": "web",
+    "query": "Wer trägt bei LapStore die Kosten für den Rückversand?",
+    "expected": [
+      "lapstore/lapstore.bedingungen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Check the wording of my amp listing and prepare it for pasting.",
+    "expected": [
+      "reverb/reverb.text"
+    ],
+    "app": "reverb"
+  },
+  {
+    "platform": "macos",
+    "query": "Lass in Logic Pro bitte alle Spuren drin, keine löschen.",
+    "expected": []
+  },
+  {
+    "platform": "macos",
+    "query": "Do not import the screenshots into Apple Photos.",
+    "expected": []
+  },
+  {
+    "platform": "macos",
+    "query": "Wie viele Ebenen hat die Zeichnung in Ferlunzo Artboard?",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "Please never move this folder in File Explorer.",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "Im Windows-Editor bitte nichts aus der Datei vorlesen.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Please don’t look for job postings on LinkedIn.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Bei Kleinanzeigen bitte keines meiner Inserate entfernen.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Show me the shipping options on Nordavelle Outlet.",
+    "expected": []
+  }
+]

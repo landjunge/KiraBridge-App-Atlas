@@ -1,0 +1,168 @@
+[
+  {
+    "platform": "macos",
+    "query": "Zu welcher Uhrzeit beginnt der nächste Termin in Apple Kalender?",
+    "expected": [
+      "macos.com.apple.ical/get.event.start-date"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Move this note into the Recipes folder in Apple Notes.",
+    "expected": [
+      "macos.com.apple.notes.text/move"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Wurde das gespeicherte Logic-Pro-Projekt mit 44,1 oder 48 kHz aufgenommen?",
+    "expected": [
+      "macos.com.apple.logic10.project/sample-rate"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "What comment is saved on this folder?",
+    "expected": [
+      "macos.com.apple.finder/get.folder.comment"
+    ],
+    "app": "com.apple.finder"
+  },
+  {
+    "platform": "macos",
+    "query": "Welches Datum ist für diese Erinnerung als Fälligkeit eingetragen?",
+    "expected": [
+      "macos.com.apple.reminders/get.reminder.due-date"
+    ],
+    "app": "com.apple.reminders"
+  },
+  {
+    "platform": "macos",
+    "query": "Is this a smart playlist in Apple Music?",
+    "expected": [
+      "macos.com.apple.music/get.user-playlist.smart"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Zeig mir die Fotos aus dem Album „Bergtour“ in Apple Fotos.",
+    "expected": [
+      "macos.com.apple.photos.photokit/album-assets"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Bring the Safari tab with the map to the front.",
+    "expected": [
+      "macos.com.apple.safari.tabs/select"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "In welcher Abteilung arbeitet diese Kontaktperson?",
+    "expected": [
+      "macos.com.apple.addressbook/get.person.department"
+    ],
+    "app": "com.apple.AddressBook"
+  },
+  {
+    "platform": "macos",
+    "query": "Please do not delete the signature in Apple Mail.",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "The scanned page is lying on its left side. Turn it clockwise in Paint.",
+    "expected": [
+      "windows.microsoft.paint/image.rotate_right"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Von meinem Budget über 350 Euro sind 79 Euro ausgegeben. Wie viel bleibt übrig?",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.subtract"
+    ],
+    "app": "Microsoft.WindowsCalculator"
+  },
+  {
+    "platform": "windows",
+    "query": "Create a new folder for the meeting minutes in File Explorer.",
+    "expected": [
+      "windows.microsoft.windows.explorer/folder.create"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Was liegt alles im Ordner für die Steuerunterlagen?",
+    "expected": [
+      "windows.microsoft.windows.explorer/folder.list"
+    ],
+    "app": "Microsoft.Windows.Explorer"
+  },
+  {
+    "platform": "windows",
+    "query": "A square rug has an area of 16 square metres. Find its side length in Windows Calculator.",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.square_root"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Die Dateigröße bitte in Paint nicht durch Verkleinern des Bildes ändern.",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "Export the worksheet as a PDF in Caldeniq Sheets.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Markiere den Kinderwagen bei Kleinanzeigen bis zur Abholung als reserviert.",
+    "expected": [
+      "kleinanzeigen/anzeigen.reservieren"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Is GitHub having an outage, or is my connection acting up?",
+    "expected": [
+      "github/github.stand"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Ich suche auf eBay eine gebrauchte Nähmaschine bis 120 Euro, günstigste zuerst.",
+    "expected": [
+      "ebay/ebay.suchen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Take me to the channel I bookmarked on Discord.",
+    "expected": [
+      "discord/discord.oeffnen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Wie lange gilt die Garantie für einen defekten Artikel?",
+    "expected": [
+      "aliexpress/aliexpress.bedingungen"
+    ],
+    "app": "aliexpress"
+  },
+  {
+    "platform": "web",
+    "query": "Can you check the wording of this caption for Instagram?",
+    "expected": [
+      "instagram/instagram.text"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Auf LinkedIn bitte nicht nach Personen suchen.",
+    "expected": []
+  }
+]

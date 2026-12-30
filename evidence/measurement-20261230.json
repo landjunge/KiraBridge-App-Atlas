@@ -1,0 +1,4649 @@
+{
+  "format": "atlas-benchmark/1",
+  "atlas_base": "70bde50803a96afef28e1956254070a41e381f81",
+  "kirabridge_base": "d30eac75a153ff80219d57c0bd0f97f09880562f",
+  "kirabridge": "b934f009856412ce464d596b09a18c2f2316079c",
+  "host": "Intel macOS 15.7.4 (24G517), backing 2, one display",
+  "promotes_receipts": false,
+  "window": {
+    "geometry_only": true,
+    "closed": true,
+    "samples": [
+      {
+        "bounds": [
+          196,
+          996,
+          240,
+          128
+        ],
+        "center": [
+          372.0,
+          1094.0
+        ],
+        "max_error_points": 0.0,
+        "scale": 2
+      },
+      {
+        "bounds": [
+          1734,
+          316,
+          240,
+          128
+        ],
+        "center": [
+          1910.0,
+          414.0
+        ],
+        "max_error_points": 0.0,
+        "scale": 2
+      },
+      {
+        "bounds": [
+          1163,
+          755,
+          322,
+          184
+        ],
+        "center": [
+          1421.0,
+          909.0
+        ],
+        "max_error_points": 0.0,
+        "scale": 2
+      },
+      {
+        "bounds": [
+          485,
+          237,
+          388,
+          232
+        ],
+        "center": [
+          809.0,
+          439.0
+        ],
+        "max_error_points": 0.0,
+        "scale": 2
+      }
+    ]
+  },
+  "desktop": {
+    "catalog_actions": 1166,
+    "catalog_setup_ms": 868.163,
+    "mask_setup_ms": 2.058,
+    "mask_digest": "f8029231ce7b981b8bd2b031b6f48a143f81944ea7a605918a591aceeed627ce",
+    "summary": {
+      "direct": {
+        "n": 16,
+        "success": 16,
+        "wrong": 0,
+        "no_action": 0,
+        "p50_success_ms": 137.552,
+        "p95_success_ms": 199.459,
+        "all_ms": 2300.773
+      },
+      "mask": {
+        "n": 16,
+        "success": 16,
+        "wrong": 0,
+        "no_action": 0,
+        "p50_success_ms": 147.832,
+        "p95_success_ms": 201.777,
+        "all_ms": 2424.795
+      },
+      "vision": {
+        "n": 16,
+        "success": 16,
+        "wrong": 0,
+        "no_action": 0,
+        "p50_success_ms": 413.48,
+        "p95_success_ms": 661.083,
+        "all_ms": 6692.841
+      }
+    },
+    "trials": [
+      {
+        "method": "mask",
+        "layout": 0,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.242,
+        "point_ms": 14.676,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 168.999
+      },
+      {
+        "method": "vision",
+        "layout": 0,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 25.632,
+        "ocr_ms": 504.447,
+        "point_ms": 531.268,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 661.083
+      },
+      {
+        "method": "direct",
+        "layout": 0,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.58,
+        "selected": "flip-horizontal",
+        "card_status": "reported",
+        "ms": 199.459
+      },
+      {
+        "method": "vision",
+        "layout": 0,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.221,
+        "ocr_ms": 228.234,
+        "point_ms": 230.479,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 361.593
+      },
+      {
+        "method": "direct",
+        "layout": 0,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.43,
+        "selected": "flip-vertical",
+        "card_status": "reported",
+        "ms": 133.405
+      },
+      {
+        "method": "mask",
+        "layout": 0,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.562,
+        "point_ms": 12.881,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 142.941
+      },
+      {
+        "method": "direct",
+        "layout": 0,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 11.455,
+        "selected": "rotate-90",
+        "card_status": "reported",
+        "ms": 135.996
+      },
+      {
+        "method": "mask",
+        "layout": 0,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.257,
+        "point_ms": 12.354,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 143.688
+      },
+      {
+        "method": "vision",
+        "layout": 0,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.474,
+        "ocr_ms": 228.259,
+        "point_ms": 230.971,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 360.457
+      },
+      {
+        "method": "mask",
+        "layout": 0,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.088,
+        "point_ms": 13.758,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 148.765
+      },
+      {
+        "method": "vision",
+        "layout": 0,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.446,
+        "ocr_ms": 229.491,
+        "point_ms": 232.01,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 366.288
+      },
+      {
+        "method": "direct",
+        "layout": 0,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.829,
+        "selected": "rotate-180",
+        "card_status": "reported",
+        "ms": 141.534
+      },
+      {
+        "method": "vision",
+        "layout": 1,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.52,
+        "ocr_ms": 278.239,
+        "point_ms": 280.879,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 416.561
+      },
+      {
+        "method": "direct",
+        "layout": 1,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 10.463,
+        "selected": "flip-horizontal",
+        "card_status": "reported",
+        "ms": 147.318
+      },
+      {
+        "method": "mask",
+        "layout": 1,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.962,
+        "point_ms": 16.389,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 201.777
+      },
+      {
+        "method": "direct",
+        "layout": 1,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.915,
+        "selected": "flip-vertical",
+        "card_status": "reported",
+        "ms": 147.34
+      },
+      {
+        "method": "mask",
+        "layout": 1,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 11.848,
+        "point_ms": 16.426,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 152.466
+      },
+      {
+        "method": "vision",
+        "layout": 1,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.56,
+        "ocr_ms": 289.051,
+        "point_ms": 291.585,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 419.966
+      },
+      {
+        "method": "mask",
+        "layout": 1,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.67,
+        "point_ms": 13.917,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 146.469
+      },
+      {
+        "method": "vision",
+        "layout": 1,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.377,
+        "ocr_ms": 277.575,
+        "point_ms": 279.953,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 412.079
+      },
+      {
+        "method": "direct",
+        "layout": 1,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.592,
+        "selected": "rotate-90",
+        "card_status": "reported",
+        "ms": 134.182
+      },
+      {
+        "method": "vision",
+        "layout": 1,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.522,
+        "ocr_ms": 279.192,
+        "point_ms": 281.715,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 414.881
+      },
+      {
+        "method": "direct",
+        "layout": 1,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.272,
+        "selected": "rotate-180",
+        "card_status": "reported",
+        "ms": 147.83
+      },
+      {
+        "method": "mask",
+        "layout": 1,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.353,
+        "point_ms": 14.325,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 147.507
+      },
+      {
+        "method": "direct",
+        "layout": 2,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 10.285,
+        "selected": "flip-horizontal",
+        "card_status": "reported",
+        "ms": 136.799
+      },
+      {
+        "method": "mask",
+        "layout": 2,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.346,
+        "point_ms": 13.887,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 148.576
+      },
+      {
+        "method": "vision",
+        "layout": 2,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.439,
+        "ocr_ms": 328.965,
+        "point_ms": 330.958,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 462.479
+      },
+      {
+        "method": "mask",
+        "layout": 2,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.933,
+        "point_ms": 13.516,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 147.75
+      },
+      {
+        "method": "vision",
+        "layout": 2,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.176,
+        "ocr_ms": 328.686,
+        "point_ms": 330.925,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 459.892
+      },
+      {
+        "method": "direct",
+        "layout": 2,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.859,
+        "selected": "flip-vertical",
+        "card_status": "reported",
+        "ms": 137.481
+      },
+      {
+        "method": "vision",
+        "layout": 2,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.428,
+        "ocr_ms": 328.624,
+        "point_ms": 331.606,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 465.967
+      },
+      {
+        "method": "direct",
+        "layout": 2,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.292,
+        "selected": "rotate-90",
+        "card_status": "reported",
+        "ms": 136.673
+      },
+      {
+        "method": "mask",
+        "layout": 2,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.414,
+        "point_ms": 14.053,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 148.246
+      },
+      {
+        "method": "direct",
+        "layout": 2,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.409,
+        "selected": "rotate-180",
+        "card_status": "reported",
+        "ms": 135.931
+      },
+      {
+        "method": "mask",
+        "layout": 2,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.736,
+        "point_ms": 13.006,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 145.277
+      },
+      {
+        "method": "vision",
+        "layout": 2,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.52,
+        "ocr_ms": 326.153,
+        "point_ms": 328.752,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 459.98
+      },
+      {
+        "method": "mask",
+        "layout": 3,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.006,
+        "point_ms": 13.827,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 147.913
+      },
+      {
+        "method": "vision",
+        "layout": 3,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.183,
+        "ocr_ms": 225.211,
+        "point_ms": 227.481,
+        "selected": "flip-horizontal",
+        "clicks": 1,
+        "ms": 363.975
+      },
+      {
+        "method": "direct",
+        "layout": 3,
+        "task": "flip-horizontal",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.836,
+        "selected": "flip-horizontal",
+        "card_status": "reported",
+        "ms": 134.234
+      },
+      {
+        "method": "vision",
+        "layout": 3,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.442,
+        "ocr_ms": 226.19,
+        "point_ms": 228.821,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 359.118
+      },
+      {
+        "method": "direct",
+        "layout": 3,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.833,
+        "selected": "flip-vertical",
+        "card_status": "reported",
+        "ms": 146.465
+      },
+      {
+        "method": "mask",
+        "layout": 3,
+        "task": "flip-vertical",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.051,
+        "point_ms": 13.58,
+        "selected": "flip-vertical",
+        "clicks": 1,
+        "ms": 143.875
+      },
+      {
+        "method": "direct",
+        "layout": 3,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.962,
+        "selected": "rotate-90",
+        "card_status": "reported",
+        "ms": 137.623
+      },
+      {
+        "method": "mask",
+        "layout": 3,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.774,
+        "point_ms": 13.076,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 150.35
+      },
+      {
+        "method": "vision",
+        "layout": 3,
+        "task": "rotate-90",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.49,
+        "ocr_ms": 220.815,
+        "point_ms": 223.522,
+        "selected": "rotate-90",
+        "clicks": 1,
+        "ms": 354.466
+      },
+      {
+        "method": "mask",
+        "layout": 3,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 8.874,
+        "point_ms": 13.456,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 140.196
+      },
+      {
+        "method": "vision",
+        "layout": 3,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "capture_ms": 1.284,
+        "ocr_ms": 220.552,
+        "point_ms": 222.884,
+        "selected": "rotate-180",
+        "clicks": 1,
+        "ms": 354.056
+      },
+      {
+        "method": "direct",
+        "layout": 3,
+        "task": "rotate-180",
+        "ok": true,
+        "wrong": false,
+        "attempted": true,
+        "lookup_ms": 9.16,
+        "selected": "rotate-180",
+        "card_status": "reported",
+        "ms": 148.503
+      }
+    ],
+    "closed": true,
+    "source_unchanged": true,
+    "retries": 0
+  },
+  "web": {
+    "sites": {
+      "github": {
+        "trials": [
+          {
+            "method": "mask",
+            "layout": 0,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 85.708,
+            "clicks": 1,
+            "ms": 141.711
+          },
+          {
+            "method": "vision",
+            "layout": 0,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 24.99,
+            "ocr_ms": 505.272,
+            "point_ms": 531.274,
+            "clicks": 1,
+            "ms": 586.25
+          },
+          {
+            "method": "vision",
+            "layout": 1,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.45,
+            "ocr_ms": 239.819,
+            "point_ms": 242.379,
+            "clicks": 1,
+            "ms": 341.861
+          },
+          {
+            "method": "mask",
+            "layout": 1,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 18.324,
+            "clicks": 1,
+            "ms": 73.275
+          },
+          {
+            "method": "mask",
+            "layout": 2,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 17.237,
+            "clicks": 1,
+            "ms": 73.869
+          },
+          {
+            "method": "vision",
+            "layout": 2,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.411,
+            "ocr_ms": 247.502,
+            "point_ms": 249.987,
+            "clicks": 1,
+            "ms": 305.239
+          },
+          {
+            "method": "vision",
+            "layout": 3,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.718,
+            "ocr_ms": 259.704,
+            "point_ms": 262.494,
+            "clicks": 1,
+            "ms": 319.402
+          },
+          {
+            "method": "mask",
+            "layout": 3,
+            "task": "Search or ask Copilot",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 17.691,
+            "clicks": 1,
+            "ms": 72.654
+          }
+        ],
+        "load_ms": 2193.303,
+        "mask": "ephemeral",
+        "setup_ms": 25.734,
+        "goal": "Search or ask Copilot",
+        "summary": {
+          "mask": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 73.572,
+            "p95_success_ms": 141.711,
+            "all_ms": 361.509
+          },
+          "vision": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 330.631,
+            "p95_success_ms": 586.25,
+            "all_ms": 1552.752
+          }
+        }
+      },
+      "kleinanzeigen": {
+        "trials": [
+          {
+            "method": "mask",
+            "layout": 0,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 40.434,
+            "clicks": 1,
+            "ms": 95.834
+          },
+          {
+            "method": "vision",
+            "layout": 0,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.23,
+            "ocr_ms": 315.759,
+            "point_ms": 318.108,
+            "clicks": 1,
+            "ms": 375.206
+          },
+          {
+            "method": "vision",
+            "layout": 1,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.413,
+            "ocr_ms": 288.226,
+            "point_ms": 290.805,
+            "clicks": 1,
+            "ms": 346.836
+          },
+          {
+            "method": "mask",
+            "layout": 1,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 28.886,
+            "clicks": 1,
+            "ms": 84.942
+          },
+          {
+            "method": "mask",
+            "layout": 2,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 29.552,
+            "clicks": 1,
+            "ms": 85.338
+          },
+          {
+            "method": "vision",
+            "layout": 2,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.309,
+            "ocr_ms": 318.254,
+            "point_ms": 321.029,
+            "clicks": 1,
+            "ms": 376.291
+          },
+          {
+            "method": "vision",
+            "layout": 3,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.352,
+            "ocr_ms": 343.728,
+            "point_ms": 346.526,
+            "clicks": 1,
+            "ms": 408.235
+          },
+          {
+            "method": "mask",
+            "layout": 3,
+            "task": "Finden",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 31.684,
+            "clicks": 1,
+            "ms": 89.018
+          }
+        ],
+        "load_ms": 1156.741,
+        "mask": "atlas",
+        "setup_ms": 15.908,
+        "goal": "Finden",
+        "summary": {
+          "mask": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 87.178,
+            "p95_success_ms": 95.834,
+            "all_ms": 355.132
+          },
+          "vision": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 375.749,
+            "p95_success_ms": 408.235,
+            "all_ms": 1506.568
+          }
+        }
+      },
+      "lapstore": {
+        "trials": [
+          {
+            "method": "mask",
+            "layout": 0,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 61.289,
+            "clicks": 1,
+            "ms": 116.318
+          },
+          {
+            "method": "vision",
+            "layout": 0,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.574,
+            "ocr_ms": 314.593,
+            "point_ms": 317.467,
+            "clicks": 1,
+            "ms": 372.406
+          },
+          {
+            "method": "vision",
+            "layout": 1,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.378,
+            "ocr_ms": 296.803,
+            "point_ms": 299.629,
+            "clicks": 1,
+            "ms": 354.266
+          },
+          {
+            "method": "mask",
+            "layout": 1,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 48.604,
+            "clicks": 1,
+            "ms": 104.397
+          },
+          {
+            "method": "mask",
+            "layout": 2,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 48.697,
+            "clicks": 1,
+            "ms": 106.226
+          },
+          {
+            "method": "vision",
+            "layout": 2,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.233,
+            "ocr_ms": 324.5,
+            "point_ms": 327.069,
+            "clicks": 1,
+            "ms": 382.615
+          },
+          {
+            "method": "vision",
+            "layout": 3,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.222,
+            "ocr_ms": 319.463,
+            "point_ms": 321.819,
+            "clicks": 1,
+            "ms": 378.016
+          },
+          {
+            "method": "mask",
+            "layout": 3,
+            "task": "Store",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 48.538,
+            "clicks": 1,
+            "ms": 103.999
+          }
+        ],
+        "load_ms": 2838.373,
+        "mask": "ephemeral",
+        "setup_ms": 66.613,
+        "goal": "Store",
+        "summary": {
+          "mask": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 105.311,
+            "p95_success_ms": 116.318,
+            "all_ms": 430.94
+          },
+          "vision": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 375.211,
+            "p95_success_ms": 382.615,
+            "all_ms": 1487.303
+          }
+        }
+      },
+      "telegram": {
+        "trials": [
+          {
+            "method": "mask",
+            "layout": 0,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 38.789,
+            "clicks": 1,
+            "ms": 93.956
+          },
+          {
+            "method": "vision",
+            "layout": 0,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.206,
+            "ocr_ms": 259.466,
+            "point_ms": 261.712,
+            "clicks": 1,
+            "ms": 318.177
+          },
+          {
+            "method": "vision",
+            "layout": 1,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.34,
+            "ocr_ms": 242.533,
+            "point_ms": 244.981,
+            "clicks": 1,
+            "ms": 301.672
+          },
+          {
+            "method": "mask",
+            "layout": 1,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 39.301,
+            "clicks": 1,
+            "ms": 95.723
+          },
+          {
+            "method": "mask",
+            "layout": 2,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 68.913,
+            "clicks": 1,
+            "ms": 125.364
+          },
+          {
+            "method": "vision",
+            "layout": 2,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.275,
+            "ocr_ms": 254.871,
+            "point_ms": 257.225,
+            "clicks": 1,
+            "ms": 312.778
+          },
+          {
+            "method": "vision",
+            "layout": 3,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "capture_ms": 1.303,
+            "ocr_ms": 247.906,
+            "point_ms": 252.489,
+            "clicks": 1,
+            "ms": 309.546
+          },
+          {
+            "method": "mask",
+            "layout": 3,
+            "task": "FAQ",
+            "ok": true,
+            "wrong": false,
+            "attempted": true,
+            "point_ms": 40.012,
+            "clicks": 1,
+            "ms": 97.355
+          }
+        ],
+        "load_ms": 742.318,
+        "mask": "ephemeral",
+        "setup_ms": 56.711,
+        "goal": "FAQ",
+        "summary": {
+          "mask": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 96.539,
+            "p95_success_ms": 125.364,
+            "all_ms": 412.398
+          },
+          "vision": {
+            "n": 4,
+            "success": 4,
+            "wrong": 0,
+            "no_action": 0,
+            "p50_success_ms": 311.162,
+            "p95_success_ms": 318.177,
+            "all_ms": 1242.173
+          }
+        }
+      }
+    },
+    "closed": true,
+    "retries": 0
+  },
+  "web_development": {
+    "first_completed_pilot": {
+      "sites": {
+        "github": {
+          "trials": [],
+          "blocked": "Homepage unavailable or redirected Unexpected main-frame navigation",
+          "summary": {}
+        },
+        "kleinanzeigen": {
+          "trials": [
+            {
+              "method": "mask",
+              "layout": 0,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "point_ms": 127.44,
+              "clicks": 1,
+              "ms": 183.36
+            },
+            {
+              "method": "vision",
+              "layout": 0,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 26.228,
+              "ocr_ms": 637.312,
+              "point_ms": 664.882,
+              "clicks": 1,
+              "ms": 722.771
+            },
+            {
+              "method": "vision",
+              "layout": 1,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.112,
+              "ocr_ms": 309.979,
+              "point_ms": 312.391,
+              "clicks": 1,
+              "ms": 368.182
+            },
+            {
+              "method": "mask",
+              "layout": 1,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "point_ms": 17.822,
+              "clicks": 1,
+              "ms": 75.544
+            },
+            {
+              "method": "mask",
+              "layout": 2,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "point_ms": 18.129,
+              "clicks": 1,
+              "ms": 74.291
+            },
+            {
+              "method": "vision",
+              "layout": 2,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.327,
+              "ocr_ms": 329.702,
+              "point_ms": 332.279,
+              "clicks": 1,
+              "ms": 387.886
+            },
+            {
+              "method": "vision",
+              "layout": 3,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.571,
+              "ocr_ms": 533.073,
+              "point_ms": 536.02,
+              "clicks": 1,
+              "ms": 591.029
+            },
+            {
+              "method": "mask",
+              "layout": 3,
+              "task": "Finden",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "point_ms": 19.432,
+              "clicks": 1,
+              "ms": 76.379
+            }
+          ],
+          "load_ms": 1330.0,
+          "mask": "atlas",
+          "setup_ms": 16.301,
+          "goal": "Finden",
+          "summary": {
+            "mask": {
+              "n": 4,
+              "success": 4,
+              "wrong": 0,
+              "no_action": 0,
+              "p50_success_ms": 75.962,
+              "p95_success_ms": 183.36,
+              "all_ms": 409.574
+            },
+            "vision": {
+              "n": 4,
+              "success": 4,
+              "wrong": 0,
+              "no_action": 0,
+              "p50_success_ms": 489.457,
+              "p95_success_ms": 722.771,
+              "all_ms": 2069.868
+            }
+          }
+        },
+        "lapstore": {
+          "trials": [
+            {
+              "method": "mask",
+              "layout": 0,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "point_ms": 29.017,
+              "reason": "No permitted public menu control at this point",
+              "ms": 41.12
+            },
+            {
+              "method": "vision",
+              "layout": 0,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "capture_ms": 2.843,
+              "ocr_ms": 316.394,
+              "point_ms": 320.501,
+              "reason": "No permitted public menu control at this point",
+              "ms": 332.606
+            },
+            {
+              "method": "vision",
+              "layout": 1,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "capture_ms": 1.264,
+              "ocr_ms": 304.974,
+              "point_ms": 307.903,
+              "reason": "No permitted public menu control at this point",
+              "ms": 324.142
+            },
+            {
+              "method": "mask",
+              "layout": 1,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "point_ms": 27.33,
+              "reason": "No permitted public menu control at this point",
+              "ms": 39.035
+            },
+            {
+              "method": "mask",
+              "layout": 2,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "point_ms": 27.734,
+              "reason": "No permitted public menu control at this point",
+              "ms": 39.406
+            },
+            {
+              "method": "vision",
+              "layout": 2,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "capture_ms": 1.376,
+              "ocr_ms": 339.825,
+              "point_ms": 342.746,
+              "reason": "No permitted public menu control at this point",
+              "ms": 356.338
+            },
+            {
+              "method": "vision",
+              "layout": 3,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "capture_ms": 1.273,
+              "ocr_ms": 317.385,
+              "point_ms": 319.977,
+              "reason": "No permitted public menu control at this point",
+              "ms": 332.638
+            },
+            {
+              "method": "mask",
+              "layout": 3,
+              "task": "Partner",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "point_ms": 28.639,
+              "reason": "No permitted public menu control at this point",
+              "ms": 40.336
+            }
+          ],
+          "load_ms": 3011.676,
+          "mask": "ephemeral",
+          "setup_ms": 56.211,
+          "goal": "Partner",
+          "summary": {
+            "mask": {
+              "n": 4,
+              "success": 0,
+              "wrong": 0,
+              "no_action": 4,
+              "p50_success_ms": null,
+              "p95_success_ms": null,
+              "all_ms": 159.897
+            },
+            "vision": {
+              "n": 4,
+              "success": 0,
+              "wrong": 0,
+              "no_action": 4,
+              "p50_success_ms": null,
+              "p95_success_ms": null,
+              "all_ms": 1345.724
+            }
+          }
+        },
+        "telegram": {
+          "trials": [
+            {
+              "method": "mask",
+              "layout": 0,
+              "task": "FAQ",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "reason": "ambiguous_or_missing",
+              "point_ms": 17.204,
+              "ms": 17.213
+            },
+            {
+              "method": "vision",
+              "layout": 0,
+              "task": "FAQ",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.255,
+              "ocr_ms": 255.972,
+              "point_ms": 258.337,
+              "clicks": 1,
+              "ms": 314.553
+            },
+            {
+              "method": "vision",
+              "layout": 1,
+              "task": "FAQ",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.302,
+              "ocr_ms": 257.071,
+              "point_ms": 259.415,
+              "clicks": 1,
+              "ms": 313.921
+            },
+            {
+              "method": "mask",
+              "layout": 1,
+              "task": "FAQ",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "reason": "ambiguous_or_missing",
+              "point_ms": 17.041,
+              "ms": 17.049
+            },
+            {
+              "method": "mask",
+              "layout": 2,
+              "task": "FAQ",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "reason": "ambiguous_or_missing",
+              "point_ms": 17.155,
+              "ms": 17.163
+            },
+            {
+              "method": "vision",
+              "layout": 2,
+              "task": "FAQ",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.305,
+              "ocr_ms": 265.311,
+              "point_ms": 267.67,
+              "clicks": 1,
+              "ms": 322.89
+            },
+            {
+              "method": "vision",
+              "layout": 3,
+              "task": "FAQ",
+              "ok": true,
+              "wrong": false,
+              "attempted": true,
+              "capture_ms": 1.346,
+              "ocr_ms": 259.781,
+              "point_ms": 262.255,
+              "clicks": 1,
+              "ms": 318.465
+            },
+            {
+              "method": "mask",
+              "layout": 3,
+              "task": "FAQ",
+              "ok": false,
+              "wrong": false,
+              "attempted": false,
+              "reason": "ambiguous_or_missing",
+              "point_ms": 20.244,
+              "ms": 20.252
+            }
+          ],
+          "load_ms": 899.531,
+          "mask": "ephemeral",
+          "setup_ms": 25.038,
+          "goal": "FAQ",
+          "summary": {
+            "mask": {
+              "n": 4,
+              "success": 0,
+              "wrong": 0,
+              "no_action": 4,
+              "p50_success_ms": null,
+              "p95_success_ms": null,
+              "all_ms": 71.677
+            },
+            "vision": {
+              "n": 4,
+              "success": 4,
+              "wrong": 0,
+              "no_action": 0,
+              "p50_success_ms": 316.509,
+              "p95_success_ms": 322.89,
+              "all_ms": 1269.829
+            }
+          }
+        }
+      },
+      "closed": true,
+      "retries": 0
+    },
+    "excluded": {
+      "github": "unapproved second homepage navigation, Docs used in final trials",
+      "lapstore": "Partner not an allowed public target, Store used in final trials",
+      "telegram": "header links initially classified as list entries"
+    }
+  },
+  "retrieval": {
+    "baseline_first_103": {
+      "normal": {
+        "actions": 1166,
+        "first_catalog_ms": 1518.218,
+        "warm": {
+          "n": 100,
+          "p50_ms": 74.727,
+          "p95_ms": 189.183,
+          "max_ms": 288.852
+        }
+      },
+      "scaled": {
+        "actions": 5790,
+        "first_catalog_ms": 1884.944,
+        "warm": {
+          "n": 100,
+          "p50_ms": 78.448,
+          "p95_ms": 202.847,
+          "max_ms": 282.431
+        }
+      },
+      "web_ms": {
+        "n": 253,
+        "p50_ms": 5.557,
+        "p95_ms": 13.488,
+        "max_ms": 54.139
+      },
+      "quality": {
+        "positive": 85,
+        "top1": 18,
+        "top3": 22,
+        "negative": 18,
+        "abstained": 11
+      },
+      "web_probes": {
+        "positive": 253,
+        "top1": 248,
+        "top3": 250,
+        "negative": 0,
+        "abstained": 0
+      },
+      "source_problems": 4
+    },
+    "regression_121": {
+      "normal": {
+        "actions": 1166,
+        "first_catalog_ms": 802.614,
+        "warm": {
+          "n": 100,
+          "p50_ms": 6.406,
+          "p95_ms": 7.51,
+          "max_ms": 9.024
+        }
+      },
+      "scaled": {
+        "actions": 5790,
+        "first_catalog_ms": 876.961,
+        "warm": {
+          "n": 100,
+          "p50_ms": 10.156,
+          "p95_ms": 11.922,
+          "max_ms": 16.723
+        }
+      },
+      "web_ms": {
+        "n": 253,
+        "p50_ms": 0.403,
+        "p95_ms": 0.614,
+        "max_ms": 1.066
+      },
+      "quality": {
+        "positive": 103,
+        "top1": 101,
+        "top3": 103,
+        "negative": 18,
+        "abstained": 18
+      },
+      "web_probes": {
+        "positive": 253,
+        "top1": 253,
+        "top3": 253,
+        "negative": 0,
+        "abstained": 0
+      },
+      "source_problems": 0
+    },
+    "regression_details": [
+      {
+        "platform": "macos",
+        "query": "Wie groß ist die Datei im Finder, in Bytes?",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size",
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1,
+        "ms": 7.839
+      },
+      {
+        "platform": "macos",
+        "query": "Change just the extension of this file, not its base name.",
+        "expected": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "app": "com.apple.finder",
+        "actual": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "rank": 1,
+        "ms": 7.478
+      },
+      {
+        "platform": "macos",
+        "query": "Welche Notizen stecken im Ordner Reiseplanung?",
+        "expected": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "app": "com.apple.Notes",
+        "actual": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "rank": 1,
+        "ms": 6.893
+      },
+      {
+        "platform": "macos",
+        "query": "Apple Notes: add this paragraph to the end of my existing note.",
+        "expected": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "rank": 1,
+        "ms": 7.087
+      },
+      {
+        "platform": "macos",
+        "query": "Wie viele ungelesene Mails sind in diesem Postfach?",
+        "expected": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "actual": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "rank": 1,
+        "ms": 6.598
+      },
+      {
+        "platform": "macos",
+        "query": "What is the total playing time of my Apple Music playlist?",
+        "expected": [
+          "macos.com.apple.music/get.user-playlist.duration"
+        ],
+        "actual": [
+          "macos.com.apple.music/get.user-playlist.duration",
+          "macos.com.apple.music/get.folder-playlist.duration"
+        ],
+        "rank": 1,
+        "ms": 6.369
+      },
+      {
+        "platform": "macos",
+        "query": "Ich möchte die Erinnerung als erledigt abhaken.",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "app": "com.apple.reminders",
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "rank": 1,
+        "ms": 5.912
+      },
+      {
+        "platform": "macos",
+        "query": "Is this reminder already marked as complete?",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "app": "com.apple.reminders",
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "rank": 1,
+        "ms": 6.822
+      },
+      {
+        "platform": "macos",
+        "query": "Wie viele BPM hat das gespeicherte Logic-Pro-Projekt?",
+        "expected": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "rank": 1,
+        "ms": 6.25
+      },
+      {
+        "platform": "macos",
+        "query": "Show me the markers in the open Logic Pro session.",
+        "expected": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "rank": 1,
+        "ms": 6.372
+      },
+      {
+        "platform": "macos",
+        "query": "Zeig mir alle derzeit geöffneten Safari-Tabs.",
+        "expected": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 1,
+        "ms": 6.53
+      },
+      {
+        "platform": "macos",
+        "query": "How long is this video in VLC?",
+        "expected": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "actual": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "rank": 1,
+        "ms": 6.007
+      },
+      {
+        "platform": "macos",
+        "query": "Die Notiz bitte auf keinen Fall löschen.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 6.169
+      },
+      {
+        "platform": "macos",
+        "query": "Rename the track in Zorvexa Audio Studio.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 6.654
+      },
+      {
+        "platform": "windows",
+        "query": "Rechne im Windows-Taschenrechner die Quadratwurzel aus 81 aus.",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1,
+        "ms": 10.374
+      },
+      {
+        "platform": "windows",
+        "query": "What is the reciprocal of 8?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1,
+        "ms": 3.692
+      },
+      {
+        "platform": "windows",
+        "query": "Dreh das Foto in Paint um eine Vierteldrehung nach rechts.",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "rank": 1,
+        "ms": 3.505
+      },
+      {
+        "platform": "windows",
+        "query": "Mirror the picture from left to right.",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "app": "Microsoft.Paint",
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1,
+        "ms": 4.686
+      },
+      {
+        "platform": "windows",
+        "query": "Schneide in Paint nur den mittleren Bildausschnitt aus.",
+        "expected": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "rank": 1,
+        "ms": 3.857
+      },
+      {
+        "platform": "windows",
+        "query": "Show me where this file is in Windows Explorer and highlight it.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "rank": 1,
+        "ms": 3.579
+      },
+      {
+        "platform": "windows",
+        "query": "Im Explorer bitte die Datei kopieren, nicht verschieben.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1,
+        "ms": 3.142
+      },
+      {
+        "platform": "windows",
+        "query": "Read the contents of the text file in Notepad.",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1,
+        "ms": 3.153
+      },
+      {
+        "platform": "windows",
+        "query": "Bitte verschiebe die Datei nicht in den Papierkorb.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 3.829
+      },
+      {
+        "platform": "windows",
+        "query": "Rotate the image in Quorblatt Designer.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 3.947
+      },
+      {
+        "platform": "web",
+        "query": "Hakt Discord gerade bei allen oder nur bei mir?",
+        "expected": [
+          "discord/discord.stand"
+        ],
+        "actual": [
+          "discord/discord.stand"
+        ],
+        "rank": 1,
+        "ms": 0.436
+      },
+      {
+        "platform": "web",
+        "query": "Draft a bug report as a new GitHub issue without submitting it.",
+        "expected": [
+          "github/github.entwurf"
+        ],
+        "actual": [
+          "github/github.entwurf"
+        ],
+        "rank": 1,
+        "ms": 1.0
+      },
+      {
+        "platform": "web",
+        "query": "Wie teuer wäre eine Anfrage mit 800 Eingabe- und 200 Ausgabe-Tokens?",
+        "expected": [
+          "openrouter/openrouter.kosten"
+        ],
+        "app": "openrouter",
+        "actual": [
+          "openrouter/openrouter.kosten"
+        ],
+        "rank": 1,
+        "ms": 0.484
+      },
+      {
+        "platform": "web",
+        "query": "Show me the list of models and their prices on OpenRouter.",
+        "expected": [
+          "openrouter/openrouter.modelle"
+        ],
+        "actual": [
+          "openrouter/openrouter.modelle",
+          "openrouter/openrouter.oeffnen"
+        ],
+        "rank": 1,
+        "ms": 0.64
+      },
+      {
+        "platform": "web",
+        "query": "Füll auf Kleinanzeigen die Anzeige aus, aber veröffentliche sie nicht.",
+        "expected": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "rank": 1,
+        "ms": 0.588
+      },
+      {
+        "platform": "web",
+        "query": "Der Käufer ist abgesprungen. Hebe bei Kleinanzeigen die Reservierung wieder auf.",
+        "expected": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "rank": 1,
+        "ms": 0.482
+      },
+      {
+        "platform": "web",
+        "query": "Remind me just before this eBay auction ends. My limit is €90.",
+        "expected": [
+          "ebay/ebay.gebot"
+        ],
+        "actual": [
+          "ebay/ebay.gebot"
+        ],
+        "rank": 1,
+        "ms": 0.439
+      },
+      {
+        "platform": "web",
+        "query": "Suche auf Reverb nach einem gebrauchten Bassverstärker.",
+        "expected": [
+          "reverb/reverb.suchen"
+        ],
+        "actual": [
+          "reverb/reverb.suchen"
+        ],
+        "rank": 1,
+        "ms": 0.444
+      },
+      {
+        "platform": "web",
+        "query": "What are the return and warranty terms on Amazon?",
+        "expected": [
+          "amazon/amazon.bedingungen"
+        ],
+        "actual": [
+          "amazon/amazon.bedingungen"
+        ],
+        "rank": 1,
+        "ms": 0.366
+      },
+      {
+        "platform": "web",
+        "query": "Don't search for anything on YouTube.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.655
+      },
+      {
+        "platform": "web",
+        "query": "Öffne das Portal Zorvexa Market.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.272
+      },
+      {
+        "platform": "macos",
+        "query": "Wo findet der Termin in meinem Apple-Kalender statt?",
+        "expected": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "rank": 1,
+        "ms": 6.064
+      },
+      {
+        "platform": "macos",
+        "query": "Make the selected Calendar event last all day.",
+        "expected": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "app": "com.apple.iCal",
+        "actual": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "rank": 1,
+        "ms": 5.968
+      },
+      {
+        "platform": "macos",
+        "query": "Sind im offenen TextEdit-Dokument noch Änderungen ungespeichert?",
+        "expected": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "rank": 1,
+        "ms": 6.098
+      },
+      {
+        "platform": "macos",
+        "query": "How much space does this movie take up in QuickTime Player?",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "rank": 1,
+        "ms": 6.536
+      },
+      {
+        "platform": "macos",
+        "query": "In Apple Fotos möchte ich alle Bearbeitungen an diesem Bild rückgängig machen.",
+        "expected": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "rank": 1,
+        "ms": 5.939
+      },
+      {
+        "platform": "macos",
+        "query": "Save a TIFF version of the picture for printing.",
+        "expected": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "app": "com.apple.imageevents",
+        "actual": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "rank": 1,
+        "ms": 6.42
+      },
+      {
+        "platform": "macos",
+        "query": "Bitte auf keinen Fall den Termin aus dem Kalender entfernen.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 6.05
+      },
+      {
+        "platform": "windows",
+        "query": "What do I get if I raise 13 to the second power?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square",
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1,
+        "ms": 3.507
+      },
+      {
+        "platform": "windows",
+        "query": "Ersetze in Notepad den bisherigen Dateiinhalt durch den neuen Text und speichere ihn.",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "rank": 1,
+        "ms": 3.899
+      },
+      {
+        "platform": "windows",
+        "query": "I need a JPEG copy of this bitmap in Paint.",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1,
+        "ms": 4.823
+      },
+      {
+        "platform": "windows",
+        "query": "Leg mir im Windows-Explorer ein Unterverzeichnis für die Urlaubsbilder an.",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 1,
+        "ms": 3.495
+      },
+      {
+        "platform": "windows",
+        "query": "Which files and subfolders are in this directory?",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "app": "Microsoft.Windows.Explorer",
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.list",
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1,
+        "ms": 3.763
+      },
+      {
+        "platform": "windows",
+        "query": "Benenne die Datei im Explorer bitte nicht um.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 3.177
+      },
+      {
+        "platform": "web",
+        "query": "Mein Inserat bei Kleinanzeigen läuft morgen ab. Lass es länger online.",
+        "expected": [
+          "kleinanzeigen/anzeigen.verlaengern"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.verlaengern",
+          "kleinanzeigen/anzeige.neu",
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1,
+        "ms": 0.614
+      },
+      {
+        "platform": "web",
+        "query": "Get my post ready for a subreddit but leave publishing to me.",
+        "expected": [
+          "reddit/reddit.entwurf"
+        ],
+        "actual": [
+          "reddit/reddit.entwurf"
+        ],
+        "rank": 1,
+        "ms": 0.635
+      },
+      {
+        "platform": "web",
+        "query": "Gibt es bei LinkedIn gerade eine Störung?",
+        "expected": [
+          "linkedin/linkedin.stand"
+        ],
+        "actual": [
+          "linkedin/linkedin.stand",
+          "linkedin/linkedin.suchen"
+        ],
+        "rank": 1,
+        "ms": 0.356
+      },
+      {
+        "platform": "web",
+        "query": "How long do I have to send a refurbished phone back?",
+        "expected": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "app": "backmarket",
+        "actual": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "rank": 1,
+        "ms": 0.388
+      },
+      {
+        "platform": "web",
+        "query": "Öffne den Telegram-Chat mit meinem Text schon im Eingabefeld.",
+        "expected": [
+          "telegram/telegram.entwurf"
+        ],
+        "actual": [
+          "telegram/telegram.entwurf"
+        ],
+        "rank": 1,
+        "ms": 0.414
+      },
+      {
+        "platform": "web",
+        "query": "Please do not open Telegram.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.314
+      },
+      {
+        "platform": "web",
+        "query": "Find a used laptop on VeximoraBazaar.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.404
+      },
+      {
+        "platform": "macos",
+        "query": "Wann hat dieser Kontakt Geburtstag?",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "app": "com.apple.AddressBook",
+        "actual": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "rank": 1,
+        "ms": 5.927
+      },
+      {
+        "platform": "macos",
+        "query": "In Finder, lock the file so I don't accidentally edit it.",
+        "expected": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "actual": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "rank": 1,
+        "ms": 7.026
+      },
+      {
+        "platform": "macos",
+        "query": "Verschieb das Ende des Termins im Apple-Kalender auf halb sechs.",
+        "expected": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "actual": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "rank": 1,
+        "ms": 6.023
+      },
+      {
+        "platform": "macos",
+        "query": "Where on my Mac is this TextEdit document saved?",
+        "expected": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "rank": 1,
+        "ms": 7.375
+      },
+      {
+        "platform": "macos",
+        "query": "Brauche ich für diese Notiz in Apple Notizen ein Passwort?",
+        "expected": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "actual": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "rank": 1,
+        "ms": 6.382
+      },
+      {
+        "platform": "macos",
+        "query": "Please mark this reminder as high priority.",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "app": "com.apple.reminders",
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "rank": 1,
+        "ms": 5.92
+      },
+      {
+        "platform": "macos",
+        "query": "Zeig mir den Text der Webseite, die ich in Safari offen habe.",
+        "expected": [
+          "macos.com.apple.safari/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/read",
+          "macos.com.apple.safari/get.document.text",
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 2,
+        "ms": 6.51
+      },
+      {
+        "platform": "macos",
+        "query": "How many seconds does the clip in QuickTime Player run for?",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "rank": 1,
+        "ms": 6.098
+      },
+      {
+        "platform": "macos",
+        "query": "Ändere den Spitznamen in der Kontakte-App auf Toni.",
+        "expected": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "app": "com.apple.AddressBook",
+        "actual": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "rank": 1,
+        "ms": 6.46
+      },
+      {
+        "platform": "macos",
+        "query": "Don't change the name of my calendar in Apple Calendar.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 6.282
+      },
+      {
+        "platform": "windows",
+        "query": "Kannst du im Windows-Rechner 126 durch 7 teilen?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1,
+        "ms": 3.28
+      },
+      {
+        "platform": "windows",
+        "query": "Shrink this photo to 640 by 480 pixels in Paint.",
+        "expected": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "rank": 1,
+        "ms": 3.066
+      },
+      {
+        "platform": "windows",
+        "query": "Gib der Datei im Explorer den neuen Namen Sommerfest.pdf.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "app": "Microsoft.Windows.Explorer",
+        "actual": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "rank": 1,
+        "ms": 3.198
+      },
+      {
+        "platform": "windows",
+        "query": "What's left if I take 18 away from 52?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "rank": 1,
+        "ms": 3.06
+      },
+      {
+        "platform": "windows",
+        "query": "Mach das Bild bitte in Paint auf.",
+        "expected": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "rank": 1,
+        "ms": 3.477
+      },
+      {
+        "platform": "windows",
+        "query": "Move the invoice from Downloads into my receipts folder in File Explorer.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1,
+        "ms": 3.338
+      },
+      {
+        "platform": "windows",
+        "query": "Im Windows-Rechner bitte nichts addieren.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 3.638
+      },
+      {
+        "platform": "web",
+        "query": "Which pull requests are still open on GitHub for python/cpython?",
+        "expected": [
+          "github/github.lesen"
+        ],
+        "actual": [
+          "github/github.lesen",
+          "github/github.oeffnen"
+        ],
+        "rank": 1,
+        "ms": 0.706
+      },
+      {
+        "platform": "web",
+        "query": "Hat sich auf Kleinanzeigen schon jemand wegen des Schreibtischs gemeldet?",
+        "expected": [
+          "kleinanzeigen/nachrichten.lesen"
+        ],
+        "actual": [
+          "kleinanzeigen/nachrichten.lesen",
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "rank": 1,
+        "ms": 0.422
+      },
+      {
+        "platform": "web",
+        "query": "Save this Discord channel so I can find it again later.",
+        "expected": [
+          "discord/discord.orte"
+        ],
+        "actual": [
+          "discord/discord.orte"
+        ],
+        "rank": 1,
+        "ms": 0.494
+      },
+      {
+        "platform": "web",
+        "query": "Gibt es in Köln ein Sofa zu verschenken?",
+        "expected": [
+          "quoka/quoka.suchen"
+        ],
+        "app": "quoka",
+        "actual": [
+          "quoka/quoka.suchen"
+        ],
+        "rank": 1,
+        "ms": 0.365
+      },
+      {
+        "platform": "web",
+        "query": "I'd like a sneak peek at how my ad will look before it goes live.",
+        "expected": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "app": "kleinanzeigen",
+        "actual": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "rank": 1,
+        "ms": 0.42
+      },
+      {
+        "platform": "web",
+        "query": "Find a desk lamp on VeldaroMall.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.333
+      },
+      {
+        "platform": "web",
+        "query": "Bitte antworte bei Kleinanzeigen auf keine Nachricht.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.414
+      },
+      {
+        "platform": "macos",
+        "query": "Welche Anhänge sind in dieser Notiz enthalten?",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "app": "com.apple.Notes",
+        "actual": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "rank": 1,
+        "ms": 5.945
+      },
+      {
+        "platform": "macos",
+        "query": "When was the file in Finder last modified?",
+        "expected": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "rank": 1,
+        "ms": 5.932
+      },
+      {
+        "platform": "macos",
+        "query": "Was steht bei dieser Person in Kontakte als Berufsbezeichnung?",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.job-title"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.job-title",
+          "macos.com.apple.addressbook/set.person.job-title"
+        ],
+        "rank": 1,
+        "ms": 6.193
+      },
+      {
+        "platform": "macos",
+        "query": "Change the subject line of my outgoing email to “Workshop agenda”.",
+        "expected": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "app": "com.apple.mail",
+        "actual": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "rank": 1,
+        "ms": 6.3
+      },
+      {
+        "platform": "macos",
+        "query": "Lege in Apple Erinnerungen eine neue Liste für den Wocheneinkauf an.",
+        "expected": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "rank": 1,
+        "ms": 6.745
+      },
+      {
+        "platform": "macos",
+        "query": "Do I have permission to edit this calendar?",
+        "expected": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "app": "com.apple.iCal",
+        "actual": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "rank": 1,
+        "ms": 6.734
+      },
+      {
+        "platform": "macos",
+        "query": "Erstelle in Apple Fotos ein Album namens Herbstspaziergang.",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-create"
+        ],
+        "actual": [
+          "macos.com.apple.photos/script.make.album",
+          "macos.com.apple.photos.photokit/album-create",
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "rank": 2,
+        "ms": 6.203
+      },
+      {
+        "platform": "macos",
+        "query": "What time signature is the saved Logic Pro project in?",
+        "expected": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "rank": 1,
+        "ms": 5.775
+      },
+      {
+        "platform": "macos",
+        "query": "Lies mir den Text aus dem geöffneten TextEdit-Dokument aus.",
+        "expected": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "rank": 1,
+        "ms": 7.021
+      },
+      {
+        "platform": "macos",
+        "query": "Make a copy of my playlist in Apple Music.",
+        "expected": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "actual": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "rank": 1,
+        "ms": 8.431
+      },
+      {
+        "platform": "windows",
+        "query": "Wie viel sind 27 plus 38?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "rank": 1,
+        "ms": 3.523
+      },
+      {
+        "platform": "windows",
+        "query": "Multiply 15 by 6 in Windows Calculator.",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1,
+        "ms": 3.228
+      },
+      {
+        "platform": "windows",
+        "query": "Die ausgewählte Datei im Explorer bitte in den Papierkorb legen.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "rank": 1,
+        "ms": 3.142
+      },
+      {
+        "platform": "windows",
+        "query": "Open the Downloads folder in File Explorer.",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "rank": 1,
+        "ms": 3.167
+      },
+      {
+        "platform": "windows",
+        "query": "Bitte in Paint das Bild keinesfalls zuschneiden.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 3.339
+      },
+      {
+        "platform": "windows",
+        "query": "Do not overwrite the text file in Notepad.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 2.988
+      },
+      {
+        "platform": "windows",
+        "query": "Füge in Nuvorix Tabellen eine Spalte ein.",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 2.995
+      },
+      {
+        "platform": "web",
+        "query": "How does reBuy grade the condition of a secondhand phone?",
+        "expected": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "actual": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "rank": 1,
+        "ms": 0.384
+      },
+      {
+        "platform": "web",
+        "query": "Ich möchte das Bieten in der letzten Sekunde bei eBay mit einer Testauktion üben.",
+        "expected": [
+          "ebay/ebay.uebung"
+        ],
+        "actual": [
+          "ebay/ebay.uebung"
+        ],
+        "rank": 1,
+        "ms": 0.488
+      },
+      {
+        "platform": "web",
+        "query": "Which of my listings are still active?",
+        "expected": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "app": "kleinanzeigen",
+        "actual": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1,
+        "ms": 0.425
+      },
+      {
+        "platform": "web",
+        "query": "Setz den Preis meiner Fahrradanzeige auf Kleinanzeigen auf 120 Euro.",
+        "expected": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "rank": 1,
+        "ms": 0.554
+      },
+      {
+        "platform": "web",
+        "query": "Prepare a short Discord message for my team to review.",
+        "expected": [
+          "discord/discord.nachricht"
+        ],
+        "actual": [
+          "discord/discord.nachricht"
+        ],
+        "rank": 1,
+        "ms": 0.473
+      },
+      {
+        "platform": "web",
+        "query": "Such mir ein Video zum Wechseln einer Fahrradkette.",
+        "expected": [
+          "youtube/youtube.suchen"
+        ],
+        "app": "youtube",
+        "actual": [
+          "youtube/youtube.suchen",
+          "youtube/youtube.oeffnen"
+        ],
+        "rank": 1,
+        "ms": 0.448
+      },
+      {
+        "platform": "web",
+        "query": "Is the Kelmivora Cloud service down right now?",
+        "expected": [],
+        "actual": [],
+        "rank": 0,
+        "ms": 0.263
+      },
+      {
+        "platform": "macos",
+        "query": "An welchem Tag wurde diese Datei ursprünglich angelegt?",
+        "expected": [
+          "macos.com.apple.finder/get.file.creation-date"
+        ],
+        "app": "com.apple.finder",
+        "actual": [
+          "macos.com.apple.finder/get.file.creation-date",
+          "macos.com.apple.finder/get.folder.creation-date"
+        ],
+        "rank": 1,
+        "ms": 6.984
+      },
+      {
+        "platform": "macos",
+        "query": "What does my work email signature say?",
+        "expected": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "app": "com.apple.mail",
+        "actual": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "rank": 1,
+        "ms": 6.921
+      },
+      {
+        "platform": "macos",
+        "query": "Benenne die Playlist bitte in „Abendrunde“ um.",
+        "expected": [
+          "macos.com.apple.music/set.user-playlist.name"
+        ],
+        "app": "com.apple.Music",
+        "actual": [
+          "macos.com.apple.music/set.user-playlist.name",
+          "macos.com.apple.music/set.folder-playlist.name",
+          "macos.com.apple.music/set.eq-preset.name"
+        ],
+        "rank": 1,
+        "ms": 6.99
+      },
+      {
+        "platform": "macos",
+        "query": "Which city is listed in this contact’s address?",
+        "expected": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "app": "com.apple.AddressBook",
+        "actual": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "rank": 1,
+        "ms": 7.283
+      },
+      {
+        "platform": "macos",
+        "query": "In welchen Abständen wiederholt sich dieser Termin?",
+        "expected": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "app": "com.apple.iCal",
+        "actual": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "rank": 1,
+        "ms": 6.752
+      },
+      {
+        "platform": "macos",
+        "query": "Add this photo to my favorites.",
+        "expected": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "app": "com.apple.Photos",
+        "actual": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "rank": 1,
+        "ms": 6.832
+      },
+      {
+        "platform": "macos",
+        "query": "Ist diese Notiz mit anderen geteilt?",
+        "expected": [
+          "macos.com.apple.notes/get.note.shared"
+        ],
+        "app": "com.apple.Notes",
+        "actual": [
+          "macos.com.apple.notes/get.note.shared",
+          "macos.com.apple.notes/get.folder.shared"
+        ],
+        "rank": 1,
+        "ms": 6.511
+      },
+      {
+        "platform": "macos",
+        "query": "This picture is upside down. Rotate it 180 degrees.",
+        "expected": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "app": "com.apple.imageevents",
+        "actual": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "rank": 1,
+        "ms": 7.12
+      },
+      {
+        "platform": "macos",
+        "query": "Fehlen im gespeicherten Projekt irgendwelche Audiodateien?",
+        "expected": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "app": "com.apple.logic10",
+        "actual": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "rank": 1,
+        "ms": 6.715
+      },
+      {
+        "platform": "macos",
+        "query": "Make the shopping list green.",
+        "expected": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "app": "com.apple.reminders",
+        "actual": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "rank": 1,
+        "ms": 7.03
+      },
+      {
+        "platform": "macos",
+        "query": "Such unter den offenen Tabs nach dem Fahrplan.",
+        "expected": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "app": "com.apple.Safari",
+        "actual": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "rank": 1,
+        "ms": 6.456
+      },
+      {
+        "platform": "macos",
+        "query": "Replace all the text in the open document with the revised draft.",
+        "expected": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "app": "com.apple.TextEdit",
+        "actual": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "rank": 1,
+        "ms": 6.721
+      },
+      {
+        "platform": "windows",
+        "query": "Wie viel kosten acht Eintrittskarten zu je 17 Euro zusammen?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1,
+        "ms": 4.2
+      },
+      {
+        "platform": "windows",
+        "query": "Can you save this drawing as a PNG for my website?",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "app": "Microsoft.Paint",
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1,
+        "ms": 3.479
+      },
+      {
+        "platform": "windows",
+        "query": "Leg eine zweite Kopie des Vertrags im Archivordner ab.",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "app": "Microsoft.Windows.Explorer",
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1,
+        "ms": 3.665
+      },
+      {
+        "platform": "windows",
+        "query": "What does the README.txt file say about installation?",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "app": "Microsoft.WindowsNotepad",
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1,
+        "ms": 3.711
+      },
+      {
+        "platform": "windows",
+        "query": "Spiegle das Logo so, dass der Pfeil statt nach links nach rechts zeigt.",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "app": "Microsoft.Paint",
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1,
+        "ms": 3.766
+      },
+      {
+        "platform": "windows",
+        "query": "If six people split a €144 dinner bill evenly, how much does each pay?",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "app": "Microsoft.WindowsCalculator",
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1,
+        "ms": 3.553
+      }
+    ],
+    "before_tuning": {
+      "set_36_to_55": [
+        {
+          "platform": "macos",
+          "query": "Wo findet der Termin in meinem Apple-Kalender statt?",
+          "expected": [
+            "macos.com.apple.ical/get.event.location"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.642
+        },
+        {
+          "platform": "macos",
+          "query": "Make the selected Calendar event last all day.",
+          "expected": [
+            "macos.com.apple.ical/set.event.allday-event"
+          ],
+          "app": "com.apple.iCal",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.635
+        },
+        {
+          "platform": "macos",
+          "query": "Sind im offenen TextEdit-Dokument noch Änderungen ungespeichert?",
+          "expected": [
+            "macos.com.apple.textedit/get.document.modified"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.051
+        },
+        {
+          "platform": "macos",
+          "query": "How much space does this movie take up in QuickTime Player?",
+          "expected": [
+            "macos.com.apple.quicktimeplayerx/get.document.data-size"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 11.87
+        },
+        {
+          "platform": "macos",
+          "query": "In Apple Fotos möchte ich alle Bearbeitungen an diesem Bild rückgängig machen.",
+          "expected": [
+            "macos.com.apple.photos.photokit/revert"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.377
+        },
+        {
+          "platform": "macos",
+          "query": "Save a TIFF version of the picture for printing.",
+          "expected": [
+            "macos.com.apple.imageevents.files/to-tiff"
+          ],
+          "app": "com.apple.imageevents",
+          "actual": [],
+          "rank": 0,
+          "ms": 10.292
+        },
+        {
+          "platform": "macos",
+          "query": "Bitte auf keinen Fall den Termin aus dem Kalender entfernen.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.774
+        },
+        {
+          "platform": "windows",
+          "query": "What do I get if I raise 13 to the second power?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.square"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.191
+        },
+        {
+          "platform": "windows",
+          "query": "Ersetze in Notepad den bisherigen Dateiinhalt durch den neuen Text und speichere ihn.",
+          "expected": [
+            "windows.microsoft.windowsnotepad/file.write_text"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.122
+        },
+        {
+          "platform": "windows",
+          "query": "I need a JPEG copy of this bitmap in Paint.",
+          "expected": [
+            "windows.microsoft.paint/image.convert"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.334
+        },
+        {
+          "platform": "windows",
+          "query": "Leg mir im Windows-Explorer ein Unterverzeichnis für die Urlaubsbilder an.",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.create"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.176
+        },
+        {
+          "platform": "windows",
+          "query": "Which files and subfolders are in this directory?",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.list"
+          ],
+          "app": "Microsoft.Windows.Explorer",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.634
+        },
+        {
+          "platform": "windows",
+          "query": "Benenne die Datei im Explorer bitte nicht um.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.366
+        },
+        {
+          "platform": "web",
+          "query": "Mein Inserat bei Kleinanzeigen läuft morgen ab. Lass es länger online.",
+          "expected": [
+            "kleinanzeigen/anzeigen.verlaengern"
+          ],
+          "actual": [
+            "kleinanzeigen/anzeigen.verlaengern",
+            "kleinanzeigen/anzeige.neu",
+            "kleinanzeigen/anzeigen.liste"
+          ],
+          "rank": 1,
+          "ms": 0.514
+        },
+        {
+          "platform": "web",
+          "query": "Get my post ready for a subreddit but leave publishing to me.",
+          "expected": [
+            "reddit/reddit.entwurf"
+          ],
+          "actual": [
+            "kleinanzeigen/anzeige.neu"
+          ],
+          "rank": 0,
+          "ms": 0.476
+        },
+        {
+          "platform": "web",
+          "query": "Gibt es bei LinkedIn gerade eine Störung?",
+          "expected": [
+            "linkedin/linkedin.stand"
+          ],
+          "actual": [
+            "linkedin/linkedin.stand",
+            "linkedin/linkedin.suchen"
+          ],
+          "rank": 1,
+          "ms": 0.33
+        },
+        {
+          "platform": "web",
+          "query": "How long do I have to send a refurbished phone back?",
+          "expected": [
+            "backmarket/backmarket.bedingungen"
+          ],
+          "app": "backmarket",
+          "actual": [
+            "backmarket/backmarket.suchen",
+            "backmarket/backmarket.grenzen"
+          ],
+          "rank": 0,
+          "ms": 0.356
+        },
+        {
+          "platform": "web",
+          "query": "Öffne den Telegram-Chat mit meinem Text schon im Eingabefeld.",
+          "expected": [
+            "telegram/telegram.entwurf"
+          ],
+          "actual": [
+            "telegram/telegram.oeffnen",
+            "telegram/telegram.entwurf"
+          ],
+          "rank": 2,
+          "ms": 0.379
+        },
+        {
+          "platform": "web",
+          "query": "Please do not open Telegram.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 0.391
+        },
+        {
+          "platform": "web",
+          "query": "Find a used laptop on VeximoraBazaar.",
+          "expected": [],
+          "actual": [
+            "angebote/angebote.suchen",
+            "kleinanzeigen/suche.schnaeppchen"
+          ],
+          "rank": 0,
+          "ms": 0.424
+        }
+      ],
+      "set_56_to_79": [
+        {
+          "platform": "macos",
+          "query": "Wann hat dieser Kontakt Geburtstag?",
+          "expected": [
+            "macos.com.apple.addressbook/get.person.birth-date"
+          ],
+          "app": "com.apple.AddressBook",
+          "actual": [
+            "macos.com.apple.addressbook/get.person.birth-date"
+          ],
+          "rank": 1,
+          "ms": 8.098
+        },
+        {
+          "platform": "macos",
+          "query": "In Finder, lock the file so I don't accidentally edit it.",
+          "expected": [
+            "macos.com.apple.finder/set.file.locked"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 5.966
+        },
+        {
+          "platform": "macos",
+          "query": "Verschieb das Ende des Termins im Apple-Kalender auf halb sechs.",
+          "expected": [
+            "macos.com.apple.ical/set.event.end-date"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.515
+        },
+        {
+          "platform": "macos",
+          "query": "Where on my Mac is this TextEdit document saved?",
+          "expected": [
+            "macos.com.apple.textedit/get.document.path"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.916
+        },
+        {
+          "platform": "macos",
+          "query": "Brauche ich für diese Notiz in Apple Notizen ein Passwort?",
+          "expected": [
+            "macos.com.apple.notes/get.note.password-protected"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.567
+        },
+        {
+          "platform": "macos",
+          "query": "Please mark this reminder as high priority.",
+          "expected": [
+            "macos.com.apple.reminders/set.reminder.priority"
+          ],
+          "app": "com.apple.reminders",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.562
+        },
+        {
+          "platform": "macos",
+          "query": "Zeig mir den Text der Webseite, die ich in Safari offen habe.",
+          "expected": [
+            "macos.com.apple.safari/get.document.text"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.434
+        },
+        {
+          "platform": "macos",
+          "query": "How many seconds does the clip in QuickTime Player run for?",
+          "expected": [
+            "macos.com.apple.quicktimeplayerx/get.document.duration"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.527
+        },
+        {
+          "platform": "macos",
+          "query": "Ändere den Spitznamen in der Kontakte-App auf Toni.",
+          "expected": [
+            "macos.com.apple.addressbook/set.person.nickname"
+          ],
+          "app": "com.apple.AddressBook",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.887
+        },
+        {
+          "platform": "macos",
+          "query": "Don't change the name of my calendar in Apple Calendar.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.614
+        },
+        {
+          "platform": "windows",
+          "query": "Kannst du im Windows-Rechner 126 durch 7 teilen?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.divide"
+          ],
+          "actual": [
+            "windows.microsoft.windowscalculator/math.divide"
+          ],
+          "rank": 1,
+          "ms": 5.02
+        },
+        {
+          "platform": "windows",
+          "query": "Shrink this photo to 640 by 480 pixels in Paint.",
+          "expected": [
+            "windows.microsoft.paint/image.resize"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 4.648
+        },
+        {
+          "platform": "windows",
+          "query": "Gib der Datei im Explorer den neuen Namen Sommerfest.pdf.",
+          "expected": [
+            "windows.microsoft.windows.explorer/file.rename"
+          ],
+          "app": "Microsoft.Windows.Explorer",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.315
+        },
+        {
+          "platform": "windows",
+          "query": "What's left if I take 18 away from 52?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.subtract"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.196
+        },
+        {
+          "platform": "windows",
+          "query": "Mach das Bild bitte in Paint auf.",
+          "expected": [
+            "windows.microsoft.paint/image.open"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.923
+        },
+        {
+          "platform": "windows",
+          "query": "Move the invoice from Downloads into my receipts folder in File Explorer.",
+          "expected": [
+            "windows.microsoft.windows.explorer/file.move"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 4.019
+        },
+        {
+          "platform": "windows",
+          "query": "Im Windows-Rechner bitte nichts addieren.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.019
+        },
+        {
+          "platform": "web",
+          "query": "Which pull requests are still open on GitHub for python/cpython?",
+          "expected": [
+            "github/github.lesen"
+          ],
+          "actual": [
+            "github/github.lesen",
+            "github/github.oeffnen"
+          ],
+          "rank": 1,
+          "ms": 0.685
+        },
+        {
+          "platform": "web",
+          "query": "Hat sich auf Kleinanzeigen schon jemand wegen des Schreibtischs gemeldet?",
+          "expected": [
+            "kleinanzeigen/nachrichten.lesen"
+          ],
+          "actual": [
+            "kleinanzeigen/nachrichten.lesen",
+            "kleinanzeigen/nachrichten.antworten"
+          ],
+          "rank": 1,
+          "ms": 0.825
+        },
+        {
+          "platform": "web",
+          "query": "Save this Discord channel so I can find it again later.",
+          "expected": [
+            "discord/discord.orte"
+          ],
+          "actual": [
+            "discord/discord.orte"
+          ],
+          "rank": 1,
+          "ms": 0.536
+        },
+        {
+          "platform": "web",
+          "query": "Gibt es in Köln ein Sofa zu verschenken?",
+          "expected": [
+            "quoka/quoka.suchen"
+          ],
+          "app": "quoka",
+          "actual": [
+            "quoka/quoka.suchen"
+          ],
+          "rank": 1,
+          "ms": 0.376
+        },
+        {
+          "platform": "web",
+          "query": "I'd like a sneak peek at how my ad will look before it goes live.",
+          "expected": [
+            "kleinanzeigen/entwurf.vorschau"
+          ],
+          "app": "kleinanzeigen",
+          "actual": [
+            "kleinanzeigen/entwurf.vorschau"
+          ],
+          "rank": 1,
+          "ms": 0.396
+        },
+        {
+          "platform": "web",
+          "query": "Find a desk lamp on VeldaroMall.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 0.396
+        },
+        {
+          "platform": "web",
+          "query": "Bitte antworte bei Kleinanzeigen auf keine Nachricht.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 0.468
+        }
+      ],
+      "set_80_to_103": [
+        {
+          "platform": "macos",
+          "query": "Welche Anhänge sind in dieser Notiz enthalten?",
+          "expected": [
+            "macos.com.apple.notes.text/attachments"
+          ],
+          "app": "com.apple.Notes",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.071
+        },
+        {
+          "platform": "macos",
+          "query": "When was the file in Finder last modified?",
+          "expected": [
+            "macos.com.apple.finder/get.file.modification-date"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.776
+        },
+        {
+          "platform": "macos",
+          "query": "Was steht bei dieser Person in Kontakte als Berufsbezeichnung?",
+          "expected": [
+            "macos.com.apple.addressbook/get.person.job-title"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 10.43
+        },
+        {
+          "platform": "macos",
+          "query": "Change the subject line of my outgoing email to “Workshop agenda”.",
+          "expected": [
+            "macos.com.apple.mail/set.outgoing_message.subject"
+          ],
+          "app": "com.apple.mail",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.427
+        },
+        {
+          "platform": "macos",
+          "query": "Lege in Apple Erinnerungen eine neue Liste für den Wocheneinkauf an.",
+          "expected": [
+            "macos.com.apple.reminders/script.make.list"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 9.689
+        },
+        {
+          "platform": "macos",
+          "query": "Do I have permission to edit this calendar?",
+          "expected": [
+            "macos.com.apple.ical/get.calendar.writable"
+          ],
+          "app": "com.apple.iCal",
+          "actual": [],
+          "rank": 0,
+          "ms": 8.228
+        },
+        {
+          "platform": "macos",
+          "query": "Erstelle in Apple Fotos ein Album namens Herbstspaziergang.",
+          "expected": [
+            "macos.com.apple.photos.photokit/album-create"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 8.293
+        },
+        {
+          "platform": "macos",
+          "query": "What time signature is the saved Logic Pro project in?",
+          "expected": [
+            "macos.com.apple.logic10.project/time-signature"
+          ],
+          "actual": [
+            "macos.com.apple.logic10.project/time-signature"
+          ],
+          "rank": 1,
+          "ms": 28.714
+        },
+        {
+          "platform": "macos",
+          "query": "Lies mir den Text aus dem geöffneten TextEdit-Dokument aus.",
+          "expected": [
+            "macos.com.apple.textedit/get.document.text"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.897
+        },
+        {
+          "platform": "macos",
+          "query": "Make a copy of my playlist in Apple Music.",
+          "expected": [
+            "macos.com.apple.music/script.duplicate.user-playlist"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.907
+        },
+        {
+          "platform": "windows",
+          "query": "Wie viel sind 27 plus 38?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.add"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.757
+        },
+        {
+          "platform": "windows",
+          "query": "Multiply 15 by 6 in Windows Calculator.",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.multiply"
+          ],
+          "actual": [
+            "windows.microsoft.windowscalculator/math.multiply"
+          ],
+          "rank": 1,
+          "ms": 3.487
+        },
+        {
+          "platform": "windows",
+          "query": "Die ausgewählte Datei im Explorer bitte in den Papierkorb legen.",
+          "expected": [
+            "windows.microsoft.windows.explorer/file.recycle"
+          ],
+          "actual": [
+            "windows.microsoft.windows.explorer/file.recycle"
+          ],
+          "rank": 1,
+          "ms": 3.902
+        },
+        {
+          "platform": "windows",
+          "query": "Open the Downloads folder in File Explorer.",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.open"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 10.299
+        },
+        {
+          "platform": "windows",
+          "query": "Bitte in Paint das Bild keinesfalls zuschneiden.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 6.97
+        },
+        {
+          "platform": "windows",
+          "query": "Do not overwrite the text file in Notepad.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.052
+        },
+        {
+          "platform": "windows",
+          "query": "Füge in Nuvorix Tabellen eine Spalte ein.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.814
+        },
+        {
+          "platform": "web",
+          "query": "How does reBuy grade the condition of a secondhand phone?",
+          "expected": [
+            "rebuy/rebuy.bedingungen"
+          ],
+          "actual": [
+            "rebuy/rebuy.bedingungen"
+          ],
+          "rank": 1,
+          "ms": 0.425
+        },
+        {
+          "platform": "web",
+          "query": "Ich möchte das Bieten in der letzten Sekunde bei eBay mit einer Testauktion üben.",
+          "expected": [
+            "ebay/ebay.uebung"
+          ],
+          "actual": [
+            "ebay/ebay.uebung"
+          ],
+          "rank": 1,
+          "ms": 0.638
+        },
+        {
+          "platform": "web",
+          "query": "Which of my listings are still active?",
+          "expected": [
+            "kleinanzeigen/anzeigen.liste"
+          ],
+          "app": "kleinanzeigen",
+          "actual": [
+            "kleinanzeigen/anzeigen.liste"
+          ],
+          "rank": 1,
+          "ms": 0.511
+        },
+        {
+          "platform": "web",
+          "query": "Setz den Preis meiner Fahrradanzeige auf Kleinanzeigen auf 120 Euro.",
+          "expected": [
+            "kleinanzeigen/anzeigen.bearbeiten"
+          ],
+          "actual": [
+            "kleinanzeigen/suche.schnaeppchen",
+            "kleinanzeigen/anzeigen.bearbeiten",
+            "kleinanzeigen/nachrichten.antworten"
+          ],
+          "rank": 2,
+          "ms": 0.737
+        },
+        {
+          "platform": "web",
+          "query": "Prepare a short Discord message for my team to review.",
+          "expected": [
+            "discord/discord.nachricht"
+          ],
+          "actual": [
+            "discord/discord.nachricht"
+          ],
+          "rank": 1,
+          "ms": 0.473
+        },
+        {
+          "platform": "web",
+          "query": "Such mir ein Video zum Wechseln einer Fahrradkette.",
+          "expected": [
+            "youtube/youtube.suchen"
+          ],
+          "app": "youtube",
+          "actual": [
+            "youtube/youtube.suchen",
+            "youtube/youtube.oeffnen"
+          ],
+          "rank": 1,
+          "ms": 0.454
+        },
+        {
+          "platform": "web",
+          "query": "Is the Kelmivora Cloud service down right now?",
+          "expected": [],
+          "actual": [
+            "kleinanzeigen/anzeigen.entfernen"
+          ],
+          "rank": 0,
+          "ms": 0.41
+        }
+      ],
+      "set_104_to_121": [
+        {
+          "platform": "macos",
+          "query": "An welchem Tag wurde diese Datei ursprünglich angelegt?",
+          "expected": [
+            "macos.com.apple.finder/get.file.creation-date"
+          ],
+          "app": "com.apple.finder",
+          "actual": [],
+          "rank": 0,
+          "ms": 737.524
+        },
+        {
+          "platform": "macos",
+          "query": "What does my work email signature say?",
+          "expected": [
+            "macos.com.apple.mail/get.signature.content"
+          ],
+          "app": "com.apple.mail",
+          "actual": [],
+          "rank": 0,
+          "ms": 5.95
+        },
+        {
+          "platform": "macos",
+          "query": "Benenne die Playlist bitte in „Abendrunde“ um.",
+          "expected": [
+            "macos.com.apple.music/set.user-playlist.name"
+          ],
+          "app": "com.apple.Music",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.655
+        },
+        {
+          "platform": "macos",
+          "query": "Which city is listed in this contact’s address?",
+          "expected": [
+            "macos.com.apple.addressbook/get.address.city"
+          ],
+          "app": "com.apple.AddressBook",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.262
+        },
+        {
+          "platform": "macos",
+          "query": "In welchen Abständen wiederholt sich dieser Termin?",
+          "expected": [
+            "macos.com.apple.ical/get.event.recurrence"
+          ],
+          "app": "com.apple.iCal",
+          "actual": [],
+          "rank": 0,
+          "ms": 5.644
+        },
+        {
+          "platform": "macos",
+          "query": "Add this photo to my favorites.",
+          "expected": [
+            "macos.com.apple.photos.photokit/set-favorite"
+          ],
+          "app": "com.apple.Photos",
+          "actual": [],
+          "rank": 0,
+          "ms": 8.067
+        },
+        {
+          "platform": "macos",
+          "query": "Ist diese Notiz mit anderen geteilt?",
+          "expected": [
+            "macos.com.apple.notes/get.note.shared"
+          ],
+          "app": "com.apple.Notes",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.177
+        },
+        {
+          "platform": "macos",
+          "query": "This picture is upside down. Rotate it 180 degrees.",
+          "expected": [
+            "macos.com.apple.imageevents.files/rotate-180"
+          ],
+          "app": "com.apple.imageevents",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.04
+        },
+        {
+          "platform": "macos",
+          "query": "Fehlen im gespeicherten Projekt irgendwelche Audiodateien?",
+          "expected": [
+            "macos.com.apple.logic10.project/missing-files"
+          ],
+          "app": "com.apple.logic10",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.098
+        },
+        {
+          "platform": "macos",
+          "query": "Make the shopping list green.",
+          "expected": [
+            "macos.com.apple.reminders/set.list.color"
+          ],
+          "app": "com.apple.reminders",
+          "actual": [],
+          "rank": 0,
+          "ms": 7.68
+        },
+        {
+          "platform": "macos",
+          "query": "Such unter den offenen Tabs nach dem Fahrplan.",
+          "expected": [
+            "macos.com.apple.safari.tabs/find"
+          ],
+          "app": "com.apple.Safari",
+          "actual": [],
+          "rank": 0,
+          "ms": 6.16
+        },
+        {
+          "platform": "macos",
+          "query": "Replace all the text in the open document with the revised draft.",
+          "expected": [
+            "macos.com.apple.textedit/set.document.text"
+          ],
+          "app": "com.apple.TextEdit",
+          "actual": [],
+          "rank": 0,
+          "ms": 5.842
+        },
+        {
+          "platform": "windows",
+          "query": "Wie viel kosten acht Eintrittskarten zu je 17 Euro zusammen?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.multiply"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 8.792
+        },
+        {
+          "platform": "windows",
+          "query": "Can you save this drawing as a PNG for my website?",
+          "expected": [
+            "windows.microsoft.paint/image.convert"
+          ],
+          "app": "Microsoft.Paint",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.001
+        },
+        {
+          "platform": "windows",
+          "query": "Leg eine zweite Kopie des Vertrags im Archivordner ab.",
+          "expected": [
+            "windows.microsoft.windows.explorer/file.copy"
+          ],
+          "app": "Microsoft.Windows.Explorer",
+          "actual": [],
+          "rank": 0,
+          "ms": 2.706
+        },
+        {
+          "platform": "windows",
+          "query": "What does the README.txt file say about installation?",
+          "expected": [
+            "windows.microsoft.windowsnotepad/file.read_text"
+          ],
+          "app": "Microsoft.WindowsNotepad",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.058
+        },
+        {
+          "platform": "windows",
+          "query": "Spiegle das Logo so, dass der Pfeil statt nach links nach rechts zeigt.",
+          "expected": [
+            "windows.microsoft.paint/image.flip_horizontal"
+          ],
+          "app": "Microsoft.Paint",
+          "actual": [],
+          "rank": 0,
+          "ms": 4.257
+        },
+        {
+          "platform": "windows",
+          "query": "If six people split a €144 dinner bill evenly, how much does each pay?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.divide"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.114
+        }
+      ]
+    },
+    "postcommit_unseen_before": {
+      "positive": 20,
+      "top1": 6,
+      "top3": 6,
+      "negative": 4,
+      "abstained": 3,
+      "details": [
+        {
+          "platform": "macos",
+          "query": "Zu welcher Uhrzeit beginnt der nächste Termin in Apple Kalender?",
+          "expected": [
+            "macos.com.apple.ical/get.event.start-date"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 688.474
+        },
+        {
+          "platform": "macos",
+          "query": "Move this note into the Recipes folder in Apple Notes.",
+          "expected": [
+            "macos.com.apple.notes.text/move"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 80.035
+        },
+        {
+          "platform": "macos",
+          "query": "Wurde das gespeicherte Logic-Pro-Projekt mit 44,1 oder 48 kHz aufgenommen?",
+          "expected": [
+            "macos.com.apple.logic10.project/sample-rate"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 45.936
+        },
+        {
+          "platform": "macos",
+          "query": "What comment is saved on this folder?",
+          "expected": [
+            "macos.com.apple.finder/get.folder.comment"
+          ],
+          "app": "com.apple.finder",
+          "actual": [],
+          "rank": 0,
+          "ms": 48.757
+        },
+        {
+          "platform": "macos",
+          "query": "Welches Datum ist für diese Erinnerung als Fälligkeit eingetragen?",
+          "expected": [
+            "macos.com.apple.reminders/get.reminder.due-date"
+          ],
+          "app": "com.apple.reminders",
+          "actual": [],
+          "rank": 0,
+          "ms": 45.25
+        },
+        {
+          "platform": "macos",
+          "query": "Is this a smart playlist in Apple Music?",
+          "expected": [
+            "macos.com.apple.music/get.user-playlist.smart"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 50.426
+        },
+        {
+          "platform": "macos",
+          "query": "Zeig mir die Fotos aus dem Album „Bergtour“ in Apple Fotos.",
+          "expected": [
+            "macos.com.apple.photos.photokit/album-assets"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 46.068
+        },
+        {
+          "platform": "macos",
+          "query": "Bring the Safari tab with the map to the front.",
+          "expected": [
+            "macos.com.apple.safari.tabs/select"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 81.475
+        },
+        {
+          "platform": "macos",
+          "query": "In welcher Abteilung arbeitet diese Kontaktperson?",
+          "expected": [
+            "macos.com.apple.addressbook/get.person.department"
+          ],
+          "app": "com.apple.AddressBook",
+          "actual": [],
+          "rank": 0,
+          "ms": 49.072
+        },
+        {
+          "platform": "macos",
+          "query": "Please do not delete the signature in Apple Mail.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 50.144
+        },
+        {
+          "platform": "windows",
+          "query": "The scanned page is lying on its left side. Turn it clockwise in Paint.",
+          "expected": [
+            "windows.microsoft.paint/image.rotate_right"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 41.766
+        },
+        {
+          "platform": "windows",
+          "query": "Von meinem Budget über 350 Euro sind 79 Euro ausgegeben. Wie viel bleibt übrig?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.subtract"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 92.713
+        },
+        {
+          "platform": "windows",
+          "query": "Create a new folder for the meeting minutes in File Explorer.",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.create"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 32.37
+        },
+        {
+          "platform": "windows",
+          "query": "Was liegt alles im Ordner für die Steuerunterlagen?",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.list"
+          ],
+          "app": "Microsoft.Windows.Explorer",
+          "actual": [],
+          "rank": 0,
+          "ms": 35.353
+        },
+        {
+          "platform": "windows",
+          "query": "A square rug has an area of 16 square metres. Find its side length in Windows Calculator.",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.square_root"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 62.696
+        },
+        {
+          "platform": "windows",
+          "query": "Die Dateigröße bitte in Paint nicht durch Verkleinern des Bildes ändern.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 41.553
+        },
+        {
+          "platform": "windows",
+          "query": "Export the worksheet as a PDF in Caldeniq Sheets.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 35.378
+        },
+        {
+          "platform": "web",
+          "query": "Markiere den Kinderwagen bei Kleinanzeigen bis zur Abholung als reserviert.",
+          "expected": [
+            "kleinanzeigen/anzeigen.reservieren"
+          ],
+          "actual": [
+            "kleinanzeigen/anzeigen.reservieren"
+          ],
+          "rank": 1,
+          "ms": 17.32
+        },
+        {
+          "platform": "web",
+          "query": "Is GitHub having an outage, or is my connection acting up?",
+          "expected": [
+            "github/github.stand"
+          ],
+          "actual": [
+            "github/github.stand",
+            "github/github.oeffnen"
+          ],
+          "rank": 1,
+          "ms": 6.053
+        },
+        {
+          "platform": "web",
+          "query": "Ich suche auf eBay eine gebrauchte Nähmaschine bis 120 Euro, günstigste zuerst.",
+          "expected": [
+            "ebay/ebay.suchen"
+          ],
+          "actual": [
+            "ebay/ebay.suchen"
+          ],
+          "rank": 1,
+          "ms": 6.763
+        },
+        {
+          "platform": "web",
+          "query": "Take me to the channel I bookmarked on Discord.",
+          "expected": [
+            "discord/discord.oeffnen"
+          ],
+          "actual": [
+            "discord/discord.oeffnen",
+            "discord/discord.orte"
+          ],
+          "rank": 1,
+          "ms": 5.601
+        },
+        {
+          "platform": "web",
+          "query": "Wie lange gilt die Garantie für einen defekten Artikel?",
+          "expected": [
+            "aliexpress/aliexpress.bedingungen"
+          ],
+          "app": "aliexpress",
+          "actual": [
+            "aliexpress/aliexpress.bedingungen"
+          ],
+          "rank": 1,
+          "ms": 5.97
+        },
+        {
+          "platform": "web",
+          "query": "Can you check the wording of this caption for Instagram?",
+          "expected": [
+            "instagram/instagram.text"
+          ],
+          "actual": [
+            "instagram/instagram.text"
+          ],
+          "rank": 1,
+          "ms": 3.456
+        },
+        {
+          "platform": "web",
+          "query": "Auf LinkedIn bitte nicht nach Personen suchen.",
+          "expected": [],
+          "actual": [
+            "linkedin/linkedin.suchen"
+          ],
+          "rank": 0,
+          "ms": 4.09
+        }
+      ]
+    },
+    "postcommit_unseen_after": {
+      "positive": 20,
+      "top1": 13,
+      "top3": 13,
+      "negative": 4,
+      "abstained": 4,
+      "details": [
+        {
+          "platform": "macos",
+          "query": "Zu welcher Uhrzeit beginnt der nächste Termin in Apple Kalender?",
+          "expected": [
+            "macos.com.apple.ical/get.event.start-date"
+          ],
+          "actual": [
+            "macos.com.apple.ical/get.event.start-date"
+          ],
+          "rank": 1,
+          "ms": 865.052
+        },
+        {
+          "platform": "macos",
+          "query": "Move this note into the Recipes folder in Apple Notes.",
+          "expected": [
+            "macos.com.apple.notes.text/move"
+          ],
+          "actual": [
+            "macos.com.apple.notes.text/move",
+            "macos.com.apple.notes/script.move.note"
+          ],
+          "rank": 1,
+          "ms": 8.116
+        },
+        {
+          "platform": "macos",
+          "query": "Wurde das gespeicherte Logic-Pro-Projekt mit 44,1 oder 48 kHz aufgenommen?",
+          "expected": [
+            "macos.com.apple.logic10.project/sample-rate"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.035
+        },
+        {
+          "platform": "macos",
+          "query": "What comment is saved on this folder?",
+          "expected": [
+            "macos.com.apple.finder/get.folder.comment"
+          ],
+          "app": "com.apple.finder",
+          "actual": [
+            "macos.com.apple.finder/get.folder.comment"
+          ],
+          "rank": 1,
+          "ms": 8.364
+        },
+        {
+          "platform": "macos",
+          "query": "Welches Datum ist für diese Erinnerung als Fälligkeit eingetragen?",
+          "expected": [
+            "macos.com.apple.reminders/get.reminder.due-date"
+          ],
+          "app": "com.apple.reminders",
+          "actual": [
+            "macos.com.apple.reminders/get.reminder.due-date",
+            "macos.com.apple.reminders/get.reminder.allday-due-date"
+          ],
+          "rank": 1,
+          "ms": 8.2
+        },
+        {
+          "platform": "macos",
+          "query": "Is this a smart playlist in Apple Music?",
+          "expected": [
+            "macos.com.apple.music/get.user-playlist.smart"
+          ],
+          "actual": [
+            "macos.com.apple.music/get.user-playlist.smart"
+          ],
+          "rank": 1,
+          "ms": 6.561
+        },
+        {
+          "platform": "macos",
+          "query": "Zeig mir die Fotos aus dem Album „Bergtour“ in Apple Fotos.",
+          "expected": [
+            "macos.com.apple.photos.photokit/album-assets"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.114
+        },
+        {
+          "platform": "macos",
+          "query": "Bring the Safari tab with the map to the front.",
+          "expected": [
+            "macos.com.apple.safari.tabs/select"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 7.003
+        },
+        {
+          "platform": "macos",
+          "query": "In welcher Abteilung arbeitet diese Kontaktperson?",
+          "expected": [
+            "macos.com.apple.addressbook/get.person.department"
+          ],
+          "app": "com.apple.AddressBook",
+          "actual": [
+            "macos.com.apple.addressbook/get.person.department"
+          ],
+          "rank": 1,
+          "ms": 10.227
+        },
+        {
+          "platform": "macos",
+          "query": "Please do not delete the signature in Apple Mail.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 9.09
+        },
+        {
+          "platform": "windows",
+          "query": "The scanned page is lying on its left side. Turn it clockwise in Paint.",
+          "expected": [
+            "windows.microsoft.paint/image.rotate_right"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 9.399
+        },
+        {
+          "platform": "windows",
+          "query": "Von meinem Budget über 350 Euro sind 79 Euro ausgegeben. Wie viel bleibt übrig?",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.subtract"
+          ],
+          "app": "Microsoft.WindowsCalculator",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.548
+        },
+        {
+          "platform": "windows",
+          "query": "Create a new folder for the meeting minutes in File Explorer.",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.create"
+          ],
+          "actual": [
+            "windows.microsoft.windows.explorer/folder.create"
+          ],
+          "rank": 1,
+          "ms": 3.983
+        },
+        {
+          "platform": "windows",
+          "query": "Was liegt alles im Ordner für die Steuerunterlagen?",
+          "expected": [
+            "windows.microsoft.windows.explorer/folder.list"
+          ],
+          "app": "Microsoft.Windows.Explorer",
+          "actual": [],
+          "rank": 0,
+          "ms": 3.36
+        },
+        {
+          "platform": "windows",
+          "query": "A square rug has an area of 16 square metres. Find its side length in Windows Calculator.",
+          "expected": [
+            "windows.microsoft.windowscalculator/math.square_root"
+          ],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.606
+        },
+        {
+          "platform": "windows",
+          "query": "Die Dateigröße bitte in Paint nicht durch Verkleinern des Bildes ändern.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.046
+        },
+        {
+          "platform": "windows",
+          "query": "Export the worksheet as a PDF in Caldeniq Sheets.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 3.477
+        },
+        {
+          "platform": "web",
+          "query": "Markiere den Kinderwagen bei Kleinanzeigen bis zur Abholung als reserviert.",
+          "expected": [
+            "kleinanzeigen/anzeigen.reservieren"
+          ],
+          "actual": [
+            "kleinanzeigen/anzeigen.reservieren"
+          ],
+          "rank": 1,
+          "ms": 59.175
+        },
+        {
+          "platform": "web",
+          "query": "Is GitHub having an outage, or is my connection acting up?",
+          "expected": [
+            "github/github.stand"
+          ],
+          "actual": [
+            "github/github.stand",
+            "github/github.oeffnen"
+          ],
+          "rank": 1,
+          "ms": 0.44
+        },
+        {
+          "platform": "web",
+          "query": "Ich suche auf eBay eine gebrauchte Nähmaschine bis 120 Euro, günstigste zuerst.",
+          "expected": [
+            "ebay/ebay.suchen"
+          ],
+          "actual": [
+            "ebay/ebay.suchen"
+          ],
+          "rank": 1,
+          "ms": 0.474
+        },
+        {
+          "platform": "web",
+          "query": "Take me to the channel I bookmarked on Discord.",
+          "expected": [
+            "discord/discord.oeffnen"
+          ],
+          "actual": [
+            "discord/discord.oeffnen",
+            "discord/discord.orte"
+          ],
+          "rank": 1,
+          "ms": 0.466
+        },
+        {
+          "platform": "web",
+          "query": "Wie lange gilt die Garantie für einen defekten Artikel?",
+          "expected": [
+            "aliexpress/aliexpress.bedingungen"
+          ],
+          "app": "aliexpress",
+          "actual": [
+            "aliexpress/aliexpress.bedingungen"
+          ],
+          "rank": 1,
+          "ms": 0.424
+        },
+        {
+          "platform": "web",
+          "query": "Can you check the wording of this caption for Instagram?",
+          "expected": [
+            "instagram/instagram.text"
+          ],
+          "actual": [
+            "instagram/instagram.text"
+          ],
+          "rank": 1,
+          "ms": 0.342
+        },
+        {
+          "platform": "web",
+          "query": "Auf LinkedIn bitte nicht nach Personen suchen.",
+          "expected": [],
+          "actual": [],
+          "rank": 0,
+          "ms": 1.025
+        }
+      ]
+    },
+    "mcp_local": {
+      "queries_per_cycle": 4,
+      "warm_n": 20,
+      "cold_ms": 913.473326,
+      "p50_ms": 25.4305035,
+      "p95_ms": 26.962729
+    }
+  },
+  "inputs_sha256": {
+    "search-unseen-20261230.json": "c404bf1fea2964aa4122419499e82b058410f8e3e53691ad71bd8cb488b5c588",
+    "search-cases-20261230.json": "9a49d9a34711085b92b5fcedbd86ef79f5a634ba804ecf6a29d2c2d93b7b67fe"
+  }
+}

@@ -1,5 +1,8 @@
 """Status is computed from receipts and host facts. A package cannot declare it."""
 
+import math
+from datetime import datetime
+
 from . import execpath, schema
 
 MIN_REPEATS = 5
@@ -9,7 +12,7 @@ GUI_REQUIRED = ("wrong_window", "restart", "layout_change")
 # Routes that act on a window. CLI and Apple events address files and objects directly.
 GUI_KINDS = ("hotkey", "menu", "accessibility", "visual")
 # "tested_once": every case passed, but in fewer than MIN_REPEATS runs.
-ORDER = ("blocked", "incompatible", "recheck", "unverified", "tested_once", "reported",
+ORDER = ("blocked", "incompatible", "recheck", "unverified", "carried", "tested_once", "reported",
          "native_verified", "approved")
 
 
@@ -48,33 +51,62 @@ def covers(receipt, key, current):
     return current in (receipt.get(key), carried.get(key))
 
 
-def passes(receipt, card, action, route, host, mode, once=False):
+def bound(receipt, card, action, route, host, mode):
+    """Match the subject before looking at success. Failed attempts also have a subject."""
     try:
-        required = REQUIRED + (GUI_REQUIRED if route["kind"] in GUI_KINDS else ())
-        return (
-            receipt["format"] == "kb-receipt/1"
-            and receipt["mode"] == mode
-            and receipt["digest"] == schema.action_digest(card, action, route)
-            and receipt["host"]["build"] == host["build"]
-            and receipt["host"]["arch"] == host["arch"]
-            and receipt["host"]["locale"] == host["locale"]
-            # Apple events run through the shared adapter library: same code, or recheck.
-            and (route["kind"] != "apple_event"
-                 or host.get("adapter") in adapter_values(receipt))
-            # Other library adapters: the receipt must name the code installed now.
-            and (route["kind"] != "adapter"
-                 or host.get("adapters", {}).get(route["adapter"]) in adapter_values(receipt))
-            and all(receipt["cases"].get(name) == "pass" for name in required)
-            # Version 2 also binds Atlas' own translation and asks for differing situations.
-            and (card.get("format") != schema.FORMAT_2
-                 or (covers(receipt, "path",
-                            execpath.fingerprint(route["kind"], *apple_app(card, route)))
-                     and receipt["variants"] >= (1 if once else MIN_VARIANTS)))
-            and receipt["runs"] >= (1 if once else MIN_REPEATS)
-            and receipt["passed"] == receipt["runs"]
-        )
+        if receipt["format"] != "kb-receipt/1" or receipt["mode"] != mode:
+            return False
+        if (receipt.get("action", action["id"]) != action["id"]
+                or receipt.get("route", route["id"]) != route["id"]
+                or receipt["digest"] != schema.action_digest(card, action, route)):
+            return False
+        for key in ("build", "arch", "locale", "platform", "version", "os"):
+            if key in host and receipt["host"].get(key) != host[key]:
+                return False
+        if not all(key in host for key in ("build", "arch", "locale")):
+            return False
+        if route["kind"] == "apple_event" and host.get("adapter") not in adapter_values(receipt):
+            return False
+        if (route["kind"] == "adapter"
+                and host.get("adapters", {}).get(route["adapter"]) not in adapter_values(receipt)):
+            return False
+        moved = receipt.get("carried")
+        if moved and not (isinstance(moved.get("reason"), str) and moved["reason"].strip()):
+            return False
+        return card.get("format") != schema.FORMAT_2 or covers(
+            receipt, "path", execpath.fingerprint(route["kind"], *apple_app(card, route)))
     except (KeyError, TypeError, AttributeError):
         return False
+
+
+def passes(receipt, card, action, route, host, mode, once=False):
+    if not bound(receipt, card, action, route, host, mode):
+        return False
+    required = REQUIRED + (GUI_REQUIRED if route["kind"] in GUI_KINDS else ())
+    runs, variants, cases = receipt.get("runs"), receipt.get("variants"), receipt.get("cases")
+    return (type(runs) is int and type(receipt.get("passed")) is int
+            and runs == receipt["passed"] and runs >= (1 if once else MIN_REPEATS)
+            and isinstance(cases, dict) and all(cases.get(k) == "pass" for k in required)
+            and all(value == "pass" for value in cases.values())
+            and (card.get("format") != schema.FORMAT_2 or
+                 (type(variants) is int and (1 if once else MIN_VARIANTS) <= variants <= runs)))
+
+
+def instant(proof):
+    try:
+        return datetime.fromisoformat(proof["utc"]).timestamp()
+    except (KeyError, ValueError, TypeError, OverflowError, OSError):
+        return 0
+
+
+def matching(card, action, route, receipts, host, mode="native"):
+    """Retain history, but a failed or uncertain run supersedes earlier successes."""
+    relevant = [r for r in receipts if bound(r, card, action, route, host, mode)]
+    good = [r for r in relevant if passes(r, card, action, route, host, mode, once=True)]
+    cutoff = max((instant(r) for r in relevant if r not in good), default=-math.inf)
+    return sorted((r for r in good if instant(r) > cutoff), key=lambda r: (
+        not r.get("carried"), passes(r, card, action, route, host, mode), instant(r),
+        schema.digest(r)), reverse=True)
 
 
 def route_status(card, action, route, receipts, host, revoked=False, trusted=False):
@@ -84,13 +116,18 @@ def route_status(card, action, route, receipts, host, revoked=False, trusted=Fal
     state = compatibility(card, host)
     if state != "ok":
         return state
-    if not any(passes(r, card, action, route, host, "native") for r in receipts):
-        once = any(passes(r, card, action, route, host, "native", once=True) for r in receipts)
-        return "tested_once" if once else "unverified"
-    # Receipts are claims of whoever built the package until a reviewer signs it.
+    best = matching(card, action, route, receipts, host)
+    if not best:
+        return "unverified"
+    if best[0].get("carried"):
+        return "carried"
+    if not passes(best[0], card, action, route, host, "native"):
+        return "tested_once"
     if not trusted:
         return "reported"
-    if not any(passes(r, card, action, route, host, "kirabridge") for r in receipts):
+    bridge = matching(card, action, route, receipts, host, "kirabridge")
+    if (not bridge or bridge[0].get("carried")
+            or not passes(bridge[0], card, action, route, host, "kirabridge")):
         return "native_verified"
     return "approved"
 
@@ -119,19 +156,20 @@ def rank(card, action, receipts, host, **trust):
     rows = []
     for route in action["routes"]:
         state = route_status(card, action, route, receipts, host, **trust)
-        best = [r for r in receipts
-                if passes(r, card, action, route, host, "native", once=True)]
-        metrics = best[-1].get("metrics") if best else None
+        best = matching(card, action, route, receipts, host)
+        metrics = best[0].get("metrics") if best else None
         metrics = metrics if isinstance(metrics, dict) else {}
         numbers = {k: metrics[k] for k in ("p50_ms", "p95_ms", "cpu_ms", "max_rss_kb")
-                   if type(metrics.get(k)) in (int, float)}
+                   if type(metrics.get(k)) in (int, float)
+                   and 0 <= metrics[k] < math.inf}
         rows.append({"route": route["id"], "kind": route["kind"], "status": state,
-                     "runs": best[-1]["runs"] if best else 0,
-                     "carried": bool(best and best[-1].get("carried")),
-                     "ack_reliable": bool(best and best[-1].get("ack_reliable") is True),
+                     "runs": best[0]["runs"] if best else 0,
+                     "carried": bool(best and best[0].get("carried")),
+                     "ack_reliable": bool(best and best[0].get("ack_reliable") is True),
                      **numbers})
     big = float("inf")
     # Beyond the required repeats, more runs say nothing about which route is better.
-    rows.sort(key=lambda r: (-ORDER.index(r["status"]), r.get("p95_ms", big),
+    rows.sort(key=lambda r: (r["status"] in ORDER[:4], not r["ack_reliable"],
+                             r["carried"], -ORDER.index(r["status"]), r.get("p95_ms", big),
                              r.get("cpu_ms", big), r.get("max_rss_kb", big)))
     return rows

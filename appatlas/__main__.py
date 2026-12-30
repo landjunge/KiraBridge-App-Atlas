@@ -49,7 +49,9 @@ def parser():
     s.add_argument("--runs", type=int, default=1)
     s.add_argument("--offline", action="store_true", help="do not fetch the user guide")
     s.add_argument("--only", action="append", help="limit to these action ids")
-    s = sub.add_parser("auto", help="build cards for every supported app that lacks a current one")
+    s = sub.add_parser("auto", help="survey supported apps, test selected providers")
+    s.add_argument("--provider", action="append", choices=sorted(robot.PROVIDERS), default=[],
+                   help="allow this provider to create its own objects in the app")
     s.add_argument("--out", required=True)
     s.add_argument("--runs", type=int, default=1)
     s.add_argument("--offline", action="store_true")
@@ -99,6 +101,8 @@ def parser():
     s.add_argument("--signers", required=True)
     s.add_argument("--identity", required=True)
     s.add_argument("--app-id", action="append", default=[])
+    from . import robot_cli
+    robot_cli.arguments(sub)
     webbot.arguments(sub)
     return p
 
@@ -127,7 +131,7 @@ def run_action(library, host, args):
             given[name] = {"true": True, "false": False}[given[name]]
     trust = {"revoked": found["revoked"], "trusted": found["trusted"]}
     best = status.rank(card, action, found["receipts"], host, **trust)[0]
-    if best["status"] not in ("tested_once", "reported", "native_verified", "approved"):
+    if best["status"] not in pathway.PROVEN:
         raise schema.CardError(f"not executable here: {best['status']}")
     route = next(r for r in action["routes"] if r["id"] == best["route"])
     for name, spec in action["params"].items():
@@ -172,6 +176,9 @@ def walk_path(args, host):
 
 
 def execute(args):
+    if args.command == "robot":
+        from . import robot_cli
+        return robot_cli.execute(args)
     if args.command == "web":
         return webbot.execute(args, lambda t: print(t, file=sys.stderr, flush=True))
     library = Library(args.library)
@@ -187,18 +194,28 @@ def execute(args):
         app, parts, gaps = discover.discover(args.app)
         handbook = load_json(args.handbook) if args.handbook else None
         result = inventory.merge(app, parts, handbook)
-        routes = frameworks.evaluate(args.app) if host["platform"] == "macos" else []
+        routes = frameworks.evaluate(args.app) if Path(args.app).suffix == ".app" else []
         return {**result, "gaps": gaps, "coverage": inventory.coverage(result),
                 "route_candidates": routes}, True
     if args.command in ("build", "auto"):
         reports = []
-        apps = args.app if args.command == "build" else robot.stale_apps(library)
+        if args.command == "auto":
+            if not args.provider:
+                from . import robot_cli
+                return robot_cli.scout(args, library)
+            apps = [robot.PROVIDERS[name].bundle for name in dict.fromkeys(args.provider)
+                    if not robot.current(library, robot.PROVIDERS[name])]
+        else:
+            apps = args.app
         for app in apps:
             out = Path(args.out) / Path(app).stem.replace(" ", "-")
             reports.append(robot.build(app, out, library, args.runs, not args.offline,
                                        log=lambda t: print(t, file=sys.stderr, flush=True),
-                                       only=getattr(args, "only", None)))
-        return reports, all(r["verified"] and not r["cleanup_error"] for r in reports)
+                                       only=getattr(args, "only", None),
+                                       incremental=args.command == "auto"))
+            if reports[-1]["stopped"] or reports[-1]["cleanup_error"]:
+                break
+        return reports, all(r["installed"] for r in reports)
     if args.command == "run":
         return run_action(library, host, args)
     if args.command == "path":
@@ -218,15 +235,23 @@ def execute(args):
             for route in action["routes"]:
                 receipt = verify(card, action["id"], route["id"], plans[action["id"]], host,
                                  args.runs)
-                (out / f"{action['id']}--{route['id']}.json").write_text(
-                    json.dumps(receipt, indent=2), encoding="utf-8")
+                path = out / f"{action['id']}--{route['id']}.json"
+                if path.exists():
+                    path = out / f"{schema.digest(receipt)}.json"
+                with path.open("x", encoding="utf-8") as file:
+                    json.dump(receipt, file, indent=2)
                 receipts.append(receipt)
+                if "uncertain" in receipt["cases"].values():
+                    return receipts, False
         ok = all(r["cases"].get("negative") == "pass" and r["passed"] == r["runs"]
                  for r in receipts)
         return receipts, ok
     if args.command == "release":
-        reports = [release.release(d, args.dist, args.version, args.build, args.runs)
-                   for d in args.card_dirs]
+        reports = []
+        for directory in args.card_dirs:
+            reports.append(release.release(directory, args.dist, args.version, args.build, args.runs))
+            if reports[-1].get("stopped"):
+                break
         return reports, all(r["verified"] and not r["failed"] for r in reports)
     if args.command == "pack":
         folder = Path(args.receipts) if args.receipts else None

@@ -8,7 +8,9 @@ import base64
 import math
 import platform
 import statistics
+import sys
 import tempfile
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,7 +25,10 @@ def nfc(name):
 
 
 def inside(root, relative):
-    path = (root / relative).resolve()
+    given = root / relative
+    if any(p.is_symlink() for p in (given, *given.parents) if p.is_relative_to(root)):
+        raise schema.CardError("symlink in fixture path")
+    path = given.resolve()
     if not path.is_relative_to(root) or path == root:
         raise schema.CardError(f"path leaves the test folder: {relative}")
     return path
@@ -59,7 +64,10 @@ def bind(action, values, root):
 
 
 def check(expect, root):
-    path = inside(root, expect["file"])
+    try:
+        path = inside(root, expect["file"])
+    except schema.CardError:
+        return False
     kind = expect["is"]
     if kind == "absent":
         return not path.exists()
@@ -93,6 +101,7 @@ def attempt(card, action, route, case, runner):
         # The expected state must not already hold, otherwise success proves nothing.
         if not refused and all(check(e, root) for e in case["expect"]):
             raise schema.CardError("oracle is already satisfied before execution")
+        started = time.perf_counter()
         try:
             # Like a real call: the program starts in an empty folder, not next to the files.
             with tempfile.TemporaryDirectory(prefix="atlas-run-") as empty:
@@ -109,9 +118,11 @@ def attempt(card, action, route, case, runner):
         untouched = all(after.get(n) == d for n, d in before.items() if n not in allowed)
         no_extras = set(after) - set(before) <= allowed
         ok = (all(check(e, root) for e in case["expect"]) and untouched and no_extras
+              and (not refused or before == after)
               and (refused or result["accepted"]))
         ack_ok = result["accepted"] is not refused
-        return ("pass" if ok else "fail"), result["metrics"], ack_ok
+        measured = {**result["metrics"], "checked_ms": (time.perf_counter() - started) * 1000}
+        return ("pass" if ok else "fail"), measured, ack_ok
 
 
 # File names real users have. Five equal runs never find what these find.
@@ -167,8 +178,12 @@ def series(once, negative, runs):
     """once(number) and negative() return (outcome, metrics, ack_ok). Stops at the first
     attempt that does not pass."""
     cases, timings, cpu, rss, passed, done, ack = {}, [], [], [], 0, 0, True
+    samples = []
     while done < runs:
-        outcome, metrics, _ = once(done)
+        outcome, metrics, accepted = once(done)
+        ack = ack and accepted
+        samples.append({"outcome": outcome, **{k: round(metrics[k], 4)
+                                              for k in ("ms", "checked_ms") if k in metrics}})
         done += 1
         if metrics:
             timings.append(metrics["ms"])
@@ -179,7 +194,8 @@ def series(once, negative, runs):
         if outcome != "pass":
             break
     if cases["positive"] == "pass":
-        cases["negative"], _, ack = negative()
+        cases["negative"], _, refused = negative()
+        ack = ack and refused
         # Each positive attempt also proved that the control objects stayed unchanged.
         cases["control_unchanged"] = "pass"
     metrics = {}
@@ -195,7 +211,7 @@ def series(once, negative, runs):
                 metrics[key] = max(values)
     # ack False: callers must check the result themselves; the route reports success anyway.
     return {"runs": done, "passed": passed, "cases": cases, "metrics": metrics,
-            "ack_reliable": ack}
+            "ack_reliable": ack, "samples": samples}
 
 
 def receipt(card, action, route, host, result, mode, plan, oracle):
@@ -214,6 +230,23 @@ def receipt(card, action, route, host, result, mode, plan, oracle):
     }
 
 
+def windows_copy(card, route, values, cwd):
+    from .winapps import files
+
+    from .runners import check_values
+
+    action = next(a for a in card["actions"] if route in a["routes"])
+    if (sys.platform != "win32" or card["app"]["id"] != "Microsoft.Windows.Explorer"
+            or route["adapter"] != "windows.explorer" or route["operation"] != "copy"
+            or route["params"] != {"source": "{source}", "target": "{target}"}
+            or action["params"] != {"source": {"type": "input_file", "kind": "file"},
+                                    "target": {"type": "output_file", "kind": "file"}}
+            or action.get("on_existing") != "fail"):
+        raise Blocked("requires Windows Explorer copy with two bound files")
+    check_values(card, route, values)
+    return files.run(route, values)
+
+
 def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
     """plan: {"positive": case, "negative": case}. A replaced runner is always a simulation."""
     schema.validate(card)
@@ -227,11 +260,17 @@ def verify(card, action_id, route_id, plan, host, runs=5, runner=run):
     cases = [positive[n % len(positive)] for n in range(runs)]
     if card["format"] == schema.FORMAT_2:
         cases = [renamed(action, case, n) for n, case in enumerate(cases)]
+    native = runner is run
+    if native and card["platform"] == "windows" and route.get("adapter") == "windows.explorer":
+        runner = windows_copy
     result = series(lambda n: attempt(card, action, route, cases[n], runner),
                     lambda: attempt(card, action, route, plan["negative"], runner), runs)
     if card["format"] == schema.FORMAT_2:
         result["variants"] = len({schema.digest(c) for c in cases[:result["passed"]]})
         result["path"] = execpath.fingerprint(
             route["kind"], *status.apple_app(card, route))
+    if runner is windows_copy and native:
+        from .winapps import files
+        result["adapter"] = {"id": route["adapter"], "sha256": files.fingerprint(route["adapter"])}
     return receipt(card, action, route, host, result,
-                   "native" if runner is run else "simulated", plan, "filesystem")
+                   "native" if native else "simulated", plan, "filesystem")
