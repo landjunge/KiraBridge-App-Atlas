@@ -66,6 +66,8 @@ Die fünf betroffenen Prüfskripte verwenden jetzt dieselbe Berechnung wie der [
 
 ## Suchprüfung und Reproduktion
 
+Im aktuellen Archiv kommt keine Aktions-ID innerhalb derselben App in mehreren aktiven Karten vor. Bei künftigen Konflikten verlangt die direkte Auflösung einen eindeutigen Treffer und nennt die Auswahl als `Karten-ID@Version/Aktions-ID`. Eine abweichende Versionsangabe führt zum Abbruch. Der Neuaufbau verwirft keine unregistrierten oder lokal veränderten Suchdateien und keine abweichenden Maskenbindungen. Die fünf Prüfskripte reservieren eigene Ausgabeverzeichnisse. Eine fehlgeschlagene Logic-Nachprüfung darf keinen alten Erfolg derselben Aktion übernehmen.
+
 Der Vergleich verwendet auf beiden Seiten denselben [KiraBridge-Quellstand](https://github.com/landjunge/KiraBridge/commit/3afefe57c99342bea9cd0f5058219f2e8d705889), identische Pakete und einen leeren lokalen Ergänzungsindex. Geändert wurden die Begleitdateien. Die Prüfung umfasst vorhandene positive Fälle zu den betroffenen macOS-Karten und Windows sowie die Desktop-Gegenproben aus den fünf Dateien `evidence/search-*.json`. Richtige Ersttreffer stiegen von **65 auf 70 von 74**. Beide Fassungen enthielten sich in **25 von 25** Gegenproben. Kein zuvor richtiger Fall ging verloren. Vier Windows-Anfragen blieben offen.
 
 * [Blindfälle](../evidence/search-blind-20261230.json), Nr. 17, Datei im Explorer markieren.

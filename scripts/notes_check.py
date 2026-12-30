@@ -90,7 +90,7 @@ def snapshot():
 
 
 def main(out):
-    out = Path(out).resolve()
+    out = robot.fresh_output(out).resolve()
     value = card()
     schema.validate(value)
     routes = {a["id"]: a["routes"][0] for a in value["actions"]}

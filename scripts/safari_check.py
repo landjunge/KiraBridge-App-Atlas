@@ -93,7 +93,7 @@ def own_window(url):
 
 
 def main(out):
-    out = Path(out).resolve()
+    out = robot.fresh_output(out).resolve()
     value = card()
     schema.validate(value)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Page)

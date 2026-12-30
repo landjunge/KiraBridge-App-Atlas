@@ -182,7 +182,7 @@ def report(root, *, paired=False, previous=None):
     indexes, released, details, gaps = {}, {}, {}, defaultdict(list)
     for system in schema.PLATFORMS:
         items = pairs.get(system, [])
-        if items:
+        if items or (dist / system / "search").exists():
             indexes[system] = check_index(dist / system, root / "cards")
         for item, docs in items:
             card = item["card"]

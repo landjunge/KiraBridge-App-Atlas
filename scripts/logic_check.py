@@ -134,7 +134,7 @@ def agrees(found, raw):
 
 
 def main(out):
-    out = Path(out)
+    out = robot.fresh_output(out)
     card = json.loads(DRAFT.read_text("utf-8"))
     host = discover.host()
     app = discover.macos_app(LOGIC)[0]

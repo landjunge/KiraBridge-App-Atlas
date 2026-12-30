@@ -40,7 +40,7 @@ class Check:
     def __init__(self, out, call, scripting, host, fingerprint, library="0.5.0"):
         """call(route, values) -> runner result; scripting(operation, params) -> value, the
         independent view through the Photos scripting dictionary."""
-        self.out, self.call, self.scripting, self.host = Path(out), call, scripting, host
+        self.out, self.call, self.scripting, self.host = robot.fresh_output(out), call, scripting, host
         self.card = json.loads(DRAFT.read_text("utf-8"))
         self.fingerprint, self.library = fingerprint, library
         self.receipts, self.done, self.control = [], [], None

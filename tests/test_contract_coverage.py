@@ -1,11 +1,12 @@
 """Cross-check only repository data. Never exercise apps or the live browser."""
 
 import json
+import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from appatlas import contracts, coverage, package, refinement, schema, site, verify
+from appatlas import contracts, coverage, package, pathway, refinement, robot, schema, search, site, verify
 from appatlas.contracts import catalog
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,58 @@ def function(name):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_exact_action_id_is_unique_or_requires_package_and_version(self):
+        item, doc = released("macos.com.apple.addressbook", "set.address.country-code")
+        self.assertEqual(refinement.desktop(item, doc)["contract"]["inputs"]["value"]["format"],
+                         "two_letters")
+        second = deepcopy(item)
+        second["card"]["id"] = "macos.test.second"
+        second["card"]["version"] = 5
+        candidates = [item, second]
+        with self.assertRaises(pathway.Stop) as why:
+            pathway.find_action(candidates, doc["action"]["id"])
+        key = "macos.test.second@5/set.address.country-code"
+        self.assertIn(key, why.exception.choices)
+        self.assertIs(pathway.find_action(candidates, key)[0], second)
+        with self.assertRaises(pathway.Stop):
+            pathway.find_action(candidates, key.replace("@5", "@4"))
+
+    def test_new_verification_has_its_own_output_and_rejects_stale_success(self):
+        from scripts.logic_live_check import untouched
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "partial.json").write_bytes(b"keep")
+            self.assertNotEqual(robot.fresh_output(path), path)
+            self.assertEqual((path / "partial.json").read_bytes(), b"keep")
+        item, _ = released("macos.com.apple.logic10.live", "tracks")
+        old = item["receipts"]
+        r = next(r for r in old if r["action"] == "tracks")
+        args = (r["host"], r["adapter"]["sha256"])
+        self.assertIn(r, untouched(item["card"], old, set(), *args))
+        self.assertNotIn(r, untouched(item["card"], old, {"tracks"}, *args))
+        self.assertNotIn(r, untouched(item["card"], old, set(), dict(r["host"], build="other"), args[1]))
+
+    def test_index_refresh_preserves_unknown_files_and_mask_bindings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            folder = dist / "search"
+            folder.mkdir()
+            foreign = folder / "extra.json"
+            foreign.write_bytes(b"{}")
+            with self.assertRaises(schema.CardError):
+                search.write(dist, ROOT / "cards")
+            self.assertEqual(foreign.read_bytes(), b"{}")
+            foreign.write_bytes(search.encode({"actions": [{"surfaces": [{"id": "m"}]}]}))
+            entry = {"search": foreign.name, "search_sha256": schema.digest(foreign.read_bytes())}
+            index = search.encode({"format": search.FORMAT, "entries": [entry]})
+            (folder / "index.json").write_bytes(index)
+            with self.assertRaises(schema.CardError):
+                search.write(dist, ROOT / "cards")
+            self.assertEqual((folder / "index.json").read_bytes(), index)
+            with self.assertRaises(schema.CardError):
+                coverage.check_index(dist, ROOT / "cards")
+
     def test_first_sample_precedes_sorting_and_is_not_a_repeat(self):
         samples = [80, 5, 2, 1, 3]
         self.assertEqual(verify.timing_metrics(samples),

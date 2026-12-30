@@ -781,18 +781,40 @@ def files(dist, cards, masks=()):
 
 
 def write(dist, cards):
-    """Write only what changed and remove files of packages that are gone. Returns the changes."""
+    """Replace only indexed, unchanged generated companions. Never discard local bindings."""
     folder = Path(dist) / "search"
     folder.mkdir(exist_ok=True)
     wanted = files(dist, cards)
+    schema.need(not folder.is_symlink(), "refusing to update a linked search directory")
+    previous = folder / "index.json"
+    owned = {}
+    if previous.exists():
+        index = json.loads(previous.read_bytes())
+        schema.need(index["format"] == FORMAT, "unrecognized search index")
+        for row in index["entries"]:
+            name = row["search"]
+            schema.need(name not in owned and name != "index.json" and name.endswith(".json")
+                        and Path(name).name == name, "invalid search index entry")
+            owned[name] = row["search_sha256"]
+    for path in folder.glob("*.json"):
+        schema.need(not path.is_symlink(), "linked companion: " + path.name)
+        if path.name == "index.json":
+            continue
+        data = path.read_bytes()
+        schema.need(owned.get(path.name) == schema.digest(data),
+                    "unindexed or modified companion: " + path.name)
+        if data != wanted.get(path.name):
+            schema.need(not any(a.get("surfaces") for a in json.loads(data)["actions"]),
+                        "preserve desktop bindings via robot link: " + path.name)
     changed = []
     for name, data in wanted.items():
         path = folder / name
         if not path.exists() or path.read_bytes() != data:
             path.write_bytes(data)
             changed.append(name)
-    for path in folder.glob("*.json"):
-        if path.name not in wanted:
+    for name in sorted(owned.keys() - wanted.keys()):
+        path = folder / name
+        if path.exists():
             path.unlink()
             changed.append(path.name)
     return changed

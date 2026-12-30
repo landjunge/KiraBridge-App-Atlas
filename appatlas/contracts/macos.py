@@ -167,7 +167,7 @@ def _apple_event(c, app, route):
                 if prop == "allday due date":
                     c["inputs"]["value"]["basis"] = "local_calendar_day"
             if prop in TEXT and c["inputs"].get("value", {}).get("type") == "text":
-                c["inputs"]["value"]["format"] = "plain_text"
+                c["inputs"]["value"].setdefault("format", "plain_text")
             if cls == "file" and prop == "name":
                 core.rename(c, "value")
         elif command == "delete":
