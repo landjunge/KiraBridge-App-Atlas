@@ -10,7 +10,17 @@
 
 Atlas ist das Entwicklungs- und Prüfwerkzeug für die Bedienkarten von [KiraBridge](https://github.com/landjunge/KiraBridge/blob/main/README.de.md). Es untersucht installierte Programme und Webseiten, ermittelt unterschiedliche technische Bedienwege und vergleicht sie im praktischen Test. Entscheidend ist, welcher Weg am konkreten Ziel schneller und zuverlässiger funktioniert.
 
-Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Voraussetzungen. KiraBridge kann geprüfte Karten importieren und unterstützte Funktionen auf Wunsch der Nutzer gezielt aufrufen. [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public/blob/main/README.de.md) stellt wiederverwendbare technische Schnittstellen bereit. Atlas ist ein eigenständiges Entwicklungswerkzeug, keine weitere Endnutzer-App.
+Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Voraussetzungen. KiraBridge kann geprüfte Karten importieren und unterstützte Funktionen auf Wunsch der Nutzer gezielt aufrufen. [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) stellt wiederverwendbare technische Schnittstellen bereit. Atlas ist ein eigenständiges Entwicklungswerkzeug, keine weitere Endnutzer-App.
+
+## Bedienkarten und natives Codex Computer Use im Vergleich
+
+Beide Bedienwege erzeugten die Archivkopie und den gewünschten Notiztext. Nur über die Karten erreichte die Hauptnotiz den Zielordner.
+
+![KiraBridge gegenüber Codex Computer Use in Sekunden. Finder 86,812 gegenüber mindestens 210,410. Notizen 91,614 gegenüber 395,354.](docs/benchmark-2026-12-30/times.de.svg)
+
+Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zeit** als der visuelle Lauf, in **Notizen 76,83 % weniger**. Die gemessenen Zeitverhältnisse (mindestens 2,42× und 4,32×) umfassen Teilerfolge. Eine Textänderung über MCP blieb unbestätigt. Bei eBay enthielt nur der Kartenlauf eine Übungsauktion. Bei Kleinanzeigen endete der visuelle Lauf nach der Vorprüfung. Ein Gesamtfaktor wäre irreführend.
+
+[Messwerte, Teilaufgaben und Berechnung](docs/benchmark-2026-12-30/README.de.md)
 
 ## Was ist bereits verfügbar?
 
@@ -22,19 +32,21 @@ Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Vorau
 
 1. Er ermittelt App-, OS- und Versionsstand und recherchiert Herstellerhandbücher, Funktionsreferenzen und verfügbare Schnittstellen.
 2. Er erstellt ein Funktionsinventar und sucht verschiedene Bedienwege, etwa APIs, CLI, Apple Events, Tastatur, Accessibility oder visuelle Bedienung.
-3. Er prüft die Wege mit eindeutig zugeordneten Testobjekten, Positiv- und Negativproben. Entscheidend ist das tatsächliche Ergebnis, nicht eine bloße Aktionsquittung.
-4. Er vergleicht Zuverlässigkeit und Dauer und übernimmt den schnellsten nachgewiesenen Weg mit Alternativen, Voraussetzungen und Gültigkeitsstand in die Karte.
-5. KiraBridge importiert die Karte und prüft anschließend die Ausführung über seine tatsächlich installierte Schnittstelle. Neue oder geänderte Funktionen werden gezielt nachgeprüft; vorhandene gültige Belege bleiben erhalten.
+3. Er prüft die Wege mit eindeutig zugeordneten Testobjekten, Positiv- und Negativproben. Er liest das Ergebnis unabhängig zurück.
+4. Er vergleicht Zuverlässigkeit und Dauer bei gleicher Wirkung. Ist der Vorsprung belegt, kann er einen Weg empfehlen. Alternativen und Voraussetzungen bleiben dokumentiert.
+5. Nach dem Import folgt die Abnahme über die installierte KiraBridge. Atlas merkt neue oder geänderte Funktionen zur gezielten Nachprüfung vor und erhält gültige Belege.
 
-[Kartenstandard](docs/CARD-STANDARD.md) · [Recherche und technische Vorgeschichte](docs/RESEARCH.md)
+[Atlas-Roboter](docs/ROBOT.md) · [Kartenqualität und Nachprüfung](docs/EVOLUTION.md) · [Kartenstandard](docs/CARD-STANDARD.md) · [Recherche und technische Vorgeschichte](docs/RESEARCH.md)
 
 ## Zusammenspiel mit App Adapters und KiraBridge
 
-Die Ausführungsbibliothek [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public/blob/main/README.de.md) ist eine separat installierbare Komponente. KiraBridge lädt sie im eigenen Python oder aus seinem App-Karten-Adapterordner; sie ist nicht Bestandteil des normalen KiraBridge-Installers. Bei Apple Events nutzt KiraBridge dieselbe Übersetzung und dieselben technischen Adapter wie Atlas. Ein Versions- oder Fingerabdruckwechsel kann einen vorhandenen Prüfbeleg ungültig machen. Ein Kartenimport erteilt keine zusätzlichen Rechte. Die konkrete Einbindung beschreibt [KiraBridges Karten-Dokumentation](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md).
+Die Ausführungsbibliothek [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) ist eine separat installierbare Komponente. KiraBridge lädt sie in der eigenen Python-Umgebung oder aus dem Adapterordner für App-Karten. Bei Apple Events nutzt KiraBridge dieselbe Übersetzung und dieselben technischen Adapter wie Atlas. Ein Versions- oder Fingerabdruckwechsel kann einen vorhandenen Prüfbeleg ungültig machen. Ein Kartenimport erteilt keine zusätzlichen Rechte. Die konkrete Einbindung beschreibt [KiraBridges Karten-Dokumentation](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md).
 
 ## Kartenkatalog nach Betriebssystem
 
-Stand der hier vorhandenen Paketmanifeste: **163 macOS-Karten (1.166 Aktionen), 4 Windows-Karten (23 Aktionen)**. Noch keine Linux-Kartenpakete. Die Zahlen zählen Paketmanifeste und darin beschriebene Aktionen, nicht die Zahl vollständig über KiraBridge abgenommener Funktionen. Die vier Windows-Pakete sind vorhanden; eine neue native Abnahme wird hier nicht behauptet. Prüfergebnisse sind versionsgebunden. Die Symbole kennzeichnen Kartenarten; individuelle App-Logos fehlen derzeit in den Paketen.
+Die Pakete enthalten **163 macOS-Karten (1.166 Aktionen) und 4 Windows-Karten (23 Aktionen)**. Die Zahlen beziehen sich auf die Paketmanifeste. Die Abnahme über KiraBridge hängt von Programmversion und Gerät ab. Die neue native Windows-Abnahme steht aus. Die Symbole kennzeichnen Kartenarten. Die Pakete enthalten noch keine individuellen App-Logos.
+
+Für die zwölf Mail-Aktionen steht eine [erneute native Prüfung](docs/ROBOT.md) aus. Ihr Ausführungspfad hat sich seit der Aufzeichnung geändert.
 
 <details>
 <summary>🍎 macOS – 163 Karten</summary>
@@ -225,7 +237,9 @@ Für Linux sind in diesem Stand noch keine Kartenpakete veröffentlicht.
 
 ### 🌐 Webseiten (betriebssystemübergreifend)
 
-Im Repository vorhandene Kartenbereiche, unterschiedlich weit entwickelt und geprüft: [Alibaba](sites/alibaba/) · [AliExpress](sites/aliexpress/) · [Amazon](sites/amazon/) · [Back Market](sites/backmarket/) · [buyZOXS](sites/buyzoxs/) · [Discord](sites/discord/) · [eBay](sites/ebay/) · [Facebook](sites/facebook/) · [GitHub](sites/github/) · [Instagram](sites/instagram/) · [Kleinanzeigen](sites/kleinanzeigen/) · [LapStore](sites/lapstore/) · [LinkedIn](sites/linkedin/) · [OpenRouter](sites/openrouter/) · [Quoka](sites/quoka/) · [Rebuy](sites/rebuy/) · [Reddit](sites/reddit/) · [Refurbed](sites/refurbed/) · [Reverb](sites/reverb/) · [Suno](sites/suno/) · [Telegram](sites/telegram/) · [TikTok](sites/tiktok/) · [YouTube](sites/youtube/). Der gemeinsame Bereich [Angebote](sites/angebote/) ergänzt die Marktplätze. Eine vorhandene Vorlage bedeutet keine vollständige Live-Abnahme.
+Die folgenden Kartenbereiche sind unterschiedlich weit entwickelt und geprüft.
+
+[Alibaba](sites/alibaba/) · [AliExpress](sites/aliexpress/) · [Amazon](sites/amazon/) · [Back Market](sites/backmarket/) · [buyZOXS](sites/buyzoxs/) · [Discord](sites/discord/) · [eBay](sites/ebay/) · [Facebook](sites/facebook/) · [GitHub](sites/github/) · [Instagram](sites/instagram/) · [Kleinanzeigen](sites/kleinanzeigen/) · [LapStore](sites/lapstore/) · [LinkedIn](sites/linkedin/) · [OpenRouter](sites/openrouter/) · [Quoka](sites/quoka/) · [Rebuy](sites/rebuy/) · [Reddit](sites/reddit/) · [Refurbed](sites/refurbed/) · [Reverb](sites/reverb/) · [Suno](sites/suno/) · [Telegram](sites/telegram/) · [TikTok](sites/tiktok/) · [YouTube](sites/youtube/). Der gemeinsame Bereich [Angebote](sites/angebote/) ergänzt die Marktplätze. Eine vorhandene Vorlage bedeutet keine vollständige Live-Abnahme.
 
 ## Installation und erste Schritte
 

@@ -35,6 +35,8 @@ Die Rangfolge der Routen wertet nach bestandener Mindestzahl keine zusätzlichen
 
 `/1`-Karten bleiben lesbar. Ein strenger `/1`-Leser weist `/2` ab.
 
+Der [Atlas-Roboter](ROBOT.md) erfasst Quellen und Lücken, vergleicht geprüfte Wege und grenzt Nachprüfungen ein.
+
 ## Umstellen und prüfen
 
 ```sh
@@ -46,3 +48,18 @@ python -m appatlas build <App> --out <Ordner>   # Roboter erzeugt direkt /2
 ## Noch offen
 
 Strukturierte Rückgabewerte statt Ergebnisdateien bei Leseaktionen, stabile Objektreferenzen (App Adapters 0.3.0, unveröffentlicht), Signatur und Belege `mode: "kirabridge"`.
+
+## Ergänzung kb-action-contract/1
+
+Zum Paket gehört eine separat ableitbare fachliche Beschreibung pro Aktion. Der [Vertragskern](../appatlas/contracts/) hält Auswirkungen, Objektbezug, Formate und Einheiten, Erfolgsbedingungen, Verhalten bei Mehrdeutigkeit oder unbekanntem Ergebnis sowie fehlendes Wissen fest. Die Zuordnung folgt dem [Verfahren zur Weiterentwicklung](EVOLUTION.md). Website-Funktionen verwenden denselben Kern mit einer eigenen Plattformkomponente. Bei veränderter Aktion, Maske oder Beschreibung ist die frühere Ergänzung für den neuen Stand ungültig.
+
+Jeder Änderungslauf enthält eine Suchprüfung. Für neue Suchbegriffe braucht es einen belegten Gewinn an der betroffenen Zielaktion und einen Vergleich mit bisherigen Antworten einschließlich der Anfragen ohne zulässigen Treffer. Eine bessere Auffindbarkeit erhöht keinen Ausführungsreifegrad. Einen geänderten Bedienweg erst nach unabhängiger Kontrolle am passenden Ziel als geprüft ausweisen. Bei unbekanntem Schreibausgang den Vorzustand und den aktuellen Stand desselben Objekts vergleichen. Keine selbstständige Wiederholung.
+
+### Umfang einer Bestätigung
+
+* Finder prüft numerische Etiketten und boolesche Sperren typgenau. Die sichtbare Farbe eines Tags reicht für die Etikettennummer nicht aus. Bei einer Kopie zählen eigenständige Identität, unveränderte Quelle und identischer Inhalt einschließlich des letzten Zeilenumbruchs.
+* Notizen prüft bei einer Verschiebung die unveränderte Notiz im richtigen Konto, das Ziel und das Verschwinden aus dem Ausgangsordner. Die alte Einzelabfrage des Containers kann nur den Zielordner bestätigen. Beim Ersetzen des gesamten Texts darf die Prüfung weder einen gekürzten Auszug noch eine Datumsumwandlung verwenden.
+* Windows bindet Fenster und Prozessgeneration zusammen. Eine Dateioperation muss die vorgesehene Quelle und das Ziel auf dem richtigen Volume unterscheiden. Linux trennt die logischen Koordinaten der Sitzung von Pixeln. Für den lokalen Kopiervergleich stehen ausschließlich die zwei fest beschriebenen Wege zu einer neuen Datei zur Verfügung.
+* Bei einer Websuche gehören Filter, Sortierung und die Abgrenzung exakter Ergebnisse von ähnlichen Angeboten zum Ergebnis. Ein lokaler Entwurf, ein vorbereitetes Formular und eine veröffentlichte Anzeige sind verschiedene Zustände. Ein Testtitel allein bezeichnet keine Übungsauktion.
+
+Diese Regeln ergänzen die abgeleiteten Verträge. Welche Kontrollen der jeweilige Bedienweg tatsächlich liefert, ist am Ergebnis und den [offenen Nachprüfungen](EVOLUTION.md) abzulesen.

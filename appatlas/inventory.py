@@ -20,21 +20,25 @@ def merge(app, parts, handbook=None):
             "functions": [functions[k] for k in sorted(functions)]}
 
 
-def coverage(inventory, card=None, receipts=()):
+def coverage(inventory, card=None, receipts=(), *, host=None):
+    from . import status
     ids = {f["id"] for f in inventory["functions"]}
 
-    def known(action):
-        # A scenario such as script.make.note verifies the command script.make for one class.
-        parent = action.rsplit(".", 1)[0]
-        return parent if action not in ids and parent.startswith("script.") else action
-
-    mapped = {known(a["id"]) for a in card["actions"]} if card else set()
-    proven = {known(r["action"]) for r in receipts
-              if r.get("mode") == "native" and r.get("runs") and r.get("passed") == r.get("runs")
-              and set(r.get("cases", {}).values()) == {"pass"}}
+    if card and inventory["app"]["id"] != card["app"]["id"]:
+        raise ValueError("inventory belongs to another app")
+    actions = card["actions"] if card else []
+    mapped = {a["id"] for a in actions}
+    proven, carried = set(), set()
+    if host and card and status.compatibility(card, host) == "ok":
+        for action in actions:
+            for route in action["routes"]:
+                for proof in status.matching(card, action, route, receipts, host):
+                    (carried if proof.get("carried") else proven).add(action["id"])
+    # A scenario for one class does not prove all uses of the parent command.
     unreachable = {f["id"] for f in inventory["functions"] if f["state"] == "unreachable"}
     return {"total": len(ids), "verified": sorted(ids & proven),
-            "mapped_unverified": sorted((ids & mapped) - proven),
+            "mapped_unverified": sorted((ids & mapped) - proven - carried),
+            "carried": sorted((ids & carried) - proven),
             "unreachable": sorted(unreachable),
             "open": len(ids - mapped - proven - unreachable),
             "not_in_inventory": sorted(mapped - ids),
@@ -49,8 +53,8 @@ def diff(old, new):
     return {"app_changed": changed_app,
             "added": sorted(set(b) - set(a)), "removed": sorted(set(a) - set(b)),
             "changed": sorted(k for k in set(a) & set(b)
-                              if a[k].get("detail") != b[k].get("detail")),
-            "recheck": sorted(set(a) & set(b)) if changed_app else []}
+                              if a[k] != b[k]),
+            "recheck": sorted(k for k in b if changed_app or b[k] != a.get(k))}
 
 
 def gaps_by_source(listing, cards):

@@ -14,9 +14,9 @@ Eigenständiges Werkzeug und eigenes Repository mit öffentlich zugänglichem Qu
 ## Übernommener Stand
 Die ursprünglichen, unveränderten Bot-Dateien aus KiraBridge-Zweig local/apple-cards-2c58 (50dd6891f1c9105589cb60ff6e5439f9a6f60abd, 12b7948c86947f57341821923f89f26eef660a77) liegen unter scripts/apple_pilot. Die gesonderten L06-Quellprototypen und Prüfberichte liegen unter prototypes/. Historische Pfade in Berichten bleiben bewusst unverändert; dies ist eine Migration, keine erneute native Abnahme. 3/3 synthetische Apple-Fälle, 14/14 Modell-Stopptests, Finder 9 Modellfälle, Notizen 22 Modellfälle, JXA appfreie Probe und AX-Wächter kompiliert; keine vollständige native Abnahme bislang. Windows-VMs nicht gestartet. Originale bleiben unangetastet.
 
-ThreadDesk: KiraBridge App-Landkarten – Apple-Apps zuerst, #1–24. Siehe docs/RESEARCH.md für die zuletzt abgestimmten Ansätze. 
+ThreadDesk: KiraBridge App-Landkarten – Apple-Apps zuerst, #1–24. Siehe docs/RESEARCH.md für die zuletzt abgestimmten Ansätze.
 
- 
+
 ## Zweistufige Abnahme
 App Atlas weist den realen Bedienweg nativ am Zielgerät nach. Die vollständige Freigabe erfordert zusätzlich den Import in die tatsächlich installierte KiraBridge und den erfolgreichen Aufruf derselben Funktion über deren für Kira verfügbaren Werkzeuge mit unabhängiger Ergebnisprüfung. Der Bot bleibt eigenständig; die Import- und Ausführungsschnittstelle gehört zu KiraBridge. Die historischen KiraBridge-Katalog- und View-Quellbelege des Referenzcommits liegen als eingefrorene Testreferenzen im Pilotordner, nicht als Laufzeitabhängigkeit.
 

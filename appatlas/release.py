@@ -23,6 +23,10 @@ def sums(folder):
 def release(card_dir, dist, version, build, runs=RUNS):
     card_dir = Path(card_dir)
     card = schema.validate(json.loads((card_dir / "card.json").read_text(encoding="utf-8")))
+    folder = Path(dist) / card["platform"]
+    target = folder / f"{card['id']}-{card['version']}.kbcard"
+    if target.exists():
+        raise schema.CardError(f"{target.name} is released, raise version in card.json")
     plans = json.loads((card_dir / "plan.json").read_text(encoding="utf-8"))
     host = discover.host()
     host.update(version=version, build=build)
@@ -32,6 +36,10 @@ def release(card_dir, dist, version, build, runs=RUNS):
         for route in action["routes"]:
             result = verify(card, action["id"], route["id"], plans[action["id"]], host, runs)
             cases = result["cases"]
+            if "uncertain" in cases.values():
+                failed[f"{action['id']}/{route['id']}"] = cases
+                return {"card": card["id"], "verified": len(actions), "failed": failed,
+                        "package": None, "stopped": "uncertain"}
             if result["passed"] == runs and cases.get("negative") == "pass":
                 kept.append(route)
                 receipts.append(result)
@@ -42,12 +50,10 @@ def release(card_dir, dist, version, build, runs=RUNS):
     report = {"card": card["id"], "verified": len(actions), "failed": failed, "package": None}
     if not actions:
         return report
-    folder = Path(dist) / card["platform"]
     folder.mkdir(parents=True, exist_ok=True)
     released = {**card, "actions": actions}
-    target = folder / f"{card['id']}-{card['version']}.kbcard"
-    if target.exists() and package.read(target)["card"] != released:
-        raise schema.CardError(f"{target.name} is released; raise \"version\" in card.json")
-    target.write_bytes(package.build(released, receipts))
+    data = package.build(released, receipts)
+    with target.open("xb") as file:
+        file.write(data)
     sums(folder)
     return {**report, "package": str(target)}

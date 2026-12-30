@@ -1,4 +1,4 @@
-"""Kira's optimal path, binding for every card (ThreadDesk 2c58ca720475, entry 98, 25.12.2026).
+"""Kira's optimal path, binding for every card (25.12.2026).
 
 1 find the app and start it, 2 find the function from the intent, 3 resolve the target object
 (default, name, id; report ambiguity), 4 run the fastest proven route, 5 return a structured,
@@ -18,7 +18,7 @@ from . import jxa, search, status
 
 STEPS = {1: "App finden und starten", 2: "Funktion finden", 3: "Ziel auflösen",
          4: "geprüfte Route ausführen", 5: "Ergebnis bestätigen"}
-PROVEN = ("tested_once", "reported", "native_verified", "approved")
+PROVEN = ("carried", "tested_once", "reported", "native_verified", "approved")
 # Containers that are not folders; the same table the shared translation uses.
 CONTAINERS = {"event": "calendar", "reminder": "list", "list": "account"}
 
@@ -183,7 +183,7 @@ def choose(card, action, receipts, host):
     rows = list(proven(card, action, receipts, host).values())
     if not rows:
         raise Stop(4, "keine hier geprüfte Route")
-    best = min(rows, key=lambda r: r.get("p95_ms", float("inf")))
+    best = rows[0]  # status.rank already puts evidence strength before latency
     return next(r for r in action["routes"] if r["id"] == best["route"]), best["status"]
 
 
@@ -224,6 +224,8 @@ def companion(card, route):
         if shortcut_folder(card, route) and route.get("property") == "name":
             return pick("exists")
         return pick("get", prop=route.get("property"))
+    if command == "move" and cls == "note" and card.get("app", {}).get("id") == "com.apple.Notes":
+        return pick("get", prop="container")
     if command == "make":
         if card.get("app", {}).get("id") == "com.apple.systemevents" and cls == "property list item":
             return pick("get", prop="value")
@@ -271,7 +273,8 @@ def checkable(card, action):
     if action.get("effect") == "read":
         return True
     return bool(writes_file(action)
-                or any(companion(card, route) for route in action["routes"])
+                or any(companion(card, route) for route in action["routes"]
+                       if route.get("command") != "move")
                 or all(r.get("adapter") in SELF_CONFIRMING for r in action["routes"]))
 
 
@@ -300,8 +303,13 @@ def audit(card, receipts):
     """{step: [action ids]} for every step the card alone cannot provide."""
     found = {}
     # Whether a receipt fits the code installed now is decided when the route runs (choose).
-    proven = {r.get("action") for r in receipts
-              if all(r.get("cases", {}).get(c) == "pass" for c in status.REQUIRED)}
+    from .schema import action_digest
+    valid = {(a["id"], r["id"], action_digest(card, a, r))
+             for a in card["actions"] for r in a["routes"]}
+    proven = {r["action"] for r in receipts if isinstance(r, dict) and r.get("mode") == "native"
+              and (r.get("action"), r.get("route"), r.get("digest")) in valid
+              and r.get("runs") and r.get("passed") == r["runs"]
+              and all(r.get("cases", {}).get(c) == "pass" for c in status.REQUIRED)}
     for action in card["actions"]:
         for step, missing in ((3, bool(resolvable(card, action))), (4, action["id"] not in proven),
                               (5, not checkable(card, action))):
@@ -333,6 +341,18 @@ def verify(card, action, route, values, reply, execute, before=None):
     if found is None:
         return "none", False
     reader, way = found
+    if route["command"] == "move":
+        # A note still existing somewhere is insufficient. Verify the destination
+        # by a separate read on the exact note, without resolving a title again.
+        subject, destination = values.get("object"), values.get("container")
+        if not all(isinstance(v, str) and v.strip() for v in (subject, destination)):
+            return "container_unconfirmed", False
+        seen = execute(reader, way, {"object": subject})
+        # The old dictionary has no account-scoped source snapshot. Even a matching
+        # container alone cannot confirm a move with unchanged contents.
+        if seen.get("accepted") is True and seen.get("value") == destination:
+            return "container_only", False
+        return "container_unconfirmed", False
     subject = reply.get("value") if route["command"] == "make" else values.get("object")
     method = {"set": "readback", "delete": "absent"}.get(route["command"], "exists")
     if shortcut_folder(card, route):
@@ -389,6 +409,11 @@ def verify(card, action, route, values, reply, execute, before=None):
         except (ValueError, TypeError, OverflowError, OSError):
             return method, False
     if method == "readback":
+        if (card.get("app", {}).get("id") == "com.apple.finder"
+                and route.get("property") in {"label index", "locked"}):
+            expected_type = int if route["property"] == "label index" else bool
+            return method, (type(value) is expected_type and type(values["value"]) is expected_type
+                            and value == values["value"])
         if (card.get("app", {}).get("id") == "com.apple.mail"
                 and route.get("class") == "signature" and route.get("property") == "content"):
             # Mail returns one extra ASCII space for plain signature text.
@@ -406,6 +431,9 @@ def verify(card, action, route, values, reply, execute, before=None):
                 alternate = rendered.replace("&amp; ", "&amp ")
                 if value in (rendered, rendered + "\n", alternate, alternate + "\n"):
                     return method, True
+            # Body text may itself be an ISO date or end in blank lines. Do not
+            # apply generic date coercion or strip user content.
+            return method, value == values["value"]
         return method, same(values["value"], value)
     if method == "absent":
         return method, value is False

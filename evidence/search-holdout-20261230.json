@@ -1,0 +1,207 @@
+[
+  {
+    "platform": "macos",
+    "query": "Such in Apple Notizen nach „Garantiebeleg“.",
+    "expected": [
+      "macos.com.apple.notes.text/find"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Which accounts are connected to Notes?",
+    "expected": [
+      "macos.com.apple.notes.text/accounts"
+    ],
+    "app": "com.apple.Notes"
+  },
+  {
+    "platform": "macos",
+    "query": "Zeig mir meine Notizordner mit der Zahl der Notizen pro Ordner.",
+    "expected": [
+      "macos.com.apple.notes.text/folders"
+    ],
+    "app": "com.apple.Notes"
+  },
+  {
+    "platform": "macos",
+    "query": "Rename the album in Apple Photos to “Winter walks”.",
+    "expected": [
+      "macos.com.apple.photos/set.album.name"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Importiere den Scan in Apple Fotos.",
+    "expected": [
+      "macos.com.apple.photos.photokit/import"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Can Photos access my library?",
+    "expected": [
+      "macos.com.apple.photos.photokit/status"
+    ],
+    "app": "com.apple.Photos"
+  },
+  {
+    "platform": "macos",
+    "query": "Wie lautet die genaue Adresse der Seite, die gerade in Safari angezeigt wird?",
+    "expected": [
+      "macos.com.apple.safari/get.document.url"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Show me the HTML source of the current Safari page.",
+    "expected": [
+      "macos.com.apple.safari/get.document.source"
+    ]
+  },
+  {
+    "platform": "macos",
+    "query": "Schließe bitte keinen meiner Safari-Tabs.",
+    "expected": []
+  },
+  {
+    "platform": "macos",
+    "query": "Please don’t rename any folders in Apple Notes.",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "Rechne im Windows-Taschenrechner 46 mal 13.",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.multiply"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "What’s 960 divided by 24?",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.divide"
+    ],
+    "app": "Microsoft.WindowsCalculator"
+  },
+  {
+    "platform": "windows",
+    "query": "Zieh die Versandkosten von 8 Euro vom Gesamtbetrag von 63 Euro ab.",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.subtract"
+    ],
+    "app": "Microsoft.WindowsCalculator"
+  },
+  {
+    "platform": "windows",
+    "query": "Move the signed contract into the Archive folder using File Explorer.",
+    "expected": [
+      "windows.microsoft.windows.explorer/file.move"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Öffne im Explorer den Ordner mit den Urlaubsfotos.",
+    "expected": [
+      "windows.microsoft.windows.explorer/folder.open"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Make a backup copy of the spreadsheet in my Documents folder.",
+    "expected": [
+      "windows.microsoft.windows.explorer/file.copy"
+    ],
+    "app": "Microsoft.Windows.Explorer"
+  },
+  {
+    "platform": "windows",
+    "query": "Ich brauche die Grafik als BMP. Kannst du sie in Paint umwandeln?",
+    "expected": [
+      "windows.microsoft.paint/image.convert"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Flip the selfie horizontally in Paint.",
+    "expected": [
+      "windows.microsoft.paint/image.flip_horizontal"
+    ]
+  },
+  {
+    "platform": "windows",
+    "query": "Bitte das Bild in Paint auf keinen Fall drehen.",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "query": "Sort this table by date in Rembrivo Office.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Welche Anzeigenentwürfe habe ich bei Kleinanzeigen noch liegen?",
+    "expected": [
+      "kleinanzeigen/entwurf.verwalten"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Show my saved bargain searches.",
+    "expected": [
+      "kleinanzeigen/suche.verwalten"
+    ],
+    "app": "kleinanzeigen"
+  },
+  {
+    "platform": "web",
+    "query": "Ich habe das Sofa verkauft. Lösche meine Anzeige bei Kleinanzeigen endgültig.",
+    "expected": [
+      "kleinanzeigen/anzeigen.entfernen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Search GitHub for repositories about offline speech recognition.",
+    "expected": [
+      "github/github.suchen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Prüf bitte den Text für meinen GitHub-Kommentar und leg ihn zum Einfügen bereit.",
+    "expected": [
+      "github/github.text"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Is Reddit down for everyone?",
+    "expected": [
+      "reddit/reddit.stand"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Bring mich auf YouTube zu meinen Abos.",
+    "expected": [
+      "youtube/youtube.oeffnen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "What am I allowed to automate on eBay?",
+    "expected": [
+      "ebay/ebay.grenzen"
+    ]
+  },
+  {
+    "platform": "web",
+    "query": "Bitte bei Kleinanzeigen keine Suchaufträge löschen.",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "query": "Do not open GitHub settings.",
+    "expected": []
+  }
+]

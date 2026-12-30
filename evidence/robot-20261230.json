@@ -1,0 +1,527 @@
+{
+  "date_local": "2026-12-30",
+  "baseline": {
+    "atlas": "70bde50803a96afef28e1956254070a41e381f81",
+    "adapters": "e69efb13cb2d3a7f10fa4c05c0303e561fc8a751",
+    "bridge_source": "d30eac75a153ff80219d57c0bd0f97f09880562f",
+    "pr151": "399af8425cde55593c5db0326f3b851f6ab04828",
+    "pr152": "a037536fce8ee528913a2ad7889e40e5d684447d"
+  },
+  "scope": {
+    "production_installs": 0,
+    "live": [
+      "macOS Intel",
+      "Finder Apple Events",
+      "KiraBridge appcard.find and two appcard.run calls"
+    ],
+    "offline_only": [
+      "Windows archives and synthetic Appx",
+      "Linux desktop and D-Bus fixtures",
+      "website profiles and simulated responses"
+    ],
+    "new_tabs": 0,
+    "acceptance_in_chatgpt": false
+  },
+  "archive": {
+    "counts": {
+      "packages": 167,
+      "actions": 1189,
+      "receipts": 1189,
+      "routes": 1189,
+      "websites": 24,
+      "flows": 125
+    },
+    "checksum_errors": [],
+    "open_rows": 603,
+    "route_states": {
+      "carried": 311,
+      "tested_once": 236,
+      "reported": 630,
+      "unverified": 12
+    },
+    "overlapping_issues": {
+      "carried": 311,
+      "result readback": 85,
+      "target resolution": 113,
+      "unreliable acknowledgement": 92,
+      "unverified": 12,
+      "execution path changed": 12
+    },
+    "existing_mail_mismatch": [
+      "macos.com.apple.mail/delete.signature/jxa",
+      "macos.com.apple.mail/get.mailbox.name/jxa",
+      "macos.com.apple.mail/get.mailbox.unread_count/jxa",
+      "macos.com.apple.mail/get.outgoing_message.subject/jxa",
+      "macos.com.apple.mail/get.outgoing_message.visible/jxa",
+      "macos.com.apple.mail/get.signature.content/jxa",
+      "macos.com.apple.mail/make.to_recipient/jxa",
+      "macos.com.apple.mail/script.exists.mailbox/jxa",
+      "macos.com.apple.mail/script.exists.outgoing_message/jxa",
+      "macos.com.apple.mail/script.exists.signature/jxa",
+      "macos.com.apple.mail/set.outgoing_message.subject/jxa",
+      "macos.com.apple.mail/set.signature.content/jxa"
+    ],
+    "new_trials": 0,
+    "package_index_sha256": "ea66fef31a79085e1955ac697338703bbe15650cf9c37b2c6982095ada63f9bb"
+  },
+  "inventory": {
+    "paths": 462,
+    "app_ids": 457,
+    "totals_per_path": {
+      "documented": 10267,
+      "registered": 820,
+      "drafts": 5181,
+      "mapped": 455,
+      "with_current_receipt": 416
+    },
+    "paths_without_static_functions": 219,
+    "paths_without_matching_archive": 359,
+    "legacy_dictionaries_deferred": 28,
+    "handbooks": 2,
+    "complete_inventory": null,
+    "drafts_are_unverified": true,
+    "catalog_only_matches": {
+      "com.apple.Notes": 38,
+      "com.apple.finder": 33
+    },
+    "example_website": {
+      "flows": 18,
+      "states": 6,
+      "unbound_controls": 533,
+      "complete_inventory": null
+    }
+  },
+  "native_comparison": {
+    "format": "kb-comparison/1",
+    "host": {
+      "platform": "macos",
+      "os": "15.7.4",
+      "arch": "x86_64",
+      "locale": "de",
+      "version": "15.7.4",
+      "build": "24G517"
+    },
+    "budget": 64,
+    "spent": 56,
+    "uncertain": false,
+    "trials": [
+      {
+        "id": "macos.trial.cp.file.copy",
+        "capability": "file.copy",
+        "tool": "cp",
+        "pin": "ddb5ade0c30cabab6582ff5ebfe813ed0f840dda6acf290210895fa97555df3e",
+        "path": "eb592d123a2edd2f9b53cf13e911d1306dd3ba5b28c47e61154985421ed4d2ff",
+        "binary": "49ba55a2ff1267fe6492621d61fd4c7b013cf12fdb83b85d4a7b9c865749ea4c",
+        "qualified": true,
+        "source": "new",
+        "receipt": "50bba55964cf2858a024a1faab5c844e049844b74cecfee4be91d1ddbb0a5c24",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:04+00:00",
+        "checked": {
+          "cold_ms": 78.6455,
+          "p50_ms": 87.9196,
+          "p95_ms": 104.7274,
+          "max_ms": 104.7274,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "7f604e474cb458ccd2b6504382986f5a82a6e1730f87de74ce509685adb2ed10"
+      },
+      {
+        "id": "macos.trial.ditto.file.copy",
+        "capability": "file.copy",
+        "tool": "ditto",
+        "pin": "382bbba0e6a041af624e4ed7d2c5bacc473bac70877d73eb16d3317a20dd2e5e",
+        "path": "eb592d123a2edd2f9b53cf13e911d1306dd3ba5b28c47e61154985421ed4d2ff",
+        "binary": "24cd6215b1f527e64c4b89fa3d04b0acca404279012c2d119992af5fdd6656c7",
+        "qualified": true,
+        "source": "new",
+        "receipt": "6efba8ec1dbd069e4357adb2a141e87bb3f4d027a1b9f2bb784248b5917d3ffb",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:05+00:00",
+        "checked": {
+          "cold_ms": 118.3805,
+          "p50_ms": 83.6507,
+          "p95_ms": 89.8371,
+          "max_ms": 89.8371,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "8aafd8fc77f00ef9a490f9a7462ecf85a1a699c4d62edff5c22070ae29e9fc89"
+      },
+      {
+        "id": "macos.trial.ditto.archive.extract",
+        "capability": "archive.extract",
+        "tool": "ditto",
+        "pin": "620dc6ca93811ca2df04f5c91d40626985122c1328e5ea6f03cb93a4ef07a88f",
+        "path": "eb592d123a2edd2f9b53cf13e911d1306dd3ba5b28c47e61154985421ed4d2ff",
+        "binary": "24cd6215b1f527e64c4b89fa3d04b0acca404279012c2d119992af5fdd6656c7",
+        "qualified": true,
+        "source": "new",
+        "receipt": "d61742dac81fcd1aa2c34a7b442bf33bfc1eba72168ae3ea34dd64823f41c569",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:05+00:00",
+        "checked": {
+          "cold_ms": 91.4558,
+          "p50_ms": 85.9506,
+          "p95_ms": 88.6507,
+          "max_ms": 88.6507,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "f9742c53aefc972f353119309faefcd750ba021c324429702065486c9dbf155a"
+      },
+      {
+        "id": "macos.trial.unzip.archive.extract",
+        "capability": "archive.extract",
+        "tool": "unzip",
+        "pin": "58cc99cc1c3add87850afb57d240a62a46ea76f55be0d6b66354465bed78fe5d",
+        "path": "eb592d123a2edd2f9b53cf13e911d1306dd3ba5b28c47e61154985421ed4d2ff",
+        "binary": "2246c1d0fee8aeda25a3b99c35b8f65f9b8f1d224971c92095072c2092ec70de",
+        "qualified": true,
+        "source": "new",
+        "receipt": "c68bddbe306a105a5c1a0224cdc1836888c06b38efef5957bb97982697f35d33",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:06+00:00",
+        "checked": {
+          "cold_ms": 83.4304,
+          "p50_ms": 81.0606,
+          "p95_ms": 85.612,
+          "max_ms": 85.612,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "a23e06531ee91c3aafdc27a0f213fb7217793c84e0d833122c06019f583cdb4c"
+      },
+      {
+        "id": "macos.trial.finder.file.size",
+        "capability": "file.size",
+        "tool": "Finder",
+        "pin": "d71cfab237700edb26b9a703ce60523c3ce78aa542988c7e0629322d968ad6bc",
+        "path": "2d9469b107e2c7b2dd75f12b24914ada290f1e848f96c1c74394bc0743118998",
+        "binary": null,
+        "qualified": true,
+        "source": "new",
+        "receipt": "58d691c2e465d03560aa9b7c536836e408bbff3eaa4391eafa8dadd0498709dd",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "twin": "pass"
+        },
+        "utc": "2026-12-30T01:32:07+00:00",
+        "checked": {
+          "cold_ms": 472.5869,
+          "p50_ms": 39.6219,
+          "p95_ms": 42.9879,
+          "max_ms": 42.9879,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "cbc130231a67d7bcad7c0efbba9cd5a65fd46ecf87ba6316a57ccebf4210f5af"
+      },
+      {
+        "id": "macos.trial.stat.file.size",
+        "capability": "file.size",
+        "tool": "stat",
+        "pin": "af8b0341fc26121d85c3ad91eb768abd5ff474e78c1d1b7e7db5aa41b06dcb37",
+        "path": "eb592d123a2edd2f9b53cf13e911d1306dd3ba5b28c47e61154985421ed4d2ff",
+        "binary": "57c7e2742cee418bad76bba59ebce7679755a02cffe94f58e4993912d698bebc",
+        "qualified": true,
+        "source": "new",
+        "receipt": "54d429581d6ad441450c8f2409bdcd581dbda0de8045b97c3c1b53614bf3f4b8",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:07+00:00",
+        "checked": {
+          "cold_ms": 81.0065,
+          "p50_ms": 82.4515,
+          "p95_ms": 84.6557,
+          "max_ms": 84.6557,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "3e23f3b038e6355cc0293e9e27705e218fcf77e3e20a99a9b482d5bea313523f"
+      },
+      {
+        "id": "macos.trial.wc.file.size",
+        "capability": "file.size",
+        "tool": "wc",
+        "pin": "a77ebbee1c2a9e7c1c7e0456ed045b2d9ccd99121ec22da332c2a4e5c655aaea",
+        "path": "50a0c86f0b437785643cd06935c8498bb0af8bc419c2502441a5a18a88c35f2f",
+        "binary": "d78670a1946deaa85cdac527ced836ef50527374f9b272e2df711c2841b45720",
+        "qualified": true,
+        "source": "new",
+        "receipt": "b8079fc1b4aa008ee21638da6e47eaaa2b4bac93f858458c74c5f8d7c8b11154",
+        "mode": "native",
+        "cases": {
+          "positive": "pass",
+          "negative": "pass",
+          "control_unchanged": "pass",
+          "collision": "pass"
+        },
+        "utc": "2026-12-30T01:32:08+00:00",
+        "checked": {
+          "cold_ms": 81.7914,
+          "p50_ms": 79.2074,
+          "p95_ms": 80.6375,
+          "max_ms": 80.6375,
+          "warm_runs": 5,
+          "over_5s": 0
+        },
+        "package": "997b8b5ec3beb09d45bcc86b1f90943e791f097d65aa709ec0a162cc11ff6c25"
+      }
+    ],
+    "decisions": {
+      "file.copy": {
+        "preferred": "macos.trial.ditto.file.copy",
+        "qualified": [
+          "macos.trial.ditto.file.copy",
+          "macos.trial.cp.file.copy"
+        ],
+        "sources": [
+          "new"
+        ],
+        "reason": "checked warm p95, then median"
+      },
+      "archive.extract": {
+        "preferred": "macos.trial.unzip.archive.extract",
+        "qualified": [
+          "macos.trial.unzip.archive.extract",
+          "macos.trial.ditto.archive.extract"
+        ],
+        "sources": [
+          "new"
+        ],
+        "reason": "checked warm p95, then median"
+      },
+      "file.size": {
+        "preferred": "macos.trial.finder.file.size",
+        "qualified": [
+          "macos.trial.finder.file.size",
+          "macos.trial.wc.file.size",
+          "macos.trial.stat.file.size"
+        ],
+        "sources": [
+          "new"
+        ],
+        "reason": "checked warm p95, then median"
+      }
+    },
+    "installed": false
+  },
+  "archive_matches_without_evidence_transfer": {
+    "file.copy": {
+      "macos.trial.cp.file.copy": [
+        "macos.cp/copy-file/cli"
+      ],
+      "macos.trial.ditto.file.copy": [
+        "macos.ditto/copy-file/cli"
+      ]
+    },
+    "archive.extract": {
+      "macos.trial.ditto.archive.extract": [
+        "macos.ditto/extract-zip/cli"
+      ],
+      "macos.trial.unzip.archive.extract": [
+        "macos.unzip/extract-all/cli"
+      ]
+    },
+    "file.size": {
+      "macos.trial.finder.file.size": [
+        "macos.com.apple.finder/get.file.size/jxa"
+      ],
+      "macos.trial.stat.file.size": [
+        "macos.stat/size/cli"
+      ],
+      "macos.trial.wc.file.size": [
+        "macos.wc/bytes/cli"
+      ]
+    }
+  },
+  "unchanged_followup": {
+    "archive_recheck": 0,
+    "inventory_recheck": 0,
+    "new_trials": 0,
+    "identical_receipts_and_packages": 7
+  },
+  "finder_isolated_library": {
+    "old_receipts": "8ef02ee625e20355bbc18d98c913a7f467b92ada473b1c98dbd50b2b897e66d0",
+    "retained_receipts": "8ef02ee625e20355bbc18d98c913a7f467b92ada473b1c98dbd50b2b897e66d0",
+    "old_receipt_count": 33,
+    "new_receipt_count": 34,
+    "retained_actions": 33,
+    "new_receipt": {
+      "ack_reliable": true,
+      "action": "get.file.size",
+      "adapter": {
+        "adapter": "macos.apple-events.com.apple.finder",
+        "files": "8738432aa1167c773150695b525ea0e5ce53f97a000807c237bca3def5a988bc",
+        "library": "0.5.0",
+        "sha256": "999988de5d332f5dbed4825364e12d34666c15904b0ef1987daf3b8eff50f201",
+        "version": "1"
+      },
+      "cases": {
+        "control_unchanged": "pass",
+        "negative": "pass",
+        "positive": "pass"
+      },
+      "digest": "df2f9b10a642bb12419870d82494c1eadc51adc5b761d62be9a4dde586dacf11",
+      "format": "kb-receipt/1",
+      "host": {
+        "arch": "x86_64",
+        "build": "1732.6.4.1",
+        "locale": "de",
+        "os": "15.7.4",
+        "platform": "macos",
+        "version": "15.5"
+      },
+      "metrics": {
+        "cold_ms": 160.7,
+        "p50_ms": 42.7,
+        "p95_ms": 43.3
+      },
+      "mode": "native",
+      "oracle": "filesystem",
+      "passed": 5,
+      "path": "2d9469b107e2c7b2dd75f12b24914ada290f1e848f96c1c74394bc0743118998",
+      "plan_sha256": "d1748a5c98c65663de9846200b1e9dd0c52b83fa546b5f23de75ecfbe9b24884",
+      "python": "3.11.15",
+      "route": "jxa",
+      "runs": 5,
+      "samples": [
+        {
+          "checked_ms": 319.328,
+          "ms": 160.6695,
+          "outcome": "pass"
+        },
+        {
+          "checked_ms": 191.0725,
+          "ms": 43.3034,
+          "outcome": "pass"
+        },
+        {
+          "checked_ms": 189.5447,
+          "ms": 42.8237,
+          "outcome": "pass"
+        },
+        {
+          "checked_ms": 187.4087,
+          "ms": 41.0321,
+          "outcome": "pass"
+        },
+        {
+          "checked_ms": 191.4573,
+          "ms": 42.5054,
+          "outcome": "pass"
+        }
+      ],
+      "utc": "2026-12-30T01:32:29+00:00",
+      "variants": 5
+    },
+    "original_package": "6eeb7ebf65cb9fc8459596348abdc5fc70100ef7f7943c3d8e3da069211b200b",
+    "new_package": "d44bd6c5d4d667f8c428a0942b12ba6727c0d438c2ec857d579d8b3fa0d4925f",
+    "isolated_cleaned": true
+  },
+  "bridge_probes": [
+    {
+      "id": "astra-atlas-1230-size-965662543",
+      "attempt": 1,
+      "finished_utc": "2026-12-30T01:14:18.313Z",
+      "fixture": "system_temp_unicode",
+      "expected_bytes": 1063,
+      "mcp_observed_ms": 1472,
+      "action_id": "get.file.size",
+      "card_id": "macos.com.apple.finder",
+      "card_status": "reported",
+      "card_version": 2,
+      "duration_ms": 832,
+      "error": "target_missing",
+      "outcome": "rejected",
+      "route": {
+        "id": "jxa",
+        "kind": "apple_event"
+      },
+      "route_proven": true,
+      "success": false,
+      "verification": "none"
+    },
+    {
+      "id": "astra-atlas-1230-size-home-965665141",
+      "attempt": 1,
+      "finished_utc": "2026-12-30T01:14:39.223Z",
+      "fixture": "home_subfolder_ascii",
+      "expected_bytes": 1069,
+      "mcp_observed_ms": 1564,
+      "action_id": "get.file.size",
+      "card_id": "macos.com.apple.finder",
+      "card_status": "reported",
+      "card_version": 2,
+      "duration_ms": 594,
+      "route": {
+        "id": "jxa",
+        "kind": "apple_event"
+      },
+      "route_proven": true,
+      "success": true,
+      "value": 1069,
+      "verification": "reply_only"
+    }
+  ],
+  "bridge_control": {
+    "home_probe_bytes": 1069,
+    "twin_bytes": 7,
+    "unchanged": [
+      "size",
+      "sha256",
+      "inode"
+    ],
+    "both_fixture_directories_removed": true,
+    "cause_of_first_failure_unknown": true
+  },
+  "tests": {
+    "standard": {
+      "total": 264,
+      "passed": 263,
+      "skipped": 1
+    },
+    "with_app_adapters": {
+      "total": 264,
+      "passed": 263,
+      "failed": 1,
+      "failing_test": "test_packages_match_checksums_and_carry_native_evidence",
+      "also_fails_on_unmodified_baseline": true
+    },
+    "new_workflow_tests_passed": 16
+  }
+}

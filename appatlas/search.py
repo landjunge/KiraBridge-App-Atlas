@@ -724,7 +724,41 @@ def encode(value):
             + "\n").encode()
 
 
-def files(dist, cards):
+def bind(entries, masks):
+    """Only explicit action IDs of this app may link a stored control to a card."""
+    from . import surface
+
+    active, _ = package.split_versions(entries)
+    seen = set()
+    for mask in masks:
+        surface.validate(mask)
+        app = mask["flaeche"]["id"]
+        key = app, mask["id"]
+        schema.need(mask["flaeche"]["art"] == "fenster" and key not in seen,
+                    "expected one version of a desktop mask")
+        seen.add(key)
+        lookup = {}
+        for entry in active:
+            if entry["app"]["id"] == app:
+                for action in entry["actions"]:
+                    for word in (action["id"], entry["card"]["id"] + "/" + action["id"]):
+                        lookup.setdefault(word, []).append(action)
+        count = 0
+        for control in mask["elemente"]:
+            candidates = lookup.get(control["funktion"], [])
+            if not candidates:
+                continue  # a description or an action which is not yet available
+            schema.need(len(candidates) == 1, "ambiguous action, qualify with card ID")
+            bindings = candidates[0].setdefault("surfaces", [])
+            schema.need(len(bindings) < 8, "too many references for one action")
+            bindings.append({"app_id": app, "state": mask["zustand"], "id": mask["id"],
+                             "anchor": control["id"], "version": mask["version"],
+                             "sha256": schema.digest(mask), "effect": control["wirkung"]})
+            count += 1
+        schema.need(count, "no matching action for " + mask["id"])
+
+
+def files(dist, cards, masks=()):
     """{file name under <dist>/search: bytes} for every package in <dist>."""
     plans = load_plans(cards)
     entries = []
@@ -738,6 +772,7 @@ def files(dist, cards):
             "app": {"id": card["app"]["id"], "name": card["app"]["name"]},
             "package": path.name, "actions": actions(item, plans)})
     distinct_titles(entries)
+    bind(entries, masks)
     out, index = {}, []
     for entry in entries:
         name = entry.pop("package")

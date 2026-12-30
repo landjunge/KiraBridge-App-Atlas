@@ -53,6 +53,8 @@ def fingerprint(kind, app_id=None):
         patterns = ("winapps/__init__.py", "winapps/files.py", "winapps/common.ps1",
                     f"winapps/{app_id.split('.')[1]}.ps1")
     if kind == "cli":
+        if app_id in ("linux-copy", "linux-cat"):
+            patterns += ("tools/linux_files/__init__.py",)
         if app_id == "atlas-liveset":
             patterns += ("tools/liveset/__init__.py", "tools/liveset/live.py")
         if app_id == "atlas-authority":

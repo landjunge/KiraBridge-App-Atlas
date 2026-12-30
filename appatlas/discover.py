@@ -1,5 +1,6 @@
 """Static, read-only discovery from installed app files. Starts no app."""
 
+import hashlib
 import json
 import locale
 import platform
@@ -40,6 +41,41 @@ def function(prefix, title, source, detail=""):
     return {"id": slug(prefix, title), "title": title, "detail": detail, "sources": [source]}
 
 
+def declarations(info):
+    """Public contracts only. Group type aliases by role, never infer an editor action."""
+    source = "Info.plist"
+    found = []
+
+    def add(kind, title, detail):
+        key = hashlib.sha256(title.encode()).hexdigest()[:20]
+        found.append({"id": kind + "." + key, "title": title, "sources": [source],
+                      "detail": detail})
+
+    roles = {}
+    for entry in info.get("CFBundleDocumentTypes") or []:
+        if not isinstance(entry, dict):
+            continue
+        role = entry.get("CFBundleTypeRole")
+        if role not in ("Viewer", "Editor", "Shell"):
+            continue
+        for key in ("LSItemContentTypes", "CFBundleTypeExtensions", "CFBundleTypeMIMETypes"):
+            values = entry.get(key) or []
+            if isinstance(values, list):
+                roles.setdefault(role, set()).update(key + "/" + v for v in values
+                                                     if isinstance(v, str) and v)
+    for role, types in sorted(roles.items()):
+        if types:
+            add("document", "Document role " + role, sorted(types))
+    for activity in info.get("NSUserActivityTypes") or []:
+        if isinstance(activity, str) and activity:
+            add("activity", activity, "NSUserActivityTypes")
+    for service in info.get("NSServices") or []:
+        if isinstance(service, dict) and isinstance(service.get("NSMessage"), str):
+            add("service", service["NSMessage"], {
+                k: service[k] for k in ("NSReturnTypes", "NSSendTypes") if k in service})
+    return {"sources": [{"kind": "contracts", "name": source}], "functions": found}
+
+
 def macos_app(bundle):
     contents = Path(bundle) / "Contents"
     info = plistlib.loads((contents / "Info.plist").read_bytes())
@@ -64,6 +100,9 @@ def macos_app(bundle):
                           "functions": [function("intent", n, intents.name) for n in actions]})
         except (ValueError, AttributeError):
             gaps.append("unreadable: App Intents metadata")
+    contracts = declarations(info)
+    if contracts["functions"]:
+        parts.append(contracts)
     extensions.declarations(contents, parts, gaps)
     if not parts:
         gaps.append(NO_INTERFACE)
@@ -86,6 +125,8 @@ def linux_app(desktop_file):
     app = {"id": path.stem, "name": entry.get("Name", path.stem), "version": "?", "build": "?"}
     found = [function("launcher", s.get("Name", name), path.name)
              for name, s in sections.items() if name.startswith("Desktop Action ")]
+    for mime in sorted(set(entry.get("MimeType", "").split(";")) - {""}):
+        found.append(function("mime", mime, path.name, "desktop association"))
     parts = [{"sources": [{"kind": "desktop_entry", "name": path.name}], "functions": found}]
     return app, parts, ["app version and build must come from the package manager",
                         "D-Bus and AT-SPI not inspected"]
@@ -97,5 +138,7 @@ def discover(path):
         return macos_app(path)
     if path.suffix == ".desktop":
         return linux_app(path)
-    raise ValueError("supported: macOS .app bundles and Linux .desktop files "
-                     "(no Windows discovery yet)")
+    if path.name.lower() == "appxmanifest.xml" or path.suffix.lower() == ".exe":
+        from .survey import windows
+        return windows(path)
+    raise ValueError("supported: .app, .desktop, .exe, AppxManifest.xml")

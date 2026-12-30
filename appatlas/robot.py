@@ -1,6 +1,9 @@
 """Documentation -> candidates -> native trials -> card. Only passing candidates get in."""
 
 import json
+import tempfile
+import time
+from copy import deepcopy
 from pathlib import Path
 
 from . import (discover, execpath, fingerprints, frameworks, handbook, inventory, jxa, package,
@@ -11,10 +14,16 @@ from .verify import NAMES, receipt, series
 VALUE_TYPES = {"text": "text", "boolean": "boolean", "integer": "integer"}
 
 
-def document(app_bundle, locale, cache, fetch):
+def document(app_bundle, locale, cache, fetch, *, allow_missing=False):
     """Inventory from the scripting dictionary, App Intents and the user guide."""
     app, parts, gaps = discover.macos_app(app_bundle)
-    dictionary = jxa.dictionary(app_bundle)
+    try:
+        dictionary = jxa.dictionary(app_bundle)
+    except jxa.Blocked as exc:
+        if not allow_missing:
+            raise
+        gaps.append(str(exc))
+        dictionary = {"classes": {}, "commands": {}}
     source = "scripting dictionary"
     functions = []
     for cls in dictionary["classes"]:
@@ -22,12 +31,12 @@ def document(app_bundle, locale, cache, fetch):
             for verb in ("get", "set") if spec["writable"] else ("get",):
                 functions.append({"id": discover.slug(verb, cls, prop), "title":
                                   f"{verb} {cls}.{prop}", "detail": spec["type"],
-                                  "sources": [source]})
+                                  "sources": [source], "property": {"command": verb,
+                                  "class": cls, "property": prop}})
     functions += [discover.function("script", name, source) for name in dictionary["commands"]]
     # Legacy apps such as TextEdit supply a generated dictionary only.
     if functions and discover.NO_INTERFACE in gaps:
         gaps.remove(discover.NO_INTERFACE)
-    parts = [p for p in parts if p["sources"][0]["kind"] != "scripting_dictionary"]
     parts.append({"sources": [{"kind": "scripting_dictionary", "name": source}],
                   "functions": functions})
     guide, gap = handbook.load(app, locale, discover.host()["os"], cache, fetch)
@@ -52,27 +61,36 @@ def as_values(ref):
     return dict(ref) if isinstance(ref, dict) else {"object": ref}
 
 
-def _property_plans(provider, cls, prop, spec, plans, skipped):
+def _property_plans(provider, cls, prop, spec, plans, skipped, only=None):
     """The get and set plan of one property. Asking the provider may call the app."""
     obj = {"type": "app_object"}
     get_id = discover.slug("get", cls, prop)
-    if provider.expected(cls, prop, provider.fresh(cls)) is None:
-        skipped[get_id] = "no independent expectation for this property"
-    else:
-        def read(number, cls=cls, prop=prop):
-            ref = provider.fresh(cls)
-            match, _ = provider.expected(cls, prop, ref)
-            return as_values(ref), lambda reply: match(reply["value"])
-        route = {"command": "get", "class": cls, "property": prop}
-        oracle = provider.expected(cls, prop, provider.fresh(cls))[1]
-        params = {key: obj if key == "object" else {"type": "text"}
-                  for key in as_values(provider.fresh(cls))}
-        plans.append((action_for(get_id, route, params, "read"), read, oracle))
+    if not only or get_id in only:
+        ref = provider.fresh(cls)
+        try:
+            expected = provider.expected(cls, prop, ref)
+        except jxa.Uncertain as exc:
+            # This expectation reads only. An uncertain fixture creation must escape instead.
+            skipped[get_id] = f"test preparation failed: {exc}"
+            return
+        if expected is None:
+            skipped[get_id] = "no independent expectation for this property"
+        else:
+            def read(number, cls=cls, prop=prop):
+                target = provider.fresh(cls)
+                match, _ = provider.expected(cls, prop, target)
+                return as_values(target), lambda reply: match(reply["value"])
+            route = {"command": "get", "class": cls, "property": prop}
+            params = {key: obj if key == "object" else {"type": "text"} for key in as_values(ref)}
+            plans.append((action_for(get_id, route, params, "read"), read, expected[1]))
     if not spec["writable"]:
         return
     set_id = discover.slug("set", cls, prop)
+    if only and set_id not in only:
+        return
     kind = VALUE_TYPES.get(spec["type"])
-    if not kind or provider.change(cls, prop, provider.scratch(cls), 0) is None:
+    scratch = provider.scratch(cls) if kind else None
+    if not kind or provider.change(cls, prop, scratch, 0) is None:
         skipped[set_id] = f"no automatic write scenario (type {spec['type']})"
         return
 
@@ -84,13 +102,13 @@ def _property_plans(provider, cls, prop, spec, plans, skipped):
         return {**as_values(ref), "value": value}, lambda reply: holds()
     route = {"command": "set", "class": cls, "property": prop}
     params = {key: obj if key == "object" else {"type": "text"}
-              for key in as_values(provider.scratch(cls))}
+              for key in as_values(scratch)}
     params["value"] = {"type": kind}
     oracle = provider.write_oracle
     plans.append((action_for(set_id, route, params, "write"), write, oracle))
 
 
-def candidates(provider, dictionary):
+def candidates(provider, dictionary, only=None):
     """Yields (action, prepare(n) -> (values, check(reply)), oracle) and collects skips."""
     skipped = {}
     plans = []
@@ -99,8 +117,8 @@ def candidates(provider, dictionary):
             continue
         for prop, spec in jxa.properties(dictionary, cls).items():
             try:
-                _property_plans(provider, cls, prop, spec, plans, skipped)
-            except (OSError, RuntimeError, jxa.Blocked, jxa.Uncertain) as exc:
+                _property_plans(provider, cls, prop, spec, plans, skipped, only)
+            except (OSError, RuntimeError, jxa.Blocked) as exc:
                 # One slow or failing preparation must not abort the whole build.
                 planned = {action["id"] for action, _, _ in plans}
                 for verb in ("get", "set") if spec["writable"] else ("get",):
@@ -119,7 +137,10 @@ def candidates(provider, dictionary):
     return plans, skipped
 
 
-def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
+NATIVE_EXECUTE = jxa.execute
+
+
+def trial(provider, bundle, action, prepare, runs, execute=NATIVE_EXECUTE):
     """Returns (series result, reason for failure or None)."""
     route = action["routes"][0]
     notes = []
@@ -136,6 +157,7 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
         values, check = prepare(number + 1)
         guard(values)
         before = provider.snapshot()
+        started = time.perf_counter()
         try:
             reply, ms = execute(bundle, route, values)
         except jxa.Blocked as exc:
@@ -154,9 +176,10 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
         elif not ok and not notes:
             notes.append("result differs from the expected state")
         if provider.snapshot() != before:
-            notes.append("control object changed")
+            notes.insert(0, "control object changed")
             ok = False
-        return ("pass" if ok else "fail"), {"ms": ms}, True
+        return ("pass" if ok else "fail"), {
+            "ms": ms, "checked_ms": (time.perf_counter() - started) * 1000}, True
 
     def negative():
         """Same call on an object that does not exist must be refused and change nothing."""
@@ -172,15 +195,19 @@ def trial(provider, bundle, action, prepare, runs, execute=jxa.execute):
             reply, _ = execute(bundle, route, values)
         except (jxa.Blocked, jxa.Uncertain) as exc:
             notes.append(f"negative: {exc}")
-            return "uncertain", {}, True
-        refused = not reply["ok"] or (route["command"] == "exists" and reply["value"] is False)
+            return ("uncertain" if isinstance(exc, jxa.Uncertain) else "blocked"), {}, False
+        refused = ((not reply["ok"] and reply.get("error") == "no such object")
+                   or (reply["ok"] and route["command"] == "exists" and reply["value"] is False))
         unchanged = provider.snapshot() == before
-        if not (refused and unchanged):
+        if not unchanged:
+            notes.insert(0, "control object changed")
+        elif not refused:
             notes.append("negative case was not refused cleanly")
         return ("pass" if unchanged and refused else "fail"), {}, refused
 
     result = series(once, negative, runs)
     result["variants"] = len(set(used[:result["passed"]]))
+    result["simulated"] = execute is not NATIVE_EXECUTE
     result["path"] = execpath.fingerprint("apple_event", provider.app_id) if hasattr(
         provider, "app_id") else execpath.fingerprint("apple_event")
     if notes and varies and result["passed"] < runs:
@@ -197,11 +224,47 @@ def current(library, provider):
     host = discover.host()
     host.update(version=app["version"], build=app["build"], app_id=app["id"],
                 adapter=jxa.fingerprint())
-    # Outdated also means: verified with adapter code that has changed since.
-    return any(
-        status.route_status(item["card"], action, route, item["receipts"], host) in ("tested_once", "reported")
-        for item in library.cards("macos") if "card" in item and not item["revoked"]
-        for action in item["card"]["actions"] for route in action["routes"])
+    item = active(library, "macos." + app["id"].lower())
+    return bool(item and not item["revoked"] and all(
+        proven(item, action, host) for action in item["card"]["actions"]))
+
+
+def active(library, card_id):
+    return next((i for i in library.cards("macos")
+                 if i.get("card", {}).get("id") == card_id), None)
+
+
+def proven(item, action, host):
+    card = item["card"]
+    return (status.compatibility(card, host) == "ok" and
+            all(status.route_status(card, action, route, item["receipts"], host)
+                in ("tested_once", "reported", "native_verified", "approved")
+                for route in action["routes"]))
+
+
+def preserve(previous, card, receipts):
+    """Additive patch only. Keep all old routes, proofs, origin, icon and activation history."""
+    old = previous["card"]
+    if any(old[key] != card[key] for key in ("id", "format", "compat", "app", "platform")):
+        raise schema.CardError("different manifest or build: review staged candidate")
+    actions = {a["id"]: a for a in old["actions"]}
+    for new in card["actions"]:
+        original = actions.get(new["id"])
+        if original:
+            keys = ("params", "capability", "effect", "on_existing", "layer")
+            if any(new.get(k) != original.get(k) for k in keys):
+                raise schema.CardError("changed action contract: review staged candidate")
+            routes = {r["id"]: r for r in original["routes"]}
+            for route in new["routes"]:
+                if routes.get(route["id"], route) != route:
+                    raise schema.CardError("changed route: review staged candidate")
+                routes[route["id"]] = route
+            new = {**original, "routes": list(routes.values())}
+        actions[new["id"]] = new
+    sources = list(dict.fromkeys(old["origin"]["sources"] + card["origin"]["sources"]))
+    merged = {**old, "version": card["version"], "actions": list(actions.values()),
+              "origin": {**old["origin"], "sources": sources}}
+    return deepcopy(merged), deepcopy([*previous["receipts"], *receipts])
 
 
 def stale_apps(library):
@@ -220,9 +283,13 @@ def checkpoint(out, card, receipts):
 
 
 def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambda text: None,
-          only=None):
+          only=None, incremental=False):
     """Runs the whole loop for one app and installs the resulting card."""
     out = Path(out)
+    schema.need(1 <= runs <= 100, "runs must be between 1 and 100")
+    protected = ("partial.json", "partial.json.tmp", "report.json", "inventory.json", "card.json")
+    if any((out / name).exists() for name in protected) or any(out.glob("*.kbcard")):
+        out = Path(tempfile.mkdtemp(prefix="run-", dir=out))
     host = discover.host()
     if host["platform"] != "macos":
         raise schema.CardError("the app robot currently runs on macOS only")
@@ -243,24 +310,47 @@ def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambd
                    "sources": [s["name"] for s in listing["sources"]] or ["installed bundle"]},
     }
     card["version"] = library.next_version("macos", card["id"])
-    receipts, failed = [], {}
+    previous = active(library, card["id"])
+    if previous is None and card["version"] != 1:
+        raise schema.CardError("cannot safely identify previous active version")
+    if previous and previous["revoked"]:
+        raise schema.CardError("active package revoked")
+    schema.need(Path(provider.bundle).resolve() == Path(app_bundle).resolve()
+                and provider.app_id == app["id"], "provider targets a different app")
+    receipts, failed, retained, stop = [], {}, [], None
+    host["adapter"] = jxa.fingerprint()
     jxa.launch(provider.bundle)
     used = jxa.adapter_info(provider.bundle)
     used = {**used, "files": used["sha256"], "sha256": fingerprints.execution(provider.bundle)}
-    provider.setup()
-    cleanup_error = None
+    cleanup_error, skipped = None, {}
     try:
-        plans, skipped = candidates(provider, dictionary)
+        provider.setup()
+        plans, skipped = candidates(provider, dictionary, only)
         if only:
             plans = [p for p in plans if p[0]["id"] in only]
+            failed.update({key: skipped.get(key, "no candidate") for key in
+                           sorted(set(only) - {p[0]["id"] for p in plans})})
+        if incremental and previous:
+            old = {a["id"]: a for a in previous["card"]["actions"]}
+            retained = [a["id"] for a, _, _ in plans if a["id"] in old
+                        and a["effect"] == old[a["id"]].get("effect")
+                        and proven(previous, a, host)]
+            plans = [p for p in plans if p[0]["id"] not in retained]
         for index, (action, prepare, oracle) in enumerate(plans, 1):
             try:
                 result, reason = trial(provider, provider.bundle, action, prepare, runs)
-            except (OSError, RuntimeError, jxa.Blocked, jxa.Uncertain) as exc:
+            except (OSError, RuntimeError, jxa.Blocked) as exc:
                 result, reason = None, f"test preparation failed: {exc}"
             log(f"{index}/{len(plans)} {action['id']}: {reason or 'ok'}")
             if reason:
                 failed[action["id"]] = reason
+                if result and ("uncertain" in result["cases"].values()
+                               or "control object changed" in reason):
+                    stop = action["id"]
+                    break
+                continue
+            if result.pop("simulated", False):
+                failed[action["id"]] = "simulation"
                 continue
             card["actions"].append(action)
             plan = {"action": action["id"], "runs": runs, "negative": "missing object"}
@@ -268,14 +358,33 @@ def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambd
                             oracle)
             receipts.append({**proof, "adapter": used})
             checkpoint(out, card, receipts)
+    except jxa.Uncertain:
+        stop = "uncertain provider operation"
     finally:
         try:
             provider.cleanup()
         except (OSError, RuntimeError, jxa.Blocked, jxa.Uncertain) as exc:
-            cleanup_error = str(exc)
+            cleanup_error = str(exc) or type(exc).__name__
             log(f"CLEANUP FAILED: {exc}")
-    coverage = inventory.coverage(listing, card, receipts)
-    report = {"app": app, "verified": len(card["actions"]), "failed": failed, "skipped": skipped,
+    verified = len(card["actions"])
+    staged = stop or cleanup_error or ("failed checks" if failed else None)
+    if previous and verified:
+        try:
+            card, receipts = preserve(previous, card, receipts)
+        except schema.CardError as exc:
+            staged = str(exc)
+        if previous.get("trusted"):
+            staged = "signed package requires review"
+    if only and previous is None:
+        staged = staged or "partial build without a base card"
+    if previous and verified and not staged:
+        candidate = {"card": card, "receipts": receipts}
+        if not all(proven(candidate, action, host) for action in card["actions"]):
+            staged = "unresolved route in merged candidate"
+    coverage = inventory.coverage(listing, card, receipts, host=host)
+    report = {"app": app, "verified": verified, "retained": retained,
+              "stopped": stop, "staged_only": staged, "installed": False, "out": str(out),
+              "failed": failed, "skipped": skipped,
               "gaps": gaps, "cleanup_error": cleanup_error,
               # Kira's path is binding: every missing step is named per function.
               "path_gaps": {f"{step} {pathway.STEPS[step]}": actions for step, actions
@@ -284,12 +393,18 @@ def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambd
               "inventory": {"total": coverage["total"], "verified": len(coverage["verified"]),
                             "open": coverage["open"]}}
     out.mkdir(parents=True, exist_ok=True)
-    for name, value in (("inventory", listing), ("report", report), ("card", card)):
-        (out / f"{name}.json").write_text(json.dumps(value, ensure_ascii=False, indent=2),
-                                          encoding="utf-8")
-    if card["actions"]:
-        data = package.build(card, receipts)
-        (out / f"{card['id']}-{card['version']}.kbcard").write_bytes(data)
-        library.add(data)
+    if verified:
+        data = package.build(card, receipts, (previous or {}).get("icon"))
+        with (out / f"{card['id']}-{card['version']}.kbcard").open("xb") as target:
+            target.write(data)
         report["package_sha256"] = schema.digest(data)
+        if not staged:
+            if active(library, card["id"]) != previous:
+                report["staged_only"] = "active card changed during trial"
+            else:
+                library.add(data)
+                report["installed"] = True
+    for name, value in (("inventory", listing), ("card", card), ("report", report)):
+        with (out / f"{name}.json").open("x", encoding="utf-8") as target:
+            json.dump(value, target, ensure_ascii=False, indent=2)
     return report

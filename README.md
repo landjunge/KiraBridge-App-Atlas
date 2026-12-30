@@ -12,6 +12,16 @@ Atlas is the development and testing tool for [KiraBridge](https://github.com/la
 
 The resulting cards describe available functions and their prerequisites. KiraBridge can import checked cards and call supported functions at the user's request. [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) provides reusable technical interfaces. Atlas is an independent development tool, not an additional end-user application.
 
+## App cards and native Codex Computer Use compared
+
+Both methods produced the archive copy and the requested note text. Only the card run moved the main note to its destination.
+
+![KiraBridge versus Codex Computer Use in seconds. Finder 86.812 versus at least 210.410. Notes 91.614 versus 395.354.](docs/benchmark-2026-12-30/times.en.svg)
+
+On 30 December 2026 the MCP runs took **at least 58.74% less time in Finder** and **76.83% less in Notes**. These elapsed-time ratios (at least 2.42× and 4.32×) include partial results. One MCP text change lacked confirmation. Only the card run included an eBay mock auction. On Kleinanzeigen the visual run stopped at the precheck. An overall speedup would be misleading.
+
+[Timings, individual tasks and calculations](docs/benchmark-2026-12-30/README.md)
+
 ## What is available today?
 
 - The shared core is platform-neutral; practical testing currently focuses on macOS. Windows and Linux remain development areas.
@@ -22,19 +32,21 @@ The resulting cards describe available functions and their prerequisites. KiraBr
 
 1. Identify the app, OS and version, then research the vendor manuals, function references and available interfaces.
 2. Build a function inventory and discover alternative control paths, such as APIs, CLI, Apple Events, keyboard, accessibility and visual control.
-3. Test the paths using uniquely identified test objects, positive and negative controls. Check the actual result, not just an action acknowledgement.
-4. Compare reliability and duration; record the fastest demonstrated path, alternatives, prerequisites and verification scope in the card.
-5. KiraBridge imports the card and checks execution through the actual installed interface. Target new or changed functions for rechecking and retain still-valid existing evidence.
+3. Test the paths using uniquely identified test objects, positive and negative controls. Read back the result independently.
+4. Compare reliability and duration for equivalent outcomes. Recommend a route only when the measurements show a clear advantage. Record alternatives and prerequisites.
+5. After import, verify the result through the installed KiraBridge interface. Atlas flags new or changed functions for targeted checks and retains valid evidence.
 
-[Card standard](docs/CARD-STANDARD.md) · [Research and technical history (German)](docs/RESEARCH.md)
+[Atlas robot (German)](docs/ROBOT.md) · [Card quality and rechecks (German)](docs/EVOLUTION.md) · [Card standard](docs/CARD-STANDARD.md) · [Research and technical history (German)](docs/RESEARCH.md)
 
 ## How App Adapters and KiraBridge work together
 
-The [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) execution library is installed separately. KiraBridge loads it in its own Python environment or from its app-card adapter directory; it is not bundled by the ordinary KiraBridge installer. For Apple Events, KiraBridge uses the same translation and technical adapters as Atlas. A version or fingerprint change can invalidate existing evidence. Importing a card grants no extra rights. See [KiraBridge's app-card documentation (German)](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md) for the actual integration.
+The [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) execution library is installed separately. KiraBridge loads it in its own Python environment or from its app-card adapter directory. For Apple Events, KiraBridge uses the same translation and technical adapters as Atlas. A version or fingerprint change can invalidate existing evidence. Importing a card grants no extra rights. See [KiraBridge's app-card documentation (German)](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md) for the actual integration.
 
 ## Card catalogue by operating system
 
-Current package manifests: **163 macOS cards (1,166 actions), 4 Windows cards (23 actions)**. No Linux card packages yet. Counts refer to package manifests and described actions, not to the number of functions fully accepted through KiraBridge. The four Windows packages exist; no new native acceptance is claimed here. Evidence is version-bound. Symbols identify card types; individual app logos are not included in the packages yet.
+The packages contain **163 macOS cards (1,166 actions) and 4 Windows cards (23 actions)**. These counts come from the package manifests. Acceptance through KiraBridge depends on the application version and device. Native Windows acceptance for this update is pending. The table uses the names stored in the cards, including German application names. The symbols indicate card types. The packages do not yet include individual app logos.
+
+The twelve Mail actions need [native revalidation](docs/ROBOT.md) because their execution path has changed since the receipts were recorded.
 
 <details>
 <summary>🍎 macOS – 163 cards</summary>
@@ -225,7 +237,9 @@ No Linux card packages have been published in this source state.
 
 ### 🌐 Websites (cross-platform)
 
-Card areas present in the repository, at different development and verification stages: [Alibaba](sites/alibaba/) · [AliExpress](sites/aliexpress/) · [Amazon](sites/amazon/) · [Back Market](sites/backmarket/) · [buyZOXS](sites/buyzoxs/) · [Discord](sites/discord/) · [eBay](sites/ebay/) · [Facebook](sites/facebook/) · [GitHub](sites/github/) · [Instagram](sites/instagram/) · [Kleinanzeigen](sites/kleinanzeigen/) · [LapStore](sites/lapstore/) · [LinkedIn](sites/linkedin/) · [OpenRouter](sites/openrouter/) · [Quoka](sites/quoka/) · [Rebuy](sites/rebuy/) · [Reddit](sites/reddit/) · [Refurbed](sites/refurbed/) · [Reverb](sites/reverb/) · [Suno](sites/suno/) · [Telegram](sites/telegram/) · [TikTok](sites/tiktok/) · [YouTube](sites/youtube/). The shared [offers](sites/angebote/) area complements the marketplaces. A template's presence does not establish full live acceptance.
+The following card areas are at different stages of development and verification.
+
+[Alibaba](sites/alibaba/) · [AliExpress](sites/aliexpress/) · [Amazon](sites/amazon/) · [Back Market](sites/backmarket/) · [buyZOXS](sites/buyzoxs/) · [Discord](sites/discord/) · [eBay](sites/ebay/) · [Facebook](sites/facebook/) · [GitHub](sites/github/) · [Instagram](sites/instagram/) · [Kleinanzeigen](sites/kleinanzeigen/) · [LapStore](sites/lapstore/) · [LinkedIn](sites/linkedin/) · [OpenRouter](sites/openrouter/) · [Quoka](sites/quoka/) · [Rebuy](sites/rebuy/) · [Reddit](sites/reddit/) · [Refurbed](sites/refurbed/) · [Reverb](sites/reverb/) · [Suno](sites/suno/) · [Telegram](sites/telegram/) · [TikTok](sites/tiktok/) · [YouTube](sites/youtube/). The shared [offers](sites/angebote/) area complements the marketplaces. A template's presence does not establish full live acceptance.
 
 ## Installation and first steps
 
@@ -242,7 +256,7 @@ build/venv/bin/python -m appatlas --help
 - [Card format and import interface](docs/IMPORT-INTERFACE.md)
 - [Card standard](docs/CARD-STANDARD.md)
 - [Detailed technical reference and previous test evidence (German)](README-TECHNICAL.de.md)
-- [KiraBridge Family](https://github.com/landjunge/KiraBridge#the-kirabridge-family)
+- [KiraBridge Family](https://github.com/landjunge/KiraBridge-Family#readme)
 
 New cards, ideas, practical tests, bug reports and development contributions are welcome. [Tasks and issues](https://github.com/landjunge/KiraBridge-App-Atlas/issues).
 
