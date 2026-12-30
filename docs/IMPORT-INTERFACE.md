@@ -1,6 +1,6 @@
 # Paketformat und Importschnittstelle für KiraBridge
 
-Stand: Vertrag von App Atlas. In KiraBridge ist noch kein Importer umgesetzt.
+Stand: historischer Vertrag von App Atlas, ergänzt um die aktuelle Einbindung. KiraBridge verfügt inzwischen über einen Importer und eine Laufzeit für App-Karten. Die separat installierte App-Adapters-Bibliothek und die Atlas-Ausführung werden für kompatible Routen eingebunden; die aktuellen Fähigkeiten und Grenzen stehen in [KiraBridges Karten-Dokumentation](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md). Die nachstehenden Formate und Prüfregeln bleiben Referenz.
 
 ## Paket `.kbcard` (`kb-appcard/1`)
 
