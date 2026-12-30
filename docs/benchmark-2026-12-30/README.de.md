@@ -4,6 +4,20 @@
 
 Am 30. Dezember 2026 bediente Kira über die installierte KiraBridge per Model Context Protocol (MCP) zwei Programme und zwei Webseiten. Codex bearbeitete die gleichen Aufträge mit nativem Computer Use (CUA) über Screenshots, Maus und Tastatur. **Beide Wege erzeugten die Archivkopie und den gewünschten Haupttext. Nur im Kartenlauf lag die Hauptnotiz am Ende im Zielordner.** Die Webaufträge hatten keinen gemeinsamen vollständigen Abschluss.
 
+## RC114-Nachmessung: Finder in 7,274 Sekunden
+
+Am 30. Dezember 2026 wurde derselbe Finder-Auftrag auf dem Intel-Mac allein wiederholt (KiraBridge 0.8.0rc114, Build `c50a66659414620eff52fb2a37eada74fb6908fb`). Alle 37 Aufrufe für 33 unterschiedliche Funktionen gingen gemeinsam in **einem** MCP-Sammelauftrag durch den ChatGPT-Tunnel.
+
+| Finder-Messung | Zeit |
+| --- | ---: |
+| Ursprünglicher Computer-Use-Lauf (Untergrenze) | ≥ 210,410 s |
+| Ursprünglicher MCP-Lauf | 86,812 s |
+| RC111, Einzelaufruf-Wiederholung | 75,837 s |
+| RC114, Finder parallel mit Notizen | 26,861 s |
+| **RC114, Finder allein** | **7,274 s** |
+
+**37/37 erfolgreich, 37/37 Feedback-Einträge gespeichert, kein Abbruch.** Original und fertige Markdown-Archivkopie sind bytegleich (38 Bytes, SHA-256 `2579007d80a06ca2b0a70459511b0a04a183282f2f68d7747a3cbf27db75adb4`). Gegenüber der dokumentierten CUA-Untergrenze sind das mindestens **28,93× bzw. 96,54 % weniger Laufzeit** (203,136 s). Die 7,274 s messen den gesamten Sammelaufruf einschließlich Tunnel; Vorbereitung und zusätzlicher unabhängiger Datei-Readback sind separat. CUA erhielt denselben Finder-Auftrag, jedoch blieben zwei numerische Etiketten, eine separate URL und der exakte Bytevergleich in dessen Nachweis offen. Die ursprüngliche Tabelle und Grafik darunter bleiben als historische Messung erhalten.
+
 ![Laufzeiten am Mac mit abweichenden Endzuständen. Die Werte stehen in der folgenden Tabelle.](times.de.svg)
 
 ## Gemessene Laufzeiten
