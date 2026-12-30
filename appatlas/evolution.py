@@ -13,8 +13,11 @@ from .schema import digest, need
 VERSION = "kb-learning-cycle/1"
 
 
-def corpus(dist, sites):
-    from kirabridge.appcards import search
+def corpus(dist, sites, *, descriptions_only=False):
+    if descriptions_only:
+        from . import search
+    else:
+        from kirabridge.appcards import search
 
     rows, pairs, offered, probes = {}, {}, [], []
     for system in schema.PLATFORMS:
@@ -51,10 +54,15 @@ def corpus(dist, sites):
                     and data["card"]["package_sha256"] == item["sha256"],
                     "stale search companion",
                 )
-            meta = search.enrichment(card, data)
+            if descriptions_only:
+                meta = {a["id"]: a for a in data.get("actions", [])}
+            else:
+                meta = search.enrichment(card, data)
             docs = []
             for action in card["actions"]:
-                doc = search.document(card, action, meta.get(action["id"], {}))
+                entry = meta.get(action["id"], {})
+                doc = ({"action": action, "entry": entry, "title": entry.get("title", {})}
+                       if descriptions_only else search.document(card, action, entry))
                 docs.append(doc)
                 row = refinement.desktop(item, doc)
                 key = row["key"]
@@ -424,11 +432,26 @@ def improve(args):
         batch.extend(survey.read(path))
     for path in getattr(args, "alerts", []):
         batch.extend(refinement.alerts(rows, prior, survey.read(path)))
+    from . import navigation, surface_drafts
+
+    previous_nav = prior.get("navigation", {})
+    pages = [survey.read(p) for p in getattr(args, "experience", [])]
+    nav = navigation.collect(rows, previous_nav, pages, batch, prior.get("events", []))
+    checks, path_checks = [], []
     for path in getattr(args, "readbacks", []):
-        batch.extend(refinement.readbacks(rows, survey.read(path)))
+        checks.extend(refinement.readbacks(rows, survey.read(path)))
+    batch.extend(checks)
+    for path in getattr(args, "path_checks", []):
+        data = survey.read(path)
+        need(isinstance(data, list), "expected independent path check list")
+        path_checks.extend(data)
     events, stale = refinement.accumulate(rows, prior.get("events", []), batch)
+    navigation.finish(rows, nav, previous_nav, checks, path_checks)
+    samples = [survey.read(p) for p in getattr(args, "surface_sample", [])]
+    surface_drafts.stage(nav, samples, args.sites, pairs)
     decide(groups, rows)
     delta, search = reindex(rows, pairs, offered, probes, cases, prior)
+    navigation.project(delta, rows, nav)
     old = prior.get("rows", {})
     changes = {
         k: "added"
@@ -441,6 +464,7 @@ def improve(args):
     }
     report = {
         "rows": rows,
+        "navigation": nav,
         "recheck": {
             k: {
                 "binding": row["binding"],
@@ -479,6 +503,11 @@ def improve(args):
         "with_gaps": sum(bool(r["contract"]["gaps"]) for r in rows.values()),
         "events": len(events),
         "historical": stale,
+        "attempts": len(nav["attempts"]),
+        "historical_attempts": len(nav["historical"]),
+        "segments": len(nav["segments"]),
+        "surface_drafts": len(nav["drafts"]),
+        "drafts_with_geometry": sum("surface" in d for d in nav["drafts"].values()),
         "search_changes": sum(bool(x["terms"]) for x in delta["changes"].values()),
         "before": search["before"],
         "after": search["after"],
@@ -489,6 +518,11 @@ def improve(args):
         "installed": False,
     }
     args.out.mkdir(exist_ok=False, parents=True)
+    if nav["drafts"]:
+        drafts = args.out / "surface-drafts"
+        drafts.mkdir()
+        for attempt, draft in nav["drafts"].items():
+            competition.write(drafts, attempt + ".json", draft)
     competition.write(args.out, "report.json", report)
     competition.write(args.out, "evolution.json", delta)
     competition.write(args.out, "cycle.json", summary)  # completion marker written last

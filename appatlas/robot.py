@@ -272,6 +272,19 @@ def stale_apps(library):
     return [p.bundle for p in PROVIDERS.values() if not current(library, p)]
 
 
+def fresh_output(out):
+    """Reserve before any app interaction. A previous run is never a scratch directory."""
+    folder = Path(out)
+    try:
+        folder.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        if not folder.is_dir() or folder.is_symlink():
+            raise
+        folder = Path(tempfile.mkdtemp(prefix="run-", dir=folder))
+        print("output", folder, flush=True)
+    return folder
+
+
 def checkpoint(out, card, receipts):
     """Evidence survives an interrupted or unpackageable build: {"card", "receipts"} on disk,
     the same form appatlas.carry reads."""

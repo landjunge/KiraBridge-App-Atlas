@@ -105,6 +105,8 @@ class ScenarioTests(unittest.TestCase):
                 check.scenario(folder, work)
             item = package.read(check.package())
         self.assertEqual(12, len(item["receipts"]))
+        for r in item["receipts"]:
+            self.assertEqual(r["metrics"], {"cold_ms": 1, "p50_ms": 1, "p95_ms": 1})
         self.assertEqual([], status.missing_evidence(item["card"], item["receipts"]))
         self.assertEqual({}, fake.assets)
         self.assertEqual({}, fake.albums)

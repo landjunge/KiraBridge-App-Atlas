@@ -9,7 +9,6 @@ Evidence is written only for actions whose every case passed.
 import http.server
 import json
 import platform
-import statistics
 import subprocess
 import sys
 import threading
@@ -17,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from appatlas import discover, execpath, package, robot, safari_adapter as safari, schema
+from appatlas import discover, execpath, package, robot, safari_adapter as safari, schema, verify
 
 TITLES = ("eins", "Ümläute & Zeichen", "mit 'Apostroph'", "lang " + "x" * 60, "[Klammer], #1")
 
@@ -94,7 +93,7 @@ def own_window(url):
 
 
 def main(out):
-    out = Path(out).resolve()
+    out = robot.fresh_output(out).resolve()
     value = card()
     schema.validate(value)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Page)
@@ -195,8 +194,8 @@ def main(out):
             cases = {"positive": "pass" if all(r[0] for r in results) else "fail",
                      "negative": "pass" if negative(name) else "fail",
                      "control_unchanged": "pass" if untouched() else "fail"}
-            times = sorted(r[1] for r in results)
-            table.append((name, cases, [r[0] for r in results], round(statistics.median(times))))
+            metrics = verify.timing_metrics([r[1] for r in results])
+            table.append((name, cases, [r[0] for r in results], round(metrics["p50_ms"])))
             print(*table[-1], flush=True)
             if set(cases.values()) != {"pass"}:
                 continue
@@ -213,8 +212,7 @@ def main(out):
                 "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "python": platform.python_version(), "runs": 5, "passed": 5, "variants": 5,
                 "cases": cases,
-                "metrics": {"p50_ms": round(statistics.median(times), 1),
-                            "p95_ms": round(times[-1], 1)},
+                "metrics": metrics,
                 "ack_reliable": True,
                 "path": execpath.fingerprint("adapter", safari.ADAPTER),
                 "adapter": {"library": "app-atlas", "adapter": safari.ADAPTER,

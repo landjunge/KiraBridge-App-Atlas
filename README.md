@@ -48,6 +48,10 @@ The packages contain **163 macOS cards (1,166 actions) and 4 Windows cards (23 a
 
 The twelve Mail actions need [native revalidation](docs/ROBOT.md) because their execution path has changed since the receipts were recorded.
 
+The [card standard audit (German)](docs/CONTRACT-COVERAGE.md) covers 1,189 desktop actions and 125 web functions. All 15 previously unclear macOS results now have descriptions. The robot found no remaining description gaps in 1,228 of 1,314 functions. The [audit report](evidence/contract-coverage-20261230.json) lists the other 86 separately from missing execution evidence. These checks ran offline.
+
+[Card navigation in development](docs/EVOLUTION.md#lernendes-karten-navi) learns from explicitly supplied observations. When a search succeeds but the category picker fails, Atlas retains the independently confirmed part of the route. With matching observations from the window or website, it can prepare a draft map for the missing step.
+
 <details>
 <summary>🍎 macOS – 163 cards</summary>
 

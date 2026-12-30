@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from appatlas import (  # noqa: E402
     discover, execpath, logic_adapter, logic_automation, logic_effects, logic_live,
-    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema)
+    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema, status, verify)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
 ABSENT = "Atlas-gibt-es-nicht"
@@ -59,9 +59,27 @@ def run_operation(operation, values):
     return reply
 
 
+def untouched(card, old, attempted, host, adapter):
+    """A failed or uncertain attempt must never fall back to a previous success."""
+    target = {**host, "adapters": {logic_adapter.ADAPTER: adapter}}
+    keep = []
+    for action in card["actions"]:
+        if action["id"] in attempted:
+            continue
+        route = action["routes"][0]
+        matched = status.matching(card, action, route, old, target)
+        if matched:
+            keep.append(matched[0])
+    return keep
+
+
 def main(project, window, plugin, out, only="", prior=""):
-    out = Path(out)
     card = json.loads(DRAFT.read_text("utf-8"))
+    wanted = {a for a in only.split(",") if a}
+    schema.need(not only or wanted and wanted <= {a["id"] for a in card["actions"]},
+                "unknown Logic action")
+    old = json.loads(Path(prior).read_text("utf-8"))["receipts"] if prior else []
+    out = robot.fresh_output(out)
     host = discover.host()
     app = discover.macos_app("/Applications/Logic Pro.app")[0]
     host.update(version=app["version"], build=app["build"])
@@ -579,8 +597,8 @@ def main(project, window, plugin, out, only="", prior=""):
             run_operation(name, {**values, "bypassed": slot["bypassed"]})
         return good, not refused["accepted"], state(project) == before, reply["metrics"]["ms"]
 
-    wanted = [a for a in only.split(",") if a]
     needed = set(wanted).union(*(SETUP.get(a, ()) for a in wanted))
+    failed = set()
     signal.signal(signal.SIGALRM, _alarm)
     for action in card["actions"]:
         if wanted and action["id"] not in needed:
@@ -621,11 +639,12 @@ def main(project, window, plugin, out, only="", prior=""):
                  "negative": "pass" if negative else "fail",
                  "control_unchanged": "pass" if unchanged else "fail"}
         print(name, cases, round(ms), "ms", flush=True)
+        if set(cases.values()) != {"pass"}:
+            failed.add(name)
+            continue
         if wanted and name not in wanted:
             continue  # setup only: its earlier receipt stands
-        if set(cases.values()) != {"pass"}:
-            continue
-        ms = round(ms, 2)
+        metrics = verify.timing_metrics([ms], precision=2)
         receipts.append({
             "format": "kb-receipt/1", "mode": "native", "action": name, "route": route["id"],
             "digest": schema.action_digest(card, action, route),
@@ -634,16 +653,14 @@ def main(project, window, plugin, out, only="", prior=""):
             "host": {k: host[k] for k in ("platform", "os", "arch", "locale", "version", "build")},
             "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "python": platform.python_version(), "runs": 1, "passed": 1, "variants": 1,
-            "cases": cases, "metrics": {"p50_ms": ms, "p95_ms": ms}, "ack_reliable": True,
+            "cases": cases, "metrics": metrics, "ack_reliable": True,
             "path": execpath.fingerprint("adapter", logic_adapter.ADAPTER),
             "adapter": {"library": "app-atlas", "adapter": logic_adapter.ADAPTER,
                         "sha256": logic_adapter.fingerprint()}})
         done.append(name)
     fresh = len(done)
-    if prior:
-        old = json.loads(Path(prior).read_text("utf-8"))["receipts"]
-        same = [r for r in old if r["action"] not in done
-                and r["adapter"]["sha256"] == logic_adapter.fingerprint()]
+    if prior and wanted:
+        same = untouched(card, old, wanted | failed, host, logic_adapter.fingerprint())
         receipts = same + receipts
         done += [r["action"] for r in same]
         print("carried", len(same), "new", fresh, flush=True)
@@ -653,7 +670,7 @@ def main(project, window, plugin, out, only="", prior=""):
         robot.checkpoint(out, kept, receipts)
         (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
     project = test["copy"].name if "copy" in test else project
-    print("verified", len(done), "of", len(card["actions"]),
+    print("newly verified", fresh, "retained", len(done) - fresh, "failed", sorted(failed),
           "| project as before:",
           [s for s in placed() if s["name"] in names] == before, "(compared at bar 1)")
 

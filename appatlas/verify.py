@@ -174,6 +174,16 @@ def renamed(action, case, number):
                        for k, v in case["values"].items()}}
 
 
+def timing_metrics(samples, precision=1):
+    """First measured attempt, then repeat percentiles. Only call with ordered raw samples."""
+    schema.need(samples and all(type(v) in (float, int) and 0 <= v < math.inf for v in samples),
+                "expected non-negative finite durations in call order")
+    repeated = sorted(samples[1:] or samples)
+    return {"p50_ms": round(statistics.median(repeated), precision),
+            "p95_ms": round(repeated[math.ceil(0.95 * len(repeated)) - 1], precision),
+            "cold_ms": round(samples[0], precision)}
+
+
 def series(once, negative, runs):
     """once(number) and negative() return (outcome, metrics, ack_ok). Stops at the first
     attempt that does not pass."""
@@ -200,12 +210,7 @@ def series(once, negative, runs):
         cases["control_unchanged"] = "pass"
     metrics = {}
     if timings:
-        # The first call pays for starting up; report it apart from the repeated ones.
-        cold = round(timings[0], 1)
-        ordered = sorted(timings[1:] or timings)
-        metrics = {"p50_ms": round(statistics.median(ordered), 1),
-                   "p95_ms": round(ordered[math.ceil(0.95 * len(ordered)) - 1], 1),
-                   "cold_ms": cold}
+        metrics = timing_metrics(timings)
         for key, values in (("cpu_ms", cpu), ("max_rss_kb", rss)):
             if all(v is not None for v in values):
                 metrics[key] = max(values)

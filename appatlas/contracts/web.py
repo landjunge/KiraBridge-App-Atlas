@@ -33,7 +33,32 @@ RELEASE = {
 }
 
 
+READS = {
+    "describe_limits": ("site_limits", "compare_supported_actions_and_exclusions"),
+    "read_terms": ("terms_summary", "check_source_scope_and_terms_version"),
+    "read_service_status": ("service_status", "check_service_components_and_timestamp"),
+    "search": ("offer_results", "distinguish_unavailable_sources_from_no_matches"),
+    "read": ("repository_data", "match_repository_kind_and_truncation"),
+    "estimate_cost": ("token_cost_estimate", "recompute_total_from_token_counts_and_prices"),
+    "list_models": ("model_catalog", "compare_filters_prices_and_availability"),
+    "list_own_listings": ("account_listings", "verify_account_and_listing_ids"),
+    "read_enquiries": ("enquiry_thread", "verify_account_listing_thread_and_no_reply"),
+    "read_overlay_status": ("overlay_status", "compare_current_overlay_state_without_toggling"),
+    "check_surface": ("surface_comparison", "compare_saved_anchors_to_same_live_document"),
+}
+BRANCHES = {
+    "discord.orte": "saved_channels", "discord.merken": "channel_saved",
+    "discord.vergessen": "channel_removed", "entwurf.liste": "draft_list",
+    "entwurf.lesen": "draft_record", "entwurf.aendern": "draft_revision",
+    "entwurf.loeschen": "draft_absent", "suche.liste": "saved_searches",
+    "suche.loeschen": "saved_search_absent", "treffer.aufnehmen": "local_match_added",
+    "vergleich.hinzufuegen": "comparison_added", "treffer.liste": "ranked_matches",
+}
+
+
 def describe(site_id, function):
+    from .catalog import steps as step_contracts
+
     key, effect = function["id"], function["wirkung"]
     c = core.contract("web", effect)
     steps = list(function["ablauf"])
@@ -52,7 +77,19 @@ def describe(site_id, function):
         core.terms(c, function["titel"].get(lang), *phrases)
     if effect not in {"lesen", "schreiben", "bedienen", "freigabe"}:
         c["gaps"].append("effect")
-    c["gaps"].append("input.step_parameters_not_exported")
+    specs = step_contracts(site_id, function)
+    if specs:
+        c["step_contracts"] = specs
+        before.append("validate_required_fields_for_selected_steps_only")
+        if any(s["effect"] == "schreiben" for s in specs):
+            c["side_effects"].append("may_change_local_records")
+        if effect == "lesen" and any(s["effect"] != "lesen" for s in specs):
+            safety["authorization"] = "read_steps_only_until_separately_authorized"
+            safety["excluded_from_read"] = [s["id"] for s in specs if s["effect"] != "lesen"]
+            c["gaps"].append("effect.non_read_step_in_read_function")
+    else:
+        c["gaps"].append("input.step_parameters_not_exported")
+        safety["authorization"] = "blocked_unknown_steps"
     c["measurement"]["retest_on_change"].extend(["site_profile", "step_sequence", "surface_digest"])
     core.reference(c, "site", "website", "site_id", "device", "browser_profile",
                    lifetime="current_profile_version")
@@ -85,10 +122,11 @@ def describe(site_id, function):
         release_step = {"publish_listing": "anzeige.veroeffentlichen",
                         "edit_listing": "anzeige.veroeffentlichen",
                         "send_reply": "antwort.senden"}.get(op, key)
-        if (effect != "freigabe" or not steps or steps[-1] != "freigabe.stand"
+        if (effect != "freigabe" or not specs or steps[-1] != "freigabe.stand"
                 or op not in RELEASE or release_step not in steps[:-1]):
             c["gaps"].append("release.invalid_boundary")
             safety["publication"] = "blocked_unknown_boundary"
+            safety["authorization"] = "blocked_unknown_steps"
         c["side_effects"].append("external_state_change")
         obj = "thread" if op == "send_reply" else "draft" if op == "publish_listing" else "listing"
         core.reference(c, obj, obj, "unique_id", "site", "account",
@@ -114,12 +152,26 @@ def describe(site_id, function):
         after.extend(["read_back_local_plan_or_simulation", "no_bid_placed"])
     elif op in {"manage_saved_channels", "manage_drafts", "manage_saved_searches", "evaluate_matches"}:
         before.append("bind_requested_suboperation_and_record_identity")
-        after.append("read_back_only_the_selected_record_change")
-        core.result(c, "branch_dependent")
-        c["gaps"].append("effect.multiple_step_outcomes")
+        after.append("verify_selected_result_or_reread_only_the_selected_record_change")
+        if specs and all(s["id"] in BRANCHES for s in specs):
+            outcomes = {s["id"]: {"kind": "value" if s["effect"] == "lesen" else "state_change",
+                                  "value_type": BRANCHES[s["id"]]} for s in specs}
+            core.result(c, "branch_dependent", "selected_step", outcomes=outcomes)
+        else:
+            c["gaps"].append("effect.multiple_step_outcomes")
     elif effect == "lesen":
-        core.result(c, "value")
+        if specs and op in READS:
+            shape, check = READS[op]
+            core.result(c, "value", "object", format=shape)
+            if op == "estimate_cost":
+                c["result"]["unit"] = "USD"
+            after.append(check)
+        else:
+            core.result(c, "value")
         after.append("cross_check_response_scope_and_freshness")
+    elif op == "prepare_saved_search":
+        core.result(c, "state_change", "local_search_and_browser_state")
+        after.extend(["read_local_search_criteria", "verify_open_search_without_site_subscription"])
     elif effect == "bedienen":
         core.result(c, "state_change", "browser_state")
         after.append("verify_expected_page_or_overlay_state")

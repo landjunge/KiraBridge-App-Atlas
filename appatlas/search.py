@@ -12,7 +12,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from . import package, schema
+from . import contracts, package, schema
 
 FORMAT = "kb-cardsearch/1"
 LIMIT = 1_000_000
@@ -462,31 +462,12 @@ def target(app, route, name):
     return {"by": "name" if app in BY_NAME_APPS else "id"}
 
 
-def result(action, route):
-    kinds = {p["type"] for p in action["params"].values()}
-    if route["kind"] == "apple_event":
-        command = route["command"]
-        if command == "get":
-            return {"kind": "value", "value_type": None}
-        if command == "exists":
-            return {"kind": "value", "value_type": "boolean"}
-        if command == "make":
-            made = None if route["class"] == "to recipient" else "object_id"
-            return {"kind": "value", "value_type": made}
-        if command == "export":
-            return {"kind": "file", "value_type": None}
-    elif route["kind"] == "adapter":
-        known = {"status": ("value", "object"), "asset": ("value", "object"),
-                 "album_assets": ("list", "object"), "album_create": ("value", "object_id"),
-                 "import": ("list", "object_id"), "export": ("file", None),
-                 "tempo": ("value", "number"), "key": ("value", "object"),
-                 "time_signature": ("value", "object"), "track_count": ("value", "integer"),
-                 "sample_rate": ("value", "integer"), "missing_files": ("value", "object"), "track_list": ("list", "object")}
-        kind, value = known.get(route["operation"], ("state_change", None))
-        return {"kind": kind, "value_type": value}
-    elif "output_file" in kinds:
-        return {"kind": "file", "value_type": None}
-    return {"kind": "state_change", "value_type": None}
+WINDOWS_LABELS = {
+    "source": ("Quelle", "Source"), "target": ("Ziel", "Destination"), "file": ("Datei", "File"),
+    "name": ("Name", "Name"), "folder": ("Ordner", "Folder"), "text": ("Text", "Text"),
+    "a": ("Erste Zahl", "First number"), "b": ("Zweite Zahl", "Second number"),
+    "width": ("Breite", "Width"), "height": ("Höhe", "Height"), "x": ("X", "X"), "y": ("Y", "Y"),
+}
 
 
 def words(*groups):
@@ -690,21 +671,33 @@ def actions(item, plans):
     found = []
     for action in card["actions"]:
         route = action["routes"][0]
-        title, description, keywords = texts(card, action, route)
+        windows = card["platform"] == "windows"
+        if windows:
+            keywords = {lang: list(action.get("intents", {}).get(lang) or [action["title"]])
+                        for lang in ("de", "en")}
+            title = {"de": action["title"], "en": keywords["en"][0]}
+            description = {lang: card["app"]["name"] + " · " + t for lang, t in title.items()}
+        else:
+            title, description, keywords = texts(card, action, route)
         params = []
         for name, spec in action["params"].items():
             imported = name == "object" and route.get("command") == "import"
-            shown = label("files" if imported else name, route)
+            shown = (WINDOWS_LABELS.get(name, (name, name)) if windows
+                     else label("files" if imported else name, route))
             entry = {"name": name, "label": dict(zip(("de", "en"), shown))}
             if spec["type"] == "app_object":
                 entry["target"] = target(card["app"]["id"], route, name)
             params.append(entry)
-        found.append({
+        entry = {
             "id": action["id"], "digest": schema.action_digest(card, action, route),
             "title": title, "description": description, "keywords": keywords, "params": params,
-            "result": result(action, route),
-            "requires": {"permissions": permissions(card, route)},
-            "examples": examples(action, receipts[action["id"], route["id"]], plans)})
+            "requires": {"permissions": [] if windows else permissions(card, route)},
+            "examples": [] if windows else examples(action, receipts[action["id"], route["id"]], plans)}
+        body = contracts.desktop(card, action, entry, receipts=item["receipts"])
+        entry["result"] = {key: body["result"][key] for key in ("kind", "value_type")}
+        for language, phrase in body.get("lookup", {}).items():
+            keywords[language] = words(keywords[language], [phrase])
+        found.append(entry)
     return found
 
 
@@ -788,22 +781,45 @@ def files(dist, cards, masks=()):
 
 
 def write(dist, cards):
-    """Write only what changed and remove files of packages that are gone. Returns the changes."""
+    """Replace only indexed, unchanged generated companions. Never discard local bindings."""
     folder = Path(dist) / "search"
     folder.mkdir(exist_ok=True)
     wanted = files(dist, cards)
+    schema.need(not folder.is_symlink(), "refusing to update a linked search directory")
+    previous = folder / "index.json"
+    owned = {}
+    if previous.exists():
+        index = json.loads(previous.read_bytes())
+        schema.need(index["format"] == FORMAT, "unrecognized search index")
+        for row in index["entries"]:
+            name = row["search"]
+            schema.need(name not in owned and name != "index.json" and name.endswith(".json")
+                        and Path(name).name == name, "invalid search index entry")
+            owned[name] = row["search_sha256"]
+    for path in folder.glob("*.json"):
+        schema.need(not path.is_symlink(), "linked companion: " + path.name)
+        if path.name == "index.json":
+            continue
+        data = path.read_bytes()
+        schema.need(owned.get(path.name) == schema.digest(data),
+                    "unindexed or modified companion: " + path.name)
+        if data != wanted.get(path.name):
+            schema.need(not any(a.get("surfaces") for a in json.loads(data)["actions"]),
+                        "preserve desktop bindings via robot link: " + path.name)
     changed = []
     for name, data in wanted.items():
         path = folder / name
         if not path.exists() or path.read_bytes() != data:
             path.write_bytes(data)
             changed.append(name)
-    for path in folder.glob("*.json"):
-        if path.name not in wanted:
+    for name in sorted(owned.keys() - wanted.keys()):
+        path = folder / name
+        if path.exists():
             path.unlink()
             changed.append(path.name)
     return changed
 
 
 if __name__ == "__main__":
-    print(len(write("dist/macos", "cards")), "search files changed")
+    for platform in ("macos", "windows"):
+        print(platform, len(write("dist/" + platform, "cards")), "search files changed")

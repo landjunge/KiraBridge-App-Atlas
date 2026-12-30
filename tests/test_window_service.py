@@ -260,6 +260,9 @@ class WindowService(unittest.TestCase):
             {"im_reiter": 8},
             {"surface_sha256": "wrong"},
             {"abgleich": {}},
+            {"elemente": [dict(answer["elemente"][0], bedienbar=False)]},
+            {"elemente": [dict(answer["elemente"][0], grund="abgeschnitten")]},
+            {"elemente": [dict(answer["elemente"][0], im_bild=False)]},
             {"elemente": answer["elemente"] * 2},
         ):
             bridge.call.return_value = {**answer, **change}

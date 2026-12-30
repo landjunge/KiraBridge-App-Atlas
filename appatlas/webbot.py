@@ -146,7 +146,9 @@ def locate(loaded, bridge, state_id, anchor, tab, service):
          and screen.get("einheit") in ("Punkte", "Bildschirmpixel"), "window not confirmed")
     hits = answer.get("elemente", [])
     need(len(hits) == 1 and hits[0]["id"] == element["id"]
-         and hits[0].get("sichtbar") is True, "control ambiguous or invisible")
+         and hits[0].get("sichtbar") is True and hits[0].get("bedienbar") is not False
+         and hits[0].get("im_bild") is not False and not hits[0].get("grund")
+         and not hits[0].get("verdeckt"), "control ambiguous, invisible or obstructed")
     return {"karte": mask["id"], "version": mask["version"], "anker": anchor,
             "center": numbers(hits[0].get("bildschirm"), 2), "unit": screen["einheit"],
             "basis": screen["sicher"], "effect_attempted": False}

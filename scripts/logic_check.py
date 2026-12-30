@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from appatlas import discover, execpath, logic, package, robot, schema  # noqa: E402
+from appatlas import discover, execpath, logic, package, robot, schema, verify  # noqa: E402
 
 LOGIC = "/Applications/Logic Pro.app"
 DRAFT = ROOT / "cards/drafts/logic-project/card.json"
@@ -134,7 +134,7 @@ def agrees(found, raw):
 
 
 def main(out):
-    out = Path(out)
+    out = robot.fresh_output(out)
     card = json.loads(DRAFT.read_text("utf-8"))
     host = discover.host()
     app = discover.macos_app(LOGIC)[0]
@@ -164,7 +164,7 @@ def main(out):
             print(name, cases, flush=True)
             if set(cases.values()) != {"pass"}:
                 continue
-            ms = round(reply["metrics"]["ms"], 2)
+            metrics = verify.timing_metrics([reply["metrics"]["ms"]], precision=2)
             receipts.append({
                 "format": "kb-receipt/1", "mode": "native", "action": name, "route": route["id"],
                 "digest": schema.action_digest(card, action, route),
@@ -174,7 +174,7 @@ def main(out):
                          for k in ("platform", "os", "arch", "locale", "version", "build")},
                 "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "python": platform.python_version(), "runs": 1, "passed": 1, "variants": 1,
-                "cases": cases, "metrics": {"p50_ms": ms, "p95_ms": ms}, "ack_reliable": True,
+                "cases": cases, "metrics": metrics, "ack_reliable": True,
                 "path": execpath.fingerprint("adapter", logic.ADAPTER),
                 "adapter": {"library": "app-atlas", "adapter": logic.ADAPTER,
                             "sha256": logic.fingerprint()}})

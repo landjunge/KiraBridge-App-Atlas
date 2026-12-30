@@ -67,7 +67,7 @@ def finish(c):
                 c["gaps"].append(f"reference.{name}.{key}")
     for name, spec in c["inputs"].items():
         if spec["type"] == "integer":
-            if "min" not in spec or "max" not in spec:
+            if "min" not in spec or ("max" not in spec and not spec.get("max_from")):
                 c["gaps"].append(f"input.{name}.bounds")
             if "unit" not in spec and name in {
                 "width", "height", "x", "y", "duration", "offset", "level", "delay", "rate"
@@ -137,12 +137,14 @@ def desktop_fields(card, action, meta):
     return c
 
 
-def generic(c, action, route):
+def generic(c, action, route, output_plan=None):
     """Shared file-tool contract, no implicit guarantee about a new tool's semantics."""
     kind = route.get("kind")
     if kind == "cli":
         c["operation"] = action.get("capability") or action["id"]
         c["verification"]["before"].append("match_tool_version_and_declared_arguments")
+        if output_plan:
+            return
         if "writes_output_path" in c["side_effects"]:
             c["gaps"].append("verification.output_semantics")
         elif c["effect"] != "read":

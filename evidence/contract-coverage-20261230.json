@@ -1,0 +1,711 @@
+{
+  "format": "kb-contract-coverage/1",
+  "contract": "kb-action-contract/1",
+  "scope": "public_archive_only",
+  "new_execution_evidence": 0,
+  "coverage": {
+    "macos": {
+      "packages_or_profiles": 163,
+      "actions": 1166,
+      "without_contract_gaps": 1152,
+      "open_result_types": 0
+    },
+    "windows": {
+      "packages_or_profiles": 4,
+      "actions": 23,
+      "without_contract_gaps": 21,
+      "open_result_types": 0
+    },
+    "linux": {
+      "packages_or_profiles": 0,
+      "actions": 0,
+      "without_contract_gaps": 0,
+      "open_result_types": 0
+    },
+    "web": {
+      "packages_or_profiles": 24,
+      "actions": 125,
+      "without_contract_gaps": 55,
+      "open_result_types": 0
+    }
+  },
+  "desktop": {
+    "manifest": "kb-appcard/2",
+    "actions": 1189,
+    "capability_and_effect": 1189,
+    "output_conflict_policy": 511,
+    "file_parameters_with_kind": 1041,
+    "actions_with_output_plan": 512,
+    "distinct_output_plans": 482,
+    "specific_results": {
+      "macos.com.apple.addressbook/get.custom-date.value": {
+        "kind": "value",
+        "value_type": "calendar_day",
+        "missing": "report_absence_separately",
+        "basis": "local_calendar_day",
+        "encoding": "iso8601_timestamp",
+        "timezone": "local_calendar",
+        "source": "apps/contacts.py"
+      },
+      "macos.com.apple.addressbook/get.person.birth-date": {
+        "kind": "value",
+        "value_type": "calendar_day",
+        "missing": "report_absence_separately",
+        "basis": "local_calendar_day",
+        "encoding": "iso8601_timestamp",
+        "timezone": "local_calendar",
+        "source": "apps/contacts.py"
+      },
+      "macos.com.apple.imageevents/get.image.bit-depth": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "color_depth_descriptor",
+        "source": "apps/image_events.py"
+      },
+      "macos.com.apple.imageevents/get.image.color-space": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "color_space_name",
+        "source": "apps/image_events.py"
+      },
+      "macos.com.apple.imageevents/get.image.file-type": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "image_format_name",
+        "source": "apps/image_events.py"
+      },
+      "macos.com.apple.imageevents/get.image.location": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "opaque_parent_descriptor",
+        "source": "apps/image_events.py"
+      },
+      "macos.com.apple.imageevents/get.image.resolution": {
+        "kind": "value",
+        "value_type": "number_pair",
+        "missing": "report_absence_separately",
+        "unit": "ppi",
+        "basis": "pixel_density",
+        "source": "apps/image_events.py"
+      },
+      "macos.com.apple.mail/get.signature.content": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "signature_text",
+        "fixture_comparison": "rstrip",
+        "source": "apps/mail.py"
+      },
+      "macos.com.apple.mail/make.to_recipient": {
+        "kind": "state_change",
+        "value_type": "draft_recipient",
+        "source": "apps/mail.py"
+      },
+      "macos.com.apple.reminders/get.list.color": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "#RRGGBB",
+        "source": "apps/reminders.py"
+      },
+      "macos.com.apple.reminders/get.list.emblem": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "symbol_identifier",
+        "source": "apps/reminders.py"
+      },
+      "macos.com.apple.systemevents/get.property-list-item.kind": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "plist_type_name",
+        "source": "providers.py"
+      },
+      "macos.com.apple.systemevents/get.property-list-item.value": {
+        "kind": "value",
+        "value_type": "plist_value",
+        "missing": "report_absence_separately",
+        "discriminator": "kind",
+        "fixture_kind": "string",
+        "source": "providers.py"
+      },
+      "macos.com.apple.systemevents/get.xml-element.value": {
+        "kind": "value",
+        "value_type": "string",
+        "missing": "report_absence_separately",
+        "format": "element_text",
+        "source": "providers.py"
+      },
+      "macos.com.apple.terminal/get.tab.processes": {
+        "kind": "list",
+        "value_type": "process_name",
+        "missing": "report_absence_separately",
+        "source": "apps/terminal.py"
+      }
+    }
+  },
+  "contract_gaps": {
+    "deletion.child_disposition": [
+      "macos.com.apple.reminders/script.delete.list"
+    ],
+    "effect.non_read_step_in_read_function": [
+      "kleinanzeigen/nachrichten.lesen",
+      "kleinanzeigen/schablone.karte"
+    ],
+    "effect.read_with_output": [
+      "macos.plutil/lint"
+    ],
+    "file.encoding_preservation": [
+      "windows.microsoft.windowsnotepad/file.write_text"
+    ],
+    "input.value.bounds": [
+      "macos.com.apple.music/set.eq-preset.band-1",
+      "macos.com.apple.music/set.eq-preset.band-10",
+      "macos.com.apple.music/set.eq-preset.band-2",
+      "macos.com.apple.music/set.eq-preset.band-3",
+      "macos.com.apple.music/set.eq-preset.band-4",
+      "macos.com.apple.music/set.eq-preset.band-5",
+      "macos.com.apple.music/set.eq-preset.band-6",
+      "macos.com.apple.music/set.eq-preset.band-7",
+      "macos.com.apple.music/set.eq-preset.band-8",
+      "macos.com.apple.music/set.eq-preset.band-9",
+      "macos.com.apple.music/set.eq-preset.preamp",
+      "macos.com.apple.reminders/set.reminder.priority"
+    ],
+    "recycle_bin.recovery_unconfirmed": [
+      "windows.microsoft.windows.explorer/file.recycle"
+    ],
+    "surface.binding_not_exported": [
+      "alibaba/alibaba.oeffnen",
+      "alibaba/alibaba.suchen",
+      "alibaba/alibaba.text",
+      "aliexpress/aliexpress.oeffnen",
+      "aliexpress/aliexpress.suchen",
+      "aliexpress/aliexpress.text",
+      "amazon/amazon.oeffnen",
+      "amazon/amazon.suchen",
+      "amazon/amazon.text",
+      "backmarket/backmarket.oeffnen",
+      "backmarket/backmarket.suchen",
+      "backmarket/backmarket.text",
+      "buyzoxs/buyzoxs.oeffnen",
+      "buyzoxs/buyzoxs.suchen",
+      "buyzoxs/buyzoxs.text",
+      "discord/discord.nachricht",
+      "discord/discord.oeffnen",
+      "ebay/ebay.oeffnen",
+      "ebay/ebay.suchen",
+      "ebay/ebay.text",
+      "facebook/facebook.oeffnen",
+      "facebook/facebook.suchen",
+      "facebook/facebook.text",
+      "github/github.entwurf",
+      "github/github.oeffnen",
+      "github/github.suchen",
+      "github/github.text",
+      "instagram/instagram.oeffnen",
+      "instagram/instagram.suchen",
+      "instagram/instagram.text",
+      "kleinanzeigen/entwurf.vorschau",
+      "kleinanzeigen/schablone.schalten",
+      "lapstore/lapstore.oeffnen",
+      "lapstore/lapstore.suchen",
+      "lapstore/lapstore.text",
+      "linkedin/linkedin.oeffnen",
+      "linkedin/linkedin.suchen",
+      "linkedin/linkedin.text",
+      "openrouter/openrouter.oeffnen",
+      "openrouter/openrouter.suchen",
+      "openrouter/openrouter.text",
+      "quoka/quoka.oeffnen",
+      "quoka/quoka.suchen",
+      "quoka/quoka.text",
+      "rebuy/rebuy.oeffnen",
+      "rebuy/rebuy.suchen",
+      "rebuy/rebuy.text",
+      "reddit/reddit.entwurf",
+      "reddit/reddit.oeffnen",
+      "reddit/reddit.suchen",
+      "reddit/reddit.text",
+      "refurbed/refurbed.oeffnen",
+      "refurbed/refurbed.suchen",
+      "refurbed/refurbed.text",
+      "reverb/reverb.oeffnen",
+      "reverb/reverb.suchen",
+      "reverb/reverb.text",
+      "suno/suno.oeffnen",
+      "suno/suno.text",
+      "telegram/telegram.entwurf",
+      "telegram/telegram.oeffnen",
+      "telegram/telegram.text",
+      "tiktok/tiktok.oeffnen",
+      "tiktok/tiktok.suchen",
+      "tiktok/tiktok.text",
+      "youtube/youtube.oeffnen",
+      "youtube/youtube.suchen",
+      "youtube/youtube.text"
+    ]
+  },
+  "evidence": {
+    "adapter_files": "8738432aa1167c773150695b525ea0e5ce53f97a000807c237bca3def5a988bc",
+    "mode": {
+      "native": 1189
+    },
+    "receipts": {
+      "carried": 311,
+      "single_run": 253,
+      "at_least_three_variants": 936,
+      "at_least_five_runs": 936
+    },
+    "missing": {
+      "cold_ms": [
+        "macos.com.apple.logic10.live/add_send",
+        "macos.com.apple.logic10.live/add_track",
+        "macos.com.apple.logic10.live/answer_dialog",
+        "macos.com.apple.logic10.live/automation_points",
+        "macos.com.apple.logic10.live/clear_automation",
+        "macos.com.apple.logic10.live/close_project",
+        "macos.com.apple.logic10.live/create_automation",
+        "macos.com.apple.logic10.live/create_marker",
+        "macos.com.apple.logic10.live/delete_marker",
+        "macos.com.apple.logic10.live/delete_region",
+        "macos.com.apple.logic10.live/delete_track",
+        "macos.com.apple.logic10.live/dialogs",
+        "macos.com.apple.logic10.live/export_midi",
+        "macos.com.apple.logic10.live/insert_effect",
+        "macos.com.apple.logic10.live/insert_effect_at",
+        "macos.com.apple.logic10.live/load_preset",
+        "macos.com.apple.logic10.live/markers",
+        "macos.com.apple.logic10.live/mixer",
+        "macos.com.apple.logic10.live/move_automation_point",
+        "macos.com.apple.logic10.live/move_effect",
+        "macos.com.apple.logic10.live/move_region",
+        "macos.com.apple.logic10.live/open_effect_window",
+        "macos.com.apple.logic10.live/open_project",
+        "macos.com.apple.logic10.live/open_window",
+        "macos.com.apple.logic10.live/parameters",
+        "macos.com.apple.logic10.live/presets",
+        "macos.com.apple.logic10.live/regions",
+        "macos.com.apple.logic10.live/remove_effect",
+        "macos.com.apple.logic10.live/remove_send",
+        "macos.com.apple.logic10.live/rename_track",
+        "macos.com.apple.logic10.live/replace_effect",
+        "macos.com.apple.logic10.live/save_project",
+        "macos.com.apple.logic10.live/save_project_as",
+        "macos.com.apple.logic10.live/set_automation_value",
+        "macos.com.apple.logic10.live/set_bypass",
+        "macos.com.apple.logic10.live/set_cycle",
+        "macos.com.apple.logic10.live/set_input",
+        "macos.com.apple.logic10.live/set_output",
+        "macos.com.apple.logic10.live/set_parameter",
+        "macos.com.apple.logic10.live/set_playback",
+        "macos.com.apple.logic10.live/set_playhead",
+        "macos.com.apple.logic10.live/set_send_bypass",
+        "macos.com.apple.logic10.live/set_send_level",
+        "macos.com.apple.logic10.live/set_send_mode",
+        "macos.com.apple.logic10.live/set_strip",
+        "macos.com.apple.logic10.live/split_region",
+        "macos.com.apple.logic10.live/tracks",
+        "macos.com.apple.logic10.live/transport",
+        "macos.com.apple.logic10.project/key",
+        "macos.com.apple.logic10.project/missing-files",
+        "macos.com.apple.logic10.project/sample-rate",
+        "macos.com.apple.logic10.project/tempo",
+        "macos.com.apple.logic10.project/time-signature",
+        "macos.com.apple.logic10.project/track-count",
+        "macos.com.apple.logic10.project/track-list",
+        "macos.com.apple.notes.text/accounts",
+        "macos.com.apple.notes.text/append",
+        "macos.com.apple.notes.text/attachments",
+        "macos.com.apple.notes.text/create",
+        "macos.com.apple.notes.text/create_folder",
+        "macos.com.apple.notes.text/create_in",
+        "macos.com.apple.notes.text/delete",
+        "macos.com.apple.notes.text/delete_empty_folder",
+        "macos.com.apple.notes.text/edit",
+        "macos.com.apple.notes.text/find",
+        "macos.com.apple.notes.text/folders",
+        "macos.com.apple.notes.text/list",
+        "macos.com.apple.notes.text/list_folder",
+        "macos.com.apple.notes.text/move",
+        "macos.com.apple.notes.text/read",
+        "macos.com.apple.notes.text/rename",
+        "macos.com.apple.notes.text/rename_folder",
+        "macos.com.apple.notes.text/replace",
+        "macos.com.apple.photos.photokit/album-add",
+        "macos.com.apple.photos.photokit/album-assets",
+        "macos.com.apple.photos.photokit/album-create",
+        "macos.com.apple.photos.photokit/asset",
+        "macos.com.apple.photos.photokit/delete-album",
+        "macos.com.apple.photos.photokit/delete-assets",
+        "macos.com.apple.photos.photokit/edit",
+        "macos.com.apple.photos.photokit/export",
+        "macos.com.apple.photos.photokit/import",
+        "macos.com.apple.photos.photokit/revert",
+        "macos.com.apple.photos.photokit/set-favorite",
+        "macos.com.apple.photos.photokit/status",
+        "macos.com.apple.safari.tabs/close",
+        "macos.com.apple.safari.tabs/find",
+        "macos.com.apple.safari.tabs/navigate",
+        "macos.com.apple.safari.tabs/open",
+        "macos.com.apple.safari.tabs/read",
+        "macos.com.apple.safari.tabs/select",
+        "macos.com.apple.safari.tabs/tabs"
+      ],
+      "no_current_native_match": [
+        "macos.com.apple.mail/delete.signature",
+        "macos.com.apple.mail/get.mailbox.name",
+        "macos.com.apple.mail/get.mailbox.unread_count",
+        "macos.com.apple.mail/get.outgoing_message.subject",
+        "macos.com.apple.mail/get.outgoing_message.visible",
+        "macos.com.apple.mail/get.signature.content",
+        "macos.com.apple.mail/make.to_recipient",
+        "macos.com.apple.mail/script.exists.mailbox",
+        "macos.com.apple.mail/script.exists.outgoing_message",
+        "macos.com.apple.mail/script.exists.signature",
+        "macos.com.apple.mail/set.outgoing_message.subject",
+        "macos.com.apple.mail/set.signature.content"
+      ]
+    }
+  },
+  "website_levels": {
+    "chatgpt": 11,
+    "entwurf": 1,
+    "live": 4,
+    "uebungsseite": 109
+  },
+  "website_drafts": [
+    "kleinanzeigen/suche.verwalten"
+  ],
+  "web_steps": 142,
+  "outside_index": {
+    "source": {
+      "manifests": {
+        "kb-appcard/2": 143
+      },
+      "actions": 543,
+      "same_action": 523,
+      "different": [],
+      "outside_release": [
+        "macos.afconvert/encode-flac",
+        "macos.afconvert/media-kind-podcast",
+        "macos.afconvert/tag-source-format",
+        "macos.base64/decode-to-file",
+        "macos.iconv/drop-invalid",
+        "macos.say/bit-rate",
+        "macos.shasum/verify-checksum-file",
+        "macos.sips/embed-profile-if-none",
+        "macos.sips/profile-copy-tag",
+        "macos.sips/profile-delete-tag",
+        "macos.sips/profile-extract-tag",
+        "macos.sips/profile-get-all",
+        "macos.sips/profile-get-description",
+        "macos.sips/profile-load-tag",
+        "macos.sips/profile-repair",
+        "macos.sips/profile-set-description",
+        "macos.sips/tiff-packbits",
+        "macos.textutil.documents/text-size-multiplier",
+        "macos.tiffutil/info",
+        "macos.tiffutil/verbose-info"
+      ]
+    },
+    "draft": {
+      "manifests": {
+        "kb-appcard/2": 8
+      },
+      "actions": 96,
+      "same_action": 67,
+      "different": [],
+      "outside_release": [
+        "macos.com.apple.calculator/calculate",
+        "macos.com.apple.calculator/clear-all",
+        "macos.com.apple.calculator/view-basic",
+        "macos.com.apple.calculator/view-programmer",
+        "macos.com.apple.calculator/view-scientific",
+        "macos.com.apple.clock/show-alarms",
+        "macos.com.apple.clock/show-stopwatch",
+        "macos.com.apple.clock/show-timers",
+        "macos.com.apple.clock/show-world-clock",
+        "macos.com.apple.ibooksx/bookmark-toggle",
+        "macos.com.apple.ibooksx/chapter-next",
+        "macos.com.apple.ibooksx/contents-show",
+        "macos.com.apple.ibooksx/font-bigger",
+        "macos.com.apple.ibooksx/page-next",
+        "macos.com.apple.ibooksx/page-previous",
+        "macos.com.apple.logic10.live/bounce_project",
+        "macos.com.apple.logic10.live/bounce_track",
+        "macos.com.apple.logic10.live/export_track",
+        "macos.com.apple.maps/place-show",
+        "macos.com.apple.maps/route-show",
+        "macos.com.apple.maps/search-places",
+        "macos.com.apple.maps/view-satellite",
+        "macos.com.apple.maps/zoom-in",
+        "macos.com.apple.voicememos/duplicate",
+        "macos.com.apple.voicememos/folder-create",
+        "macos.com.apple.voicememos/play-pause",
+        "macos.com.apple.voicememos/sidebar-toggle",
+        "macos.com.apple.voicememos/skip-back",
+        "macos.com.apple.voicememos/skip-forward"
+      ]
+    },
+    "partial": {
+      "manifests": {
+        "kb-appcard/2": 3
+      },
+      "actions": 67,
+      "same_action": 67,
+      "different": [],
+      "outside_release": []
+    },
+    "separate_synth_profiles": {
+      "au": 27,
+      "logic": 24,
+      "logic-au": 10
+    }
+  },
+  "index_sha256": {
+    "macos": "45604f141dc64553468a824f2be4834505973593c09a30e71d4b406d6b16caf7",
+    "windows": "4388adb4d0a2ac49514032224c315ce9c9a71f6e649e3cee33daa9b77b48f15a"
+  },
+  "bindings_sha256": "73bdcb20dc148d75d66cdc1f39d1335fe3fd5a914848fb48d60a8699c14d3f87",
+  "paired_projections_checked": 1314,
+  "discovery": {
+    "existing_cases": {
+      "positive": 74,
+      "positive_before": 65,
+      "positive_after": 70,
+      "negative": 25,
+      "negative_before": 25,
+      "negative_after": 25
+    },
+    "remaining_misses": [
+      {
+        "file": "search-blind-20261230.json",
+        "case": 17,
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ]
+      },
+      {
+        "file": "search-holdout-20261230.json",
+        "case": 11,
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ]
+      },
+      {
+        "file": "search-holdout-20261230.json",
+        "case": 13,
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ]
+      },
+      {
+        "file": "search-holdout-20261230.json",
+        "case": 17,
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ]
+      }
+    ],
+    "lookup_terms_before_after": {
+      "macos.com.apple.addressbook/get.person.birth-date": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.addressbook/get.custom-date.value": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.imageevents/get.image.bit-depth": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.imageevents/get.image.color-space": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.imageevents/get.image.file-type": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.imageevents/get.image.location": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.imageevents/get.image.resolution": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.mail/make.to_recipient": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.mail/get.signature.content": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.reminders/get.list.color": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          true,
+          true
+        ]
+      },
+      "macos.com.apple.reminders/get.list.emblem": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.reminders/get.reminder.allday-due-date": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.systemevents/get.property-list-item.kind": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.systemevents/get.property-list-item.value": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.systemevents/get.xml-element.value": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "macos.com.apple.terminal/get.tab.processes": {
+        "de": [
+          false,
+          true
+        ],
+        "en": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.paint/image.rotate_right": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.windows.explorer/folder.list": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.windows.explorer/file.reveal": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.windowscalculator/math.subtract": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.windowscalculator/math.multiply": {
+        "de": [
+          false,
+          true
+        ]
+      },
+      "windows.microsoft.windowscalculator/math.reciprocal": {
+        "de": [
+          false,
+          true
+        ]
+      }
+    }
+  }
+}

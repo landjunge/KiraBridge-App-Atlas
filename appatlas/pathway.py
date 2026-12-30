@@ -64,43 +64,53 @@ def find_app(cards, query):
 def find_action(items, intent):
     """Match the id, a unique catalogue title or the best matching words."""
     rows = [(item, action) for item in items for action in item["card"]["actions"]]
-    exact = [(i, a) for i, a in rows if a["id"] == intent]
+    def qualified(i, a):
+        card = i["card"]
+        return f"{card['id']}@{card['version']}/{a['id']}"
+
+    def choices(found):
+        ids = sorted(a["id"] for _, a in found)
+        return ids if len(ids) == len(set(ids)) else sorted(qualified(*row) for row in found)
+
+    exact = [(i, a) for i, a in rows if a["id"] == intent or qualified(i, a) == intent]
     if exact:
-        return exact[0]
+        return only(2, exact, "", choices)
+    if "@" in intent and "/" in intent:
+        raise Stop(2, "keine passende Kartenversion")
     # Search adds the app and sometimes the action id to duplicate catalogue titles.
     # Only accept a suffix that belongs to this very row.
     phrase = norm(intent)
     words = set(phrase.split())
-    published = {}
+    published = []
     scored = []
     for item, action in rows:
         app_name = norm(item["card"]["app"]["name"])
         title, _, keywords = search.texts(item["card"], action, action["routes"][0])
         for language in ("de", "en"):
             base = norm(title[language])
-            qualified = base + " · " + app_name
-            if phrase in (base, qualified, qualified + " · " + norm(action["id"])):
-                published[item["card"]["id"], action["id"]] = item, action
+            full_title = base + " · " + app_name
+            if phrase in (base, full_title, full_title + " · " + norm(action["id"])):
+                if (item, action) not in published:
+                    published.append((item, action))
             said = set(base.split())
             known = said | set(norm(" ".join(keywords[language])).split())
             if words and words <= known:
                 scored.append(((len(words & said), -len(said - words)), item, action))
     if len(published) == 1 or (published and " · " in phrase):
-        return only(2, list(published.values()), "", lambda found: sorted(a["id"] for _, a in found))
+        return only(2, published, "", choices)
     if not scored:
         # CLI cards also publish exact phrases outside their generated search titles.
         phrases = [(i, a) for i, a in rows if words and any(
             norm(phrase) == norm(intent)
             for phrases in a.get("intents", {}).values() for phrase in phrases)]
-        return only(2, phrases, "keine Funktion zu dieser Absicht",
-                    lambda found: sorted(a["id"] for _, a in found))
+        return only(2, phrases, "keine Funktion zu dieser Absicht", choices)
     # An action that takes names beats one that needs ids from elsewhere.
     named = [row for row in scored
              if row[2]["routes"][0].get("adapter") in SELF_CONFIRMING]
     scored = named or scored
     best = max(score for score, _, _ in scored)
-    top = {a["id"]: (i, a) for score, i, a in scored if score == best}
-    return only(2, list(top.values()), "", lambda found: sorted(a["id"] for _, a in found))
+    top = {qualified(i, a): (i, a) for score, i, a in scored if score == best}
+    return only(2, list(top.values()), "", choices)
 
 
 def may_omit(action, name, route):

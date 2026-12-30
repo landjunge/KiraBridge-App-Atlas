@@ -10,6 +10,8 @@ zu [Suchindex und Fensterbindung](SEARCH-WINDOWS.md) und zur
 
 ## Vorgehen und Grenzen
 
+Für den [Bestandsabgleich](CONTRACT-COVERAGE.md) prüft `python -m appatlas robot coverage` die veröffentlichten Pakete, Suchdateien und Website-Profile. Der Schalter `--paired` vergleicht die Verträge mit den tatsächlich im KiraBridge-Quellstand aufgebauten Indizes. Beide Varianten laufen ohne Gerätebedienung.
+
 Bei mehreren Paketversionen prüft das Archiv die Prüfsumme jeder Datei. Die
 Zählung der Aktionen und Wege bezieht sich auf die höchste gültige Version je
 Karten-ID. Unter `history` bleiben ältere Versionen mit ihrer Prüfsumme und

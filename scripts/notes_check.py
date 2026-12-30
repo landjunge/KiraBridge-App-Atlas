@@ -10,7 +10,6 @@ whose every case passed. Deleted test notes stay in "Recently Deleted" of Notes.
 import json
 import platform
 import signal
-import statistics
 import tempfile
 import subprocess
 import sys
@@ -18,7 +17,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from appatlas import discover, execpath, notes_adapter as notes, package, robot, schema
+from appatlas import discover, execpath, notes_adapter as notes, package, robot, schema, verify
 
 RUN = "atlas-" + uuid.uuid4().hex[:8]
 CURLY = str.maketrans({"'": "\u2019"})
@@ -91,7 +90,7 @@ def snapshot():
 
 
 def main(out):
-    out = Path(out).resolve()
+    out = robot.fresh_output(out).resolve()
     value = card()
     schema.validate(value)
     routes = {a["id"]: a["routes"][0] for a in value["actions"]}
@@ -326,8 +325,8 @@ def main(out):
             cases = {"positive": "pass" if all(r[0] for r in results) else "fail",
                      "negative": "pass" if negative(name) else "fail",
                      "control_unchanged": "pass" if untouched() else "fail"}
-            times = sorted(r[1] for r in results)
-            print(name, cases, [r[0] for r in results], round(statistics.median(times)),
+            metrics = verify.timing_metrics([r[1] for r in results])
+            print(name, cases, [r[0] for r in results], round(metrics["p50_ms"]),
                   flush=True)
             if set(cases.values()) != {"pass"}:
                 continue
@@ -343,8 +342,7 @@ def main(out):
                 "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "python": platform.python_version(), "runs": 5, "passed": 5, "variants": 5,
                 "cases": cases,
-                "metrics": {"p50_ms": round(statistics.median(times), 1),
-                            "p95_ms": round(times[-1], 1)},
+                "metrics": metrics,
                 "ack_reliable": True,
                 "path": execpath.fingerprint("adapter", notes.ADAPTER),
                 "adapter": {"library": "app-atlas", "adapter": notes.ADAPTER,

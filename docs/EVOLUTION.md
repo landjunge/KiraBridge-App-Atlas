@@ -49,7 +49,9 @@ Die Prüfsätze enthalten Plattform, gegebenenfalls App oder Website, eine bewus
 
 Bei einem bekannten Fehlgriff darf das System einen passenden Ausdruck aus dem kontrollierten Wortschatz der Zielaktion übernehmen. Jede so geänderte Aktion muss bei mindestens einer beschrifteten Nutzeraufgabe auf Platz eins vorrücken. Beim Vergleich mit Grundindex und vorheriger gültiger Ergänzung werden Rückschritte und neue falsche Antworten auf Negativfälle verworfen. Ein Treffer ändert keine Berechtigung. Neue Karten ohne geeignetes Nutzerbeispiel erhalten Vertrags- und Strukturprüfungen, jedoch keinen behaupteten Gewinn für natürliche Sprache. Fehlende Einträge und unbekannte Objekte müssen gezielt ergänzt werden. Der Roboter lernt mit jedem Aufruf aus den übergebenen Ergebnissen. Er betreibt keinen Hintergrunddienst.
 
-## Messergebnisse vom 30. Dezember 2026
+## Frühere Messergebnisse vom 30. Dezember 2026
+
+Der spätere [Bestandsabgleich](CONTRACT-COVERAGE.md) erklärt die 15 offenen Ergebnisse dieses Laufs und weist die heutigen Lücken je Funktion aus. Die folgenden Zahlen gehören weiterhin zum damaligen Stand.
 
 [Einzelergebnisse und Prüfsummen](../evidence/evolution-20261230.json) beziehen sich auf Atlas `70bde508` mit der lokalen Erweiterung und den KiraBridge-Vergleich `b934f009` gegen [5335478b](https://github.com/landjunge/KiraBridge/commit/5335478b5ae3e0bf5206a4c7235c927a22ecbd61). Die öffentliche Sammlung umfasst 1.166 macOS-Aktionen, 23 Windows-Aktionen und 125 Webfunktionen. Alle erhielten Verträge. Von 339 ursprünglich untypisierten Wertergebnissen konnten 324 fachlich abgeleitet werden. 15 blieben ungeklärt. Die vorgeschlagenen Typen beschreiben den fachlichen Wert. Ein neuer Abgleich der tatsächlichen Rückgabedaten steht aus. Insgesamt weisen 1.075 Verträge mindestens eine Lücke aus, darunter 502 Fälle zur genauen Bedeutung von Ausgabedateien.
 
@@ -98,3 +100,42 @@ Die Dateien enthalten ausgewählte Aussagen der Prüfenden. Der Import kann dere
 | Web, erster Treffer | 7/12 | 12/12 |
 
 Die Auswahl stammt aus den konkreten Fehlerbildern der Bedienversuche und wurde zur Entwicklung benutzt. Sie misst weder die allgemeine Trefferquote noch Laufzeit oder Ausführungserfolg. Die Prüfungen liegen in KiraBridge unter `tests/test_retrieval_intents.py` und `tests/test_website_index.py`. Die früheren Messungen und die damalige Schlussstichprobe bleiben getrennt.
+
+## Lernendes Karten-Navi
+
+Die [KiraBridge-Entwicklungsversion](https://github.com/landjunge/KiraBridge/blob/edd4d0e07e0fd33627904b2eb149c1a43efc0cbc/docs/ATLAS-CARD-SELECTION.md#erfahrung-pro-schritt) führt pro Aufrufer ein privates Register. `robot improve` ergänzt denselben Lernlauf um drei optionale Eingaben. Ohne Export liest Atlas keine Auftragsdaten. Die Arbeitsordner bleiben privat. Die Kartenpakete, freigegebenen Masken und bisherigen Belege bleiben unverändert.
+
+### Vom Versuch zur gezielten Nachprüfung
+
+1. Über `appcard.feedback` mit `mode=export` und dem letzten gesicherten Cursor in `after` die neuen Seiten abrufen. Nur das Ergebnisobjekt mit `records`, `next` und `more` lokal ablegen. Alle Seiten bis `more=false` verarbeiten. Den neuen Cursor erst nach Abschluss des Lernlaufs übernehmen.
+2. Je Seite einmal `--experience` ergänzen. Der erste Lauf braucht keine Vorgeschichte. Folgezyklen erhalten `--previous` und alle bisherigen Suchfälle. Doppelte Versuche oder nachgereichte Notizen erhöhen die Versuchszahl nicht. Eine Kollision stoppt den Import. Alte Bindungen und uneindeutige Zuordnungen bleiben unter `navigation.historical` sichtbar.
+3. Unter `navigation.active` stehen Schlüssel, Schritt, offene Probleme und die Kennungen für die Nachprüfung. Die technischen Ausgänge und die optionale Einschätzung stehen separat in `navigation.attempts`. Ein gelungener Ausweichweg schließt die fehlerhafte Stelle nicht. `--readbacks` akzeptiert ausschließlich die bekannten Prüffelder des Vertrags. Zum Bestätigen eines Schritts müssen Versuch, Umgebung und Bindung übereinstimmen und alle unabhängigen Nachbedingungen positiv sein. Zur Klärung eines Fehlers erhält die neue Prüfung eine eigene Kennung und nennt die offene Signal-ID in `resolves`.
+4. Die Zustände `reported`, `open`, `investigated`, `recheck` und `confirmed` beschreiben den einzelnen Versuch. Eine geklärte Fehlermeldung bleibt als damaliger Fehler erkennbar. Ein neuer Versuch benötigt einen eigenen Beleg. Die Suchergänzung enthält nur bekannte Schrittbezeichnungen in `open_steps` und `segment_review`. Sie verändert weder Berechtigung noch Prüfstufe.
+
+```sh
+python3.11 -m appatlas robot improve \
+  --cases evidence/search-cases-20261230.json \
+  --cases evidence/search-unseen-20261230.json \
+  --cases evidence/search-domain-20261230.json \
+  --previous out/start --experience private/page.json \
+  --readbacks private/checks.json --path-checks private/paths.json \
+  --out private/next
+```
+
+### Kürzester und schnellster Weg
+
+`--path-checks` liest eine Liste unabhängig geprüfter Abschnitte mit `independent=true`, `scenario` als Fingerabdruck des Vergleichsfalls, `steps` als geordnete Versuchskennungen, `states` als Fingerabdrücke von Start und jedem Zwischen- und Endzustand sowie `elapsed_ms` als unabhängig gemessene Gesamtzeit einschließlich aller Wartezeiten bis zur Kontrolle. Die Kennungen sind 64-stellige Hexwerte. Nur autorisierte Prüfdaten verwenden. Der Import kann die Herkunft eines externen Belegs nicht selbst bezeugen.
+
+Die [Auswertung](../appatlas/navigation.py) prüft Reihenfolge, eindeutige Übergänge und unabhängige Kontrollwerte. Bei einem Fehler in der Mitte bleiben die bestätigten Übergänge davor und danach als getrennte Segmente erhalten. Es gibt keine erfundene direkte Verbindung über die Lücke. Ein Vergleich verlangt dasselbe Szenario, dieselbe Umgebung, Start- und Endzustand, vergleichbare Wirkung und Ergebnisanforderungen, keine offenen Vertragslücken und mindestens zwei getrennte, vollständig erfolgreiche Versuche pro Weg. `fewest` zählt Schritte, `fastest` vergleicht den Median der gemessenen Gesamtdauern. Gleichstände bleiben sichtbar. Die Notizdauer dient als Kontext. Es gibt keine automatische Routenumstellung.
+
+### Fehlende Schablone
+
+Ein `mask_miss` erzeugt einen einzelnen Prüfentwurf in `surface-drafts/` mit Ziel, Schritt, zuletzt bestätigtem Abschnitt und nötigen Kontrollen. Ein reiner Suchfehler erzeugt keine Schablone. Ist ein anderer direkter Desktop-Weg für dieselbe Aktion in der gleichen Umgebung unabhängig bestätigt, verweist der Roboter auf diesen Weg. Ohne geometrische Beobachtung enthält der Entwurf keine Position.
+
+`--surface-sample` liest eine lokale Beobachtung mit `attempt`, `binding`, `subject`, `environment`, geprüftem `direct_available=false` und `view` mit Breite, Höhe, DPR und Zoom. Das [Format mit ausführbaren Tests](../tests/test_navigation.py) nutzt bei Fenstern die beiden Window-Service-Lesungen `before` und `after`, `expected`, `observed` und `anchor`. Die erste Fassung unterstützt eine begrenzte Menge symbolischer Zustände und eindeutig zur Aktion gehörige Anker.
+
+Bei Webseiten müssen Host, Zustand, aktive Funktion und Seitenidentität zum beobachteten Abschnitt passen. `before` und `after` bezeichnen denselben geprüften Fenster-, Tab-, Dokument- und Ansichtsstand. Der Entwurf verlangt einen erfolgreichen Treffertest und freie, vollständig erreichbare Anker. Bei einer ersten Maske ohne vorhandenes Zustandsmodell müssen mindestens zwei der [bekannten öffentlichen Rollen](../appatlas/surface_drafts.py) erkennbar sein. Neue Bedienelemente bleiben geschützt. Eine verschachtelte `kb-surface/1` ist weiterhin ein Entwurf. Die echte Bedienung und unabhängige Wirkungskontrolle stehen gesondert aus.
+
+### Prüfumfang
+
+Die isolierten Tests verwenden künstliche Abläufe und Zeiten, ein vorhandenes öffentliches Kleinanzeigen-Profil, die lokale MCP-Auskunft zu eBay und gespeicherte Fensterbeispiele. Sie enthalten keine Live-Abnahme. Der gepaarte Katalogabgleich mit KiraBridge `edd4d0e0` ergab dieselbe Prüfsumme wie vor dem Navi-Zusatz (`53a4c1fec94cfacf8bf7b862a1e7fbc1f160aa2c531bc12cac28cb474df50a16`). Alle 74 bestehenden positiven Fälle und 25 Enthaltungen blieben korrekt. Die [ältere Einzelprüfung des Atlas](CONTRACT-COVERAGE.md) mit einer anderen KiraBridge-Fassung bleibt getrennt.
