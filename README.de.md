@@ -16,7 +16,7 @@ Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Vorau
 
 Beide Bedienwege erzeugten die Archivkopie und den gewünschten Notiztext. Nur über die Karten erreichte die Hauptnotiz den Zielordner.
 
-![KiraBridge gegenüber Codex Computer Use in Sekunden. Finder 86,812 gegenüber mindestens 210,410. Notizen 91,614 gegenüber 395,354.](docs/benchmark-2026-12-30/times.de.svg)
+![KiraBridge RC114 gegen Codex Computer Use. Finder 7,274 s gegenüber mindestens 210,410 s; eBay 20,655 s gegenüber 281,998 s.](docs/benchmark-2026-12-30/times-rc114.de.svg)
 
 Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zeit** als der visuelle Lauf, in **Notizen 76,83 % weniger**. Die gemessenen Zeitverhältnisse (mindestens 2,42× und 4,32×) umfassen Teilerfolge. Eine Textänderung über MCP blieb unbestätigt. Bei eBay enthielt nur der Kartenlauf eine Übungsauktion. Bei Kleinanzeigen endete der visuelle Lauf nach der Vorprüfung. Ein Gesamtfaktor wäre irreführend.
 
