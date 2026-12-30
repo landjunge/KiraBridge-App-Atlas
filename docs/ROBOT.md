@@ -10,6 +10,19 @@ zu [Suchindex und Fensterbindung](SEARCH-WINDOWS.md) und zur
 
 ## Vorgehen und Grenzen
 
+Bei mehreren Paketversionen prüft das Archiv die Prüfsumme jeder Datei. Die
+Zählung der Aktionen und Wege bezieht sich auf die höchste gültige Version je
+Karten-ID. Unter `history` bleiben ältere Versionen mit ihrer Prüfsumme und
+Belegzahl sichtbar. Ein späterer Fehlschlag oder ungewisser Ausgang entkräftet
+einen älteren Erfolg für denselben Weg in derselben Umgebung auch im Katalog.
+
+**Offene Nachprüfung für Mail.** Beim Abgleich mit den App Adapters am
+30.12.2026 passten die zwölf Belege aus `macos.com.apple.mail-1.kbcard` bereits
+auf dem Ausgangsstand `308aff9` nicht zum aktuellen Ausführungspfad. Der
+Mail-Code wurde nach der Paketerstellung in `b883c7f` geändert. Paket und
+Belege bleiben unverändert. Ein Archivtest ohne App Adapters kann diesen
+Abgleich nicht leisten und bestätigt keine neue Ausführung.
+
 1. **Inventar erstellen.** Die öffentlichen Beschreibungen einer Funktion und die
    freigegebenen Karten werden getrennt eingelesen. Quellen, nicht untersuchte Bereiche,
    fehlende Zielbindungen und fehlende Ergebnisprüfungen stehen im Bericht. Die Gesamtzahl

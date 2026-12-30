@@ -296,9 +296,13 @@ def route_row(item, action, route, host, alternatives, bridge, plans):
                 and (r.get("action"), r.get("route")) == (aid, route["id"])]
     eligible = [r for r in receipts if r.get("oracle") and r.get("plan_sha256")
                 and (plan is None or r["plan_sha256"] == digest(plan))]
-    state = status.route_status(card, action, route, eligible, host,
+    # Missing plan metadata can exclude a positive receipt, never erase a
+    # later failure for the very same implementation and host.
+    history = [r for r in receipts if r in eligible or not status.passes(
+        r, card, action, route, host, r.get("mode"), once=True)]
+    state = status.route_status(card, action, route, history, host,
                                 revoked=item.get("revoked", False), trusted=item.get("trusted", False))
-    best = status.matching(card, action, route, eligible, host) if state in pathway.PROVEN else []
+    best = status.matching(card, action, route, history, host) if state in pathway.PROVEN else []
     if best and best[0].get("carried"):
         state = "carried"
     issues = []
@@ -469,6 +473,25 @@ def web_report(loaded, previous=None):
                        "unbound_controls": len(unused), "complete_inventory": None}}
 
 
+def current_packages(items):
+    """Keep earlier versions visible in the audit without duplicating live route keys."""
+    versions = {}
+    for item in items:
+        card = item["card"]
+        group = versions.setdefault(card["id"], {})
+        need(card["version"] not in group, "duplicate card version")
+        group[card["version"]] = item
+    active, history = [], []
+    for group in versions.values():
+        latest = max(group)
+        active.append(group[latest])
+        for version in sorted(group.keys() - {latest}):
+            old = group[version]
+            history.append({"id": old["card"]["id"], "version": version,
+                            "sha256": old["sha256"], "receipts": len(old["receipts"])})
+    return active, history
+
+
 def scan(path, dist, previous=None, bridge=None, plans=None, *, catalog=None,
          alternatives=None, **options):
     from . import site
@@ -488,6 +511,8 @@ def scan(path, dist, previous=None, bridge=None, plans=None, *, catalog=None,
     folder = Path(dist)
     items = catalog if catalog is not None else walk.cards_in(
         folder / platform if (folder / platform).is_dir() else folder)
+    if catalog is None:
+        items, _ = current_packages(items)
     if archive:
         items = [i for i in items if i["card"]["id"] != card["id"]] + [item]
         alternatives = None
@@ -518,6 +543,7 @@ def audit(dist, websites, previous=None, *, catalog=None):
             except (OSError, schema.CardError) as exc:
                 errors.append({"file": path.name, "reason": str(exc)})
         errors.extend({"file": name, "reason": "missing package"} for name in sorted(sums))
+    items, history = current_packages(items)
     if catalog is not None:
         catalog.extend(items)
     index = alternative_index(items)
@@ -555,4 +581,4 @@ def audit(dist, websites, previous=None, *, catalog=None):
             errors.append({"file": file.parent.name, "reason": str(exc)})
     need(rows or errors, "no packages or profiles found")
     return {**finish("atlas", "archive", rows, previous), "counts": counts, "errors": errors,
-            "packages": {i["card"]["id"]: i["sha256"] for i in items}}
+            "history": history, "packages": {i["card"]["id"]: i["sha256"] for i in items}}

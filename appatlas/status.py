@@ -137,15 +137,28 @@ def missing_evidence(card, receipts):
     and language."""
     hosts = [{**build, "arch": arch, "locale": lang} for build in card["compat"]["builds"]
              for arch in card["compat"]["archs"] for lang in card["compat"]["locales"]]
+    by_digest = {}
+    for r in receipts:
+        if isinstance(r, dict) and isinstance(r.get("digest"), str):
+            by_digest.setdefault(r["digest"], []).append(r)
+
     def proven(action):
-        for receipt in receipts:
-            used = receipt.get("adapter") if isinstance(receipt, dict) else None
-            code = used.get("sha256") if isinstance(used, dict) else None
-            if any(passes(receipt, card, action, route,
-                          {**host, "adapter": code,
-                           "adapters": {route.get("adapter"): code}}, "native", once=True)
-                   for route in action["routes"] for host in hosts):
-                return True
+        for route in action["routes"]:
+            group = by_digest.get(schema.action_digest(card, action, route), [])
+            if not group:
+                continue
+            # Keep hosts and implementations separate, but always judge the
+            # entire matching history, including later failures or uncertainty.
+            codes = {None}
+            if route["kind"] in {"adapter", "apple_event"}:
+                codes = {r["adapter"]["sha256"] for r in group
+                         if isinstance(r.get("adapter"), dict)
+                         and isinstance(r["adapter"].get("sha256"), str)}
+            for host in hosts:
+                for code in codes:
+                    target = {**host, "adapter": code, "adapters": {route.get("adapter"): code}}
+                    if matching(card, action, route, group, target):
+                        return True
         return False
 
     return [a["id"] for a in card["actions"] if not proven(a)]

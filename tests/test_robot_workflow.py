@@ -208,6 +208,26 @@ class Changes(unittest.TestCase):
              patch.object(robot.discover, "host", return_value=dict(HOST)):
             self.assertFalse(robot.current(lib, provider))
 
+    def test_archive_history_keeps_receipts_and_one_active_route_per_key(self):
+        folder = self.root / "dist/macos"
+        folder.mkdir(parents=True)
+        old = package.read(next((ROOT / "dist/macos").glob("macos.cp-*.kbcard")))
+        for v in (9, 10):
+            card = {**old["card"], "version": v}
+            (folder / f"cp-{v}.kbcard").write_bytes(package.build(card, old["receipts"]))
+        release.sums(folder)
+        catalog = []
+        report = survey.audit(folder.parent, self.root / "sites", catalog=catalog)
+        self.assertEqual([i["card"]["version"] for i in catalog], [10])
+        self.assertEqual(report["history"][0]["version"], 9)
+        self.assertEqual(report["history"][0]["receipts"], len(old["receipts"]))
+        self.assertEqual(report["counts"]["actions"], len(card["actions"]))
+        self.assertFalse(report["errors"])
+        self.assertEqual(report["new_trials"], 0)
+        (folder / "cp-9.kbcard").write_bytes((folder / "cp-10.kbcard").read_bytes())
+        self.assertEqual(survey.audit(folder.parent, self.root / "sites")["errors"][0]["file"],
+                         "cp-9.kbcard")
+
 
 class Evidence(unittest.TestCase):
     def test_partial_patch_preserves_old_contracts_and_receipts(self):
@@ -241,6 +261,16 @@ class Evidence(unittest.TestCase):
         self.assertTrue(competition.qualified(proof, card, plan, HOST))
         failed = {**proof, "cases": {"positive": "uncertain"}, "utc": "2026-01-02T00:00:00Z"}
         self.assertEqual(status.route_status(card, a, route, [failed, proof], HOST), "unverified")
+        self.assertEqual(status.missing_evidence(card, [proof]), [])
+        for history in ([proof, failed], [failed, proof]):
+            self.assertEqual(status.missing_evidence(card, history), [a["id"]])
+        newer = {**proof, "utc": "2026-01-03T00:00:00Z"}
+        self.assertEqual(status.missing_evidence(card, [newer, failed, proof]), [])
+        incomplete = {**failed, "oracle": None, "plan_sha256": None}
+        row = survey.route_row({"card": card, "receipts": [proof, incomplete]},
+                               a, route, HOST, {}, {}, {})
+        self.assertEqual(row["state"], "unverified")
+        self.assertFalse(any(e["matches"] for e in row["evidence"]))
         self.assertFalse(competition.qualified(proof, card, plan, {**HOST, "os": "new"}))
         for change in ({"route": "wrong"}, {"action": None}, {"ack_reliable": False},
                        {"samples": []}, {"plan_sha256": "wrong"}, {"variants": True}):
