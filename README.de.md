@@ -10,7 +10,17 @@
 
 Atlas ist das Entwicklungs- und Prüfwerkzeug für die Bedienkarten von [KiraBridge](https://github.com/landjunge/KiraBridge/blob/main/README.de.md). Es untersucht installierte Programme und Webseiten, ermittelt unterschiedliche technische Bedienwege und vergleicht sie im praktischen Test. Entscheidend ist, welcher Weg am konkreten Ziel schneller und zuverlässiger funktioniert.
 
-Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Voraussetzungen. KiraBridge kann geprüfte Karten importieren und unterstützte Funktionen auf Wunsch der Nutzer gezielt aufrufen. [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public/blob/main/README.de.md) stellt wiederverwendbare technische Schnittstellen bereit. Atlas ist ein eigenständiges Entwicklungswerkzeug, keine weitere Endnutzer-App.
+Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Voraussetzungen. KiraBridge kann geprüfte Karten importieren und unterstützte Funktionen auf Wunsch der Nutzer gezielt aufrufen. [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#readme) stellt wiederverwendbare technische Schnittstellen bereit. Atlas ist ein eigenständiges Entwicklungswerkzeug, keine weitere Endnutzer-App.
+
+## Bedienkarten und natives Codex Computer Use im Vergleich
+
+Beide Bedienwege erzeugten die Archivkopie und den gewünschten Notiztext. Nur über die Karten erreichte die Hauptnotiz den Zielordner.
+
+![KiraBridge gegenüber Codex Computer Use in Sekunden. Finder 86,812 gegenüber mindestens 210,410. Notizen 91,614 gegenüber 395,354.](docs/benchmark-2026-12-30/times.de.svg)
+
+Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zeit** als der visuelle Lauf, in **Notizen 76,83 % weniger**. Die gemessenen Zeitverhältnisse (mindestens 2,42× und 4,32×) umfassen Teilerfolge. Eine Textänderung über MCP blieb unbestätigt. Bei eBay enthielt nur der Kartenlauf eine Übungsauktion. Bei Kleinanzeigen endete der visuelle Lauf nach der Vorprüfung. Ein Gesamtfaktor wäre irreführend.
+
+[Messwerte, Teilaufgaben und Berechnung](docs/benchmark-2026-12-30/README.de.md)
 
 ## Was ist bereits verfügbar?
 
@@ -20,7 +30,7 @@ Die daraus entstehenden Karten beschreiben verfügbare Funktionen und ihre Vorau
 
 ## Installation und erste Schritte
 
-Python ab 3.11 und `ssh-keygen` für Katalogsignaturen. Der Quellstand enthält die CLI und die Kartenpakete; er ist kein fertiger Desktop-Installer. Die optionale Apple-Events-Integration verwendet den in [pyproject.toml](pyproject.toml) festgelegten öffentlichen Adapterstand. Bestehende Nachweise bleiben an ihre ursprünglich geprüfte Adapterversion gebunden.
+Python ab 3.11 und `ssh-keygen` für Katalogsignaturen. Der Quellstand enthält die CLI und die Kartenpakete; er ist kein fertiger Desktop-Installer. Die optionale Apple-Events-Integration benötigt Zugriff auf die in [pyproject.toml](pyproject.toml) festgelegte Adapterversion. Bestehende Nachweise bleiben an ihre ursprünglich geprüfte Adapterversion gebunden.
 
 ```sh
 uv venv -p 3.11 build/venv
