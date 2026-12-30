@@ -50,6 +50,8 @@ Für die zwölf Mail-Aktionen steht eine [erneute native Prüfung](docs/ROBOT.md
 
 Der [Abgleich des Kartenstandards](docs/CONTRACT-COVERAGE.md) umfasst 1.189 Desktop-Aktionen und 125 Webfunktionen. Alle 15 zuvor unklaren macOS-Ergebnisse sind beschrieben. Bei 1.228 von 1.314 Funktionen findet der Roboter keine offene Beschreibungsfrage mehr. Der [Prüfbericht](evidence/contract-coverage-20261230.json) trennt die 86 verbleibenden Fälle von fehlenden Ausführungsbelegen. Die Prüfung lief offline.
 
+Das [lernende Karten-Navi](docs/EVOLUTION.md#lernendes-karten-navi) verarbeitet ausdrücklich übergebene Erfahrungen. Wenn etwa die Suche gelingt und die Kategorieauswahl scheitert, bleibt die bestätigte Teilstrecke erhalten. Für die Lücke kann der Roboter eine Schablone zur Prüfung vorbereiten. Dafür braucht er passende Beobachtungen aus dem betroffenen Fenster oder der Webseite.
+
 <details>
 <summary>🍎 macOS – 163 Karten</summary>
 

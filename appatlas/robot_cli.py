@@ -22,6 +22,12 @@ def arguments(sub):
     improve.add_argument("--flows", type=Path, action="append", default=[],
                          help="paired fixture report measured against --previous")
     improve.add_argument("--events", type=Path, action="append", default=[])
+    improve.add_argument("--experience", type=Path, action="append", default=[],
+                         help="explicit local appcard.feedback export page or record list")
+    improve.add_argument("--surface-sample", type=Path, action="append", default=[],
+                         help="one offline observation for a bound mask gap, draft only")
+    improve.add_argument("--path-checks", type=Path, action="append", default=[],
+                         help="independent path boundaries and end-to-end times")
     improve.add_argument("--alerts", type=Path, action="append", default=[],
                          help="explicit KiraBridge write alerts bound to --previous")
     improve.add_argument("--readbacks", type=Path, action="append", default=[],
