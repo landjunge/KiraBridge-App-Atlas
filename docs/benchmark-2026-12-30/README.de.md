@@ -4,6 +4,8 @@
 
 Am 30. Dezember 2026 bediente Kira über die installierte KiraBridge per Model Context Protocol (MCP) zwei Programme und zwei Webseiten. Codex bearbeitete die gleichen Aufträge mit nativem Computer Use (CUA) über Screenshots, Maus und Tastatur. **Beide Wege erzeugten die Archivkopie und den gewünschten Haupttext. Nur im Kartenlauf lag die Hauptnotiz am Ende im Zielordner.** Die Webaufträge hatten keinen gemeinsamen vollständigen Abschluss.
 
+![RC114-Vergleich: Finder und eBay.](times-rc114.de.svg)
+
 ## RC114-Nachmessung: Finder in 7,274 Sekunden
 
 Am 30. Dezember 2026 wurde derselbe Finder-Auftrag auf dem Intel-Mac allein wiederholt (KiraBridge 0.8.0rc114, Build `c50a66659414620eff52fb2a37eada74fb6908fb`). Alle 37 Aufrufe für 33 unterschiedliche Funktionen gingen gemeinsam in **einem** MCP-Sammelauftrag durch den ChatGPT-Tunnel.
@@ -17,6 +19,12 @@ Am 30. Dezember 2026 wurde derselbe Finder-Auftrag auf dem Intel-Mac allein wied
 | **RC114, Finder allein** | **7,274 s** |
 
 **37/37 erfolgreich, 37/37 Feedback-Einträge gespeichert, kein Abbruch.** Original und fertige Markdown-Archivkopie sind bytegleich (38 Bytes, SHA-256 `2579007d80a06ca2b0a70459511b0a04a183282f2f68d7747a3cbf27db75adb4`). Gegenüber der dokumentierten CUA-Untergrenze sind das mindestens **28,93× bzw. 96,54 % weniger Laufzeit** (203,136 s). Die 7,274 s messen den gesamten Sammelaufruf einschließlich Tunnel; Vorbereitung und zusätzlicher unabhängiger Datei-Readback sind separat. CUA erhielt denselben Finder-Auftrag, jedoch blieben zwei numerische Etiketten, eine separate URL und der exakte Bytevergleich in dessen Nachweis offen. Die ursprüngliche Tabelle und Grafik darunter bleiben als historische Messung erhalten.
+
+## RC114-Nachmessung: eBay
+
+Der dokumentierte eBay-Ablauf wurde am selben Mac erneut über die installierte KiraBridge (RC114) ausgeführt: **20,655 s**, 9/9 Kartenaktionen erfolgreich, 9/9 Feedback-Einträge gespeichert, erfundene Übungsauktion gestoppt. Gegenüber dem früheren CUA-Lauf mit 281,998 s (einschließlich Browserwechsel) sind das **13,65× bzw. 92,68 % weniger Laufzeit**. Dieser Faktor vergleicht gemessene Laufzeiten, nicht vollständig identische Ergebnisse: Der CUA-Lauf umfasste keine vollständige Übungsauktion. Keine echte Auktion, keine Nachricht und kein Kauf.
+
+Das neue Diagramm zeigt nur Finder und eBay; Kleinanzeigen wird mangels abgeschlossenem CUA-Vergleich bewusst nicht aufgenommen. Die ursprüngliche Grafik und Messwerttabelle folgen als Historie.
 
 ![Laufzeiten am Mac mit abweichenden Endzuständen. Die Werte stehen in der folgenden Tabelle.](times.de.svg)
 
