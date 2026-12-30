@@ -1,0 +1,228 @@
+import copy
+import json
+import plistlib
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from appatlas import (logic_adapter, logic_live, logic_project, logic_robot as bot,
+                      logic_trial, logic_write, package, schema)
+from scripts.logic_check import fixtures
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = json.loads((ROOT / "cards/drafts/logic-live/card.json").read_bytes())
+PIANO = ROOT / "cards/synths/logic/studio_piano.json"
+
+
+class LogicRobotTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name).resolve()
+
+    def test_build(self):
+        report = bot.build(ROOT, self.folder / "result")
+        out = Path(report["out"])
+        self.assertEqual(report["cards"]["live"]["needs_trial"],
+                         ["export_track", "bounce_project", "bounce_track"])
+        for path in (out / "packages").glob("*.kbcard"):
+            self.assertEqual(path.read_bytes(), (ROOT / "dist/macos" / path.name).read_bytes())
+        self.assertEqual(len(json.loads((out / "packages/search/index.json").read_bytes())
+                             ["entries"]), 2)
+        cards = [schema.validate(json.loads(p.read_bytes()))
+                 for p in (out / "instrument-drafts").glob("*.json")]
+        self.assertEqual(len(cards), report["profiles"])
+        self.assertGreater(len(cards), 30)
+        self.assertEqual(sum(len(c["actions"]) - 1 for c in cards), report["numeric_candidates"])
+        for card in cards:
+            self.assertTrue(all(a["params"]["plugin"]["type"] == "choice" for a in card["actions"]))
+            package.load(package.build(card))
+
+    def test_reject_drift(self):
+        card = copy.deepcopy(BASE)
+        card["actions"][0]["routes"][0]["params"] = {}
+        with self.assertRaises(schema.CardError):
+            bot.compile_card(card, logic_adapter)
+        with patch.object(logic_adapter, "fingerprint", return_value="0" * 64):
+            report = bot.build(ROOT, self.folder / "other")
+        self.assertEqual(report["cards"]["live"]["historical_matches"], 0)
+        self.assertEqual(report["instrument_drafts"], 0)
+
+    def test_lifecycles(self):
+        for action in BASE["actions"]:
+            names = bot.scenario(BASE, [action["id"]])
+            self.assertIn(action["id"], names)
+            self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(bot.scenario(BASE, ["move_region"]),
+                         ["split_region", "move_region", "delete_region"])
+        self.assertEqual(bot.scenario(BASE, ["load_preset"]),
+                         ["replace_effect", "open_effect_window", "presets", "load_preset",
+                          "move_effect"])
+        self.assertEqual(bot.scenario(BASE, ["set_automation_value"]),
+                         ["add_track", "rename_track", "create_automation", "set_automation_value",
+                          "clear_automation", "delete_track"])
+        with self.assertRaises(schema.CardError):
+            bot.scenario({**BASE, "actions": BASE["actions"][10:]}, ["rename_track"])
+
+    def test_identity(self):
+        original, _, _ = fixtures(self.folder)
+        probe = bot.fixture(original, self.folder)
+        self.assertNotEqual(probe.stat().st_ino, original.stat().st_ino)
+        with patch.object(bot, "windows_clear", return_value=True), patch.object(
+                logic_live, "logic"), patch.object(
+                logic_live, "project_window", return_value=(probe.name, object())), patch.object(
+                logic_project, "_path", return_value=original) as path, patch.object(
+                logic_live, "transport", return_value={"playing": False, "recording": False,
+                                                      "dialogs": []}) as state:
+            with self.assertRaises(schema.CardError):
+                bot.check_fixture(probe)
+            path.return_value = probe
+            self.assertEqual(bot.check_fixture(probe), probe.name)
+            state.return_value["recording"] = True
+            with self.assertRaises(schema.CardError):
+                bot.check_fixture(probe)
+            self.assertRaises(schema.CardError, bot.check_fixture, original)
+        (original / "link").symlink_to(probe)
+        self.assertRaises(schema.CardError, bot.fixture, original, self.folder)
+
+    def test_local_help_does_not_merge_similar_controls(self):
+        for lang in ("de", "en"):
+            p = self.folder / "Contents/Resources" / (lang + ".lproj")
+            p.mkdir(parents=True)
+            (p / "QuickHelp.plist").write_bytes(plistlib.dumps({
+                k: {"_LOCALIZABLE_": {"Title": lang, "Text": "ignored"}} for k in ("a", "b")}))
+        result = bot.quick_help(self.folder)
+        self.assertEqual(len({f["id"] for f in result["functions"]}), 2)
+        self.assertNotIn("ignored", str(result))
+        self.assertEqual(result["functions"][0]["titles"], {"de": "de", "en": "en"})
+
+    def test_wrong_range_or_identity(self):
+        profile = json.loads(PIANO.read_bytes())
+        here = {"window": "Probe", "plugin": "Studio Piano",
+                "parameters": copy.deepcopy(profile["parameters"])}
+        for key, raw in (("instrument", 1), ("main_volume", 67), ("main_volume", True)):
+            self.assertRaises(schema.CardError, bot.bind, profile, BASE, here, key, raw)
+        here["parameters"][1]["section"] = "other"
+        self.assertRaises(schema.CardError, bot.bind, profile, BASE, here, "main_volume", 60)
+
+
+class InstrumentTrial(unittest.TestCase):
+    def setUp(self):
+        self.profile = json.loads(PIANO.read_bytes())
+        self.rows = copy.deepcopy(self.profile["parameters"])
+        self.writes = []
+        self.failure = False
+        for key in ("parameter", "parameters"):
+            mock = patch.object(logic_write, key, getattr(self, key))
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def parameters(self, window, plugin):
+        if window != "Probe":
+            raise logic_live.LogicError("plugin_window_not_open")
+        return {"window": window, "plugin": plugin, "parameters": copy.deepcopy(self.rows)}
+
+    def parameter(self, window, plugin, key, raw, apply):
+        self.parameters(window, plugin)
+        row = next(r for r in self.rows if r["id"] == key)
+        before = row["raw"]
+        if apply:
+            self.writes.append(raw)
+            row["raw"] = raw
+            if self.failure:
+                raise logic_live.LogicError("lost_response")
+        return {"before": {"raw": before}, "reached": True}
+
+    def test_learn_unseen_controls(self):
+        profile = bot.captured_profile(self.parameters("Probe", "New Synth"))
+        self.assertNotIn("raw", profile["parameters"][1])
+        self.assertNotIn("Probe", str(profile))
+        self.assertNotIn("range", bot.instrument(profile, BASE)["controls"][1])
+        card = bot.synth_card(bot.instrument(profile, BASE, trials=["main_volume"]), BASE)
+        self.assertEqual(len(card["actions"]), 2)
+        logic_trial.exercise(profile, BASE, card, "Probe", ["main_volume"], lambda: None)
+        self.assertEqual(self.writes, [61, 60])
+
+    def test_lost_reply_is_final(self):
+        self.failure = True
+        card = bot.synth_card(bot.instrument(self.profile, BASE), BASE)
+        with self.assertRaises(logic_adapter.Uncertain):
+            logic_trial.exercise(self.profile, BASE, card, "Probe",
+                                 ["main_volume", "pedal_noise"], lambda: None)
+        self.assertEqual(self.writes, [61])
+
+    def test_isolated_trial_with_simulated_ax(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            project = bot.fixture(fixtures(root)[0], root)
+            app = {"version": "12.2", "id": bot.APP, "build": "6644"}
+            host = {"platform": "macos", "arch": "x86_64", "locale": "de", "os": "test"}
+            with patch.object(bot, "check_fixture", return_value=project.name), patch.object(
+                    logic_live, "mixer", return_value={"strips": [{"name": "Probe"}]}), patch(
+                    "appatlas.discover.host", return_value=host), patch(
+                    "appatlas.discover.macos_app", return_value=[app]):
+                args = (ROOT, project, "Probe", PIANO, ["main_volume"], root / "trial")
+                result = logic_trial.trial(*args)
+                self.assertEqual(result["tested_once"], ["parameters", "set.main_volume"])
+                entry = next((root / "trial/search").glob("macos.*.json"))
+                self.assertIn("Studio Piano", json.loads(entry.read_bytes())["actions"][1]["title"]["de"])
+                self.assertEqual(self.writes, [61, 60])
+                self.assertEqual(self.rows, self.profile["parameters"])
+                with self.assertRaises(FileExistsError):
+                    logic_trial.trial(*args)
+
+    def test_collateral_change_stops_without_another_write(self):
+        def changed(*args):
+            reply = self.parameter(*args)
+            if args[-1]:
+                self.rows[2]["raw"] = 0
+            return reply
+        with patch.object(logic_write, "parameter", changed):
+            card = bot.synth_card(bot.instrument(self.profile, BASE), BASE)
+            self.assertRaises(schema.CardError, logic_trial.exercise, self.profile, BASE, card,
+                              "Probe", ["main_volume", "pedal_noise"], lambda: None)
+        self.assertEqual(self.writes, [61])
+
+    def test_missing_parameter_cannot_trigger_partial_trial(self):
+        card = bot.synth_card(bot.instrument(self.profile, BASE), BASE)
+        self.assertRaises(schema.CardError, logic_trial.exercise, self.profile, BASE, card,
+                          "Probe", ["main_volume", "unknown"], lambda: None)
+        self.assertFalse(self.writes)
+
+
+class TrialWindows(unittest.TestCase):
+    def test_only_real_editor_allowed(self):
+        with patch("appatlas.logic_render._is_plugin_window", return_value=True) as plugin, \
+                patch.object(logic_live, "kids", return_value=[]) as children, \
+                patch.object(logic_live, "attr", side_effect=lambda w, k: {
+                    "AXWindows": ["project", "instrument"], "AXRole": "AXSheet",
+                    "AXSubrole": "AXStandardWindow" if w == "project" else "AXDialog"}[k]):
+            self.assertTrue(bot.windows_clear("app"))
+            plugin.return_value = False
+            self.assertFalse(bot.windows_clear("app"))
+            plugin.return_value = True
+            children.return_value = ["sheet"]
+            self.assertFalse(bot.windows_clear("app"))
+
+    def test_no_truncated_audio_or_unexpected_folder(self):
+        import wave
+
+        from appatlas import logic_render
+        from scripts.logic_live_check import audio_verified
+
+        with tempfile.TemporaryDirectory() as tmp, patch("subprocess.run") as command:
+            folder = Path(tmp).resolve()
+            target = folder / "test.wav"
+            with wave.open(str(target), "wb") as stream:
+                stream.setparams((1, 2, 44100, 44100, "NONE", "none"))
+                stream.writeframes(bytes(88200))
+            value = {"target": str(target), "file": logic_render._audio_facts(target),
+                     "bytes": target.stat().st_size, "dialogs": []}
+            command.return_value.returncode = 0
+            self.assertTrue(audio_verified(value, folder))
+            self.assertFalse(audio_verified(value, folder.parent))
+            target.write_bytes(target.read_bytes()[:512])
+            value.update(file=logic_render._audio_facts(target), bytes=target.stat().st_size)
+            self.assertFalse(audio_verified(value, folder))
+            command.assert_called_once()

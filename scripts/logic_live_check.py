@@ -1,14 +1,10 @@
-"""One run of the seven live Logic routes against the OPEN project.
+"""Native trials only on an explicitly opened disposable robot fixture.
 
-usage: python -B scripts/logic_live_check.py <project> <window> <plugin> <out> [a,b,c prior.json]
+python -B scripts/logic_live_check.py <absolute-fixture> <window> <plugin> <out> [a,b,c prior.json]
 
-With a list of actions only those are checked, plus the steps they need as setup; receipts
-of the other actions are carried over from prior.json if the adapter is still the same.
-
-Needs: Logic Pro with <project> open, the mixer open and the Controls view of <plugin>
-open in the window titled <window>. Writes go to one channel and are put back; nothing
-is saved or played. A receipt is written only for an action whose three cases pass.
-The second reader is Logic itself in another place: track headers against mixer strips.
+Prepare with appatlas robot logic --fixture TEST.logicx. Use a separate test session.
+Open its mixer and prepare the indicated strip. Tests may play, edit, save and export.
+An interrupted trial consumes the fixture. Never resume or retry an uncertain edit.
 """
 
 import json
@@ -24,22 +20,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from appatlas import (  # noqa: E402
     discover, execpath, logic_adapter, logic_automation, logic_effects, logic_live,
-    logic_project, logic_render, logic_tracks, logic_write, package, robot, schema, status, verify)
+    logic_project, logic_render, logic_robot, logic_tracks, logic_write, package, robot, schema, status, verify)
 
 DRAFT = ROOT / "cards/drafts/logic-live/card.json"
 ABSENT = "Atlas-gibt-es-nicht"
+
+
+def audio_verified(value, directory):
+    """Use a second reader on a complete nonempty export inside the disposable folder."""
+    import subprocess
+    target = Path(value["target"])
+    if (target.is_symlink() or target.resolve().parent != directory.resolve()
+            or target.suffix.lower() != ".wav" or value["dialogs"]
+            or value["file"].get("seconds", 0) <= 0 or not value["file"].get("complete")
+            or target.stat().st_size != value["bytes"]):
+        return False
+    return subprocess.run(["/usr/bin/afinfo", str(target)], capture_output=True,
+                          timeout=30).returncode == 0
 
 
 def state(project):
     """Everything a run must leave as it was."""
     reply = run_operation("mixer", {"project": project})
     return reply["value"]["strips"]
-
-
-# what a selected action needs done first, and what tidies up after it
-SETUP = {"clear_automation": ("add_track", "rename_track", "create_automation", "delete_track"),
-         "set_send_mode": ("add_send", "remove_send"), "set_input": ("add_send", "remove_send"),
-         "add_send": ("remove_send",)}
 
 
 class TooLong(Exception):
@@ -74,32 +77,46 @@ def untouched(card, old, attempted, host, adapter):
 
 
 def main(project, window, plugin, out, only="", prior=""):
-    card = json.loads(DRAFT.read_text("utf-8"))
+    card = logic_robot.compile_card(json.loads(DRAFT.read_bytes()), logic_adapter)
     wanted = {a for a in only.split(",") if a}
     schema.need(not only or wanted and wanted <= {a["id"] for a in card["actions"]},
                 "unknown Logic action")
-    old = json.loads(Path(prior).read_text("utf-8"))["receipts"] if prior else []
-    out = robot.fresh_output(out)
+    previous = json.loads(Path(prior).read_text("utf-8"))["receipts"] if prior else []
+    needed = set(logic_robot.scenario(card, wanted))
     host = discover.host()
     app = discover.macos_app("/Applications/Logic Pro.app")[0]
     host.update(version=app["version"], build=app["build"])
-    run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
+    host["app_id"] = app["id"]
+    schema.need(status.compatibility(card, host) == "ok", "unsupported Logic build")
+    path = Path(project)
+    project = logic_robot.check_fixture(path)
+    schema.need(not Path(out).resolve().is_relative_to(path), "output inside fixture")
+    out = robot.fresh_output(out)
+    schema.need(sum(s["name"] == window for s in state(project)) == 1, "ambiguous strip")
+    (path.parent / "attempted").touch(exist_ok=False)
+    schema.need(run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
+                ["accepted"], "initial position not reached")
     before = state(project)
     names = [s["name"] for s in before]
     number = names.index(window) + 1
     strip = before[number - 1]
     target = {"project": project, "strip": number, "name": window}
-    logic_write.close_windows()
-    run_operation("open_window", {"project": project, "strip": number, "name": window})
-    parameter = next(p for p in run_operation("parameters", {"window": window, "plugin": plugin})
-                     ["value"]["parameters"]
-                     if p["type"] == "number" and p["enabled"] and p["raw_max"] - p["raw_min"] > 20)
-    old = int(parameter["raw"])
-    new = old + 10 if old + 10 <= parameter["raw_max"] else old - 10
+    parameter = None
+    if needed.intersection(("parameters", "set_parameter")):
+        logic_write.close_windows()
+        schema.need(run_operation("open_window", target)["accepted"], "plug-in not open")
+        if "set_parameter" in needed:
+            rows = run_operation("parameters", {"window": window, "plugin": plugin})
+            parameter = next(p for p in rows["value"]["parameters"]
+                             if p["type"] == "number" and p["enabled"]
+                             and p["raw_max"] - p["raw_min"] > 20 and p["raw"] is not None
+                             and int(p["raw"]) == p["raw"])
+            old = int(parameter["raw"])
+            new = old + 10 if old + 10 <= parameter["raw_max"] else old - 10
     receipts, done = [], []
 
-    def parameter_values(raw, ident=parameter["id"]):
-        return {"window": window, "plugin": plugin, "parameter": ident, "raw": raw}
+    def parameter_values(raw, ident=None):
+        return {"window": window, "plugin": plugin, "parameter": ident or parameter["id"], "raw": raw}
 
     def current_raw():
         rows = run_operation("parameters", {"window": window, "plugin": plugin})["value"]
@@ -357,8 +374,9 @@ def main(project, window, plugin, out, only="", prior=""):
         rd.setdefault("strips", placed())
         rd.setdefault("tracks", read("tracks")["tracks"])
         # an audible track: Logic bounces nothing from a muted one
-        heard = next(t for t in rd["tracks"] if t["name"].startswith("Kick"))
-        one = {**here, "track": heard["number"], "name": heard["name"]}
+        if name in ("export_track", "bounce_track"):
+            heard = next(t for t in rd["tracks"] if t["name"] == window and t["mute"] is False)
+            one = {**here, "track": heard["number"], "name": heard["name"]}
         if name == "dialogs":
             reply = run_operation(name, {})
             try:  # the operation takes nothing: a route that passes a value is no route
@@ -381,23 +399,35 @@ def main(project, window, plugin, out, only="", prior=""):
             if name == "bounce_project":
                 args["end_bar"] = 3
             reply = run_operation(name, args)
-            refused = run_operation(name, args)
-            good = bool(reply["value"] and reply["value"]["reached"])
+            good = bool(reply["accepted"] and reply["value"]["reached"])
+            schema.need(good, "export uncertain")
+            # Exercise only the preview on an existing target. Never repeat an export.
+            try:
+                logic_adapter.OPERATIONS[name][2](args, False)
+            except logic_write.NothingWritten as exc:
+                refused = {"accepted": str(exc) != "target_exists"}
+            else:
+                refused = {"accepted": True}
         elif name == "export_track":
             refused = run_operation(name, {**one, "name": ABSENT})
+            schema.need(not refused["accepted"], "negative export failed")
             reply = run_operation(name, one)
-            good = bool(reply["value"] and reply["value"]["reached"])
+            good = bool(reply["accepted"] and reply["value"]["reached"])
         else:  # bounce_track
             args = {**one, "new_name": "Atlas-BiP-%s" % stamp}
             refused = run_operation(name, {**args, "new_name": heard["name"]})
+            schema.need(not refused["accepted"], "negative bounce failed")
             reply = run_operation(name, args)
-            good = bool(reply["value"] and reply["value"]["reached"])
+            good = bool(reply["accepted"] and reply["value"]["reached"]
+                        and [t["name"] for t in read("tracks")["tracks"]].count(args["new_name"]) == 1)
             if good:
-                for _ in range(2):
-                    undo()
-                    if read("tracks")["tracks"] == rd["tracks"]:
-                        break
+                # A second undo could remove an unrelated edit. Require the exact baseline.
+                undo()
                 good = read("tracks")["tracks"] == rd["tracks"]
+        if name in ("export_track", "bounce_project"):
+            schema.need(good, "uncertain audio export")
+            good = audio_verified(reply["value"], document().parent)
+            schema.need(good, "audio verification failed")
         unchanged = placed() == rd["strips"]
         return bool(reply["accepted"] and good), not refused["accepted"], unchanged, \
             reply["metrics"]["ms"]
@@ -428,12 +458,15 @@ def main(project, window, plugin, out, only="", prior=""):
         """One long region is split, moved, deleted and brought back with Logic's undo."""
         if not tl:
             tl["strips"] = placed()
-            tl["regions"] = region_list()
+        if name in ("create_marker", "delete_marker") and "markers" not in tl:
             tl["markers"] = read("markers")["markers"]
+        if name in ("split_region", "move_region", "delete_region") and "target" not in tl:
+            tl["regions"] = region_list()
             tl["target"] = next(r for r in tl["regions"] if r["start"] == "1 Takt"
                                 and int(r["end"].split()[0]) > 64)
-        one = {k: tl["target"][k] for k in ("track", "name", "region", "start")}
-        one["project"] = project
+        if "target" in tl:
+            one = {k: tl["target"][k] for k in ("track", "name", "region", "start")}
+            one["project"] = project
         here = {"project": project}
         absent = {"project": ABSENT}
 
@@ -490,7 +523,10 @@ def main(project, window, plugin, out, only="", prior=""):
             master = {"project": project, "strip": index, "name": "Stereo Out",
                       "control": "mute"}
             was = strips_named("Stereo Out")[0][1]["mute"]
-            run_operation("set_strip", {**master, "value": 1})
+            schema.need(type(was) is bool, "unknown output mute state")
+            muted = run_operation("set_strip", {**master, "value": 1})
+            schema.need(muted["accepted"] and strips_named("Stereo Out")[0][1]["mute"] is True,
+                        "output mute not confirmed")
             try:
                 refused = run_operation(name, {**absent, "playing": True})
                 run_operation("set_playhead", {**here, "bar": 1, "beat": 1})
@@ -501,14 +537,7 @@ def main(project, window, plugin, out, only="", prior=""):
                 stop = run_operation(name, {**here, "playing": False})
                 good = good and stop["accepted"] and read("transport")["playing"] is False
             finally:  # unmute only once playback has really ended
-                # An audio device Logic cannot play on (sample rate) raises a dialog that
-                # holds everything; it is read out, acknowledged and reported.
-                for dialog in read("dialogs")["dialogs"]:
-                    print("  dialog", dialog["texts"][:3], flush=True)
-                    if "Weiter" in dialog["buttons"]:
-                        run_operation("answer_dialog", {"title": dialog["title"],
-                                                        "button": "Weiter"})
-                        run_operation(name, {**here, "playing": False})
+                schema.need(not read("dialogs")["dialogs"], "inspect Logic dialog")
                 if read("transport")["playing"] is False:
                     run_operation("set_strip", {**master, "value": int(bool(was))})
                 else:
@@ -519,7 +548,8 @@ def main(project, window, plugin, out, only="", prior=""):
 
     def placed():
         """Faders follow the playhead, so channels are always compared at bar 1."""
-        run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
+        position = run_operation("set_playhead", {"project": project, "bar": 1, "beat": 1})
+        schema.need(position["accepted"], "unknown playhead position")
         return state(project)
 
     def undo():
@@ -567,7 +597,8 @@ def main(project, window, plugin, out, only="", prior=""):
                 run_operation(name, {**target, "control": control, "value": int(strip[key])})
             refused = run_operation(name, {**target, "name": ABSENT, "control": "mute", "value": 1})
         elif name in ("insert_effect", "remove_effect"):
-            chain = lambda: [i["plugin"] for i in state(project)[number - 1]["inserts"]]
+            def chain():
+                return [i["plugin"] for i in state(project)[number - 1]["inserts"]]
             start = chain()
             path = {**target, "path": "Delay/Tape Delay"}
             if name == "insert_effect":
@@ -597,14 +628,15 @@ def main(project, window, plugin, out, only="", prior=""):
             run_operation(name, {**values, "bypassed": slot["bypassed"]})
         return good, not refused["accepted"], state(project) == before, reply["metrics"]["ms"]
 
-    needed = set(wanted).union(*(SETUP.get(a, ()) for a in wanted))
-    failed = set()
     signal.signal(signal.SIGALRM, _alarm)
     for action in card["actions"]:
         if wanted and action["id"] not in needed:
             continue
         route, name = action["routes"][0], action["id"]
-        if name == SENDS[0] and "copy" in test:  # the open project is now the copy
+        if name != "open_project":
+            logic_robot.check_open(test.get("copy", path))
+        if ("copy" in test and name not in ("close_project", "open_project")
+                and project != test["copy"].name):
             project = test["copy"].name
             target["project"] = project
             before = state(project)
@@ -620,7 +652,7 @@ def main(project, window, plugin, out, only="", prior=""):
         try:
             signal.alarm(600)
             positive, negative, unchanged, ms = runner(name)
-        except Exception as error:  # one broken action must not lose all other results
+        except Exception as error:  # no continuation after an uncertain edit
             traceback.print_exc(limit=-6, file=sys.stdout)
             print("  abgebrochen:", type(error).__name__, str(error)[:120], flush=True)
             positive, negative, unchanged, ms = False, False, False, 0
@@ -640,10 +672,9 @@ def main(project, window, plugin, out, only="", prior=""):
                  "control_unchanged": "pass" if unchanged else "fail"}
         print(name, cases, round(ms), "ms", flush=True)
         if set(cases.values()) != {"pass"}:
-            failed.add(name)
-            continue
-        if wanted and name not in wanted:
-            continue  # setup only: its earlier receipt stands
+            logic_robot.write(out / "blocked.json", {"failed": name, "cases": cases,
+                                                      "completed": done})
+            raise schema.CardError(f"{name}: trial stopped, inspect the disposable copy")
         metrics = verify.timing_metrics([ms], precision=2)
         receipts.append({
             "format": "kb-receipt/1", "mode": "native", "action": name, "route": route["id"],
@@ -658,21 +689,22 @@ def main(project, window, plugin, out, only="", prior=""):
             "adapter": {"library": "app-atlas", "adapter": logic_adapter.ADAPTER,
                         "sha256": logic_adapter.fingerprint()}})
         done.append(name)
+    project = test["copy"].name if "copy" in test else project
+    logic_robot.check_open(test.get("copy", path))
+    schema.need([s for s in placed() if s["name"] in names] == before, "final mixer drift")
     fresh = len(done)
     if prior and wanted:
-        same = untouched(card, old, wanted | failed, host, logic_adapter.fingerprint())
+        same = untouched(card, previous, needed, host, logic_adapter.fingerprint())
         receipts = same + receipts
         done += [r["action"] for r in same]
         print("carried", len(same), "new", fresh, flush=True)
     if done:
-        kept = {**card, "actions": [a for a in card["actions"] if a["id"] in done]}
+        kept = {**card, "version": card["version"] + 1, "actions": [a for a in card["actions"] if a["id"] in done]}
         out.mkdir(parents=True, exist_ok=True)
+        schema.need(not status.missing_evidence(kept, receipts), "missing live proof")
         robot.checkpoint(out, kept, receipts)
         (out / f"{kept['id']}-{kept['version']}.kbcard").write_bytes(package.build(kept, receipts))
-    project = test["copy"].name if "copy" in test else project
-    print("newly verified", fresh, "retained", len(done) - fresh, "failed", sorted(failed),
-          "| project as before:",
-          [s for s in placed() if s["name"] in names] == before, "(compared at bar 1)")
+    print("newly verified", fresh, "retained", len(done) - fresh)
 
 
 if __name__ == "__main__":

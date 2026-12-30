@@ -36,6 +36,8 @@ On 30 December 2026 the MCP runs took **at least 58.74% less time in Finder** an
 4. Compare reliability and duration for equivalent outcomes. Recommend a route only when the measurements show a clear advantage. Record alternatives and prerequisites.
 5. After import, verify the result through the installed KiraBridge interface. Atlas flags new or changed functions for targeted checks and retains valid evidence.
 
+The [Logic robot (German)](docs/LOGIC-ROBOT.md) builds draft cards from plug-in controls and tests them on a separate project copy.
+
 [Atlas robot (German)](docs/ROBOT.md) · [Card quality and rechecks (German)](docs/EVOLUTION.md) · [Card standard](docs/CARD-STANDARD.md) · [Research and technical history (German)](docs/RESEARCH.md)
 
 ## How App Adapters and KiraBridge work together

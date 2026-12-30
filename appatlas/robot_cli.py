@@ -9,6 +9,25 @@ from . import competition, schema, survey
 def arguments(sub):
     robot = sub.add_parser("robot", help="discover gaps and compare safe routes, without installing")
     commands = robot.add_subparsers(dest="job", required=True)
+    logic = commands.add_parser("logic", help="compile Logic cards, controls and recheck plans")
+    logic.add_argument("--root", type=Path, default=Path("."))
+    logic.add_argument("--out", type=Path, required=True)
+    logic.add_argument("--bundle", type=Path, help="inventory local Logic QuickHelp in DE/EN")
+    logic.add_argument("--fixture", type=Path, help="copy an explicit test .logicx without opening")
+    logic.add_argument("--observe", action="store_true", help="read visible counts in idle Logic")
+    logic.add_argument("--capture", nargs=2, metavar=("WINDOW", "PLUGIN"),
+                       help="discover an open Controls view, read only")
+    logic.add_argument("--only", action="append", default=[], help="live action to plan")
+    trial = commands.add_parser("logic-trial", help="test controls on an open robot copy only")
+    trial.add_argument("--root", type=Path, default=Path("."))
+    trial.add_argument("--out", type=Path, required=True)
+    trial.add_argument("--fixture", type=Path, required=True)
+    trial.add_argument("--window", required=True)
+    trial.add_argument("--profile", type=Path, required=True)
+    writes = trial.add_mutually_exclusive_group()
+    writes.add_argument("--test-write", action="append", default=[], metavar="PARAMETER")
+    writes.add_argument("--test-all-verified", action="store_true",
+                        help="exercise each previously restored numeric control on the test copy")
     coverage = commands.add_parser("coverage", help="audit public contracts and search offline")
     coverage.add_argument("--root", type=Path, default=Path("."))
     coverage.add_argument("--paired", action="store_true", help="also check KiraBridge source indexes")
@@ -91,6 +110,14 @@ def plans(folder):
 
 
 def execute(args):
+    if args.job == "logic":
+        from .logic_robot import build
+        return build(args.root, args.out, args.only, visible=args.observe,
+                     source=args.fixture, bundle=args.bundle, capture=args.capture), True
+    if args.job == "logic-trial":
+        from .logic_trial import trial
+        return trial(args.root, args.fixture, args.window, args.profile,
+                     args.test_write, args.out, all_verified=args.test_all_verified), True
     if args.job == "coverage":
         from .coverage import report
         data = report(args.root, paired=args.paired, previous=args.previous_dist)

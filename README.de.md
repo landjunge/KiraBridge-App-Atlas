@@ -36,6 +36,8 @@ Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zei
 4. Er vergleicht Zuverlässigkeit und Dauer bei gleicher Wirkung. Ist der Vorsprung belegt, kann er einen Weg empfehlen. Alternativen und Voraussetzungen bleiben dokumentiert.
 5. Nach dem Import folgt die Abnahme über die installierte KiraBridge. Atlas merkt neue oder geänderte Funktionen zur gezielten Nachprüfung vor und erhält gültige Belege.
 
+Der [Logic-Roboter](docs/LOGIC-ROBOT.md) erstellt Kartenentwürfe aus Plug-in-Reglern und prüft sie auf einer gesonderten Projektkopie.
+
 [Atlas-Roboter](docs/ROBOT.md) · [Kartenqualität und Nachprüfung](docs/EVOLUTION.md) · [Kartenstandard](docs/CARD-STANDARD.md) · [Recherche und technische Vorgeschichte](docs/RESEARCH.md)
 
 ## Zusammenspiel mit App Adapters und KiraBridge
