@@ -10,13 +10,14 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 
 from . import site as sites
 from . import surface
-from .schema import CardError, need
+from .schema import CardError, digest, need
 
 LIMIT = 100  # seconds for one card; filling a form with photos takes about 30
 STOPS = ("anmeldung_noetig", "seite_sperrt", "schablone_aus", "pausiert", "kein_tab",
@@ -59,7 +60,7 @@ class Bridge:
 
 
 def stamp():
-    return datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+    return datetime.now().astimezone().isoformat(timespec="microseconds")
 
 
 def halt(answer):
@@ -102,6 +103,55 @@ def settle_tab(bridge, wanted=None):
     return OneTab(bridge, on[0]["tab"]) if on else bridge
 
 
+def locate(loaded, bridge, state_id, anchor, tab, service):
+    """Read the selected tab once. Never open, select, scroll, fill or save a page."""
+    from .window_service import numbers, payload, rows
+    states = [s for s in loaded["site"]["zustaende"] if s["id"] == state_id]
+    need(len(states) == 1 and anchor in states[0]["anker"], "unknown state or anchor")
+    state = states[0]
+    mask = loaded["karten"].get(state["karte"])
+    need(mask and mask["flaeche"]["art"] == "website" and
+         mask["flaeche"]["id"] == loaded["site"]["host"], "website mask unavailable")
+    element = sites.one(state["anker"][anchor], mask["elemente"])
+    need(isinstance(element, dict) and element["wirkung"] == "bedienen"
+         and not element.get("in_jeder_zeile"), "ambiguous or protected anchor")
+    data = payload(service)
+    # Whitelist the service identity and geometry. No titles or other window content.
+    fields = ("window_id", "owner_pid", "owner_bundle_id", "owner_active",
+              "application_start", "layer", "on_screen", "revision",
+              "foreground", "minimized", "visible", "class_name")
+    safe = []
+    for row in rows(data):
+        ref = {k: row[k] for k in fields if k in row}
+        for key in ("rect", "bounds"):
+            if key in row:
+                ref[key] = {k: v for k, v in row[key].items()
+                            if k.lower() in ("x", "y", "width", "height")}
+        if "target" in row:
+            ref["target"] = {k: row["target"].get(k)
+                             for k in ("hwnd", "pid", "thread_id", "process_created_100ns")}
+        safe.append(ref)
+    frame = {"windows": safe, "truncated": False}
+    if "coordinate_space" in data:
+        frame["coordinate_space"] = data["coordinate_space"]
+    answer = OneTab(bridge, tab).call("schablone.karte", {
+        "fenster": frame, "suche": element["id"], "reiter": tab})
+    halt(answer)
+    screen = answer.get("abgleich", {})
+    need(answer.get("ok") and answer.get("passt") is True
+         and answer.get("karte") == mask["id"] and answer.get("version") == mask["version"]
+         and answer.get("surface_sha256") == digest(mask), "different page mask")
+    need(screen.get("window_service") == "stimmt überein"
+         and screen.get("sicher") in ("gemessen", "berechnet")
+         and screen.get("einheit") in ("Punkte", "Bildschirmpixel"), "window not confirmed")
+    hits = answer.get("elemente", [])
+    need(len(hits) == 1 and hits[0]["id"] == element["id"]
+         and hits[0].get("sichtbar") is True, "control ambiguous or invisible")
+    return {"karte": mask["id"], "version": mask["version"], "anker": anchor,
+            "center": numbers(hits[0].get("bildschirm"), 2), "unit": screen["einheit"],
+            "basis": screen["sicher"], "effect_attempted": False}
+
+
 def see(bridge, state):
     """The state as it is on the page now: recognised, every anchor once, areas apart."""
     # A map answer holds a limited number of controls, so the rest is asked for by anchor.
@@ -110,6 +160,7 @@ def see(bridge, state):
     if not answer.get("ok"):
         return {"erkannt": None, "bereiche": {}, "fehler": [answer.get("hinweis", "keine Karte")]}
     live = {e["id"]: e for e in answer["elemente"]}
+    need(len(live) == len(answer["elemente"]), "ambiguous controls")
     for pattern in state["anker"].values():
         # One hit for a pattern may have a twin that the limited answer left out.
         if "*" in pattern or isinstance(sites.one(pattern, live.values()), int):
@@ -119,6 +170,10 @@ def see(bridge, state):
             if not more.get("ok"):
                 return {"erkannt": answer["karte"], "bereiche": {},
                         "fehler": [f"{pattern}: {more.get('hinweis', 'keine Antwort')}"]}
+            need(more.get("karte") == answer["karte"] and more.get("passt") is True,
+                 "page changed during anchor resolution")
+            need(len({e["id"] for e in more["elemente"]}) == len(more["elemente"]),
+                 "ambiguous filtered controls")
             for entry in more["elemente"]:
                 live[entry["id"]] = entry
     elements = [{"id": key, "relativ": e["rechteck"]} for key, e in live.items()]
@@ -148,8 +203,9 @@ def visit(bridge, state, draft=None):
     return {"zustand": state["id"], "ms": reached, **seen}
 
 
-def proof(site, function, level, passed, seen, bridge_version, ms=None):
+def proof(site, function, level, passed, seen, bridge_version, ms=None, basis="recorded"):
     entry = {"format": sites.PROOF, "website": site["id"], "funktion": function["id"],
+             "probe_digest": digest(function["probe"]), "basis": basis,
              "digest": sites.function_digest(site, function), "stufe": level, "bestanden": passed,
              "am": stamp(), "kirabridge": bridge_version, "beobachtet": seen}
     if ms is not None:
@@ -160,10 +216,17 @@ def proof(site, function, level, passed, seen, bridge_version, ms=None):
 def keep(loaded, entry):
     folder = loaded["ordner"] / "belege"
     folder.mkdir(exist_ok=True)
-    path = folder / f"{entry['funktion']}--{entry['stufe']}.json"
-    path.write_text(json.dumps(entry, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    loaded["belege"] = [b for b in loaded["belege"]
-                        if (b["funktion"], b["stufe"]) != (entry["funktion"], entry["stufe"])]
+    key = digest(entry)
+    try:
+        stream = (folder / f"{key}.json").open("x", encoding="utf-8")
+    except FileExistsError:
+        # Two observations may share a clock tick and duration. Preserve both
+        # without changing the timestamp or repeating the website operation.
+        stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder,
+                                             prefix=key + "-", suffix=".json", delete=False)
+    with stream as file:
+        json.dump(entry, file, ensure_ascii=False, indent=1)
+        file.write("\n")
     loaded["belege"].append(entry)
 
 
@@ -171,6 +234,8 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
     """One pass over the website, or over the states in `only`. Reading functions are tried,
     nothing is changed there."""
     site, version, seen, reading = loaded["site"], bridge.version(), {}, []
+    basis = "response" if type(bridge) is Bridge else "simulated"
+    level = "live" if basis == "response" else "uebungsseite"
     if site["zustaende"]:
         bridge = settle_tab(bridge, tab)
 
@@ -180,23 +245,22 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
         answer = bridge.call(probe["karte"], probe["angaben"])
         halt(answer)
         ms = round((time.monotonic() - begin) * 1000)
-        missing = [k for k in probe["felder"] if k not in answer]
+        missing = [k for k in probe["felder"] if answer.get(k) is None or answer[k] == ""]
         faults = [f"{s}: {e}" for s in function["zustaende"]
                   for e in seen.get(s, {"fehler": ["nicht geprüft"]})["fehler"]]
-        passed = bool(answer.get("ok")) and not missing and not faults
+        passed = answer.get("ok") is True and bool(probe["felder"]) and not missing and not faults
         shown = {k: v for k, v in answer.items() if k in probe["felder"]}
-        if passed and [] in shown.values():
+        if passed and any(v == [] or v == {} for v in shown.values()):
             # A reader that finds nothing looks the same as one that is broken.
             reading.append({"funktion": function["id"], "bestanden": None, "ms": ms,
                             "befund": "Liste ist leer, kein Beleg"})
             log(f"{function['id']}: Liste ist leer, kein Beleg")
             return
         # How much the person has there is not written down.
-        told = [f"{k}: Einträge gelesen" if isinstance(v, list) else f"{k}: {v}"
-                for k, v in shown.items()]
-        text = "; ".join(told if passed else faults
-                         or [answer.get("hinweis", "") or f"ohne {missing}"])
-        keep(loaded, proof(site, function, "live", passed, text[:500], version, ms))
+        # A non-empty response is evidence of reachability, not independent verification.
+        text = ("Antwortfelder vorhanden, Inhalt nicht unabhängig geprüft" if passed
+                else "Lesefehler, fehlendes Feld oder unklarer Zustand")
+        keep(loaded, proof(site, function, level, passed, text, version, ms, basis))
         reading.append({"funktion": function["id"], "bestanden": passed, "ms": ms, "befund": text})
         log(f"{function['id']}: {text}")
 
@@ -229,14 +293,15 @@ def check(loaded, bridge, draft=None, log=lambda _: None, only=(), tab=None):
         for function in site["funktionen"]:
             if function["id"] == "anzeige.ausfuellen" and set(function["zustaende"]) <= set(seen):
                 faults = [e for s in function["zustaende"] for e in seen[s]["fehler"]]
-                keep(loaded, proof(site, function, "live", not faults,
-                                   "; ".join(faults) or "Testanzeige eingetragen und Feld für Feld "
-                                   "zurückgelesen; nicht gespeichert, nicht veröffentlicht",
-                                   version, seen["anzeige-formular"]["ms"]))
+                keep(loaded, proof(site, function, level, not faults,
+                                   "Formularzustand nicht bestätigt" if faults else
+                                   "Formularzustand und Anker erkannt, Feldinhalte unbestätigt",
+                                   version, seen["anzeige-formular"]["ms"], basis))
     return {"website": site["id"], "am": stamp(), "kirabridge": version,
             "zustaende": list(seen.values()), "gelesen": reading,
-            "bestanden": not any(s["fehler"] for s in seen.values())
-            and all(r["bestanden"] is not False for r in reading)}
+            "basis": basis, "funktionsnachweis": False,
+            "bestanden": bool(seen or reading) and not any(s["fehler"] for s in seen.values())
+            and all(r["bestanden"] is True for r in reading)}
 
 
 def learn(loaded, bridge, log=lambda _: None, tab=None):
@@ -254,14 +319,31 @@ def learn(loaded, bridge, log=lambda _: None, tab=None):
         halt(taken)
         need(taken.get("ok"), f"{state['id']}: {taken.get('hinweis', '')}")
         whole = bridge.call("schablone.karten", {"karte": taken["karte_der_seite"]})
+        halt(whole)
+        need(len(whole.get("bedienkarten", [])) == 1, "expected exactly one surface")
         card = whole["bedienkarten"][0]
         # Which monitor the person uses is nobody's business.
         card["darstellung"]["bildschirm"] = None
         surface.validate(card)
         need(card["flaeche"]["id"] == loaded["site"]["host"], "another website is open")
-        (folder / f"{card['id']}.json").write_text(
-            json.dumps(card, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        need(card["id"] == state["karte"] and card["flaeche"]["art"] == "website",
+             "another page was captured")
         faults = sites.inspect(state, card["elemente"])["fehler"]
+        if not faults:
+            path = folder / f"{card['id']}.json"
+            if path.exists():
+                old = path.read_bytes()
+                archive = folder / "history" / (digest(old) + ".json")
+                archive.parent.mkdir(exist_ok=True)
+                if not archive.exists():
+                    with archive.open("xb") as file:
+                        file.write(old)
+                need(archive.read_bytes() == old and path.read_bytes() == old,
+                     "map changed during capture")
+            with tempfile.NamedTemporaryFile(dir=folder, delete=False) as file:
+                file.write((json.dumps(card, ensure_ascii=False, indent=1) + "\n").encode())
+            Path(file.name).replace(path)
+            loaded["karten"][card["id"]] = card
         result.append({"zustand": state["id"], "karte": card["id"], "version": card["version"],
                        "ergebnis": taken["ergebnis"], "fehler": faults})
         log(f"{state['id']}: {taken['ergebnis']} {faults or ''}")
@@ -344,7 +426,8 @@ def begin(name, root=sites.ROOT):
 def arguments(sub):
     web = sub.add_parser("web", help="websites: page states, flows, trials")
     act = web.add_subparsers(dest="web", required=True)
-    for name, about in (("status", "what is proven, what is missing"),
+    for name, about in (("locate", "locate an anchor in the current tab without navigation"),
+                        ("status", "what is proven, what is missing"),
                         ("check", "try the reading functions and all page states live"),
                         ("learn", "fetch the page maps through KiraBridge"),
                         ("find", "does KiraBridge find each function from everyday sentences"),
@@ -354,10 +437,15 @@ def arguments(sub):
                         ("new", "start the next website once those before are tested sources")):
         s = act.add_parser(name, help=about)
         s.add_argument("site")
-        if name in ("check", "learn", "find", "record"):
+        if name in ("check", "learn", "find", "record", "locate"):
             s.add_argument("--kirabridge", default="kirabridge", help="program to use")
         if name in ("check", "learn"):
             s.add_argument("--tab", type=int, help="number of the browser tab to work in")
+        if name == "locate":
+            s.add_argument("state")
+            s.add_argument("anchor")
+            s.add_argument("--tab", type=int, required=True)
+            s.add_argument("--window", type=Path, required=True, help="Window Service response")
         if name == "check":
             s.add_argument("--draft", help="id of a test draft: also fills the form, saves nothing")
             s.add_argument("--state", action="append", default=[], help="only this page state")
@@ -387,6 +475,9 @@ def execute(args, log):
         Path(args.out).write_text(data, "utf-8")
         return {"geschrieben": args.out}, True
     bridge = Bridge(args.kirabridge)
+    if args.web == "locate":
+        return locate(loaded, bridge, args.state, args.anchor, args.tab,
+                      json.loads(args.window.read_text("utf-8"))), True
     if args.web == "record":
         return record(loaded, args.function, args.level, args.passed, args.seen,
                       bridge.version(), args.ms), True

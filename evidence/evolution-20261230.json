@@ -1,0 +1,7429 @@
+{
+  "format": "kb-evolution-measurement/1",
+  "atlas_base": "70bde50803a96afef28e1956254070a41e381f81",
+  "kb_base": "b934f009856412ce464d596b09a18c2f2316079c",
+  "kb_final": "5335478b5ae3e0bf5206a4c7235c927a22ecbd61",
+  "queries": [
+    {
+      "path": "evidence/search-cases-20261230.json",
+      "sha256": "9a49d9a34711085b92b5fcedbd86ef79f5a634ba804ecf6a29d2c2d93b7b67fe"
+    },
+    {
+      "path": "evidence/search-unseen-20261230.json",
+      "sha256": "c404bf1fea2964aa4122419499e82b058410f8e3e53691ad71bd8cb488b5c588"
+    },
+    {
+      "path": "evidence/search-domain-20261230.json",
+      "sha256": "641193540090f19ca753b9ce1f9fb6bf7e72ee4d9585b88eae81f3a54f8603d2"
+    },
+    {
+      "path": "evidence/search-blind-20261230.json",
+      "sha256": "e705461cbbf21803a131eeac8fbb86dbb62465d4242b92a319fb298e14d2b82f"
+    },
+    {
+      "path": "evidence/search-holdout-20261230.json",
+      "sha256": "cb53adcf9304815e6f33576877c5ff076f1502a97a57552ebbcd1133ede18bb5"
+    }
+  ],
+  "known": 208,
+  "heldout": 30,
+  "retrieval_before": {
+    "known": {
+      "positive": 174,
+      "top1": 134,
+      "top3": 140,
+      "negative": 34,
+      "abstained": 33
+    },
+    "held_out": {
+      "positive": 24,
+      "top1": 17,
+      "top3": 17,
+      "negative": 6,
+      "abstained": 6
+    },
+    "web_probes": {
+      "positive": 253,
+      "top1": 253,
+      "top3": 253,
+      "negative": 0,
+      "abstained": 0
+    },
+    "actions": [
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size",
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "actual": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "actual": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/get.user-playlist.duration"
+        ],
+        "actual": [
+          "macos.com.apple.music/get.user-playlist.duration",
+          "macos.com.apple.music/get.folder-playlist.duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "actual": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.stand"
+        ],
+        "actual": [
+          "discord/discord.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.entwurf"
+        ],
+        "actual": [
+          "github/github.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.kosten"
+        ],
+        "actual": [
+          "openrouter/openrouter.kosten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.modelle"
+        ],
+        "actual": [
+          "openrouter/openrouter.modelle",
+          "openrouter/openrouter.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.gebot"
+        ],
+        "actual": [
+          "ebay/ebay.gebot"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reverb/reverb.suchen"
+        ],
+        "actual": [
+          "reverb/reverb.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "amazon/amazon.bedingungen"
+        ],
+        "actual": [
+          "amazon/amazon.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "actual": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "actual": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square",
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.list",
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.verlaengern"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.verlaengern",
+          "kleinanzeigen/anzeige.neu",
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reddit/reddit.entwurf"
+        ],
+        "actual": [
+          "reddit/reddit.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "linkedin/linkedin.stand"
+        ],
+        "actual": [
+          "linkedin/linkedin.stand",
+          "linkedin/linkedin.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "actual": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "telegram/telegram.entwurf"
+        ],
+        "actual": [
+          "telegram/telegram.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "actual": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "actual": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "actual": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/read",
+          "macos.com.apple.safari/get.document.text",
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 2
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.lesen"
+        ],
+        "actual": [
+          "github/github.lesen",
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/nachrichten.lesen"
+        ],
+        "actual": [
+          "kleinanzeigen/nachrichten.lesen",
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.orte"
+        ],
+        "actual": [
+          "discord/discord.orte"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "quoka/quoka.suchen"
+        ],
+        "actual": [
+          "quoka/quoka.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "actual": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.job-title"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.job-title",
+          "macos.com.apple.addressbook/set.person.job-title"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "actual": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-create"
+        ],
+        "actual": [
+          "macos.com.apple.photos/script.make.album",
+          "macos.com.apple.photos.photokit/album-create",
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "rank": 2
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "actual": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "actual": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.uebung"
+        ],
+        "actual": [
+          "ebay/ebay.uebung"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.nachricht"
+        ],
+        "actual": [
+          "discord/discord.nachricht"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.suchen"
+        ],
+        "actual": [
+          "youtube/youtube.suchen",
+          "youtube/youtube.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.creation-date"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.creation-date",
+          "macos.com.apple.finder/get.folder.creation-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "actual": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/set.user-playlist.name"
+        ],
+        "actual": [
+          "macos.com.apple.music/set.user-playlist.name",
+          "macos.com.apple.music/set.folder-playlist.name",
+          "macos.com.apple.music/set.eq-preset.name"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes/get.note.shared"
+        ],
+        "actual": [
+          "macos.com.apple.notes/get.note.shared",
+          "macos.com.apple.notes/get.folder.shared"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "actual": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.start-date"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.start-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/move"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/move",
+          "macos.com.apple.notes/script.move.note"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.folder.comment"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.folder.comment"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.due-date"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.due-date",
+          "macos.com.apple.reminders/get.reminder.allday-due-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/get.user-playlist.smart"
+        ],
+        "actual": [
+          "macos.com.apple.music/get.user-playlist.smart"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/select"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.department"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.department"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.reservieren"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservieren"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.stand",
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.suchen"
+        ],
+        "actual": [
+          "ebay/ebay.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.oeffnen"
+        ],
+        "actual": [
+          "discord/discord.oeffnen",
+          "discord/discord.orte"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "aliexpress/aliexpress.bedingungen"
+        ],
+        "actual": [
+          "aliexpress/aliexpress.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "instagram/instagram.text"
+        ],
+        "actual": [
+          "instagram/instagram.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size",
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.allday-due-date"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text",
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 2
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.suchen",
+          "github/github.stand"
+        ],
+        "rank": 2
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.uebung"
+        ],
+        "actual": [
+          "ebay/ebay.oeffnen",
+          "ebay/ebay.gebot"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/key"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/key"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/create_marker"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/rename_track"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/rename_track"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/navigate"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/close"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/script.duplicate"
+        ],
+        "actual": [
+          "macos.com.apple.finder/script.duplicate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/export"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/create_in"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/create",
+          "macos.com.apple.notes.text/create_in",
+          "macos.com.apple.notes.text/create_folder"
+        ],
+        "rank": 2
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/edit"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.completion-date"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/script.exists.reminder",
+          "macos.com.apple.reminders/script.exists.list"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square",
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "amazon/amazon.oeffnen"
+        ],
+        "actual": [
+          "amazon/amazon.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "linkedin/linkedin.suchen"
+        ],
+        "actual": [
+          "linkedin/linkedin.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservieren",
+          "kleinanzeigen/nachrichten.lesen",
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "rank": 3
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.suchen"
+        ],
+        "actual": [
+          "openrouter/openrouter.modelle"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.text"
+        ],
+        "actual": [
+          "youtube/youtube.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "suno/suno.grenzen"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.oeffnen"
+        ],
+        "actual": [
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "tiktok/tiktok.suchen"
+        ],
+        "actual": [
+          "tiktok/tiktok.suchen",
+          "tiktok/tiktok.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "lapstore/lapstore.bedingungen"
+        ],
+        "actual": [
+          "lapstore/lapstore.bedingungen",
+          "lapstore/lapstore.grenzen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reverb/reverb.text"
+        ],
+        "actual": [
+          "reverb/reverb.text",
+          "reverb/reverb.grenzen",
+          "reverb/reverb.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [
+          "angebote/angebote.suchen",
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/find"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/find"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/accounts"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/accounts"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/folders"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/folders"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos/set.album.name"
+        ],
+        "actual": [
+          "macos.com.apple.photos/set.album.name"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/import"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/status"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/status"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.url"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/find",
+          "macos.com.apple.safari.tabs/read"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.source"
+        ],
+        "actual": [
+          "macos.com.apple.safari/get.document.source"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/entwurf.verwalten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/suche.verwalten"
+        ],
+        "actual": [
+          "kleinanzeigen/suche.verwalten",
+          "kleinanzeigen/suche.schnaeppchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.entfernen"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.entfernen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.suchen"
+        ],
+        "actual": [
+          "github/github.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.text"
+        ],
+        "actual": [
+          "github/github.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reddit/reddit.stand"
+        ],
+        "actual": [
+          "reddit/reddit.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.oeffnen"
+        ],
+        "actual": [
+          "youtube/youtube.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.grenzen"
+        ],
+        "actual": [
+          "ebay/ebay.grenzen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      }
+    ]
+  },
+  "retrieval_after": {
+    "known": {
+      "positive": 174,
+      "top1": 174,
+      "top3": 174,
+      "negative": 34,
+      "abstained": 34
+    },
+    "held_out": {
+      "positive": 24,
+      "top1": 17,
+      "top3": 17,
+      "negative": 6,
+      "abstained": 6
+    },
+    "web_probes": {
+      "positive": 253,
+      "top1": 253,
+      "top3": 253,
+      "negative": 0,
+      "abstained": 0
+    },
+    "actions": [
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size",
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "actual": [
+          "macos.com.apple.finder/set.file.name-extension"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/list_folder"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/append"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "actual": [
+          "macos.com.apple.mail/get.mailbox.unread_count"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/get.user-playlist.duration"
+        ],
+        "actual": [
+          "macos.com.apple.music/get.user-playlist.duration",
+          "macos.com.apple.music/get.folder-playlist.duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.completed"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.completed"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/tempo"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/markers"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "actual": [
+          "macos.org.videolan.vlc/duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.stand"
+        ],
+        "actual": [
+          "discord/discord.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.entwurf"
+        ],
+        "actual": [
+          "github/github.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.kosten"
+        ],
+        "actual": [
+          "openrouter/openrouter.kosten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.modelle"
+        ],
+        "actual": [
+          "openrouter/openrouter.modelle",
+          "openrouter/openrouter.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeige.ausfuellen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservierung_aufheben"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.gebot"
+        ],
+        "actual": [
+          "ebay/ebay.gebot"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reverb/reverb.suchen"
+        ],
+        "actual": [
+          "reverb/reverb.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "amazon/amazon.bedingungen"
+        ],
+        "actual": [
+          "amazon/amazon.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.location"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "actual": [
+          "macos.com.apple.ical/set.event.allday-event"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.modified"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.data-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/revert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "actual": [
+          "macos.com.apple.imageevents.files/to-tiff"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.list",
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.verlaengern"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.verlaengern",
+          "kleinanzeigen/anzeige.neu",
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reddit/reddit.entwurf"
+        ],
+        "actual": [
+          "reddit/reddit.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "linkedin/linkedin.stand"
+        ],
+        "actual": [
+          "linkedin/linkedin.stand",
+          "linkedin/linkedin.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "actual": [
+          "backmarket/backmarket.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "telegram/telegram.entwurf"
+        ],
+        "actual": [
+          "telegram/telegram.entwurf"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.birth-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "actual": [
+          "macos.com.apple.finder/set.file.locked"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "actual": [
+          "macos.com.apple.ical/set.event.end-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.path"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "actual": [
+          "macos.com.apple.notes/get.note.password-protected"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.reminder.priority"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.safari/get.document.text",
+          "macos.com.apple.safari.tabs/read",
+          "macos.com.apple.safari.tabs/tabs"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "actual": [
+          "macos.com.apple.quicktimeplayerx/get.document.duration"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/set.person.nickname"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.lesen"
+        ],
+        "actual": [
+          "github/github.lesen",
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/nachrichten.lesen"
+        ],
+        "actual": [
+          "kleinanzeigen/nachrichten.lesen",
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.orte"
+        ],
+        "actual": [
+          "discord/discord.orte"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "quoka/quoka.suchen"
+        ],
+        "actual": [
+          "quoka/quoka.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "actual": [
+          "kleinanzeigen/entwurf.vorschau"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.modification-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.job-title"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.job-title"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "actual": [
+          "macos.com.apple.mail/set.outgoing_message.subject"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/script.make.list"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.calendar.writable"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-create"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/album-create",
+          "macos.com.apple.photos/script.make.album",
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/time-signature"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/get.document.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "actual": [
+          "macos.com.apple.music/script.duplicate.user-playlist"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "actual": [
+          "rebuy/rebuy.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.uebung"
+        ],
+        "actual": [
+          "ebay/ebay.uebung"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.bearbeiten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.nachricht"
+        ],
+        "actual": [
+          "discord/discord.nachricht"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.suchen"
+        ],
+        "actual": [
+          "youtube/youtube.suchen",
+          "youtube/youtube.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.creation-date"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.creation-date",
+          "macos.com.apple.finder/get.folder.creation-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "actual": [
+          "macos.com.apple.mail/get.signature.content"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/set.user-playlist.name"
+        ],
+        "actual": [
+          "macos.com.apple.music/set.user-playlist.name",
+          "macos.com.apple.music/set.folder-playlist.name",
+          "macos.com.apple.music/set.eq-preset.name"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.address.city"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.recurrence"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/set-favorite"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes/get.note.shared"
+        ],
+        "actual": [
+          "macos.com.apple.notes/get.note.shared",
+          "macos.com.apple.notes/get.folder.shared"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "actual": [
+          "macos.com.apple.imageevents.files/rotate-180"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/missing-files"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/set.list.color"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/find"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "actual": [
+          "macos.com.apple.textedit/set.document.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.ical/get.event.start-date"
+        ],
+        "actual": [
+          "macos.com.apple.ical/get.event.start-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/move"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/move",
+          "macos.com.apple.notes/script.move.note"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.folder.comment"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.folder.comment"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.due-date"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.due-date",
+          "macos.com.apple.reminders/get.reminder.allday-due-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.music/get.user-playlist.smart"
+        ],
+        "actual": [
+          "macos.com.apple.music/get.user-playlist.smart"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/select"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/select"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.addressbook/get.person.department"
+        ],
+        "actual": [
+          "macos.com.apple.addressbook/get.person.department"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square_root"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.reservieren"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.reservieren"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.stand",
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.suchen"
+        ],
+        "actual": [
+          "ebay/ebay.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "discord/discord.oeffnen"
+        ],
+        "actual": [
+          "discord/discord.oeffnen",
+          "discord/discord.orte"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "aliexpress/aliexpress.bedingungen"
+        ],
+        "actual": [
+          "aliexpress/aliexpress.bedingungen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "instagram/instagram.text"
+        ],
+        "actual": [
+          "instagram/instagram.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size",
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/attachments"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.allday-due-date"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.allday-due-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/sample-rate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/album-assets"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.list"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.rotate_right"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.stand",
+          "github/github.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.stand"
+        ],
+        "actual": [
+          "github/github.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.uebung"
+        ],
+        "actual": [
+          "ebay/ebay.uebung"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.project/key"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.project/key"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/create_marker"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/create_marker"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.logic10.live/rename_track"
+        ],
+        "actual": [
+          "macos.com.apple.logic10.live/rename_track"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/navigate"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/navigate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari.tabs/close"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/close"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "actual": [
+          "macos.com.apple.finder/get.file.physical-size"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.finder/script.duplicate"
+        ],
+        "actual": [
+          "macos.com.apple.finder/script.duplicate"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/album-add"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/export"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/export"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/create_in"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/create_in"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/edit"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/edit"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.reminders/get.reminder.completion-date"
+        ],
+        "actual": [
+          "macos.com.apple.reminders/get.reminder.completion-date"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.add"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.square"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.reciprocal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.rename"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.reveal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.recycle"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.resize"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.crop"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.read_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "actual": [
+          "windows.microsoft.windowsnotepad/file.write_text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "amazon/amazon.oeffnen"
+        ],
+        "actual": [
+          "amazon/amazon.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "linkedin/linkedin.suchen"
+        ],
+        "actual": [
+          "linkedin/linkedin.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "actual": [
+          "kleinanzeigen/nachrichten.antworten"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "openrouter/openrouter.suchen"
+        ],
+        "actual": [
+          "openrouter/openrouter.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.text"
+        ],
+        "actual": [
+          "youtube/youtube.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "suno/suno.grenzen"
+        ],
+        "actual": [
+          "suno/suno.grenzen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.oeffnen"
+        ],
+        "actual": [
+          "github/github.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "tiktok/tiktok.suchen"
+        ],
+        "actual": [
+          "tiktok/tiktok.suchen",
+          "tiktok/tiktok.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "lapstore/lapstore.bedingungen"
+        ],
+        "actual": [
+          "lapstore/lapstore.bedingungen",
+          "lapstore/lapstore.grenzen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reverb/reverb.text"
+        ],
+        "actual": [
+          "reverb/reverb.text",
+          "reverb/reverb.grenzen",
+          "reverb/reverb.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/find"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/find"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/accounts"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/accounts"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.notes.text/folders"
+        ],
+        "actual": [
+          "macos.com.apple.notes.text/folders"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos/set.album.name"
+        ],
+        "actual": [
+          "macos.com.apple.photos/set.album.name"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/import"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.photos.photokit/status"
+        ],
+        "actual": [
+          "macos.com.apple.photos.photokit/status"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.url"
+        ],
+        "actual": [
+          "macos.com.apple.safari.tabs/find",
+          "macos.com.apple.safari.tabs/read"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [
+          "macos.com.apple.safari/get.document.source"
+        ],
+        "actual": [
+          "macos.com.apple.safari/get.document.source"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "macos",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.multiply"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "actual": [
+          "windows.microsoft.windowscalculator/math.divide"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windowscalculator/math.subtract"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/file.move"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.open"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.windows.explorer/file.copy"
+        ],
+        "actual": [
+          "windows.microsoft.windows.explorer/folder.create"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.convert"
+        ],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "actual": [
+          "windows.microsoft.paint/image.flip_horizontal"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "windows",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/entwurf.verwalten"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.liste"
+        ],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/suche.verwalten"
+        ],
+        "actual": [
+          "kleinanzeigen/suche.verwalten",
+          "kleinanzeigen/suche.schnaeppchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "kleinanzeigen/anzeigen.entfernen"
+        ],
+        "actual": [
+          "kleinanzeigen/anzeigen.entfernen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.suchen"
+        ],
+        "actual": [
+          "github/github.suchen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "github/github.text"
+        ],
+        "actual": [
+          "github/github.text"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "reddit/reddit.stand"
+        ],
+        "actual": [
+          "reddit/reddit.stand"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "youtube/youtube.oeffnen"
+        ],
+        "actual": [
+          "youtube/youtube.oeffnen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [
+          "ebay/ebay.grenzen"
+        ],
+        "actual": [
+          "ebay/ebay.grenzen"
+        ],
+        "rank": 1
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      },
+      {
+        "platform": "web",
+        "expected": [],
+        "actual": [],
+        "rank": 0
+      }
+    ]
+  },
+  "first_40_before_revisions": {
+    "positive": 32,
+    "top1": 17,
+    "top3": 19,
+    "negative": 8,
+    "abstained": 7
+  },
+  "interleaved": {
+    "queries": [
+      "Finder Dateigröße",
+      "Bitte im Finder eine Datei umbenennen",
+      "Notizen nach einem Stichwort durchsuchen",
+      "Kalender Termin anlegen",
+      "How big is the file in Finder?",
+      "Notizordner erstellen",
+      "Erinnerung Fälligkeit ändern",
+      "Logic Pro Spuren",
+      "Audio in WAV umwandeln",
+      "UnbekanntesProdukt Projekt öffnen"
+    ],
+    "rounds": 20,
+    "normal": {
+      "actions": 1166,
+      "samples": [
+        {
+          "before": 6.3562,
+          "after": 5.3796
+        },
+        {
+          "after": 4.7596,
+          "before": 6.0183
+        },
+        {
+          "before": 5.9221,
+          "after": 5.1745
+        },
+        {
+          "after": 4.8986,
+          "before": 7.0493
+        },
+        {
+          "before": 6.581,
+          "after": 5.1043
+        },
+        {
+          "after": 5.6993,
+          "before": 7.0689
+        },
+        {
+          "before": 8.4083,
+          "after": 5.8768
+        },
+        {
+          "after": 6.218,
+          "before": 7.2542
+        },
+        {
+          "before": 6.7284,
+          "after": 5.627
+        },
+        {
+          "after": 5.4086,
+          "before": 6.9024
+        },
+        {
+          "after": 5.8492,
+          "before": 7.3336
+        },
+        {
+          "before": 7.5315,
+          "after": 5.8438
+        },
+        {
+          "after": 5.2311,
+          "before": 8.2353
+        },
+        {
+          "before": 6.5629,
+          "after": 6.3902
+        },
+        {
+          "after": 5.3462,
+          "before": 7.2181
+        },
+        {
+          "before": 6.533,
+          "after": 5.2167
+        },
+        {
+          "after": 5.1837,
+          "before": 6.8844
+        },
+        {
+          "before": 6.6322,
+          "after": 5.812
+        },
+        {
+          "after": 5.1905,
+          "before": 6.7461
+        },
+        {
+          "before": 7.9286,
+          "after": 5.1334
+        },
+        {
+          "before": 6.9714,
+          "after": 5.4011
+        },
+        {
+          "after": 5.175,
+          "before": 7.5708
+        },
+        {
+          "before": 6.425,
+          "after": 5.1838
+        },
+        {
+          "after": 5.2719,
+          "before": 5.9281
+        },
+        {
+          "before": 6.3303,
+          "after": 5.6519
+        },
+        {
+          "after": 4.9448,
+          "before": 6.7676
+        },
+        {
+          "before": 7.1424,
+          "after": 5.6313
+        },
+        {
+          "after": 6.6223,
+          "before": 6.9481
+        },
+        {
+          "before": 6.2292,
+          "after": 5.4172
+        },
+        {
+          "after": 4.7962,
+          "before": 6.5792
+        },
+        {
+          "after": 5.2723,
+          "before": 6.2544
+        },
+        {
+          "before": 7.0339,
+          "after": 6.107
+        },
+        {
+          "after": 4.6945,
+          "before": 8.9991
+        },
+        {
+          "before": 6.2359,
+          "after": 5.7609
+        },
+        {
+          "after": 6.0141,
+          "before": 7.0938
+        },
+        {
+          "before": 7.774,
+          "after": 5.061
+        },
+        {
+          "after": 7.1457,
+          "before": 7.4963
+        },
+        {
+          "before": 7.8078,
+          "after": 5.439
+        },
+        {
+          "after": 4.6992,
+          "before": 6.3485
+        },
+        {
+          "before": 5.7022,
+          "after": 5.0832
+        },
+        {
+          "before": 6.7317,
+          "after": 5.3566
+        },
+        {
+          "after": 5.1634,
+          "before": 6.9524
+        },
+        {
+          "before": 6.1593,
+          "after": 5.3655
+        },
+        {
+          "after": 5.6925,
+          "before": 6.5254
+        },
+        {
+          "before": 6.3559,
+          "after": 6.0925
+        },
+        {
+          "after": 4.5875,
+          "before": 6.3991
+        },
+        {
+          "before": 6.8343,
+          "after": 5.0525
+        },
+        {
+          "after": 8.57,
+          "before": 7.186
+        },
+        {
+          "before": 6.934,
+          "after": 5.7988
+        },
+        {
+          "after": 4.8124,
+          "before": 6.5663
+        },
+        {
+          "after": 6.0246,
+          "before": 6.7391
+        },
+        {
+          "before": 6.4818,
+          "after": 8.366
+        },
+        {
+          "after": 6.0916,
+          "before": 7.9283
+        },
+        {
+          "before": 6.8283,
+          "after": 5.0426
+        },
+        {
+          "after": 4.7144,
+          "before": 6.355
+        },
+        {
+          "before": 5.8549,
+          "after": 4.7169
+        },
+        {
+          "after": 5.0115,
+          "before": 6.4368
+        },
+        {
+          "before": 6.3671,
+          "after": 5.93
+        },
+        {
+          "after": 4.966,
+          "before": 6.3928
+        },
+        {
+          "before": 6.2834,
+          "after": 4.9134
+        },
+        {
+          "before": 7.3085,
+          "after": 5.5317
+        },
+        {
+          "after": 4.9484,
+          "before": 6.9146
+        },
+        {
+          "before": 6.3973,
+          "after": 5.3573
+        },
+        {
+          "after": 5.1571,
+          "before": 6.507
+        },
+        {
+          "before": 5.9022,
+          "after": 5.1306
+        },
+        {
+          "after": 5.5104,
+          "before": 7.0979
+        },
+        {
+          "before": 7.3068,
+          "after": 5.3393
+        },
+        {
+          "after": 5.9163,
+          "before": 7.144
+        },
+        {
+          "before": 6.0813,
+          "after": 5.663
+        },
+        {
+          "after": 4.7803,
+          "before": 6.5797
+        },
+        {
+          "after": 5.3975,
+          "before": 6.0743
+        },
+        {
+          "before": 6.3755,
+          "after": 5.1787
+        },
+        {
+          "after": 4.4815,
+          "before": 5.9244
+        },
+        {
+          "before": 5.9869,
+          "after": 6.1044
+        },
+        {
+          "after": 5.4261,
+          "before": 6.9749
+        },
+        {
+          "before": 5.8182,
+          "after": 5.5285
+        },
+        {
+          "after": 5.2783,
+          "before": 7.9701
+        },
+        {
+          "before": 8.2005,
+          "after": 5.1285
+        },
+        {
+          "after": 5.3124,
+          "before": 5.9791
+        },
+        {
+          "before": 5.7637,
+          "after": 5.1188
+        },
+        {
+          "before": 6.9975,
+          "after": 5.1609
+        },
+        {
+          "after": 4.8809,
+          "before": 5.9855
+        },
+        {
+          "before": 5.8779,
+          "after": 5.1711
+        },
+        {
+          "after": 5.8072,
+          "before": 6.9207
+        },
+        {
+          "before": 8.1898,
+          "after": 5.2204
+        },
+        {
+          "after": 6.7138,
+          "before": 7.0996
+        },
+        {
+          "before": 6.8948,
+          "after": 5.8391
+        },
+        {
+          "after": 4.8333,
+          "before": 6.4402
+        },
+        {
+          "before": 6.8129,
+          "after": 5.6957
+        },
+        {
+          "after": 5.1182,
+          "before": 6.1396
+        },
+        {
+          "after": 4.9019,
+          "before": 6.2881
+        },
+        {
+          "before": 6.7687,
+          "after": 7.2649
+        },
+        {
+          "after": 4.5223,
+          "before": 5.9029
+        },
+        {
+          "before": 6.5672,
+          "after": 6.9776
+        },
+        {
+          "after": 5.4004,
+          "before": 6.5453
+        },
+        {
+          "before": 5.7413,
+          "after": 4.9676
+        },
+        {
+          "after": 4.8169,
+          "before": 6.4352
+        },
+        {
+          "before": 6.5146,
+          "after": 5.6765
+        },
+        {
+          "after": 4.834,
+          "before": 6.2035
+        },
+        {
+          "before": 6.077,
+          "after": 5.3774
+        },
+        {
+          "before": 7.239,
+          "after": 5.495
+        },
+        {
+          "after": 4.6678,
+          "before": 7.2855
+        },
+        {
+          "before": 6.121,
+          "after": 5.4438
+        },
+        {
+          "after": 5.0586,
+          "before": 5.9918
+        },
+        {
+          "before": 6.2828,
+          "after": 4.9969
+        },
+        {
+          "after": 4.521,
+          "before": 6.4447
+        },
+        {
+          "before": 6.794,
+          "after": 5.2753
+        },
+        {
+          "after": 5.3564,
+          "before": 6.4392
+        },
+        {
+          "before": 6.1742,
+          "after": 5.7645
+        },
+        {
+          "after": 5.5565,
+          "before": 6.8158
+        },
+        {
+          "after": 5.619,
+          "before": 6.4152
+        },
+        {
+          "before": 6.1834,
+          "after": 5.2784
+        },
+        {
+          "after": 4.7968,
+          "before": 6.4004
+        },
+        {
+          "before": 6.134,
+          "after": 4.8764
+        },
+        {
+          "after": 4.9558,
+          "before": 6.4316
+        },
+        {
+          "before": 8.3731,
+          "after": 5.6853
+        },
+        {
+          "after": 5.0819,
+          "before": 6.5813
+        },
+        {
+          "before": 6.3919,
+          "after": 5.448
+        },
+        {
+          "after": 5.4641,
+          "before": 6.9536
+        },
+        {
+          "before": 5.7891,
+          "after": 5.1508
+        },
+        {
+          "before": 6.5824,
+          "after": 5.4924
+        },
+        {
+          "after": 5.1175,
+          "before": 6.1581
+        },
+        {
+          "before": 5.901,
+          "after": 4.8559
+        },
+        {
+          "after": 4.761,
+          "before": 6.4608
+        },
+        {
+          "before": 7.0338,
+          "after": 4.9682
+        },
+        {
+          "after": 4.7816,
+          "before": 6.4947
+        },
+        {
+          "before": 6.0895,
+          "after": 6.1738
+        },
+        {
+          "after": 5.3666,
+          "before": 6.3831
+        },
+        {
+          "before": 6.554,
+          "after": 4.7041
+        },
+        {
+          "after": 4.6897,
+          "before": 6.0506
+        },
+        {
+          "after": 5.5355,
+          "before": 6.4175
+        },
+        {
+          "before": 6.0797,
+          "after": 5.2857
+        },
+        {
+          "after": 4.8733,
+          "before": 6.3032
+        },
+        {
+          "before": 5.8748,
+          "after": 5.2785
+        },
+        {
+          "after": 5.145,
+          "before": 6.4064
+        },
+        {
+          "before": 7.2531,
+          "after": 5.4388
+        },
+        {
+          "after": 5.4756,
+          "before": 7.6973
+        },
+        {
+          "before": 6.2295,
+          "after": 5.4651
+        },
+        {
+          "after": 5.1566,
+          "before": 6.1825
+        },
+        {
+          "before": 5.7199,
+          "after": 5.4751
+        },
+        {
+          "before": 6.5495,
+          "after": 5.2465
+        },
+        {
+          "after": 6.0268,
+          "before": 6.7933
+        },
+        {
+          "before": 6.8862,
+          "after": 5.1954
+        },
+        {
+          "after": 4.4664,
+          "before": 7.4738
+        },
+        {
+          "before": 6.0628,
+          "after": 5.7258
+        },
+        {
+          "after": 5.7073,
+          "before": 6.0686
+        },
+        {
+          "before": 6.5797,
+          "after": 5.445
+        },
+        {
+          "after": 5.7999,
+          "before": 7.4123
+        },
+        {
+          "before": 6.1849,
+          "after": 5.0727
+        },
+        {
+          "after": 4.5247,
+          "before": 7.2716
+        },
+        {
+          "after": 6.1798,
+          "before": 6.7621
+        },
+        {
+          "before": 6.9941,
+          "after": 5.3933
+        },
+        {
+          "after": 5.3647,
+          "before": 6.8788
+        },
+        {
+          "before": 6.1866,
+          "after": 4.8175
+        },
+        {
+          "after": 5.0169,
+          "before": 6.0678
+        },
+        {
+          "before": 5.906,
+          "after": 4.887
+        },
+        {
+          "after": 5.0683,
+          "before": 6.9869
+        },
+        {
+          "before": 7.1726,
+          "after": 5.2534
+        },
+        {
+          "after": 4.8656,
+          "before": 8.8393
+        },
+        {
+          "before": 5.5487,
+          "after": 6.0246
+        },
+        {
+          "before": 6.5817,
+          "after": 4.9029
+        },
+        {
+          "after": 6.0799,
+          "before": 6.8281
+        },
+        {
+          "before": 6.1828,
+          "after": 4.9846
+        },
+        {
+          "after": 4.7461,
+          "before": 5.9545
+        },
+        {
+          "before": 6.3237,
+          "after": 5.3514
+        },
+        {
+          "after": 4.9589,
+          "before": 6.6606
+        },
+        {
+          "before": 6.4848,
+          "after": 5.4302
+        },
+        {
+          "after": 6.5079,
+          "before": 6.9467
+        },
+        {
+          "before": 7.3687,
+          "after": 5.9339
+        },
+        {
+          "after": 6.4152,
+          "before": 7.3252
+        },
+        {
+          "after": 5.5258,
+          "before": 6.5782
+        },
+        {
+          "before": 5.9929,
+          "after": 5.1392
+        },
+        {
+          "after": 4.5482,
+          "before": 6.19
+        },
+        {
+          "before": 6.373,
+          "after": 5.3315
+        },
+        {
+          "after": 4.826,
+          "before": 6.7292
+        },
+        {
+          "before": 6.1988,
+          "after": 5.3572
+        },
+        {
+          "after": 5.977,
+          "before": 6.8976
+        },
+        {
+          "before": 9.365,
+          "after": 5.3924
+        },
+        {
+          "after": 4.7736,
+          "before": 6.1868
+        },
+        {
+          "before": 5.7472,
+          "after": 4.5754
+        },
+        {
+          "before": 6.4949,
+          "after": 5.2201
+        },
+        {
+          "after": 5.0286,
+          "before": 6.925
+        },
+        {
+          "before": 6.3817,
+          "after": 4.9478
+        },
+        {
+          "after": 6.1008,
+          "before": 6.2477
+        },
+        {
+          "before": 7.1919,
+          "after": 5.7037
+        },
+        {
+          "after": 4.7942,
+          "before": 6.6105
+        },
+        {
+          "before": 6.3791,
+          "after": 4.9337
+        },
+        {
+          "after": 5.4978,
+          "before": 6.8832
+        },
+        {
+          "before": 5.6775,
+          "after": 4.8438
+        },
+        {
+          "after": 4.4614,
+          "before": 6.0086
+        },
+        {
+          "after": 5.4535,
+          "before": 6.632
+        },
+        {
+          "before": 5.8904,
+          "after": 5.6894
+        },
+        {
+          "after": 5.5598,
+          "before": 6.5197
+        },
+        {
+          "before": 7.8878,
+          "after": 5.0915
+        },
+        {
+          "after": 6.0196,
+          "before": 6.5997
+        },
+        {
+          "before": 6.462,
+          "after": 5.2978
+        },
+        {
+          "after": 5.124,
+          "before": 7.1491
+        },
+        {
+          "before": 6.8344,
+          "after": 5.3185
+        },
+        {
+          "after": 6.3923,
+          "before": 9.4257
+        },
+        {
+          "before": 13.4394,
+          "after": 15.1807
+        }
+      ],
+      "before": {
+        "n": 200,
+        "p50_ms": 6.547,
+        "p95_ms": 7.97,
+        "max_ms": 13.439
+      },
+      "after": {
+        "n": 200,
+        "p50_ms": 5.282,
+        "p95_ms": 6.392,
+        "max_ms": 15.181
+      }
+    },
+    "scaled": {
+      "actions": 5790,
+      "samples": [
+        {
+          "before": 11.7956,
+          "after": 8.0898
+        },
+        {
+          "after": 7.2387,
+          "before": 10.2464
+        },
+        {
+          "before": 9.2133,
+          "after": 6.6791
+        },
+        {
+          "after": 6.7751,
+          "before": 10.0865
+        },
+        {
+          "before": 10.0335,
+          "after": 7.7928
+        },
+        {
+          "after": 7.7493,
+          "before": 12.1926
+        },
+        {
+          "before": 17.5602,
+          "after": 12.2842
+        },
+        {
+          "after": 8.8906,
+          "before": 11.1835
+        },
+        {
+          "before": 10.1721,
+          "after": 7.6479
+        },
+        {
+          "after": 6.8194,
+          "before": 10.3776
+        },
+        {
+          "after": 7.7062,
+          "before": 11.5813
+        },
+        {
+          "before": 11.7761,
+          "after": 8.9932
+        },
+        {
+          "after": 8.2958,
+          "before": 10.4497
+        },
+        {
+          "before": 9.9695,
+          "after": 7.0624
+        },
+        {
+          "after": 9.1881,
+          "before": 13.1185
+        },
+        {
+          "before": 10.2504,
+          "after": 7.8099
+        },
+        {
+          "after": 8.9287,
+          "before": 10.2737
+        },
+        {
+          "before": 11.5811,
+          "after": 9.5686
+        },
+        {
+          "after": 9.4225,
+          "before": 10.1611
+        },
+        {
+          "before": 9.0923,
+          "after": 7.9571
+        },
+        {
+          "before": 10.7781,
+          "after": 8.2697
+        },
+        {
+          "after": 7.3332,
+          "before": 10.2339
+        },
+        {
+          "before": 9.1699,
+          "after": 6.75
+        },
+        {
+          "after": 6.3952,
+          "before": 10.5792
+        },
+        {
+          "before": 9.7376,
+          "after": 7.59
+        },
+        {
+          "after": 6.4283,
+          "before": 12.4832
+        },
+        {
+          "before": 11.3274,
+          "after": 7.2749
+        },
+        {
+          "after": 9.5505,
+          "before": 10.5634
+        },
+        {
+          "before": 9.2299,
+          "after": 6.6459
+        },
+        {
+          "after": 6.4358,
+          "before": 9.8964
+        },
+        {
+          "after": 6.9751,
+          "before": 9.4029
+        },
+        {
+          "before": 9.7946,
+          "after": 7.6371
+        },
+        {
+          "after": 7.2391,
+          "before": 9.3668
+        },
+        {
+          "before": 10.3147,
+          "after": 7.3609
+        },
+        {
+          "after": 7.0687,
+          "before": 9.4335
+        },
+        {
+          "before": 9.4986,
+          "after": 6.7634
+        },
+        {
+          "after": 9.2184,
+          "before": 10.3698
+        },
+        {
+          "before": 10.7477,
+          "after": 7.7479
+        },
+        {
+          "after": 6.6028,
+          "before": 9.2892
+        },
+        {
+          "before": 9.319,
+          "after": 6.2105
+        },
+        {
+          "before": 10.4676,
+          "after": 7.0738
+        },
+        {
+          "after": 6.96,
+          "before": 11.6372
+        },
+        {
+          "before": 9.9099,
+          "after": 7.1203
+        },
+        {
+          "after": 6.693,
+          "before": 9.2748
+        },
+        {
+          "before": 9.6166,
+          "after": 6.9977
+        },
+        {
+          "after": 6.1014,
+          "before": 9.463
+        },
+        {
+          "before": 9.7553,
+          "after": 8.2067
+        },
+        {
+          "after": 7.5953,
+          "before": 12.3417
+        },
+        {
+          "before": 10.8852,
+          "after": 9.2871
+        },
+        {
+          "after": 7.3289,
+          "before": 10.3168
+        },
+        {
+          "after": 7.4985,
+          "before": 10.7397
+        },
+        {
+          "before": 9.7107,
+          "after": 7.5773
+        },
+        {
+          "after": 6.8217,
+          "before": 10.2053
+        },
+        {
+          "before": 10.4489,
+          "after": 8.8892
+        },
+        {
+          "after": 8.8312,
+          "before": 10.8161
+        },
+        {
+          "before": 10.6348,
+          "after": 6.8014
+        },
+        {
+          "after": 8.375,
+          "before": 10.9643
+        },
+        {
+          "before": 12.0144,
+          "after": 9.6833
+        },
+        {
+          "after": 6.9037,
+          "before": 9.8094
+        },
+        {
+          "before": 9.1213,
+          "after": 7.7226
+        },
+        {
+          "before": 10.8405,
+          "after": 7.8929
+        },
+        {
+          "after": 7.6038,
+          "before": 10.1402
+        },
+        {
+          "before": 8.9202,
+          "after": 6.9812
+        },
+        {
+          "after": 6.8585,
+          "before": 10.6344
+        },
+        {
+          "before": 10.7422,
+          "after": 7.6685
+        },
+        {
+          "after": 7.619,
+          "before": 9.0076
+        },
+        {
+          "before": 10.389,
+          "after": 7.2797
+        },
+        {
+          "after": 7.2646,
+          "before": 10.5758
+        },
+        {
+          "before": 9.464,
+          "after": 7.1713
+        },
+        {
+          "after": 6.4925,
+          "before": 9.1435
+        },
+        {
+          "after": 9.1174,
+          "before": 9.7298
+        },
+        {
+          "before": 10.3023,
+          "after": 7.617
+        },
+        {
+          "after": 6.7299,
+          "before": 9.5177
+        },
+        {
+          "before": 9.2074,
+          "after": 6.8942
+        },
+        {
+          "after": 7.1101,
+          "before": 10.623
+        },
+        {
+          "before": 9.2983,
+          "after": 6.697
+        },
+        {
+          "after": 8.1623,
+          "before": 10.7108
+        },
+        {
+          "before": 10.6856,
+          "after": 7.9026
+        },
+        {
+          "after": 6.4012,
+          "before": 9.5172
+        },
+        {
+          "before": 8.6925,
+          "after": 6.7825
+        },
+        {
+          "before": 9.7222,
+          "after": 7.7653
+        },
+        {
+          "after": 6.9716,
+          "before": 12.5131
+        },
+        {
+          "before": 13.7475,
+          "after": 6.5246
+        },
+        {
+          "after": 8.7937,
+          "before": 9.5841
+        },
+        {
+          "before": 10.2495,
+          "after": 6.7956
+        },
+        {
+          "after": 7.6213,
+          "before": 10.0005
+        },
+        {
+          "before": 10.2765,
+          "after": 7.4906
+        },
+        {
+          "after": 8.4509,
+          "before": 12.0147
+        },
+        {
+          "before": 9.3696,
+          "after": 7.7494
+        },
+        {
+          "after": 6.1422,
+          "before": 9.1719
+        },
+        {
+          "after": 7.2691,
+          "before": 11.5184
+        },
+        {
+          "before": 9.3395,
+          "after": 8.1664
+        },
+        {
+          "after": 6.5871,
+          "before": 10.2645
+        },
+        {
+          "before": 9.5742,
+          "after": 7.7075
+        },
+        {
+          "after": 6.8754,
+          "before": 9.755
+        },
+        {
+          "before": 9.2435,
+          "after": 6.7979
+        },
+        {
+          "after": 8.1268,
+          "before": 10.1009
+        },
+        {
+          "before": 10.2288,
+          "after": 7.9244
+        },
+        {
+          "after": 7.4177,
+          "before": 9.6395
+        },
+        {
+          "before": 9.8044,
+          "after": 6.4082
+        },
+        {
+          "before": 9.8903,
+          "after": 7.1158
+        },
+        {
+          "after": 7.1204,
+          "before": 9.3847
+        },
+        {
+          "before": 9.1405,
+          "after": 7.322
+        },
+        {
+          "after": 7.2048,
+          "before": 10.2113
+        },
+        {
+          "before": 11.7248,
+          "after": 7.2369
+        },
+        {
+          "after": 7.5991,
+          "before": 9.1021
+        },
+        {
+          "before": 10.2677,
+          "after": 7.5163
+        },
+        {
+          "after": 7.4825,
+          "before": 10.2169
+        },
+        {
+          "before": 9.4732,
+          "after": 7.0843
+        },
+        {
+          "after": 6.9775,
+          "before": 9.4515
+        },
+        {
+          "after": 8.0904,
+          "before": 13.1398
+        },
+        {
+          "before": 10.2047,
+          "after": 6.9659
+        },
+        {
+          "after": 6.603,
+          "before": 9.1329
+        },
+        {
+          "before": 9.0308,
+          "after": 7.1491
+        },
+        {
+          "after": 6.9181,
+          "before": 9.5799
+        },
+        {
+          "before": 9.292,
+          "after": 7.1439
+        },
+        {
+          "after": 7.3054,
+          "before": 12.475
+        },
+        {
+          "before": 11.1835,
+          "after": 8.319
+        },
+        {
+          "after": 7.4162,
+          "before": 9.0216
+        },
+        {
+          "before": 8.7196,
+          "after": 6.31
+        },
+        {
+          "before": 9.8202,
+          "after": 6.9857
+        },
+        {
+          "after": 7.5351,
+          "before": 10.1964
+        },
+        {
+          "before": 10.6242,
+          "after": 6.3618
+        },
+        {
+          "after": 8.1365,
+          "before": 9.3762
+        },
+        {
+          "before": 10.0574,
+          "after": 7.3882
+        },
+        {
+          "after": 6.6436,
+          "before": 9.4529
+        },
+        {
+          "before": 10.4254,
+          "after": 8.5726
+        },
+        {
+          "after": 8.5412,
+          "before": 11.9249
+        },
+        {
+          "before": 9.221,
+          "after": 7.3409
+        },
+        {
+          "after": 6.2398,
+          "before": 9.0773
+        },
+        {
+          "after": 6.9435,
+          "before": 10.3859
+        },
+        {
+          "before": 9.7278,
+          "after": 7.5249
+        },
+        {
+          "after": 6.7773,
+          "before": 9.9709
+        },
+        {
+          "before": 9.1311,
+          "after": 9.0615
+        },
+        {
+          "after": 7.0843,
+          "before": 11.8484
+        },
+        {
+          "before": 9.1006,
+          "after": 6.7196
+        },
+        {
+          "after": 7.7069,
+          "before": 10.223
+        },
+        {
+          "before": 10.8139,
+          "after": 7.7463
+        },
+        {
+          "after": 6.7892,
+          "before": 10.5951
+        },
+        {
+          "before": 11.9081,
+          "after": 6.7188
+        },
+        {
+          "before": 9.8489,
+          "after": 6.8655
+        },
+        {
+          "after": 7.4391,
+          "before": 9.2303
+        },
+        {
+          "before": 9.5439,
+          "after": 6.8248
+        },
+        {
+          "after": 8.1307,
+          "before": 10.2696
+        },
+        {
+          "before": 9.901,
+          "after": 7.6071
+        },
+        {
+          "after": 6.9866,
+          "before": 9.0758
+        },
+        {
+          "before": 9.752,
+          "after": 7.2159
+        },
+        {
+          "after": 7.5118,
+          "before": 9.968
+        },
+        {
+          "before": 9.239,
+          "after": 7.0774
+        },
+        {
+          "after": 6.2907,
+          "before": 9.9565
+        },
+        {
+          "after": 7.7521,
+          "before": 10.4339
+        },
+        {
+          "before": 10.041,
+          "after": 7.5816
+        },
+        {
+          "after": 6.3919,
+          "before": 9.6003
+        },
+        {
+          "before": 9.1234,
+          "after": 7.7516
+        },
+        {
+          "after": 6.8544,
+          "before": 10.5014
+        },
+        {
+          "before": 9.2924,
+          "after": 7.5757
+        },
+        {
+          "after": 7.4768,
+          "before": 11.8789
+        },
+        {
+          "before": 11.1285,
+          "after": 7.3709
+        },
+        {
+          "after": 7.1383,
+          "before": 9.1456
+        },
+        {
+          "before": 9.7916,
+          "after": 6.6703
+        },
+        {
+          "before": 10.3782,
+          "after": 7.7014
+        },
+        {
+          "after": 11.0186,
+          "before": 15.6568
+        },
+        {
+          "before": 14.2457,
+          "after": 7.2246
+        },
+        {
+          "after": 7.6161,
+          "before": 10.2853
+        },
+        {
+          "before": 10.7094,
+          "after": 8.1005
+        },
+        {
+          "after": 8.5551,
+          "before": 13.3595
+        },
+        {
+          "before": 13.1694,
+          "after": 8.9006
+        },
+        {
+          "after": 8.4345,
+          "before": 10.8935
+        },
+        {
+          "before": 9.1754,
+          "after": 6.7944
+        },
+        {
+          "after": 6.2814,
+          "before": 9.0875
+        },
+        {
+          "after": 7.6982,
+          "before": 10.0555
+        },
+        {
+          "before": 9.9721,
+          "after": 7.7975
+        },
+        {
+          "after": 7.1394,
+          "before": 9.3841
+        },
+        {
+          "before": 8.9065,
+          "after": 7.2568
+        },
+        {
+          "after": 7.0556,
+          "before": 9.7499
+        },
+        {
+          "before": 9.1905,
+          "after": 7.0572
+        },
+        {
+          "after": 7.1988,
+          "before": 10.8899
+        },
+        {
+          "before": 10.4839,
+          "after": 9.6061
+        },
+        {
+          "after": 6.6415,
+          "before": 12.1355
+        },
+        {
+          "before": 9.0879,
+          "after": 6.8224
+        },
+        {
+          "before": 10.7317,
+          "after": 8.1427
+        },
+        {
+          "after": 7.4972,
+          "before": 10.9239
+        },
+        {
+          "before": 13.8003,
+          "after": 8.8992
+        },
+        {
+          "after": 8.0261,
+          "before": 12.2286
+        },
+        {
+          "before": 10.3146,
+          "after": 8.0804
+        },
+        {
+          "after": 7.1087,
+          "before": 13.1012
+        },
+        {
+          "before": 11.3724,
+          "after": 8.0903
+        },
+        {
+          "after": 8.9207,
+          "before": 11.352
+        },
+        {
+          "before": 10.7841,
+          "after": 8.9032
+        },
+        {
+          "after": 7.3185,
+          "before": 10.5545
+        },
+        {
+          "after": 7.4326,
+          "before": 12.6748
+        },
+        {
+          "before": 10.8777,
+          "after": 8.3012
+        },
+        {
+          "after": 7.8213,
+          "before": 9.1686
+        },
+        {
+          "before": 14.2489,
+          "after": 7.9042
+        },
+        {
+          "after": 7.2969,
+          "before": 10.2729
+        },
+        {
+          "before": 9.4278,
+          "after": 7.8986
+        },
+        {
+          "after": 7.6827,
+          "before": 11.3832
+        },
+        {
+          "before": 11.5658,
+          "after": 8.5611
+        },
+        {
+          "after": 8.8251,
+          "before": 9.519
+        },
+        {
+          "before": 9.8748,
+          "after": 7.2221
+        }
+      ],
+      "before": {
+        "n": 200,
+        "p50_ms": 10.201,
+        "p95_ms": 13.101,
+        "max_ms": 17.56
+      },
+      "after": {
+        "n": 200,
+        "p50_ms": 7.38,
+        "p95_ms": 9.117,
+        "max_ms": 12.284
+      }
+    }
+  },
+  "cycle": {
+    "format": "kb-learning-cycle/1",
+    "report": "b5251e43b41b2c5d278b997c3b624102c4c973e28edd2450ea3678e10fca6dac",
+    "delta": "7dc952304d99ed0c8e5c5f661657f465a53a6d3ecfc361766642d19fdcfc7c2b",
+    "actions": {
+      "macos": 1166,
+      "windows": 23,
+      "web": 125
+    },
+    "changed": 65,
+    "removed": 0,
+    "with_warnings": 0,
+    "with_gaps": 1075,
+    "events": 584,
+    "historical": 0,
+    "search_changes": 10,
+    "before": {
+      "positive": 174,
+      "top1": 162,
+      "top3": 163,
+      "negative": 34,
+      "abstained": 34,
+      "p50_ms": 0.2532,
+      "p95_ms": 0.6736
+    },
+    "after": {
+      "positive": 174,
+      "top1": 174,
+      "top3": 174,
+      "negative": 34,
+      "abstained": 34,
+      "p50_ms": 0.24285,
+      "p95_ms": 0.5948
+    },
+    "controls_before": {
+      "positive": 2608,
+      "top1": 2608,
+      "top3": 2608,
+      "negative": 0,
+      "abstained": 0,
+      "p50_ms": 0.1064,
+      "p95_ms": 0.4307
+    },
+    "controls_after": {
+      "positive": 2608,
+      "top1": 2608,
+      "top3": 2608,
+      "negative": 0,
+      "abstained": 0,
+      "p50_ms": 0.0996,
+      "p95_ms": 0.2102
+    },
+    "preferences": {
+      "file.copy": null,
+      "archive.extract": null,
+      "file.size": null
+    },
+    "new_receipts": 0,
+    "installed": false
+  },
+  "repeat": {
+    "format": "kb-learning-cycle/1",
+    "report": "74a1849806236d60172e2c339462170442089d2ebf135ba0954649bc6c4d85ac",
+    "delta": "7dc952304d99ed0c8e5c5f661657f465a53a6d3ecfc361766642d19fdcfc7c2b",
+    "actions": {
+      "macos": 1166,
+      "windows": 23,
+      "web": 125
+    },
+    "changed": 0,
+    "removed": 0,
+    "with_warnings": 0,
+    "with_gaps": 1075,
+    "events": 584,
+    "historical": 0,
+    "search_changes": 10,
+    "before": {
+      "positive": 174,
+      "top1": 162,
+      "top3": 163,
+      "negative": 34,
+      "abstained": 34,
+      "p50_ms": 0.25435,
+      "p95_ms": 0.5838
+    },
+    "after": {
+      "positive": 174,
+      "top1": 174,
+      "top3": 174,
+      "negative": 34,
+      "abstained": 34,
+      "p50_ms": 0.2354,
+      "p95_ms": 0.4819
+    },
+    "controls_before": {
+      "positive": 2608,
+      "top1": 2608,
+      "top3": 2608,
+      "negative": 0,
+      "abstained": 0,
+      "p50_ms": 0.10135,
+      "p95_ms": 0.2518
+    },
+    "controls_after": {
+      "positive": 2608,
+      "top1": 2608,
+      "top3": 2608,
+      "negative": 0,
+      "abstained": 0,
+      "p50_ms": 0.10035,
+      "p95_ms": 0.2235
+    },
+    "preferences": {
+      "file.copy": null,
+      "archive.extract": null,
+      "file.size": null
+    },
+    "new_receipts": 0,
+    "installed": false
+  },
+  "changes": {
+    "format": "kb-discovery-delta/1",
+    "changes": {
+      "macos.com.apple.finder/get.file.physical-size": {
+        "binding": "e6eaf965ece3d036c3c49982fb3dffcb6573fb50edcf351eb1a84652167580db",
+        "terms": [
+          "Plattenbelegung",
+          "allocated bytes"
+        ],
+        "warnings": []
+      },
+      "macos.com.apple.finder/get.file.size": {
+        "binding": "ae6dd980a93f8c85917f19ce0ff71cfe052eac205be8788aef1c1ca9465dc226",
+        "terms": [
+          "logical length"
+        ],
+        "warnings": []
+      },
+      "macos.com.apple.notes.text/attachments": {
+        "binding": "c9c50bd29aa0ef41398fda3ac70df72728aea11654abc17de575323e52f58f99",
+        "terms": [
+          "Beilagen",
+          "enclosures"
+        ],
+        "warnings": []
+      },
+      "macos.com.apple.reminders/get.reminder.allday-due-date": {
+        "binding": "a08eaee6a2aa4a0c2d4e7346abbfb292011e6ef5da57413701f12f508dc2491d",
+        "terms": [
+          "Fälligkeitstag"
+        ],
+        "warnings": []
+      },
+      "macos.com.apple.photos.photokit/album-assets": {
+        "binding": "3ae0a8f1ab8e885154918443caab222bf0d344db10c2744fd2a25534a9a88d93",
+        "terms": [
+          "Albumfotos"
+        ],
+        "warnings": []
+      },
+      "windows.microsoft.windowscalculator/math.subtract": {
+        "binding": "3b11ead484bb00b07f2444fb8a0cbc374a36fa05b7014ac6c10228c8c1c977cb",
+        "terms": [
+          "Restbetrag"
+        ],
+        "warnings": []
+      },
+      "windows.microsoft.windowscalculator/math.reciprocal": {
+        "binding": "0d61628b96d8c509d749ef46c92018e8a043c995844fe1d26aa8ca486bfa8f3f",
+        "terms": [
+          "Multiplikationsinverse"
+        ],
+        "warnings": []
+      },
+      "windows.microsoft.windows.explorer/folder.list": {
+        "binding": "42ecef898e22fc25367f2eb43e66d729c9e2d8b5633ecdc9f3697bdf5236a953",
+        "terms": [
+          "Verzeichnisinhalt"
+        ],
+        "warnings": []
+      },
+      "windows.microsoft.paint/image.rotate_right": {
+        "binding": "e60a8ad821f8879ce264987acddb167ee8559b70beba264b242222ff20c2bda7",
+        "terms": [
+          "Rechtsdrehung"
+        ],
+        "warnings": []
+      },
+      "github/github.stand": {
+        "binding": "2e042cbbbea72edf3cb0fa316ee4154a1035a65742bbe24145adae7dd87f8417",
+        "terms": [
+          "Betriebsstörung"
+        ],
+        "warnings": []
+      }
+    }
+  },
+  "scenarios": {
+    "file.copy": {
+      "runs": [
+        {
+          "macos.trial.cp.file.copy": {
+            "receipt": "e3f9d07d4249ab6a7b98c623601d476b5a0c68a3e9c99d580ec39a58efb3f5ac",
+            "source": "new",
+            "cold_ms": 90.2473,
+            "p50_ms": 85.7487,
+            "p95_ms": 90.4669,
+            "max_ms": 90.4669,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.ditto.file.copy": {
+            "receipt": "4abe0e0789a0c2e52f0ae4b58cd27d15814389c02229fec49635817a799adfcd",
+            "source": "new",
+            "cold_ms": 92.3005,
+            "p50_ms": 89.2264,
+            "p95_ms": 99.4609,
+            "max_ms": 99.4609,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        },
+        {
+          "macos.trial.cp.file.copy": {
+            "receipt": "47db389c72a11f854f6e301269e12c93d828618bb04a7352fe8b73964ab643c1",
+            "source": "new",
+            "cold_ms": 86.7962,
+            "p50_ms": 82.9439,
+            "p95_ms": 88.4483,
+            "max_ms": 88.4483,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.ditto.file.copy": {
+            "receipt": "cd81cc96563df2d074d680b9bed131d7c72848acc5bc6225084885c24c494e7d",
+            "source": "new",
+            "cold_ms": 86.9559,
+            "p50_ms": 87.2092,
+            "p95_ms": 120.3716,
+            "max_ms": 120.3716,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        }
+      ],
+      "targets": {
+        "macos.trial.cp.file.copy": [
+          "macos.cp/copy-file"
+        ],
+        "macos.trial.ditto.file.copy": [
+          "macos.ditto/copy-file"
+        ]
+      },
+      "incomplete": false,
+      "contracts": {
+        "macos.trial.cp.file.copy": "ead5c17213e6929018c718d29f249b6fa8eb8aaf743187f2c00480d84d4c084e",
+        "macos.trial.ditto.file.copy": "ead5c17213e6929018c718d29f249b6fa8eb8aaf743187f2c00480d84d4c084e"
+      },
+      "preferred": null,
+      "independent_batches": 2,
+      "scope": "isolated_scenario_only",
+      "review": "repeat_comparison"
+    },
+    "archive.extract": {
+      "runs": [
+        {
+          "macos.trial.ditto.archive.extract": {
+            "receipt": "19764123a880b68e9432a78509acaa8525cab8b25757dc9fbbf9042860009b26",
+            "source": "new",
+            "cold_ms": 92.8176,
+            "p50_ms": 100.0967,
+            "p95_ms": 109.7507,
+            "max_ms": 109.7507,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.unzip.archive.extract": {
+            "receipt": "54395760a520220d9fb05dc58ce2e0e5e21d609d6d8ec68107601fa55c0744a0",
+            "source": "new",
+            "cold_ms": 99.2972,
+            "p50_ms": 94.1505,
+            "p95_ms": 101.3347,
+            "max_ms": 101.3347,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        },
+        {
+          "macos.trial.ditto.archive.extract": {
+            "receipt": "11fc9b2134a8f7ee55da6b8582718103997790c86cfafd93731b1ff7aee57d0e",
+            "source": "new",
+            "cold_ms": 101.0623,
+            "p50_ms": 100.481,
+            "p95_ms": 112.5338,
+            "max_ms": 112.5338,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.unzip.archive.extract": {
+            "receipt": "79830330b1b164b80524615a0742f8a08282e2d784e5431efec5215fee9a04e8",
+            "source": "new",
+            "cold_ms": 92.7945,
+            "p50_ms": 93.2997,
+            "p95_ms": 100.0303,
+            "max_ms": 100.0303,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        }
+      ],
+      "targets": {
+        "macos.trial.ditto.archive.extract": [
+          "macos.ditto/extract-zip"
+        ],
+        "macos.trial.unzip.archive.extract": [
+          "macos.unzip/extract-all"
+        ]
+      },
+      "incomplete": false,
+      "contracts": {
+        "macos.trial.ditto.archive.extract": "792396db8bc9811306cb9e2214ca9cd2a12d5a910e0531645c6dc6b5abdfdd6a",
+        "macos.trial.unzip.archive.extract": "792396db8bc9811306cb9e2214ca9cd2a12d5a910e0531645c6dc6b5abdfdd6a"
+      },
+      "preferred": null,
+      "independent_batches": 2,
+      "scope": "isolated_scenario_only",
+      "review": "repeat_comparison"
+    },
+    "file.size": {
+      "runs": [
+        {
+          "macos.trial.stat.file.size": {
+            "receipt": "841bd54b4349346fc22b4f1279deb0c27c9ed422f1a52fbc85f5c0011969f19a",
+            "source": "new",
+            "cold_ms": 87.3335,
+            "p50_ms": 89.3268,
+            "p95_ms": 93.781,
+            "max_ms": 93.781,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.wc.file.size": {
+            "receipt": "5ae37fc6d49ca38a992cd25c6eae8e7c02358ad9f09fea9e445b2de92a49c206",
+            "source": "new",
+            "cold_ms": 88.0255,
+            "p50_ms": 106.8009,
+            "p95_ms": 211.8714,
+            "max_ms": 211.8714,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        },
+        {
+          "macos.trial.stat.file.size": {
+            "receipt": "090fd71c4ec5fd9d3f760b6e8c07aeaaa250d6b7a67f917458d5398c5d452e87",
+            "source": "new",
+            "cold_ms": 77.5667,
+            "p50_ms": 93.1783,
+            "p95_ms": 96.775,
+            "max_ms": 96.775,
+            "warm_runs": 5,
+            "over_5s": 0
+          },
+          "macos.trial.wc.file.size": {
+            "receipt": "3ec9049ec1ab39341d98ad61812d987c1dcfec0a20e985585ec68badf380db8c",
+            "source": "new",
+            "cold_ms": 96.1275,
+            "p50_ms": 82.8057,
+            "p95_ms": 93.1188,
+            "max_ms": 93.1188,
+            "warm_runs": 5,
+            "over_5s": 0
+          }
+        }
+      ],
+      "targets": {
+        "macos.trial.stat.file.size": [
+          "macos.stat/size"
+        ],
+        "macos.trial.wc.file.size": [
+          "macos.wc/bytes"
+        ]
+      },
+      "incomplete": false,
+      "contracts": {
+        "macos.trial.stat.file.size": "e9894c8e2177ae9d3aa8bd062da3bc44b664e0f548928ebe11a85030c3a5b847",
+        "macos.trial.wc.file.size": "a9cab185eede658491fe8321a8adcd77ebd8902b996682a876975738475b5495"
+      },
+      "preferred": null,
+      "independent_batches": 2,
+      "scope": "isolated_scenario_only",
+      "review": "different_effects_or_results"
+    }
+  },
+  "open_gaps": {
+    "verification.output_semantics": 502,
+    "effect.implicit_output": 10,
+    "reference.object.lifetime": 325,
+    "result.value_type": 57,
+    "reference.item.lifetime": 68,
+    "input.value.format": 45,
+    "reference.container.lifetime": 27,
+    "input.first_name.format": 1,
+    "input.last_name.format": 1,
+    "input.label.format": 6,
+    "input.city.format": 1,
+    "input.country.format": 1,
+    "input.country_code.format": 1,
+    "input.state.format": 1,
+    "input.street.format": 1,
+    "input.zip.format": 1,
+    "input.service_name.format": 1,
+    "input.url.format": 1,
+    "input.user_identifier.format": 1,
+    "input.user_name.format": 1,
+    "input.term.format": 3,
+    "input.word.format": 1,
+    "input.value.bounds": 14,
+    "input.family.format": 1,
+    "input.font.format": 2,
+    "input.book_title.format": 1,
+    "reference.calendar.lifetime": 20,
+    "input.summary.format": 1,
+    "input.package.format": 1,
+    "metadata.read_as_state_change": 19,
+    "input.plugin.format": 9,
+    "input.parameter.format": 1,
+    "input.name.format": 30,
+    "input.path.format": 3,
+    "input.new_name.format": 2,
+    "input.position.format": 2,
+    "input.to.format": 1,
+    "input.bus.format": 5,
+    "input.level_db.format": 1,
+    "input.output.format": 1,
+    "input.source.format": 1,
+    "input.preset.format": 1,
+    "input.region.format": 3,
+    "input.start.format": 3,
+    "input.button.format": 1,
+    "input.title.format": 2,
+    "input.file_name.format": 1,
+    "input.address.format": 1,
+    "input.body.format": 3,
+    "reference.folder.lifetime": 5,
+    "reference.note.lifetime": 8,
+    "input.query.format": 2,
+    "reference.album.lifetime": 4,
+    "reference.id.lifetime": 5,
+    "reference.ids.lifetime": 2,
+    "deletion.child_disposition": 1,
+    "input.element.format": 6,
+    "input.attribute.format": 3,
+    "input.positions.format": 2,
+    "input.delimiter.format": 5,
+    "input.fields.format": 1,
+    "input.source_id.format": 2,
+    "input.pattern.format": 10,
+    "input.digest.format": 1,
+    "input.height.unit": 2,
+    "input.width.unit": 1,
+    "input.key.format": 14,
+    "effect.read_with_output": 1,
+    "input.text.format": 1,
+    "input.left.bounds": 1,
+    "input.top.bounds": 1,
+    "input.member.format": 3,
+    "input.expression.format": 1,
+    "recycle_bin.recovery_unconfirmed": 1,
+    "file.encoding_preservation": 1,
+    "input.step_parameters_not_exported": 125,
+    "surface.binding_not_exported": 68,
+    "effect.multiple_step_outcomes": 4
+  },
+  "flows": {
+    "baseline": "c9e4e20eccbc7e3efc6b90db0c8c9827d9996bc39ddab3299c5059733b5eae93",
+    "first": "7a3147f25bc5ccc50db0a1e77cd473c6c3c635cae859736e50d7073de73de5c9",
+    "web_repeat": "e6a21ae50cf1ec3157fc44b497529a721905e436b7c1999a5d7c4811a05a6489",
+    "initial_web": {
+      "cards": {
+        "n": 40,
+        "confirmed": 30,
+        "success_p50_ms": 1100.378,
+        "success_p95_ms": 1338.115,
+        "total_ms": 35162.689,
+        "total_with_setup_ms": 101907.942,
+        "quality_mean": 0.75,
+        "steps": 160,
+        "clicks": 160,
+        "failed_attempts": 10,
+        "wrong_clicks": 0,
+        "interventions": 10
+      },
+      "vision": {
+        "n": 40,
+        "confirmed": 30,
+        "success_p50_ms": 2918.823,
+        "success_p95_ms": 3743.22,
+        "total_ms": 100649.794,
+        "total_with_setup_ms": 160026.39,
+        "quality_mean": 0.75,
+        "steps": 163,
+        "clicks": 163,
+        "failed_attempts": 10,
+        "wrong_clicks": 0,
+        "interventions": 10
+      },
+      "pairs": 40,
+      "both_confirmed": 30,
+      "median_vision_over_cards": 2.64
+    },
+    "reference": {
+      "desktop": {
+        "suite": "1d7f82f784fd5530288f57d39325e2674399b8d20c6b4ab7c33108554ffa705e",
+        "measured_utc": "2026-12-30T03:02:39.382572+00:00",
+        "summary": {
+          "cards": {
+            "n": 40,
+            "confirmed": 40,
+            "success_p50_ms": 951.481,
+            "success_p95_ms": 1146.045,
+            "total_ms": 40418.303,
+            "total_with_setup_ms": 46490.484,
+            "quality_mean": 1.0,
+            "steps": 212,
+            "clicks": 212,
+            "failed_attempts": 0,
+            "wrong_clicks": 0,
+            "interventions": 0
+          },
+          "vision": {
+            "n": 40,
+            "confirmed": 32,
+            "success_p50_ms": 3030.579,
+            "success_p95_ms": 3658.589,
+            "total_ms": 108988.379,
+            "total_with_setup_ms": 113675.787,
+            "quality_mean": 0.8,
+            "steps": 180,
+            "clicks": 172,
+            "failed_attempts": 16,
+            "wrong_clicks": 0,
+            "interventions": 8
+          },
+          "pairs": 40,
+          "both_confirmed": 32,
+          "median_vision_over_cards": 3.153
+        },
+        "by_task": {
+          "poster-press": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 941.003,
+              "success_p95_ms": 972.861,
+              "total_ms": 3795.507,
+              "total_with_setup_ms": 5684.172,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2886.039,
+              "success_p95_ms": 3036.555,
+              "total_ms": 11649.304,
+              "total_with_setup_ms": 12122.685,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.068
+          },
+          "map-banner": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 950.774,
+              "success_p95_ms": 1056.376,
+              "total_ms": 3884.495,
+              "total_with_setup_ms": 4363.718,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 0,
+              "success_p50_ms": null,
+              "success_p95_ms": null,
+              "total_ms": 3333.494,
+              "total_with_setup_ms": 3794.553,
+              "quality_mean": 0.0,
+              "steps": 4,
+              "clicks": 0,
+              "failed_attempts": 8,
+              "wrong_clicks": 0,
+              "interventions": 4
+            },
+            "pairs": 4,
+            "both_confirmed": 0,
+            "median_vision_over_cards": null
+          },
+          "poster-proof": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 952.161,
+              "success_p95_ms": 1229.539,
+              "total_ms": 4066.16,
+              "total_with_setup_ms": 4530.67,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2943.311,
+              "success_p95_ms": 2972.754,
+              "total_ms": 11701.631,
+              "total_with_setup_ms": 12179.845,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.113
+          },
+          "map-card": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 937.984,
+              "success_p95_ms": 953.618,
+              "total_ms": 3756.509,
+              "total_with_setup_ms": 4216.224,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 0,
+              "success_p50_ms": null,
+              "success_p95_ms": null,
+              "total_ms": 3290.866,
+              "total_with_setup_ms": 3744.173,
+              "quality_mean": 0.0,
+              "steps": 4,
+              "clicks": 0,
+              "failed_attempts": 8,
+              "wrong_clicks": 0,
+              "interventions": 4
+            },
+            "pairs": 4,
+            "both_confirmed": 0,
+            "median_vision_over_cards": null
+          },
+          "stock-volume": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 970.372,
+              "success_p95_ms": 1043.071,
+              "total_ms": 3900.584,
+              "total_with_setup_ms": 4356.033,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2964.31,
+              "success_p95_ms": 2994.726,
+              "total_ms": 11831.414,
+              "total_with_setup_ms": 12294.941,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.062
+          },
+          "repeat-items": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 925.994,
+              "success_p95_ms": 943.146,
+              "total_ms": 3710.111,
+              "total_with_setup_ms": 4165.631,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2996.676,
+              "success_p95_ms": 3048.063,
+              "total_ms": 11992.874,
+              "total_with_setup_ms": 12488.503,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.244
+          },
+          "branch-sample": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 934.376,
+              "success_p95_ms": 943.654,
+              "total_ms": 3736.308,
+              "total_with_setup_ms": 4221.732,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3002.62,
+              "success_p95_ms": 3124.662,
+              "total_ms": 12087.561,
+              "total_with_setup_ms": 12551.926,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.235
+          },
+          "north-codes": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1125.857,
+              "success_p95_ms": 1139.32,
+              "total_ms": 4506.436,
+              "total_with_setup_ms": 4965.136,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3638.233,
+              "success_p95_ms": 3662.131,
+              "total_ms": 14529.315,
+              "total_with_setup_ms": 14995.396,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.235
+          },
+          "west-singletons": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1131.28,
+              "success_p95_ms": 1142.385,
+              "total_ms": 4522.758,
+              "total_with_setup_ms": 4983.063,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3587.709,
+              "success_p95_ms": 3595.398,
+              "total_ms": 14346.386,
+              "total_with_setup_ms": 14807.958,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.171
+          },
+          "east-reorder": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1134.315,
+              "success_p95_ms": 1148.483,
+              "total_ms": 4539.435,
+              "total_with_setup_ms": 5004.105,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3540.538,
+              "success_p95_ms": 3610.105,
+              "total_ms": 14225.534,
+              "total_with_setup_ms": 14695.807,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 3.148
+          }
+        },
+        "closed": true
+      },
+      "web": {
+        "suite": "958e554d996b42b319532ab3dc9eff010dc3b5a62ba10a71ead447ee034bce3b",
+        "measured_utc": "2026-12-30T03:09:52.874686+00:00",
+        "summary": {
+          "cards": {
+            "n": 40,
+            "confirmed": 40,
+            "success_p50_ms": 1098.74,
+            "success_p95_ms": 1323.004,
+            "total_ms": 46655.793,
+            "total_with_setup_ms": 55262.385,
+            "quality_mean": 1.0,
+            "steps": 212,
+            "clicks": 212,
+            "failed_attempts": 0,
+            "wrong_clicks": 0,
+            "interventions": 0
+          },
+          "vision": {
+            "n": 40,
+            "confirmed": 40,
+            "success_p50_ms": 2914.671,
+            "success_p95_ms": 3525.666,
+            "total_ms": 122798.933,
+            "total_with_setup_ms": 129063.738,
+            "quality_mean": 1.0,
+            "steps": 212,
+            "clicks": 212,
+            "failed_attempts": 0,
+            "wrong_clicks": 0,
+            "interventions": 0
+          },
+          "pairs": 40,
+          "both_confirmed": 40,
+          "median_vision_over_cards": 2.642
+        },
+        "by_task": {
+          "ad-draft": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1324.104,
+              "success_p95_ms": 1334.93,
+              "total_ms": 5301.903,
+              "total_with_setup_ms": 8227.322,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3530.097,
+              "success_p95_ms": 3744.303,
+              "total_ms": 14303.542,
+              "total_with_setup_ms": 14933.804,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.669
+          },
+          "hold-piano": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1092.908,
+              "success_p95_ms": 1095.054,
+              "total_ms": 4372.519,
+              "total_with_setup_ms": 5000.748,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2895.722,
+              "success_p95_ms": 3019.12,
+              "total_ms": 11663.021,
+              "total_with_setup_ms": 12290.123,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.648
+          },
+          "bike-discount": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1095.03,
+              "success_p95_ms": 1098.044,
+              "total_ms": 4381.421,
+              "total_with_setup_ms": 5005.249,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2903.147,
+              "success_p95_ms": 2919.617,
+              "total_ms": 11614.406,
+              "total_with_setup_ms": 12241.224,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.654
+          },
+          "buyer-reply": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1097.798,
+              "success_p95_ms": 1098.987,
+              "total_ms": 4385.931,
+              "total_with_setup_ms": 5027.064,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2914.653,
+              "success_p95_ms": 2932.262,
+              "total_ms": 11673.476,
+              "total_with_setup_ms": 12301.081,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.662
+          },
+          "camera-list": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1316.628,
+              "success_p95_ms": 1323.004,
+              "total_ms": 5265.975,
+              "total_with_setup_ms": 5901.828,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3385.169,
+              "success_p95_ms": 3417.936,
+              "total_ms": 13566.406,
+              "total_with_setup_ms": 14191.113,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.575
+          },
+          "practice-bid": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1095.386,
+              "success_p95_ms": 1098.41,
+              "total_ms": 4383.169,
+              "total_with_setup_ms": 5009.823,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2879.394,
+              "success_p95_ms": 2915.491,
+              "total_ms": 11493.202,
+              "total_with_setup_ms": 12118.026,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.629
+          },
+          "issue-draft": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1107.139,
+              "success_p95_ms": 1155.475,
+              "total_ms": 4470.794,
+              "total_with_setup_ms": 5104.792,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2872.716,
+              "success_p95_ms": 2971.39,
+              "total_ms": 11580.312,
+              "total_with_setup_ms": 12204.765,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.602
+          },
+          "review-queue": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1314.952,
+              "success_p95_ms": 1321.387,
+              "total_ms": 5259.119,
+              "total_with_setup_ms": 5888.235,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 3462.04,
+              "success_p95_ms": 3525.666,
+              "total_ms": 13856.948,
+              "total_with_setup_ms": 14481.833,
+              "quality_mean": 1.0,
+              "steps": 24,
+              "clicks": 24,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.636
+          },
+          "token-budget": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1098.695,
+              "success_p95_ms": 1148.497,
+              "total_ms": 4438.327,
+              "total_with_setup_ms": 5074.692,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2911.108,
+              "success_p95_ms": 2962.056,
+              "total_ms": 11660.615,
+              "total_with_setup_ms": 12285.843,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.632
+          },
+          "laptop-quote": {
+            "cards": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 1095.651,
+              "success_p95_ms": 1113.264,
+              "total_ms": 4396.635,
+              "total_with_setup_ms": 5022.632,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "vision": {
+              "n": 4,
+              "confirmed": 4,
+              "success_p50_ms": 2842.961,
+              "success_p95_ms": 2878.702,
+              "total_ms": 11387.005,
+              "total_with_setup_ms": 12015.926,
+              "quality_mean": 1.0,
+              "steps": 20,
+              "clicks": 20,
+              "failed_attempts": 0,
+              "wrong_clicks": 0,
+              "interventions": 0
+            },
+            "pairs": 4,
+            "both_confirmed": 4,
+            "median_vision_over_cards": 2.584
+          }
+        },
+        "closed": true
+      }
+    }
+  }
+}

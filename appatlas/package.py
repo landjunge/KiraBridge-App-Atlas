@@ -66,6 +66,22 @@ def load(data):
             "sha256": schema.digest(data)}
 
 
+def split_versions(items):
+    """Partition packages or search entries by manifest version, independent of file order."""
+    versions = {}
+    for item in items:
+        card = item["card"]
+        group = versions.setdefault(card["id"], {})
+        schema.need(card["version"] not in group, "duplicate card version")
+        group[card["version"]] = item
+    active, older = [], []
+    for group in versions.values():
+        latest = max(group)
+        active.append(group[latest])
+        older.extend(group[v] for v in sorted(group) if v != latest)
+    return active, older
+
+
 def read(path):
     path = Path(path)
     if path.stat().st_size > MAX_TOTAL:

@@ -1,0 +1,178 @@
+[
+  {
+    "platform": "macos",
+    "app": "Finder",
+    "query": "Wie groß ist die Dateilänge?",
+    "expected": [
+      "macos.com.apple.finder/get.file.size"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Finder",
+    "query": "Plattenbelegung einer Datei",
+    "expected": [
+      "macos.com.apple.finder/get.file.physical-size"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Finder",
+    "query": "What is the logical length of the file?",
+    "expected": [
+      "macos.com.apple.finder/get.file.size"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Finder",
+    "query": "Show allocated bytes",
+    "expected": [
+      "macos.com.apple.finder/get.file.physical-size"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Notizen",
+    "query": "Welche Beilagen hat die Notiz?",
+    "expected": [
+      "macos.com.apple.notes.text/attachments"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Notes",
+    "query": "List enclosures",
+    "expected": [
+      "macos.com.apple.notes.text/attachments"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Erinnerungen",
+    "query": "Wann ist der Fälligkeitstag?",
+    "expected": [
+      "macos.com.apple.reminders/get.reminder.allday-due-date"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Logic Pro",
+    "query": "Welche Abtastfrequenz hat das Projekt?",
+    "expected": [
+      "macos.com.apple.logic10.project/sample-rate"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Logic Pro",
+    "query": "Read the sampling frequency",
+    "expected": [
+      "macos.com.apple.logic10.project/sample-rate"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Fotos",
+    "query": "Zeig mir die Albumfotos",
+    "expected": [
+      "macos.com.apple.photos.photokit/album-assets"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.WindowsCalculator",
+    "query": "Wie hoch ist der Restbetrag?",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.subtract"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.WindowsCalculator",
+    "query": "Berechne die Multiplikationsinverse",
+    "expected": [
+      "windows.microsoft.windowscalculator/math.reciprocal"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.Windows.Explorer",
+    "query": "Zeige den Verzeichnisinhalt",
+    "expected": [
+      "windows.microsoft.windows.explorer/folder.list"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.WindowsNotepad",
+    "query": "Was steht im Dateiinhalt?",
+    "expected": [
+      "windows.microsoft.windowsnotepad/file.read_text"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.Paint",
+    "query": "Bild seitenverkehrt spiegeln",
+    "expected": [
+      "windows.microsoft.paint/image.flip_horizontal"
+    ]
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.Paint",
+    "query": "Rechtsdrehung",
+    "expected": [
+      "windows.microsoft.paint/image.rotate_right"
+    ]
+  },
+  {
+    "platform": "web",
+    "app": "github",
+    "query": "Gibt es gerade eine Betriebsstörung?",
+    "expected": [
+      "github/github.stand"
+    ]
+  },
+  {
+    "platform": "web",
+    "app": "github",
+    "query": "Is there downtime?",
+    "expected": [
+      "github/github.stand"
+    ]
+  },
+  {
+    "platform": "web",
+    "app": "ebay",
+    "query": "Starte das Biettraining",
+    "expected": [
+      "ebay/ebay.uebung"
+    ]
+  },
+  {
+    "platform": "macos",
+    "app": "Finder",
+    "query": "Dateien bitte nicht löschen",
+    "expected": []
+  },
+  {
+    "platform": "windows",
+    "app": "Microsoft.WindowsCalculator",
+    "query": "Keine Zahlen addieren",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "app": "kleinanzeigen",
+    "query": "Bitte nichts vormerken",
+    "expected": []
+  },
+  {
+    "platform": "web",
+    "app": "ebay",
+    "query": "Bitte kein Biettraining starten",
+    "expected": []
+  }
+]
