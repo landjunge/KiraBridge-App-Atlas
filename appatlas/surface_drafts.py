@@ -60,7 +60,6 @@ def _website(draft, sample, sites):
     elements = []
     for meaning, symbol in state["anker"].items():
         # No guessing from row patterns or dynamic personal IDs.
-        ident(symbol, "public anchor")
         matched = site.one(symbol, sample["elements"])
         need(
             isinstance(matched, dict)
@@ -72,9 +71,13 @@ def _website(draft, sample, sites):
             ),
             "anchor not uniquely reachable",
         )
+        anchor = ident(matched["id"], "public anchor")
         old = site.one(symbol, current["elemente"]) if current else None
+        if anchor != symbol:
+            # A wildcard is a selector, not permission to copy a private row/value.
+            need(isinstance(old, dict) and old["id"] == anchor, "unreviewed public anchor")
         if not current:
-            need(symbol.startswith(matched["art"] + "."), "new anchor has wrong role")
+            need(anchor.startswith(matched["art"] + "."), "new anchor has wrong role")
         need(not isinstance(old, dict) or old["art"] == matched["art"], "anchor role changed")
         # A new control cannot silently bypass a previously required approval.
         protected = (
@@ -82,7 +85,7 @@ def _website(draft, sample, sites):
             or old["wirkung"] == "freigabe"
             or matched.get("wirkung") != "bedienen"
         )
-        elements.append(_element(matched, symbol, meaning, protected=protected))
+        elements.append(_element(matched, anchor, meaning, protected=protected))
     need(not site.inspect(state, elements)["fehler"], "ambiguous map areas")
     return {
         "id": state["karte"],

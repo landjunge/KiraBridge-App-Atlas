@@ -396,6 +396,49 @@ class SurfaceCandidates(unittest.TestCase):
         with self.assertRaises(CardError):
             sd.prepare({**draft, "known_surfaces": []}, sample, self.sites, {})
 
+    def test_form_anchor_patterns_resolve_to_one_known_public_id(self):
+        from appatlas import site
+        from appatlas import surface_drafts as sd
+
+        loaded = site.load("kleinanzeigen", self.sites)
+        state = next(s for s in loaded["site"]["zustaende"] if s["id"] == "anzeige-formular")
+        old = loaded["karten"][state["karte"]]
+        draft = {
+            **self.shared,
+            "platform": "web",
+            "target": "kleinanzeigen/anzeige.ausfuellen",
+            "step": "anzeige.ausfuellen",
+            "known_surfaces": [digest(old)],
+        }
+        elements = [
+            dict(site.one(pattern, old["elemente"]), frei=True, im_bild=True, bedienbar=True)
+            for pattern in state["anker"].values()
+        ]
+        # The saved page extends below the fold. Model a fully visible, tall viewport.
+        for i, element in enumerate(elements):
+            element["relativ"] = [0.1, 0.02 + i * 0.06, 0.2, 0.04]
+        sample = dict(
+            self.shared,
+            direct_available=False,
+            state=state["id"],
+            host=loaded["site"]["host"],
+            view=self.view,
+            before=ENV,
+            after=ENV,
+            hit_test=True,
+            elements=elements,
+        )
+        result = sd.prepare(draft, sample, self.sites, {})
+        self.assertEqual([e["id"] for e in result["elemente"]], [e["id"] for e in elements])
+        title = site.one("feld.titel*", elements)
+        for invalid in (
+            elements + [title],
+            [dict(e, id="feld.titel-private") if e is title else e for e in elements],
+            [e for e in elements if e is not title],
+        ):
+            with self.assertRaises(CardError):
+                sd.prepare(draft, dict(sample, elements=invalid), self.sites, {})
+
     def test_targeted_desktop_map_needs_stable_window_and_scale(self):
         from test_window_service import APP, EXPECTED, OBS, SERVICE
 
