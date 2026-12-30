@@ -186,13 +186,23 @@ def strip(number, name, control, value, apply=False, project=None, plugin=None):
     if element is None:
         raise LogicError("control_missing")
     read = (lambda: attr(element, "AXValue")) if slider else (lambda: live.switched(element))
+    if control == "mute":
+        names = [label(s) for s in strips]
+
+        def read():
+            state = live.tracks(project)
+            header = live._matching_header(state["tracks"], names, number, name)
+            if state["dialogs"] or not header or type(header["mute"]) is not bool:
+                raise LogicError("mute_header_unconfirmed")
+            return header["mute"]
+
     wanted_value = float(value) if slider else bool(int(value))
     result = {"strip": number, "name": name, "control": control, "before": read(),
               "wanted": wanted_value, "applied": bool(apply)}
     if apply:
         if slider:
             move(element, wanted_value)
-        elif read() != wanted_value:
+        elif result["before"] != wanted_value:
             _press(element)
         time.sleep(0.3)
         result["after"] = read()
