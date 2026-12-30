@@ -4,6 +4,8 @@
 
 On 30 December 2026, Kira used the installed KiraBridge through the Model Context Protocol (MCP) to operate two applications and two websites. Codex received the same assignments and used native Computer Use (CUA) with screenshots, mouse and keyboard. **Both produced the archive copy and the requested main note text. Only the card run ended with the main note in the target folder.** Neither website had two matching complete runs.
 
+![RC114 comparison: Finder and eBay.](times-rc114.en.svg)
+
 ## RC114 follow-up: Finder in 7.274 seconds
 
 On 30 December 2026, the same Finder assignment was repeated alone on the Intel Mac (KiraBridge 0.8.0rc114, build `c50a66659414620eff52fb2a37eada74fb6908fb`). All 37 calls covering 33 distinct functions passed through the ChatGPT tunnel in **one** MCP batch.
@@ -17,6 +19,12 @@ On 30 December 2026, the same Finder assignment was repeated alone on the Intel 
 | **RC114, Finder alone** | **7.274 s** |
 
 **37/37 successful, 37/37 feedback records stored, no interruption.** The original and final Markdown archive copy are byte-identical (38 bytes, SHA-256 `2579007d80a06ca2b0a70459511b0a04a183282f2f68d7747a3cbf27db75adb4`). Compared with the documented CUA lower bound, that is at least **28.93× as fast, or 96.54% less elapsed time** (203.136 s). The 7.274 s covers the entire batch call including the tunnel; setup and additional independent file readback are separate. CUA received the same Finder assignment, but two numeric labels, a separate URL and the exact byte comparison remained unverified in that run. The original table and chart below are retained as historical measurements.
+
+## RC114 follow-up: eBay
+
+The documented eBay sequence was repeated on the same Mac through installed KiraBridge (RC114): **20.655 s**, 9/9 successful card calls, 9/9 feedback records stored, mock auction stopped. Compared with the earlier CUA run of 281.998 s (including browser switching), that is **13.65× as fast, or 92.68% less elapsed time**. This compares elapsed times, not identical outcomes: the CUA run did not complete the mock auction. No real auction, message or purchase.
+
+The new chart includes Finder and eBay only; Kleinanzeigen is deliberately omitted because the CUA comparison was not completed. The original chart and timings below are retained as history.
 
 ![Elapsed times on macOS with different outcomes. The table below lists the values.](times.en.svg)
 
