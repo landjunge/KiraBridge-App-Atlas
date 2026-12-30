@@ -1,0 +1,1262 @@
+{
+ "stand": "2026-12-25",
+ "host": "macOS 15.7.4 (24G517), x86_64, de",
+ "kirabridge": "0.8.0rc96 (402e498c)",
+ "method": "read only: installed card packages, their receipts, status calculation, app catalog; nothing executed",
+ "app_cards": [
+  {
+   "card": "macos.com.apple.addressbook",
+   "app": "Contacts",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 120,
+   "read": 64,
+   "write": 50,
+   "destructive": 6,
+   "status": {
+    "tested_once": 120
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 42,
+   "max_p95_ms": 797
+  },
+  {
+   "card": "macos.com.apple.dt.xcode",
+   "app": "Xcode",
+   "card_version": 2,
+   "format": "kb-appcard/2",
+   "actions": 5,
+   "read": 5,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "tested_once": 5
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 44,
+   "max_p95_ms": 258
+  },
+  {
+   "card": "macos.com.apple.finder",
+   "app": "Finder",
+   "card_version": 1,
+   "format": "kb-appcard/1",
+   "actions": 33,
+   "read": 21,
+   "write": 12,
+   "destructive": 0,
+   "status": {
+    "carried": 33
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 273,
+   "max_p95_ms": 729
+  },
+  {
+   "card": "macos.com.apple.ical",
+   "app": "Calendar",
+   "card_version": 2,
+   "format": "kb-appcard/2",
+   "actions": 28,
+   "read": 15,
+   "write": 11,
+   "destructive": 2,
+   "status": {
+    "carried": 25,
+    "tested_once": 3
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 1834,
+   "max_p95_ms": 9744
+  },
+  {
+   "card": "macos.com.apple.imageevents",
+   "app": "Image Events",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 8,
+   "read": 8,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "carried": 8
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 324,
+   "max_p95_ms": 721
+  },
+  {
+   "card": "macos.com.apple.logic10.project",
+   "app": "Logic Pro (Projektdateien)",
+   "card_version": 2,
+   "format": "kb-appcard/2",
+   "actions": 7,
+   "read": 7,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "tested_once": 7
+   },
+   "routes": [
+    "adapter"
+   ],
+   "median_p95_ms": 0,
+   "max_p95_ms": 1
+  },
+  {
+   "card": "macos.com.apple.mail",
+   "app": "Mail",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 12,
+   "read": 8,
+   "write": 3,
+   "destructive": 1,
+   "status": {
+    "tested_once": 12
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 21,
+   "max_p95_ms": 72
+  },
+  {
+   "card": "macos.com.apple.music",
+   "app": "Music",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 57,
+   "read": 35,
+   "write": 19,
+   "destructive": 3,
+   "status": {
+    "tested_once": 57
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 14,
+   "max_p95_ms": 111
+  },
+  {
+   "card": "macos.com.apple.notes",
+   "app": "Notes",
+   "card_version": 1,
+   "format": "kb-appcard/1",
+   "actions": 20,
+   "read": 13,
+   "write": 5,
+   "destructive": 2,
+   "status": {
+    "carried": 20
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 429,
+   "max_p95_ms": 1486
+  },
+  {
+   "card": "macos.com.apple.photos",
+   "app": "Photos",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 12,
+   "read": 6,
+   "write": 4,
+   "destructive": 2,
+   "status": {
+    "tested_once": 12
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 52,
+   "max_p95_ms": 140
+  },
+  {
+   "card": "macos.com.apple.photos.photokit",
+   "app": "Fotos (PhotoKit)",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 12,
+   "read": 3,
+   "write": 6,
+   "destructive": 3,
+   "status": {
+    "tested_once": 12
+   },
+   "routes": [
+    "adapter"
+   ],
+   "median_p95_ms": 625,
+   "max_p95_ms": 343621
+  },
+  {
+   "card": "macos.com.apple.quicktimeplayerx",
+   "app": "QuickTime Player",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 4,
+   "read": 4,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "carried": 4
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 1263,
+   "max_p95_ms": 1966
+  },
+  {
+   "card": "macos.com.apple.reminders",
+   "app": "Reminders",
+   "card_version": 1,
+   "format": "kb-appcard/1",
+   "actions": 36,
+   "read": 19,
+   "write": 15,
+   "destructive": 2,
+   "status": {
+    "carried": 36
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 807,
+   "max_p95_ms": 9475
+  },
+  {
+   "card": "macos.com.apple.safari",
+   "app": "Safari",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 7,
+   "read": 6,
+   "write": 1,
+   "destructive": 0,
+   "status": {
+    "tested_once": 7
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 29,
+   "max_p95_ms": 114
+  },
+  {
+   "card": "macos.com.apple.shortcuts",
+   "app": "Shortcuts",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 4,
+   "read": 1,
+   "write": 2,
+   "destructive": 1,
+   "status": {
+    "tested_once": 4
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 22,
+   "max_p95_ms": 25
+  },
+  {
+   "card": "macos.com.apple.systemevents",
+   "app": "System Events",
+   "card_version": 1,
+   "format": "kb-appcard/1",
+   "actions": 177,
+   "read": 146,
+   "write": 28,
+   "destructive": 3,
+   "status": {
+    "carried": 177
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 371,
+   "max_p95_ms": 2175
+  },
+  {
+   "card": "macos.com.apple.systempreferences",
+   "app": "System Settings",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 2,
+   "read": 2,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "tested_once": 2
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 22,
+   "max_p95_ms": 22
+  },
+  {
+   "card": "macos.com.apple.terminal",
+   "app": "Terminal",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 5,
+   "read": 5,
+   "write": 0,
+   "destructive": 0,
+   "status": {
+    "carried": 5
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 13,
+   "max_p95_ms": 14
+  },
+  {
+   "card": "macos.com.apple.textedit",
+   "app": "TextEdit",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 6,
+   "read": 5,
+   "write": 1,
+   "destructive": 0,
+   "status": {
+    "tested_once": 6
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 16,
+   "max_p95_ms": 18
+  },
+  {
+   "card": "macos.com.apple.tv",
+   "app": "TV",
+   "card_version": 1,
+   "format": "kb-appcard/2",
+   "actions": 24,
+   "read": 15,
+   "write": 7,
+   "destructive": 2,
+   "status": {
+    "tested_once": 24
+   },
+   "routes": [
+    "apple_event"
+   ],
+   "median_p95_ms": 18,
+   "max_p95_ms": 290
+  }
+ ],
+ "tool_cards": {
+  "cards": 36,
+  "actions": 322,
+  "status": {
+   "reported": 269,
+   "tested_once": 53
+  }
+ },
+ "apps_without_installed_card": [
+  {
+   "bundle": "com.apple.AccessibilityInspector",
+   "name": "Accessibility Inspector",
+   "version": "5.0",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.airport.airportutility",
+   "name": "AirPort-Dienstprogramm",
+   "version": "6.3.9",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.stocks",
+   "name": "Aktien",
+   "version": "7.4",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.ActivityMonitor",
+   "name": "Aktivitätsanzeige",
+   "version": "10.14",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1,
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.AppStore",
+   "name": "App Store",
+   "version": "3.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1,
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.DiagnosticsModeAssistant",
+   "name": "Apple Diagnose",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Diagnosemodus würde den Gerätezustand verändern."
+  },
+  {
+   "bundle": "com.apple.archiveutility",
+   "name": "Archivierungsprogramm",
+   "version": "10.15",
+   "next": "pr11",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.audio.AudioMIDISetup",
+   "name": "Audio-MIDI-Setup",
+   "version": "3.6",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Automator",
+   "name": "Automator",
+   "version": "2.10",
+   "next": "none",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.AVB-Audio-Configuration",
+   "name": "AVB-Konfiguration",
+   "version": "1320.3",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Batteries",
+   "name": "Batterien",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine isolierte synthetische Batteriequelle verfügbar."
+  },
+  {
+   "bundle": "com.apple.screenshot.launcher",
+   "name": "Bildschirmfoto",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Bildschirmaufnahme könnte private Fenster einbeziehen."
+  },
+  {
+   "bundle": "com.apple.ScreenTimeWidgetApplication",
+   "name": "Bildschirmzeit",
+   "version": "3.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Bildschirmzeit erfordert private Nutzungsdaten."
+  },
+  {
+   "bundle": "com.apple.ScreenSharing",
+   "name": "Bildschirmfreigabe",
+   "version": "5.3",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.BluetoothSetupAssistant",
+   "name": "Bluetooth-Assistent",
+   "version": "9.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine isolierte Gegenstelle für das Koppeln."
+  },
+  {
+   "bundle": "com.apple.BluetoothFileExchange",
+   "name": "Bluetooth-Datenaustausch",
+   "version": "9.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.bootcampassistant",
+   "name": "Boot Camp-Assistent",
+   "version": "6.1.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.iBooksX",
+   "name": "Bücher",
+   "version": "7.6",
+   "next": "pr11-draft",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.ColorSyncUtility",
+   "name": "ColorSync-Dienstprogramm",
+   "version": "12.1.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.CreateML",
+   "name": "Create ML",
+   "version": "6.0 Beta",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.wifi.diagnostics",
+   "name": "Diagnose für drahtlose Umgebungen",
+   "version": "11.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.ExpansionSlotUtility",
+   "name": "Dienstprogramm für Erweiterungssteckplätze",
+   "version": "2.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine Testhardware für die Steckplatzbelegung."
+  },
+  {
+   "bundle": "com.apple.DigitalColorMeter",
+   "name": "Digital Color Meter",
+   "version": "5.26",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Image_Capture",
+   "name": "Digitale Bilder",
+   "version": "8.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.printcenter",
+   "name": "Druckzentrale",
+   "version": "1.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.DVDPlayer",
+   "name": "DVD-Player",
+   "version": "6.0",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.EnhancedLogging",
+   "name": "Erweiterte Protokollierung",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Diagnoseprotokolle würden Systemdaten erfassen."
+  },
+  {
+   "bundle": "com.apple.FaceTime",
+   "name": "FaceTime",
+   "version": "36",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.PeopleMessageService",
+   "name": "Family Request",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Familienanfragen erfordern persönliche Konten."
+  },
+  {
+   "bundle": "com.apple.appleseed.FeedbackAssistant",
+   "name": "Feedback-Assistent",
+   "version": "5.1",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.DiskUtility",
+   "name": "Festplattendienstprogramm",
+   "version": "22.7",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.FileMerge",
+   "name": "FileMerge",
+   "version": "2.11",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.freeform",
+   "name": "Freeform",
+   "version": "3.5",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.garageband10",
+   "name": "GarageBand",
+   "version": "10.4.13",
+   "next": "none",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.PairedDevices",
+   "name": "Gekoppelte Geräte",
+   "version": "6.8.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Die Geräteliste würde private Kopplungen zeigen."
+  },
+  {
+   "bundle": "com.apple.grapher",
+   "name": "Grapher",
+   "version": "2.7",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Home",
+   "name": "Home",
+   "version": "9.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.iMovieApp",
+   "name": "iMovie",
+   "version": "10.4.4",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.installer",
+   "name": "Installationsprogramm",
+   "version": "6.2.0",
+   "next": "pr11",
+   "catalog_evidence": {},
+   "catalog_blocker": "Kein Paketlauf oder Eingriff in die Installation freigegeben."
+  },
+  {
+   "bundle": "com.apple.dt.Instruments",
+   "name": "Instruments",
+   "version": "16.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.IPAInstaller",
+   "name": "iOS-App-Installationsprogramm",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Kein isoliertes Testgerät für eine App-Installation."
+  },
+  {
+   "bundle": "com.apple.ScreenContinuity",
+   "name": "iPhone-Synchronisierung",
+   "version": "1.3",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine getrennte Testumgebung für die iPhone-Spiegelung."
+  },
+  {
+   "bundle": "com.apple.iPhoto",
+   "name": "iPhoto",
+   "version": "9.6.1",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Maps",
+   "name": "Karten",
+   "version": "3.0",
+   "next": "pr11-draft",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Console",
+   "name": "Konsole",
+   "version": "1.1",
+   "next": "none",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.launchpad.launcher",
+   "name": "Launchpad",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Starter ohne isolierten Katalog. Private Anordnung ausgeklammert."
+  },
+  {
+   "bundle": "com.apple.Dictionary",
+   "name": "Lexikon",
+   "version": "2.3.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.EraseAssistant",
+   "name": "Löschassistent",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Löschassistent ohne sicheren Testmodus."
+  },
+  {
+   "bundle": "com.apple.MediaMLPluginApp",
+   "name": "MediaMLPluginApp",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Kein eigenständiges, überprüfbares Bedienziel im Plug-in."
+  },
+  {
+   "bundle": "com.apple.MigrateAssistant",
+   "name": "Migrationsassistent",
+   "version": "15.7",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine isolierten Testkonten für eine Migration."
+  },
+  {
+   "bundle": "com.apple.exposelauncher",
+   "name": "Mission Control",
+   "version": "1.2",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.musicrecognition.mac",
+   "name": "Musikerkennung",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Erkennung würde Audiozugriff oder einen Onlinedienst benötigen."
+  },
+  {
+   "bundle": "com.apple.MobileSMS",
+   "name": "Nachrichten",
+   "version": "14.0",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.news",
+   "name": "News",
+   "version": "10.5",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Stickies",
+   "name": "Notizzettel",
+   "version": "10.3",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.FolderActionsSetup",
+   "name": "Ordneraktionen konfigurieren",
+   "version": "1.2",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Passwords",
+   "name": "Passwörter",
+   "version": "1.6",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.PhotoBooth",
+   "name": "Photo Booth",
+   "version": "13.1",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.GenerativePlaygroundApp",
+   "name": "Playground",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.podcasts",
+   "name": "Podcasts",
+   "version": "1.1.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.displaycalibrator",
+   "name": "Pro Display-Kalibrierung",
+   "version": "",
+   "next": "none",
+   "catalog_evidence": {
+    "blocked": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.rcd",
+   "name": "rcd",
+   "version": "362",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Mediensteuerung kann fremde Wiedergabesitzungen beeinflussen."
+  },
+  {
+   "bundle": "com.apple.RealityComposerPro",
+   "name": "Reality Composer Pro",
+   "version": "2.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.calculator",
+   "name": "Rechner",
+   "version": "11.0",
+   "next": "pr11-draft",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.RemoteDesktop",
+   "name": "Remote Desktop",
+   "version": "3.10",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.OAHSoftwareUpdateApp",
+   "name": "Rosetta 2 Updater",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Rosetta-Aktualisierung würde Software installieren."
+  },
+  {
+   "bundle": "com.apple.Chess",
+   "name": "Schach",
+   "version": "3.18",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.keychainaccess",
+   "name": "Schlüsselbundverwaltung",
+   "version": "11.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.DeskCam",
+   "name": "Schreibtischansicht",
+   "version": "2.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.FontBook",
+   "name": "Schriftsammlung",
+   "version": "11.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.ShortcutsActions",
+   "name": "ShortcutsActions",
+   "version": "",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Hintergrunddienst ohne eigenes Bedienfenster."
+  },
+  {
+   "bundle": "com.apple.iphonesimulator",
+   "name": "Simulator",
+   "version": "16.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.siri.launcher",
+   "name": "Siri",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Kein isolierter Sprach- und Kontokontext."
+  },
+  {
+   "bundle": "com.apple.ScriptEditor2",
+   "name": "Skripteditor",
+   "version": "2.11",
+   "next": "none",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Language-Chooser",
+   "name": "Sprachauswahl",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Sprachwechsel würde die reale Umgebung verändern."
+  },
+  {
+   "bundle": "com.apple.VoiceMemos",
+   "name": "Sprachmemos",
+   "version": "3.1",
+   "next": "pr11-draft",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.PlaygroundsMac",
+   "name": "Swift Playground",
+   "version": "4.7",
+   "next": "none",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.SetupAssistant",
+   "name": "Systemassistent",
+   "version": "10.10",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine isolierte Erstkonfiguration."
+  },
+  {
+   "bundle": "com.apple.SystemProfiler",
+   "name": "Systeminformationen",
+   "version": "11.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "adapter": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.TestFlight",
+   "name": "TestFlight",
+   "version": "3.8.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Ticket-Viewer",
+   "name": "Ticket-Viewer",
+   "version": "4.1",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.backup.launcher",
+   "name": "Time Machine",
+   "version": "1.3",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.helpviewer",
+   "name": "Tipps",
+   "version": "15.7",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.clock",
+   "name": "Uhr",
+   "version": "1.1",
+   "next": "pr11-draft",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.UserNotificationCenter",
+   "name": "UserNotificationCenter",
+   "version": "82",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Keine Trennung von privaten Benachrichtigungen."
+  },
+  {
+   "bundle": "com.apple.DirectoryUtility",
+   "name": "Verzeichnisdienste",
+   "version": "6.4",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.VoiceOverUtility",
+   "name": "VoiceOver-Dienstprogramm",
+   "version": "10",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.Preview",
+   "name": "Vorschau",
+   "version": "11.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "adapter": 1,
+    "live": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.weather",
+   "name": "Wetter",
+   "version": "5.1",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.widgetkit.simulator",
+   "name": "WidgetKit Simulator",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.findmy",
+   "name": "Wo ist?",
+   "version": "4.0",
+   "next": "none",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.CertificateAssistant",
+   "name": "Zertifikatsassistent",
+   "version": "5.0",
+   "next": "pr11",
+   "catalog_evidence": {
+    "resources": 1
+   },
+   "catalog_blocker": ""
+  },
+  {
+   "bundle": "com.apple.AboutThisMacLauncher",
+   "name": "Über diesen Mac",
+   "version": "1.0",
+   "next": "none",
+   "catalog_evidence": {},
+   "catalog_blocker": "Starter öffnet reale Gerätedaten. Info-Feld separat geprüft."
+  }
+ ]
+}
