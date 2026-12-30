@@ -193,6 +193,22 @@ class Changes(unittest.TestCase):
                              basis="response")
         self.assertEqual(site.standing(loaded["site"], function, [shape])["stufe"], "entwurf")
 
+    def test_web_revision_and_display_changes_recheck_only_dependent_flows(self):
+        loaded = site.load("kleinanzeigen")
+        before = survey.web_report(loaded)
+        expected = {"state/start"} | {"flow/" + f["id"] for f in loaded["site"]["funktionen"]
+                                      if "start" in f["zustaende"]}
+        self.assertGreater(len(expected), 1)
+        mask = loaded["karten"]["start"]
+        for field in ("version", "dpr", "zoom", "breite", "hoehe"):
+            with self.subTest(field=field):
+                target = mask if field == "version" else mask["darstellung"]
+                target[field] += 1
+                after = survey.web_report(loaded, before)
+                self.assertEqual(set(after["recheck"]), expected)
+                self.assertEqual(survey.web_report(loaded, after)["recheck"], [])
+                before = after
+
     def test_real_archives_and_bridge_metadata_do_not_become_new_trials(self):
         path = next((ROOT / "dist/windows").glob("*explorer*.kbcard"))
         bridge = survey.bridge_index({"results": [{"card_id": "windows.microsoft.windows.explorer",

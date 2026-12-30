@@ -16,6 +16,13 @@ Karten-ID. Unter `history` bleiben ältere Versionen mit ihrer Prüfsumme und
 Belegzahl sichtbar. Ein späterer Fehlschlag oder ungewisser Ausgang entkräftet
 einen älteren Erfolg für denselben Weg in derselben Umgebung auch im Katalog.
 
+`robot link` behält die Suchdatei jeder Paketversion bei und bindet die Maske
+nur an die höchste Version je Karten-ID. Bei Webseiten vergleicht der Roboter
+dieselbe vollständige Maske wie der Export. Eine Änderung von Version, Zoom,
+Pixeldichte oder Abmessungen markiert den Zustand und seine abhängigen Abläufe
+zur Nachprüfung. Beim Wechsel von einem Bericht, der nur Elemente verglich,
+werden die betroffenen Masken einmalig erneut zur Prüfung vorgemerkt.
+
 **Offene Nachprüfung für Mail.** Beim Abgleich mit den App Adapters am
 30.12.2026 passten die zwölf Belege aus `macos.com.apple.mail-1.kbcard` bereits
 auf dem Ausgangsstand `308aff9` nicht zum aktuellen Ausführungspfad. Der

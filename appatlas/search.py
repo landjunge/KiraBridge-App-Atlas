@@ -728,6 +728,7 @@ def bind(entries, masks):
     """Only explicit action IDs of this app may link a stored control to a card."""
     from . import surface
 
+    active, _ = package.split_versions(entries)
     seen = set()
     for mask in masks:
         surface.validate(mask)
@@ -737,7 +738,7 @@ def bind(entries, masks):
                     "expected one version of a desktop mask")
         seen.add(key)
         lookup = {}
-        for entry in entries:
+        for entry in active:
             if entry["app"]["id"] == app:
                 for action in entry["actions"]:
                     for word in (action["id"], entry["card"]["id"] + "/" + action["id"]):

@@ -4,9 +4,10 @@ import json
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock
 
-from appatlas import schema, search, site, webbot
+from appatlas import package, schema, search, site, webbot
 from appatlas import window_service as ws
 from appatlas.schema import CardError
 
@@ -208,6 +209,25 @@ class WindowService(unittest.TestCase):
         self.assertEqual(data, json.loads((directory / "search" / name).read_bytes()))
         with self.assertRaises(CardError):
             search.bind([data], [MASK, MASK])
+
+    def test_mask_binds_only_the_latest_finder_package(self):
+        source = package.read(next((ROOT / "dist/macos").glob("macos.com.apple.finder-*.kbcard")))
+        with TemporaryDirectory() as tmp:
+            for v in (9, 10):
+                card = dict(source["card"], version=v)
+                Path(tmp, f"finder-{v}.kbcard").write_bytes(package.build(card, source["receipts"]))
+            for prefix in ("", card["id"] + "/"):
+                mask = deepcopy(MASK)
+                mask["elemente"][0]["funktion"] = prefix + "get.file.size"
+                files = search.files(tmp, ROOT / "cards", [mask])
+                self.assertEqual(len(json.loads(files["index.json"])["entries"]), 2)
+                for v in (9, 10):
+                    entry = json.loads(files[f"finder-{v}.json"])
+                    action = next(a for a in entry["actions"] if a["id"] == "get.file.size")
+                    self.assertEqual([s["anchor"] for s in action.get("surfaces", [])],
+                                     ["size"] if v == 10 else [])
+            with self.assertRaisesRegex(CardError, "duplicate card version"):
+                search.bind([entry, deepcopy(entry)], [mask])
 
     def test_existing_web_mask_single_tab_read(self):
         loaded = site.load("kleinanzeigen", ROOT / "sites")

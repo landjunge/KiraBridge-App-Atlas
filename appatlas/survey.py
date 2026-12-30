@@ -461,7 +461,7 @@ def web_report(loaded, previous=None):
             unused += [f for f in entries["functions"] if f["detail"]["anchor"] not in bound]
         rows.append({"key": "state/" + state["id"], "needs_work": bool(faults[state["id"]]),
                      "issues": faults[state["id"]], "pins": {"state": digest(state),
-                         "surface": digest(card["elemente"] if card else None)}})
+                         "surface": digest(card)}})
     for f in profile["funktionen"]:
         standing = site.standing(profile, f, loaded["belege"])
         dependencies = ["state/" + s for s in f["zustaende"]]
@@ -482,20 +482,9 @@ def web_report(loaded, previous=None):
 
 def current_packages(items):
     """Keep earlier versions visible in the audit without duplicating live route keys."""
-    versions = {}
-    for item in items:
-        card = item["card"]
-        group = versions.setdefault(card["id"], {})
-        need(card["version"] not in group, "duplicate card version")
-        group[card["version"]] = item
-    active, history = [], []
-    for group in versions.values():
-        latest = max(group)
-        active.append(group[latest])
-        for version in sorted(group.keys() - {latest}):
-            old = group[version]
-            history.append({"id": old["card"]["id"], "version": version,
-                            "sha256": old["sha256"], "receipts": len(old["receipts"])})
+    active, older = package.split_versions(items)
+    history = [{"id": old["card"]["id"], "version": old["card"]["version"],
+                "sha256": old["sha256"], "receipts": len(old["receipts"])} for old in older]
     return active, history
 
 
