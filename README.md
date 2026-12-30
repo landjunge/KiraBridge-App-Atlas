@@ -16,7 +16,7 @@ The resulting cards describe available functions and their prerequisites. KiraBr
 
 Both methods produced the archive copy and the requested note text. Only the card run moved the main note to its destination.
 
-![KiraBridge versus Codex Computer Use in seconds. Finder 86.812 versus at least 210.410. Notes 91.614 versus 395.354.](docs/benchmark-2026-12-30/times.en.svg)
+![KiraBridge RC114 vs Codex Computer Use. Finder 7.274 s vs at least 210.410 s; eBay 20.655 s vs 281.998 s.](docs/benchmark-2026-12-30/times-rc114.en.svg)
 
 On 30 December 2026 the MCP runs took **at least 58.74% less time in Finder** and **76.83% less in Notes**. These elapsed-time ratios (at least 2.42× and 4.32×) include partial results. One MCP text change lacked confirmation. Only the card run included an eBay mock auction. On Kleinanzeigen the visual run stopped at the precheck. An overall speedup would be misleading.
 
