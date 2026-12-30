@@ -1,6 +1,6 @@
 # Paketformat und Importschnittstelle für KiraBridge
 
-Stand: Vertrag von App Atlas. In KiraBridge ist noch kein Importer umgesetzt.
+KiraBridge kann App-Karten importieren und über unterstützte Routen ausführen. Für Apple Events nutzt es die separat installierte App-Adapters-Bibliothek. Die [Karten-Dokumentation von KiraBridge](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md) beschreibt die Voraussetzungen und Grenzen der aktuellen Laufzeit. Die folgenden Formate und Prüfregeln dokumentieren den ursprünglichen Vertrag.
 
 ## Paket `.kbcard` (`kb-appcard/1`)
 
