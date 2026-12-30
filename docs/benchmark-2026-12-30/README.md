@@ -4,6 +4,20 @@
 
 On 30 December 2026, Kira used the installed KiraBridge through the Model Context Protocol (MCP) to operate two applications and two websites. Codex received the same assignments and used native Computer Use (CUA) with screenshots, mouse and keyboard. **Both produced the archive copy and the requested main note text. Only the card run ended with the main note in the target folder.** Neither website had two matching complete runs.
 
+## RC114 follow-up: Finder in 7.274 seconds
+
+On 30 December 2026, the same Finder assignment was repeated alone on the Intel Mac (KiraBridge 0.8.0rc114, build `c50a66659414620eff52fb2a37eada74fb6908fb`). All 37 calls covering 33 distinct functions passed through the ChatGPT tunnel in **one** MCP batch.
+
+| Finder run | Elapsed time |
+| --- | ---: |
+| Original Computer Use run (lower bound) | ≥ 210.410 s |
+| Original MCP run | 86.812 s |
+| RC111, individual-call rerun | 75.837 s |
+| RC114, Finder in parallel with Notes | 26.861 s |
+| **RC114, Finder alone** | **7.274 s** |
+
+**37/37 successful, 37/37 feedback records stored, no interruption.** The original and final Markdown archive copy are byte-identical (38 bytes, SHA-256 `2579007d80a06ca2b0a70459511b0a04a183282f2f68d7747a3cbf27db75adb4`). Compared with the documented CUA lower bound, that is at least **28.93× as fast, or 96.54% less elapsed time** (203.136 s). The 7.274 s covers the entire batch call including the tunnel; setup and additional independent file readback are separate. CUA received the same Finder assignment, but two numeric labels, a separate URL and the exact byte comparison remained unverified in that run. The original table and chart below are retained as historical measurements.
+
 ![Elapsed times on macOS with different outcomes. The table below lists the values.](times.en.svg)
 
 ## Elapsed times
