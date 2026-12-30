@@ -164,3 +164,22 @@ class PersonalSessionTests(unittest.TestCase):
         self.assertFalse(result['execution_authorized'])
         self.assertIn('color', result['routes'][0])
         self.assertEqual(result['action']['effect'], 'read')
+
+    def test_workflow_keeps_exact_route_digest(self):
+        from unittest.mock import patch
+
+        ram = personal.Workspace('fixture')
+        card = copy.deepcopy(ITEM['card'])
+        action = card['actions'][0]
+        alternative = {**copy.deepcopy(action['routes'][0]), 'id': 'alternative'}
+        action['routes'].append(alternative)
+        ram.put(card)
+        step = {'id': 'one', 'card': card['id'], 'action': action['id'], 'after': [],
+                'digest': schema.action_digest(card, action, alternative),
+                'params': {'project': '/synthetic/Test.logicx'}}
+        with patch.object(ram, 'routes', return_value=[
+                {'route': action['routes'][0]['id'], 'usable_evidence': True},
+                {'route': 'alternative', 'usable_evidence': True}]):
+            plan = ram.workflow([step], {})
+        self.assertEqual(plan['steps'][0]['selected_route'], 'alternative')
+        self.assertEqual(len(plan['steps'][0]['routes']), 1)

@@ -229,13 +229,15 @@ class Workspace:
                         'duplicate step or forward dependency')
             item = self.get(step['card'])
             action = next(a for a in item['card']['actions'] if a['id'] == step['action'])
-            schema.need(step['digest'] == schema.action_digest(item['card'], action,
-                                                              action['routes'][0]),
-                        'workflow contract changed')
+            matching = {r['id'] for r in action['routes']
+                        if step['digest'] == schema.action_digest(item['card'], action, r)}
+            schema.need(matching, 'workflow contract changed')
             schema.need(set(step['params']) == set(action['params']), 'missing workflow inputs')
-            rows = self.routes(step['card'], step['action'], host)
+            rows = [r for r in self.routes(step['card'], step['action'], host)
+                    if r['route'] in matching]
             schema.need(rows and rows[0]['usable_evidence'], 'workflow requires native trial')
             plan.append({**copy.deepcopy(step), 'routes': rows,
+                         'selected_route': rows[0]['route'],
                          'effect': action['effect'], 'requires_current_target_check': True})
             seen.add(step['id'])
         return {'format': 'kb-personal-workflow/1', 'steps': plan, 'executable': False,

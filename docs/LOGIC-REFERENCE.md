@@ -87,3 +87,17 @@ sind noch nicht als bestanden belegt. Ein direkter Hilfsskriptaufruf ohne initia
 AX-Schreibsignaturen endete vor einer bestätigten UI-Wirkung mit einem Prozessfehler.
 Der anschließend gelesene Zustand zeigte keinen geöffneten Dateidialog. Nach
 Initialisierung und expliziter Audiospurbindung ließ sich der Dialog öffnen.
+
+Ein zweiter isolierter Exportversuch erreichte einen neuen Dateipfad, bestätigte
+aber keinen stabilen WAV-Abschluss. Der Prüfworker wurde gezielt über seinen
+Alarmhandler gestoppt; Logic und andere Prozesse blieben bestehen. Es entstand
+kein Erfolgsbeleg. Das Projekt war anschließend eindeutig geöffnet, Transport
+und Aufnahme standen, und kein Dialog war offen. Der nächste gezielte Lauf muss
+den temporären Exportpfad und dessen Dateiumbenennung beobachten. Dafür speichert
+der Prüfer bei einem abgebrochenen Dateiwarten die eigenen Zielpfade und vorhandenen
+WAV-Dateinamen unter `file-wait.json`. Musikdaten werden dabei nicht gelesen.
+
+Die Studio-Piano-Karte wurde danach in eine isolierte persönliche RAM-Sitzung
+importiert, mit einem Robot-Hinweis ergänzt, sofort gefunden und als persönliche
+Version 000001 exportiert. Der Status blieb `tested_once`, farblich gelb.
+Die Belege liegen unter `out/native-reference/personal-native-proof.json`.

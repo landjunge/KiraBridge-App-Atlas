@@ -50,7 +50,7 @@ class TooLong(Exception):
 
 
 def _alarm(*_):
-    raise TooLong("action took more than 10 minutes")
+    raise TooLong("native trial deadline or explicit worker stop")
 
 
 def run_operation(operation, values):
@@ -654,6 +654,22 @@ def main(project, window, plugin, out, only="", prior=""):
             positive, negative, unchanged, ms = runner(name)
         except Exception as error:  # no continuation after an uncertain edit
             traceback.print_exc(limit=-6, file=sys.stdout)
+            frames = []
+            trace = error.__traceback__
+            while trace:
+                frame = trace.tb_frame
+                if frame.f_code.co_name == "_wait_file":
+                    target_file = frame.f_locals.get("target")
+                    if isinstance(target_file, Path):
+                        # Only record paths from the explicit disposable fixture.
+                        if target_file.resolve().is_relative_to(path.parent):
+                            frames.append({"target": str(target_file),
+                                           "exists": target_file.exists(),
+                                           "files": [f.name for f in target_file.parent.iterdir()
+                                                     if f.suffix.lower() == ".wav"]})
+                trace = trace.tb_next
+            if frames:
+                logic_robot.write(out / "file-wait.json", frames)
             print("  abgebrochen:", type(error).__name__, str(error)[:120], flush=True)
             positive, negative, unchanged, ms = False, False, False, 0
         finally:
