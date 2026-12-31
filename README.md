@@ -146,7 +146,7 @@ The [card standard audit (German)](docs/CONTRACT-COVERAGE.md) covers 1,189 deskt
 | ▣ Keka | 1 | 2 | [Package](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Package](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Package](dist/macos/macos.com.apple.dictionary-2.kbcard) |
-| ▣ Logic Pro (Kurzbefehle) | 1 | 3 | [Package](dist/macos/macos.com.apple.logic10.keys-1.kbcard) |
+| ▣ Logic Pro (Kurzbefehle) | 2 | 3 | [Package](dist/macos/macos.com.apple.logic10.keys-2.kbcard) |
 | ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Package](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Package](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Package](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |
