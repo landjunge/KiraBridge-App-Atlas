@@ -227,6 +227,18 @@ class TrialWindows(unittest.TestCase):
             self.assertEqual(logic_live.strip_name("out"), "Output")
             self.assertEqual(logic_live.strip_name("bare"), "Master")
 
+    def test_undrawn_channel_is_read_from_the_inspector_or_flagged(self):
+        labels = {"far": "80 27 4", "near": "Output", "ok": "Master"}
+        names = {"far": "Output", "near": "Output", "ok": "Master"}
+        read = {"far": {"name": "Output"}, "near": {"name": "Output", "automation": "Read"},
+                "ok": {"name": "Master"}}
+        with patch.object(logic_live, "label", side_effect=labels.get), \
+                patch.object(logic_live, "strip_name", side_effect=names.get), \
+                patch.object(logic_live, "_strip", side_effect=read.get):
+            self.assertEqual(logic_live._drawn("ok", ["near"]), read["ok"])
+            self.assertEqual(logic_live._drawn("far", ["near"]), read["near"])
+            self.assertTrue(logic_live._drawn("far", [])["not_drawn"])
+
     def test_key_command_is_read_from_the_menu(self):
         from appatlas import logic_tracks
 

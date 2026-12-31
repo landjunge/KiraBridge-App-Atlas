@@ -286,17 +286,33 @@ def _strip(element, keep_elements=False):
     return strip
 
 
+def _drawn(element, inspector):
+    """One channel's reading. A channel Logic has not drawn since it added another one shows
+    placeholders for automation and routing; the inspector shows the same channel drawn."""
+    strip = _strip(element)
+    if label(element) == strip["name"]:
+        return strip
+    same = [s for s in inspector if label(s) == strip_name(s) == strip["name"]]
+    return _strip(same[0]) if len(same) == 1 else {**strip, "not_drawn": True}
+
+
 def mixer(project=None):
     app = logic()
     name, window = project_window(app, project)
     areas = [e for e in walk(window)
              if attr(e, "AXRole") == "AXLayoutArea" and label(e) == "Mixer"]
     # The inspector is a small mixer of two strips; the opened mixer has them all.
+    inspector = [s for a in areas if len(kids(a)) <= 2 for s in kids(a)
+                 if attr(s, "AXRole") == "AXLayoutItem"]
     areas = [a for a in areas if len(kids(a)) > 2]
     if not areas:
         raise LogicError("mixer_not_open")
     best = max(areas, key=lambda a: len(kids(a)))
-    strips = [_strip(s) for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
+    items = [s for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
+    names = [strip_name(s) for s in items]
+    # Two channels of one name cannot be told apart in the inspector.
+    strips = [_drawn(s, inspector if names.count(n) == 1 else [])
+              for s, n in zip(items, names)]
     # Faders follow automation and controller data: compare two readings only at one position.
     now = transport(project)
     return {"project": name, "playhead": {k: now.get(k) for k in ("bar", "beat", "playing")},
