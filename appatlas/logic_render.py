@@ -19,6 +19,7 @@ MIDI = ("Ablage", "Exportieren", "Alle MIDI-Spuren als MIDI-Datei …")
 TRACK = ("Ablage", "Exportieren", "1 Spur als Audiodatei …")
 MIX = ("Ablage", "Bouncen", "Projekt oder Abschnitt …")
 IN_PLACE = ("Ablage", "Bouncen", "Spur an gleicher Stelle …")
+GONE, EMPTY = 20, 120  # half-second polls: file missing, file without any audio
 
 
 def _is_plugin_window(window):
@@ -143,16 +144,28 @@ def _save_as(app, panel, target):
 
 def _wait_file(app, target, seconds=1800):
     """Until the file stops growing, holds all the data its header announces and no
-    progress window is left. A long export takes minutes and pauses on the way."""
-    size, still = -1, 0
+    progress window is left. A long export takes minutes and pauses on the way.
+
+    Logic drops a failed export: it creates a file without audio and moves it to the
+    Trash seconds later. A file that stays away, or stays empty, ends the wait."""
+    size, still, seen, gone = -1, 0, False, 0
     for _ in range(int(seconds / 0.5)):
         time.sleep(0.5)
         now = target.stat().st_size if target.is_file() else -1
         still = still + 1 if now == size and now > 0 else 0
         size = now
+        seen = seen or now >= 0
+        gone = gone + 1 if seen and now < 0 else 0
+        if gone >= GONE:
+            return False
         if still >= 4 and not _windows(app):
-            if target.suffix.lower() != ".wav" or _audio_facts(target).get("complete"):
+            if target.suffix.lower() != ".wav":
                 return True
+            facts = _facts(target)
+            if facts.get("complete"):
+                return True
+            if still >= EMPTY and facts.get("seconds") == 0:
+                return False
     return False
 
 
@@ -184,10 +197,19 @@ def _audio_facts(path):
                 if name == b"data" and rate:
                     # Logic writes the header first, with the final length.
                     facts["seconds"] = round(length / rate, 2)
-                    facts["complete"] = path.stat().st_size >= handle.tell() + length
+                    facts["complete"] = (length > 0
+                                         and path.stat().st_size >= handle.tell() + length)
                     break
                 handle.seek(length + (length & 1), 1)
     return facts
+
+
+def _facts(target):
+    """The audio facts, or an invalid result when Logic has taken the file away."""
+    try:
+        return _audio_facts(target)
+    except FileNotFoundError:
+        return {"valid": False, "missing": True}
 
 
 def _result(app, target, done, facts):
@@ -249,7 +271,7 @@ def export_track(project, number, track, apply=False):
         return {"folder": str(folder), "applied": True, "reached": False,
                 "dialogs": [_describe(w) for w in _windows(app)]}
     done = _wait_file(app, new[0])
-    return _result(app, new[0], done, _audio_facts(new[0]))
+    return _result(app, new[0], done, _facts(new[0]))
 
 
 def _end_bar(dialog, bar):
@@ -299,8 +321,7 @@ def bounce_project(project, name, end_bar, apply=False):
         raise live.LogicError("save_dialog_did_not_open")
     _save_as(app, panel, target)
     done = _wait_file(app, target)
-    return _result(app, target, done, _audio_facts(target) if target.is_file()
-                   else {"valid": False})
+    return _result(app, target, done, _facts(target))
 
 
 def bounce_track(project, number, track, name, apply=False):

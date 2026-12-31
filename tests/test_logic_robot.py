@@ -205,6 +205,50 @@ class TrialWindows(unittest.TestCase):
             children.return_value = ["sheet"]
             self.assertFalse(bot.windows_clear("app"))
 
+    def test_dropped_or_empty_export_ends_the_wait(self):
+        """Logic 12.2 left a WAV without audio and moved it to the Trash after 4 s."""
+        import wave
+
+        from appatlas import logic_render
+
+        def write(path, frames):
+            with wave.open(str(path), "wb") as stream:
+                stream.setparams((1, 2, 48000, 0, "NONE", "none"))
+                stream.writeframes(bytes(frames))
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(logic_render, "_windows", return_value=[]), \
+                patch("time.sleep") as sleep:
+            target = Path(tmp) / "track.wav"
+            write(target, 0)
+            self.assertFalse(logic_render._audio_facts(target)["complete"])
+            self.assertFalse(logic_render._wait_file("app", target))
+            self.assertLess(sleep.call_count, 200)
+
+            polls = []
+
+            def drop(_):
+                polls.append(1)
+                if len(polls) == 8:
+                    target.unlink()
+            sleep.side_effect = drop
+            self.assertFalse(logic_render._wait_file("app", target))
+            self.assertLess(len(polls), 40)
+            result = logic_render._result("app", target, False, logic_render._facts(target))
+            self.assertFalse(result["reached"])
+            self.assertTrue(result["file"]["missing"])
+
+            def refill(_):  # a short gap and a late start are no failure
+                polls.append(1)
+                if len(polls) == 5:
+                    target.unlink()
+                if len(polls) == 15:
+                    write(target, 96000)
+            polls.clear()
+            write(target, 0)
+            sleep.side_effect = refill
+            self.assertTrue(logic_render._wait_file("app", target))
+
     def test_no_truncated_audio_or_unexpected_folder(self):
         import wave
 

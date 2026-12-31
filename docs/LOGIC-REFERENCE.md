@@ -101,3 +101,17 @@ Die Studio-Piano-Karte wurde danach in eine isolierte persönliche RAM-Sitzung
 importiert, mit einem Robot-Hinweis ergänzt, sofort gefunden und als persönliche
 Version 000001 exportiert. Der Status blieb `tested_once`, farblich gelb.
 Die Belege liegen unter `out/native-reference/personal-native-proof.json`.
+
+## Exportabschluss, Befund vom 31.12.2026
+
+Der zweite Exportversuch wurde nicht umbenannt. Die gefundene Datei
+`Atlas Audio Test.wav` entstand am 30.12. um 22:18:04, enthielt keine Audiodaten
+und lag um 22:18:08 im Papierkorb. Der Adapter wartete danach auf den
+verschwundenen Pfad. `_wait_file` beendet das Warten jetzt nach 10 Sekunden ohne
+Datei oder nach 60 Sekunden mit leerer WAV-Datei. Eine WAV ohne Audiodaten gilt
+nicht mehr als vollständig. Warum Logic den Export verworfen hat, ist offen.
+
+Die Änderung ändert den Fingerabdruck des Adapters. Die 48 vorhandenen
+Live-Belege gelten dafür nicht mehr und müssen nativ erneuert werden. Bis dahin
+schlagen vier Belegprüfungen der Testsuite erwartungsgemäß fehl. Der Stand liegt
+deshalb getrennt auf `fix/logic-export-wait-004`.
