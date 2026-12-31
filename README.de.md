@@ -36,6 +36,8 @@ Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zei
 4. Er vergleicht Zuverlässigkeit und Dauer bei gleicher Wirkung. Ist der Vorsprung belegt, kann er einen Weg empfehlen. Alternativen und Voraussetzungen bleiben dokumentiert.
 5. Nach dem Import folgt die Abnahme über die installierte KiraBridge. Atlas merkt neue oder geänderte Funktionen zur gezielten Nachprüfung vor und erhält gültige Belege.
 
+Der [Logic-Roboter](docs/LOGIC-ROBOT.md) erstellt Kartenentwürfe aus Plug-in-Reglern und prüft sie auf einer gesonderten Projektkopie.
+
 [Atlas-Roboter](docs/ROBOT.md) · [Kartenqualität und Nachprüfung](docs/EVOLUTION.md) · [Kartenstandard](docs/CARD-STANDARD.md) · [Recherche und technische Vorgeschichte](docs/RESEARCH.md)
 
 ## Zusammenspiel mit App Adapters und KiraBridge
@@ -144,7 +146,7 @@ Das [lernende Karten-Navi](docs/EVOLUTION.md#lernendes-karten-navi) verarbeitet 
 | ▣ Keka | 1 | 2 | [Paket](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Paket](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Paket](dist/macos/macos.com.apple.dictionary-2.kbcard) |
-| ▣ Logic Pro (offenes Projekt) | 8 | 48 | [Paket](dist/macos/macos.com.apple.logic10.live-8.kbcard) |
+| ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Paket](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Paket](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Paket](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |
 | ▣ Mail | 1 | 12 | [Paket](dist/macos/macos.com.apple.mail-1.kbcard) |

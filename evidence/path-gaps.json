@@ -258,7 +258,10 @@
    "set_cycle",
    "set_playback",
    "answer_dialog",
-   "export_midi"
+   "export_midi",
+   "export_track",
+   "bounce_project",
+   "bounce_track"
   ]
  }
 }

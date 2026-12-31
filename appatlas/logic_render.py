@@ -4,8 +4,8 @@ A file is written beside the project under the given name; an existing one is re
 A dialog this module did not expect is left open and reported in `dialogs`.
 """
 
+import ctypes
 import struct
-import threading
 import time
 
 from . import logic_live as live
@@ -19,6 +19,8 @@ MIDI = ("Ablage", "Exportieren", "Alle MIDI-Spuren als MIDI-Datei …")
 TRACK = ("Ablage", "Exportieren", "1 Spur als Audiodatei …")
 MIX = ("Ablage", "Bouncen", "Projekt oder Abschnitt …")
 IN_PLACE = ("Ablage", "Bouncen", "Spur an gleicher Stelle …")
+NO_MIDI = "Keine Spuren oder Events gefunden!"
+GONE, EMPTY = 20, 120  # half-second polls: file missing, file without any audio
 
 
 def _is_plugin_window(window):
@@ -35,17 +37,25 @@ def _windows(app):
     return [w for w in found if not _is_plugin_window(w) and _buttons(w)]
 
 
+def _parts(element, limit=12):
+    """Like walk, without the rows of file lists: a full folder takes minutes to read."""
+    yield element
+    if limit and attr(element, "AXRole") not in ("AXOutline", "AXTable", "AXBrowser", "AXList"):
+        for child in kids(element):
+            yield from _parts(child, limit - 1)
+
+
 def _buttons(window):
-    return {attr(e, "AXTitle"): e for e in walk(window, limit=12)
+    return {attr(e, "AXTitle"): e for e in _parts(window)
             if attr(e, "AXRole") == "AXButton" and attr(e, "AXTitle")}
 
 
 def _identified(window):
-    return {attr(e, "AXIdentifier"): e for e in walk(window, limit=12) if attr(e, "AXIdentifier")}
+    return {attr(e, "AXIdentifier"): e for e in _parts(window) if attr(e, "AXIdentifier")}
 
 
 def _describe(window):
-    texts = [attr(e, "AXValue") for e in walk(window, limit=8)
+    texts = [attr(e, "AXValue") for e in _parts(window, 8)
              if attr(e, "AXRole") == "AXStaticText"]
     return {"title": attr(window, "AXTitle") or "",
             "texts": [t for t in texts if isinstance(t, str) and t.strip()][:30],
@@ -89,6 +99,10 @@ def _is_save_panel(window):
 
 
 def _front(app, project):
+    for _ in range(20):  # a progress window after an import closes by itself
+        if not _windows(app):
+            break
+        time.sleep(0.5)
     if _windows(app):
         raise NothingWritten("another_dialog_is_open")
     _true(app, "AXFrontmost")
@@ -107,28 +121,53 @@ def _target(app, project, name, suffix):
     return target
 
 
-def _choose_folder(panel, name):
-    """Pick the folder from the panel's location popup (it lists recent folders)."""
-    popup = _identified(panel).get("where popup")
-    if popup is None or attr(popup, "AXValue") == name:
-        return popup is not None
-    threading.Thread(target=_press, args=(popup,), daemon=True).start()
-    time.sleep(2)
-    menus = [c for c in kids(popup) if attr(c, "AXRole") == "AXMenu"]
-    if not menus:
+def _type(app, code, flags=0):
+    """One key to the file panel, which runs in its own process: only while Logic is in front."""
+    if not attr(app, "AXFrontmost"):
+        raise live.LogicError("logic_not_in_front")
+    graphics = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+    graphics.CGEventCreateKeyboardEvent.restype = ctypes.c_void_p
+    graphics.CGEventCreateKeyboardEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint16,
+                                                    ctypes.c_bool]
+    graphics.CGEventSetFlags.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    graphics.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
+    for down in (True, False):
+        event = graphics.CGEventCreateKeyboardEvent(None, code, down)
+        graphics.CGEventSetFlags(event, flags)
+        graphics.CGEventPost(0, event)
+        time.sleep(0.05)
+
+
+def _choose_folder(app, panel, folder):
+    """Go to the folder by its full path (Shift-Command-G). The location popup only lists
+    recent folders, and only by name."""
+    _type(app, 5, 0x120000)
+    field = None
+    for _ in range(20):
+        time.sleep(0.25)
+        field = _identified(panel).get("PathTextField")
+        if field is not None:
+            break
+    if field is None:
         return False
-    entries = [i for i in kids(menus[0]) if attr(i, "AXTitle") == name]
-    if entries:
-        _press(entries[0])
-    else:
-        live._ax.AXUIElementPerformAction(menus[0], _string("AXCancel"))
-    time.sleep(1.5)
-    return attr(_identified(panel).get("where popup"), "AXValue") == name
+    live._ax.AXUIElementSetAttributeValue(field, _string("AXValue"), _string(str(folder)))
+    time.sleep(0.8)
+    if attr(field, "AXValue") != str(folder):
+        _type(app, 53)
+        time.sleep(0.8)
+        return False
+    _type(app, 36)
+    for _ in range(20):
+        time.sleep(0.25)
+        parts = _identified(panel)
+        if "PathTextField" not in parts:
+            return attr(parts.get("where popup"), "AXValue") == folder.name
+    return False
 
 
 def _save_as(app, panel, target):
     """Name the file in the project's folder; the file itself is checked afterwards."""
-    if not _choose_folder(panel, target.parent.name):
+    if not _choose_folder(app, panel, target.parent):
         _press(_identified(panel)["CancelButton"])
         raise NothingWritten("save_folder_is_elsewhere")
     parts = _identified(panel)
@@ -143,16 +182,28 @@ def _save_as(app, panel, target):
 
 def _wait_file(app, target, seconds=1800):
     """Until the file stops growing, holds all the data its header announces and no
-    progress window is left. A long export takes minutes and pauses on the way."""
-    size, still = -1, 0
+    progress window is left. A long export takes minutes and pauses on the way.
+
+    Logic drops a failed export: it creates a file without audio and moves it to the
+    Trash seconds later. A file that stays away, or stays empty, ends the wait."""
+    size, still, seen, gone = -1, 0, False, 0
     for _ in range(int(seconds / 0.5)):
         time.sleep(0.5)
         now = target.stat().st_size if target.is_file() else -1
         still = still + 1 if now == size and now > 0 else 0
         size = now
+        seen = seen or now >= 0
+        gone = gone + 1 if seen and now < 0 else 0
+        if gone >= GONE:
+            return False
         if still >= 4 and not _windows(app):
-            if target.suffix.lower() != ".wav" or _audio_facts(target).get("complete"):
+            if target.suffix.lower() != ".wav":
                 return True
+            facts = _facts(target)
+            if facts.get("complete"):
+                return True
+            if still >= EMPTY and facts.get("seconds") == 0:
+                return False
     return False
 
 
@@ -184,10 +235,19 @@ def _audio_facts(path):
                 if name == b"data" and rate:
                     # Logic writes the header first, with the final length.
                     facts["seconds"] = round(length / rate, 2)
-                    facts["complete"] = path.stat().st_size >= handle.tell() + length
+                    facts["complete"] = (length > 0
+                                         and path.stat().st_size >= handle.tell() + length)
                     break
                 handle.seek(length + (length & 1), 1)
     return facts
+
+
+def _facts(target):
+    """The audio facts, or an invalid result when Logic has taken the file away."""
+    try:
+        return _audio_facts(target)
+    except FileNotFoundError:
+        return {"valid": False, "missing": True}
 
 
 def _result(app, target, done, facts):
@@ -204,13 +264,42 @@ def export_midi(project, name, apply=False):
     if not apply:
         return {"target": str(target), "applied": False}
     _front(app, project)
-    _menu(app, MIDI)
+    _menu(app, MIDI, lambda: _windows(app))
     panel = _wait_window(app, _is_save_panel)
     if panel is None:
         raise NothingWritten("save_dialog_did_not_open")
     _save_as(app, panel, target)
+    if _nothing_to_export(app):  # Logic leaves a file without any track behind
+        return {"target": str(target), "applied": True, "reached": False,
+                "reason": "project_has_no_midi", "dialogs": dialogs()["dialogs"]}
     done = _wait_file(app, target, 60)
     return _result(app, target, done, _midi_facts(target) if target.is_file() else {"valid": False})
+
+
+def _nothing_to_export(app):
+    """Close Logic's notice that the project holds no MIDI; it appears right after saving."""
+    for _ in range(6):
+        time.sleep(0.5)
+        for window in _windows(app):
+            if NO_MIDI in _describe(window)["texts"]:
+                _press(_buttons(window)["Abbrechen"])
+                time.sleep(1)
+                return True
+    return False
+
+
+def _settled(found, seconds=60):
+    """The new files once their names stay the same for two seconds. Logic starts under
+    one name and may rename the file, for example with a running number."""
+    last, still = set(), 0
+    for _ in range(int(seconds / 0.5)):
+        time.sleep(0.5)
+        now = found()
+        still = still + 1 if now and now == last else 0
+        last = now
+        if still >= 4:
+            break
+    return sorted(last)
 
 
 def export_track(project, number, track, apply=False):
@@ -232,24 +321,24 @@ def export_track(project, number, track, apply=False):
     before = files()
     _front(app, project)
     logic_tracks._focus(app, project, number, track)
-    _menu(app, TRACK)
+    _menu(app, TRACK, lambda: _windows(app))
     panel = _wait_window(app, lambda w: "Exportieren" in _buttons(w))
     if panel is None:
         raise NothingWritten("export_dialog_did_not_open")
-    if not _choose_folder(panel, folder.name):
+    if not _choose_folder(app, panel, folder):
         _press(_buttons(panel)["Abbrechen"])
         raise NothingWritten("save_folder_is_elsewhere")
     _press(_buttons(panel)["Exportieren"])
-    for _ in range(120):
-        time.sleep(0.5)
-        if files() - before:
-            break
-    new = sorted(files() - before)
+    new = _settled(lambda: files() - before)
     if len(new) != 1:
         return {"folder": str(folder), "applied": True, "reached": False,
                 "dialogs": [_describe(w) for w in _windows(app)]}
     done = _wait_file(app, new[0])
-    return _result(app, new[0], done, _audio_facts(new[0]))
+    if not done and not new[0].exists():  # renamed later than the settling time
+        later = _settled(lambda: files() - before, 10)
+        if len(later) == 1:
+            new, done = later, _wait_file(app, later[0])
+    return _result(app, new[0], done, _facts(new[0]))
 
 
 def _end_bar(dialog, bar):
@@ -280,7 +369,7 @@ def bounce_project(project, name, end_bar, apply=False):
     if not apply:
         return {"target": str(target), "applied": False}
     _front(app, project)
-    _menu(app, MIX)
+    _menu(app, MIX, lambda: _windows(app))
     dialog = _wait_window(app, lambda w: (attr(w, "AXTitle") or "").endswith("bouncen"))
     if dialog is None:
         raise NothingWritten("bounce_dialog_did_not_open")
@@ -299,8 +388,7 @@ def bounce_project(project, name, end_bar, apply=False):
         raise live.LogicError("save_dialog_did_not_open")
     _save_as(app, panel, target)
     done = _wait_file(app, target)
-    return _result(app, target, done, _audio_facts(target) if target.is_file()
-                   else {"valid": False})
+    return _result(app, target, done, _facts(target))
 
 
 def bounce_track(project, number, track, name, apply=False):
@@ -320,7 +408,7 @@ def bounce_track(project, number, track, name, apply=False):
         return {"before": before, "applied": False}
     _front(app, project)
     logic_tracks._focus(app, project, number, track)
-    _menu(app, IN_PLACE)
+    _menu(app, IN_PLACE, lambda: _windows(app))
     dialog = _wait_window(app, lambda w: "OK" in _buttons(w) and any(
         attr(e, "AXTitle") == "Neue Spur" for e in walk(w, limit=8)))
     if dialog is None:

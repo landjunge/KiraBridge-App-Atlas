@@ -85,8 +85,63 @@ def _focus(app, project, number, name):
         raise NothingWritten("track_not_focused")
 
 
-def _menu(app, path):
-    """Press one menu bar entry. Logic only updates enabled states while the menu is open."""
+# Characters at the same place on QWERTY and QWERTZ, as macOS key codes.
+KEYS = {"S": 1, "D": 2, "F": 3, "H": 4, "G": 5, "X": 7, "C": 8, "V": 9, "B": 11, "E": 14,
+        "R": 15, "T": 17, "O": 31, "U": 32, "I": 34, "P": 35, "L": 37, "J": 38, "K": 40, "N": 45, "W": 13,
+        "1": 18, "2": 19, "3": 20, "4": 21, "5": 23, "6": 22, "7": 26, "8": 28, "9": 25}
+
+
+def _shortcut(app, path):
+    """(key code, event flags) Logic shows for this entry now, or None.
+
+    Read from the closed menu each time, so the user's own assignment counts and is
+    never changed. Only letters and digits with Command: other keys depend on the focused area,
+    and the delete commands have none."""
+    node = attr(app, "AXMenuBar")
+    for position, name in enumerate(path):
+        level = kids(node) if position == 0 else [i for m in kids(node) for i in kids(m)]
+        found = [i for i in level if attr(i, "AXTitle") == name]
+        if len(found) != 1:
+            return None
+        node = found[0]
+    char, mods = attr(node, "AXMenuItemCmdChar"), attr(node, "AXMenuItemCmdModifiers")
+    if char not in KEYS or mods is None or int(mods) & ~7:  # 8: without Command
+        return None
+    mods = int(mods)
+    return KEYS[char], (0x100000 | (0x20000 if mods & 1 else 0)
+                        | (0x80000 if mods & 2 else 0) | (0x40000 if mods & 4 else 0))
+
+
+def _in_front(app):
+    """A key sent while Logic is still coming to the front can get lost."""
+    for _ in range(10):
+        if attr(app, "AXFrontmost"):
+            time.sleep(0.4)
+            if attr(app, "AXFrontmost"):
+                return
+        _true(app, "AXFrontmost")
+        time.sleep(0.4)
+    raise NothingWritten("logic_not_in_front")
+
+
+def _menu(app, path, done=None):
+    """Run one menu bar entry, by its key command where Logic shows one.
+
+    `done` tells whether the command took effect. Give it only where running the command
+    twice does no harm: without an effect after five seconds the menu entry is pressed.
+    Logic only updates enabled states while the menu is open."""
+    keys = _shortcut(app, path)
+    if keys:
+        from .logic_automation import _key
+        _in_front(app)
+        _key(*keys)
+        if done is None:
+            time.sleep(1.5)
+            return
+        for _ in range(20):
+            time.sleep(0.25)
+            if done():
+                return
     node = attr(app, "AXMenuBar")
     top = None
     for position, name in enumerate(path):

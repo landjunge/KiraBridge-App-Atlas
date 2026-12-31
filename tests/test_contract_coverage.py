@@ -103,9 +103,11 @@ class CoverageTests(unittest.TestCase):
                           "effect.multiple_step_outcomes"} & result["contract_gaps"].keys())
         self.assertIn("macos.plutil/lint", result["contract_gaps"]["effect.read_with_output"])
         self.assertIn("kleinanzeigen/suche.verwalten", result["website_drafts"])
-        self.assertIn("macos.com.apple.logic10.live/export_track",
-                      result["outside_index"]["draft"]["outside_release"])
-        self.assertIn("macos.com.apple.logic10.live/tracks", result["evidence"]["missing"]["cold_ms"])
+        outside = result["outside_index"]["draft"]["outside_release"]
+        self.assertTrue(outside)
+        self.assertFalse([a for a in outside if a.startswith("macos.com.apple.logic10.live/")])
+        self.assertIn("macos.com.apple.logic10.project/key", result["evidence"]["missing"]["cold_ms"])
+        self.assertNotIn("macos.com.apple.logic10.live/tracks", result["evidence"]["missing"]["cold_ms"])
         self.assertIn("windows", result["index_sha256"])
         self.assertNotIn("no_archived_native_receipt", result["evidence"]["missing"])
 

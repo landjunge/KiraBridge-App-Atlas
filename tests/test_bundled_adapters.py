@@ -20,7 +20,7 @@ class BundledAdapters(unittest.TestCase):
     def test_native_receipts_match_the_supplied_drivers(self):
         for suffix, driver, count in (("notes.text", notes_adapter, 18),
                                       ("safari.tabs", safari_adapter, 7),
-                                      ("logic10.live", logic_adapter, 48)):
+                                      ("logic10.live", logic_adapter, 51)):
             with self.subTest(suffix=suffix):
                 path, = DIST.glob(f"macos.com.apple.{suffix}-*.kbcard")
                 item = package.read(path)

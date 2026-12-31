@@ -349,7 +349,8 @@ LIVE_LABELS = {
     "level_db": ("Pegel in dB", "level in dB"), "mode": ("Abgriff", "tap point"),
     "output": ("Ausgang", "output"), "source": ("Eingang", "input"),
     "region": ("Regionsname", "region name"), "start": ("Startposition", "start position"),
-    "bar": ("Takt", "bar"), "beat": ("Zählzeit", "beat"), "on": ("eingeschaltet", "on"),
+    "bar": ("Takt", "bar"), "end_bar": ("Endtakt", "end bar"),
+    "beat": ("Zählzeit", "beat"), "on": ("eingeschaltet", "on"),
     "playing": ("Wiedergabe läuft", "playing"), "title": ("Dialogtitel", "dialog title"),
     "button": ("Taste", "button"), "file_name": ("Dateiname", "file name"),
     "preset": ("Preset", "preset"), "project": ("Logic-Projekt", "Logic project"),
@@ -624,6 +625,12 @@ def texts(card, action, route):
                 if phrases:
                     title[lang] = f"Image Events · {phrases[0]}"
                     keys[lang] = words(keys[lang], [w for p in phrases for w in p.split()])
+    if (card["id"].startswith("macos.com.apple.logic10.instrument.")
+            and route.get("adapter") == "macos.logic.live"):
+        for lang in ("de", "en"):
+            if phrases := action.get("intents", {}).get(lang):
+                title[lang] = phrases[0]
+                keys[lang] = words(keys[lang], phrases[0].split())
     description = {lang: lead[lang] + needs[lang] + writes[lang] for lang in ("de", "en")}
     return title, description, keys
 

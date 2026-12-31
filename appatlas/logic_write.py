@@ -89,7 +89,7 @@ def _channels_named(app, name):
              if attr(e, "AXRole") == "AXLayoutArea" and label(e) == "Mixer" and len(kids(e)) > 2]
     if not found:
         return 0
-    return [label(s) for s in kids(max(found, key=lambda a: len(kids(a))))].count(name)
+    return [live.strip_name(s) for s in kids(max(found, key=lambda a: len(kids(a))))].count(name)
 
 
 class NothingWritten(LogicError):
@@ -172,7 +172,7 @@ def strip(number, name, control, value, apply=False, project=None, plugin=None):
         raise LogicError("mixer_not_open")
     strips = [s for s in kids(max(areas, key=lambda a: len(kids(a))))
               if attr(s, "AXRole") == "AXLayoutItem"]
-    if not 1 <= number <= len(strips) or label(strips[number - 1]) != name:
+    if not 1 <= number <= len(strips) or live.strip_name(strips[number - 1]) != name:
         raise LogicError("strip_does_not_match")
     target, slider = strips[number - 1], control in ("volume", "pan")
     if slider:
@@ -254,7 +254,7 @@ def _find_strip(app, project, number, name):
         raise LogicError("mixer_not_open")
     strips = [s for s in kids(max(areas, key=lambda a: len(kids(a))))
               if attr(s, "AXRole") == "AXLayoutItem"]
-    if not 1 <= number <= len(strips) or label(strips[number - 1]) != name:
+    if not 1 <= number <= len(strips) or live.strip_name(strips[number - 1]) != name:
         raise LogicError("strip_does_not_match")
     return strips[number - 1]
 
@@ -350,7 +350,7 @@ def open_window(number, name, apply=False, project=None):
     app = live.logic()
     target = _find_strip(app, project, number, name)
     _, window = live.project_window(app, project)
-    names = [label(s) for a in walk(window)
+    names = [live.strip_name(s) for a in walk(window)
              if attr(a, "AXRole") == "AXLayoutArea" and label(a) == "Mixer" and len(kids(a)) > 2
              for s in kids(a)]
     if names.count(name) != 1:

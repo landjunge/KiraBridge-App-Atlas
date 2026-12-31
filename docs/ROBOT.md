@@ -8,6 +8,8 @@ Die [Kartenbewertung](CARD-QUALITY.md) beschreibt den Ausgangsstand. Die Anleitu
 zu [Suchindex und Fensterbindung](SEARCH-WINDOWS.md) und zur
 [gezielten Nachprüfung](EVOLUTION.md) erläutern die Arbeit mit den Ergebnissen.
 
+Für [Logic Pro](LOGIC-ROBOT.md) erstellt der Roboter zusätzlich Karten für Instrumente, erfasst Regleransichten und plant zusammenhängende Prüfungen auf einer Projektkopie.
+
 ## Vorgehen und Grenzen
 
 Für den [Bestandsabgleich](CONTRACT-COVERAGE.md) prüft `python -m appatlas robot coverage` die veröffentlichten Pakete, Suchdateien und Website-Profile. Der Schalter `--paired` vergleicht die Verträge mit den tatsächlich im KiraBridge-Quellstand aufgebauten Indizes. Beide Varianten laufen ohne Gerätebedienung.

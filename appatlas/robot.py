@@ -39,6 +39,9 @@ def document(app_bundle, locale, cache, fetch, *, allow_missing=False):
         gaps.remove(discover.NO_INTERFACE)
     parts.append({"sources": [{"kind": "scripting_dictionary", "name": source}],
                   "functions": functions})
+    if app.get("id") == "com.apple.logic10":
+        from .logic_robot import quick_help
+        parts.append(quick_help(app_bundle))
     guide, gap = handbook.load(app, locale, discover.host()["os"], cache, fetch)
     if gap:
         gaps.append(gap)

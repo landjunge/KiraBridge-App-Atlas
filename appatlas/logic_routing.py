@@ -34,7 +34,7 @@ def _names(app, project):
     areas = [e for e in live.walk(window) if attr(e, "AXRole") == "AXLayoutArea"
              and label(e) == "Mixer" and len(kids(e)) > 2]
     best = max(areas, key=lambda a: len(kids(a)))
-    return [label(s) for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
+    return [live.strip_name(s) for s in kids(best) if attr(s, "AXRole") == "AXLayoutItem"]
 
 
 def _start(number, name, project):

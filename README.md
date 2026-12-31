@@ -36,6 +36,8 @@ On 30 December 2026 the MCP runs took **at least 58.74% less time in Finder** an
 4. Compare reliability and duration for equivalent outcomes. Recommend a route only when the measurements show a clear advantage. Record alternatives and prerequisites.
 5. After import, verify the result through the installed KiraBridge interface. Atlas flags new or changed functions for targeted checks and retains valid evidence.
 
+The [Logic robot (German)](docs/LOGIC-ROBOT.md) builds draft cards from plug-in controls and tests them on a separate project copy.
+
 [Atlas robot (German)](docs/ROBOT.md) · [Card quality and rechecks (German)](docs/EVOLUTION.md) · [Card standard](docs/CARD-STANDARD.md) · [Research and technical history (German)](docs/RESEARCH.md)
 
 ## How App Adapters and KiraBridge work together
@@ -144,7 +146,7 @@ The [card standard audit (German)](docs/CONTRACT-COVERAGE.md) covers 1,189 deskt
 | ▣ Keka | 1 | 2 | [Package](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Package](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Package](dist/macos/macos.com.apple.dictionary-2.kbcard) |
-| ▣ Logic Pro (offenes Projekt) | 8 | 48 | [Package](dist/macos/macos.com.apple.logic10.live-8.kbcard) |
+| ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Package](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Package](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Package](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |
 | ▣ Mail | 1 | 12 | [Package](dist/macos/macos.com.apple.mail-1.kbcard) |
