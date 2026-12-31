@@ -19,6 +19,7 @@ MIDI = ("Ablage", "Exportieren", "Alle MIDI-Spuren als MIDI-Datei …")
 TRACK = ("Ablage", "Exportieren", "1 Spur als Audiodatei …")
 MIX = ("Ablage", "Bouncen", "Projekt oder Abschnitt …")
 IN_PLACE = ("Ablage", "Bouncen", "Spur an gleicher Stelle …")
+NO_MIDI = "Keine Spuren oder Events gefunden!"
 GONE, EMPTY = 20, 120  # half-second polls: file missing, file without any audio
 
 
@@ -268,8 +269,23 @@ def export_midi(project, name, apply=False):
     if panel is None:
         raise NothingWritten("save_dialog_did_not_open")
     _save_as(app, panel, target)
+    if _nothing_to_export(app):  # Logic leaves a file without any track behind
+        return {"target": str(target), "applied": True, "reached": False,
+                "reason": "project_has_no_midi", "dialogs": dialogs()["dialogs"]}
     done = _wait_file(app, target, 60)
     return _result(app, target, done, _midi_facts(target) if target.is_file() else {"valid": False})
+
+
+def _nothing_to_export(app):
+    """Close Logic's notice that the project holds no MIDI; it appears right after saving."""
+    for _ in range(6):
+        time.sleep(0.5)
+        for window in _windows(app):
+            if NO_MIDI in _describe(window)["texts"]:
+                _press(_buttons(window)["Abbrechen"])
+                time.sleep(1)
+                return True
+    return False
 
 
 def _settled(found, seconds=60):

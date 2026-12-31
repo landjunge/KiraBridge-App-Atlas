@@ -486,13 +486,15 @@ def main(project, window, plugin, out, only="", prior=""):
             refused = run_operation(name, {**one, "bar": 2000})
             reply = run_operation(name, {**one, "bar": 33})
             good = [p["start"] for p in parts()] == ["1 Takt", "33 Takte"]
+            tl["part"] = parts()[-1]["region"]  # audio parts are numbered: "Name.1"
+            good = good and reply["value"]["new_region"]["region"] == tl["part"]
         elif name == "move_region":
-            second = {**one, "start": "33 Takte"}
+            second = {**one, "region": tl["part"], "start": "33 Takte"}
             refused = run_operation(name, {**second, "start": "34 Takte", "bar": 41})
             reply = run_operation(name, {**second, "bar": 41})
             good = [p["start"] for p in parts()] == ["1 Takt", "41 Takte"]
         elif name == "delete_region":
-            moved = {**one, "start": "41 Takte"}
+            moved = {**one, "region": tl["part"], "start": "41 Takte"}
             refused = run_operation(name, {**moved, "region": ABSENT})
             reply = run_operation(name, moved)
             good = [p["start"] for p in parts()] == ["1 Takt"]

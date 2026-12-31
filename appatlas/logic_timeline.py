@@ -194,10 +194,20 @@ def split_region(project, track, name, region, start, bar, apply=False):
     _menu(app, ("Bearbeiten", "Split", "Region(en) an Abspielposition"))
     time.sleep(1.5)
     result = _result(app, project, before, {"applied": True})
-    mine = [r for r in result["after"] if r["track"] == int(track) and r["region"] == region]
-    result["reached"] = (len(result["after"]) == len(result["before"]) + 1
-                         and any(r["start"].split()[0] == str(int(bar)) for r in mine))
+    new = _split_off(result["before"], result["after"], entry, int(bar))
+    result.update(reached=new is not None, new_region=new)
     return result
+
+
+def _split_off(before, after, entry, bar):
+    """The part a split has cut off. Logic numbers it for audio ("Name.1"), not for MIDI."""
+    where = {"track": entry["track"], "name": entry["name"]}
+    new = [r for r in after if {**r, **where} == r and r["start"].split()[0] == str(bar)
+           and r["end"] == entry["end"] and r not in before
+           and re.fullmatch(re.escape(entry["region"]) + r"(\.\d+)?", r["region"])]
+    head = [r for r in after if {**r, **where} == r and r["region"] == entry["region"]
+            and r["start"] == entry["start"] and r["end"].split()[0] == str(bar)]
+    return new[0] if len(new) == len(head) == 1 and len(after) == len(before) + 1 else None
 
 
 def move_region(project, track, name, region, start, bar, apply=False):

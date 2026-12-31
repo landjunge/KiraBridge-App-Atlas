@@ -239,6 +239,29 @@ class TrialWindows(unittest.TestCase):
             self.assertEqual(logic_live._drawn("far", ["near"]), read["near"])
             self.assertTrue(logic_live._drawn("far", [])["not_drawn"])
 
+    def test_split_finds_the_part_logic_numbered(self):
+        from appatlas.logic_timeline import _split_off
+
+        entry = {"track": 4, "name": "T", "region": "Ton", "start": "1 Takt", "end": "87 Takte"}
+        head, tail = {**entry, "end": "33 Takte"}, {**entry, "start": "33 Takte"}
+        for name in ("Ton", "Ton.1"):
+            part = {**tail, "region": name}
+            self.assertEqual(_split_off([entry], [head, part], entry, 33), part)
+        for wrong in ({**tail, "region": "Bass"}, {**tail, "track": 5}, {**tail, "end": "80 Takte"}):
+            self.assertIsNone(_split_off([entry], [head, wrong], entry, 33))
+        self.assertIsNone(_split_off([entry], [entry], entry, 33))
+
+    def test_export_without_midi_closes_only_that_notice(self):
+        from appatlas import logic_render
+
+        for texts, expected in (([logic_render.NO_MIDI], True), (["Export läuft"], False)):
+            with patch("time.sleep"), patch.object(logic_render, "_windows", return_value=["w"]), \
+                    patch.object(logic_render, "_describe", return_value={"texts": texts}), \
+                    patch.object(logic_render, "_buttons", return_value={"Abbrechen": "b"}), \
+                    patch.object(logic_render, "_press") as press:
+                self.assertIs(logic_render._nothing_to_export("app"), expected)
+                self.assertEqual(press.called, expected)
+
     def test_key_command_is_read_from_the_menu(self):
         from appatlas import logic_tracks
 
