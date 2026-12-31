@@ -207,9 +207,16 @@ def tracks(project=None):
             "complete": "visible_headers_only", "dialogs": blocking(app)}
 
 
+def strip_name(element):
+    """A channel's name from its name field. The channel's own label holds a placeholder
+    like "80 27 4" once Logic has added a channel outside the visible part of the mixer."""
+    field = _child(element, {"Name"}, "AXTextField")
+    return (attr(field, "AXValue") if field is not None else None) or label(element)
+
+
 def _strip(element, keep_elements=False):
     """Accessibility lists the effect slots bottom up; `slot` counts in signal order."""
-    strip = {"name": label(element), "inserts": [], "sends_button": False, "sends": []}
+    strip = {"name": strip_name(element), "inserts": [], "sends_button": False, "sends": []}
     midi_seen = False
     knobs = []
     for child in kids(element):

@@ -205,6 +205,14 @@ class TrialWindows(unittest.TestCase):
             children.return_value = ["sheet"]
             self.assertFalse(bot.windows_clear("app"))
 
+    def test_channel_name_ignores_the_placeholder_label(self):
+        data = {"out": {"AXDescription": "80 27 4"}, "bare": {"AXDescription": "Master"},
+                "field": {"AXDescription": "Name", "AXRole": "AXTextField", "AXValue": "Output"}}
+        with patch.object(logic_live, "kids", side_effect=lambda e: {"out": ["field"]}.get(e, [])), \
+                patch.object(logic_live, "attr", side_effect=lambda e, k: data[e].get(k)):
+            self.assertEqual(logic_live.strip_name("out"), "Output")
+            self.assertEqual(logic_live.strip_name("bare"), "Master")
+
     def test_key_command_is_read_from_the_menu(self):
         from appatlas import logic_tracks
 
