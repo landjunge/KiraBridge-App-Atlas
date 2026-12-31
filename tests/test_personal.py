@@ -40,6 +40,7 @@ class PersonalTests(unittest.TestCase):
             self.assertEqual(len(set(paths)), 12)
             self.assertEqual(len(list(folder.glob('*.json'))), 12)
             self.assertTrue(self.ram.export(self.key, folder).name.endswith('000013.json'))
+            if os.name == "posix":  # Windows has no owner-only mode bits; the folder's ACL applies
             self.assertTrue(all(p.stat().st_mode & 0o777 == 0o600 for p in paths))
 
     def test_merge_and_conflict(self):
