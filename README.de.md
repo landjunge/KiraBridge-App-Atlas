@@ -146,7 +146,7 @@ Das [lernende Karten-Navi](docs/EVOLUTION.md#lernendes-karten-navi) verarbeitet 
 | ▣ Keka | 1 | 2 | [Paket](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Paket](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Paket](dist/macos/macos.com.apple.dictionary-2.kbcard) |
-| ▣ Logic Pro (Kurzbefehle) | 1 | 3 | [Paket](dist/macos/macos.com.apple.logic10.keys-1.kbcard) |
+| ▣ Logic Pro (Kurzbefehle) | 2 | 3 | [Paket](dist/macos/macos.com.apple.logic10.keys-2.kbcard) |
 | ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Paket](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Paket](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Paket](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |

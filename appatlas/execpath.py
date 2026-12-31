@@ -43,7 +43,7 @@ def fingerprint(kind, app_id=None):
         patterns = ("logic_adapter.py", "logic_live.py", "logic_write.py", "logic_tracks.py",
                     "logic_automation.py", "logic_project.py", "logic_routing.py", "logic_effects.py", "logic_timeline.py", "logic_render.py")
     if (kind, app_id) == ("adapter", "macos.logic.keys"):
-        patterns = ("logic_keys.py",) + patterns
+        patterns = ("logic_keys.py", "logic_key_names.py") + patterns
     if (kind, app_id) == ("adapter", "macos.notes"):
         patterns = ("notes_adapter.py", "script_host.py", "notes_driver.js")
     if (kind, app_id) == ("adapter", "macos.safari"):
