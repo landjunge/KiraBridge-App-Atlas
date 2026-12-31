@@ -46,7 +46,7 @@ The [App Adapters](https://github.com/landjunge/KiraBridge-App-Adapters-Public#r
 
 ## Card catalogue by operating system
 
-The packages contain **163 macOS cards (1,166 actions) and 4 Windows cards (23 actions)**. These counts come from the package manifests. Acceptance through KiraBridge depends on the application version and device. Native Windows acceptance for this update is pending. The table uses the names stored in the cards, including German application names. The symbols indicate card types. The packages do not yet include individual app logos.
+The packages contain **164 macOS cards (1,172 actions) and 4 Windows cards (23 actions)**. These counts come from the package manifests. Acceptance through KiraBridge depends on the application version and device. Native Windows acceptance for this update is pending. The table uses the names stored in the cards, including German application names. The symbols indicate card types. The packages do not yet include individual app logos.
 
 The twelve Mail actions need [native revalidation](docs/ROBOT.md) because their execution path has changed since the receipts were recorded.
 
@@ -55,7 +55,7 @@ The [card standard audit (German)](docs/CONTRACT-COVERAGE.md) covers 1,189 deskt
 [Card navigation in development](docs/EVOLUTION.md#lernendes-karten-navi) learns from explicitly supplied observations. When a search succeeds but the category picker fails, Atlas retains the independently confirmed part of the route. With matching observations from the window or website, it can prepare a draft map for the missing step.
 
 <details>
-<summary>🍎 macOS – 163 cards</summary>
+<summary>🍎 macOS – 164 cards</summary>
 
 | Card | Version | Actions | Package |
 | --- | ---: | ---: | --- |
@@ -146,6 +146,7 @@ The [card standard audit (German)](docs/CONTRACT-COVERAGE.md) covers 1,189 deskt
 | ▣ Keka | 1 | 2 | [Package](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Package](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Package](dist/macos/macos.com.apple.dictionary-2.kbcard) |
+| ▣ Logic Pro (Kurzbefehle) | 1 | 3 | [Package](dist/macos/macos.com.apple.logic10.keys-1.kbcard) |
 | ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Package](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Package](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Package](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |

@@ -218,6 +218,12 @@
    "convert-in-place"
   ]
  },
+ "macos.com.apple.logic10.keys": {
+  "5": [
+   "run_command",
+   "run_risky_command"
+  ]
+ },
  "macos.com.apple.logic10.live": {
   "5": [
    "set_parameter",

@@ -80,6 +80,10 @@ ADAPTER_OPS = {
                          "delete_track": "destructive", "automation_points": "read",
                          "create_automation": "write", "set_automation_value": "write",
                          "move_automation_point": "write", "clear_automation": "destructive"},
+    # Logic's own key commands by name (appatlas/logic_keys.py). Deleting, recording,
+    # replacing, undoing and closing commands only run through the destructive operation.
+    "macos.logic.keys": {"search_commands": "read", "run_command": "write",
+                         "run_risky_command": "destructive"},
     "macos.logic": {"tempo": "read", "key": "read", "time_signature": "read",
                     "track_count": "read", "sample_rate": "read", "missing_files": "read", "track_list": "read"},
     # Fixed UI Automation scripts (appatlas/winapps). The calculator overwrites its display.

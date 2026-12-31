@@ -309,6 +309,17 @@ OWN_TEXTS = {"macos.notes": {
              ["verschiebe", "Ordner", "die", "ablegen"], ["folder", "file"]),
     "delete": ("Notiz löschen", "Delete a note", ["entfernen", "lösche", "die", "Papierkorb"],
                ["remove", "trash"]),
+}, "macos.logic.keys": {
+    "search_commands": ("Logic-Befehle mit ihrer Taste suchen", "Search Logic commands and their keys",
+                        ["Kurzbefehl", "Tastaturkurzbefehl", "Tastenkürzel"],
+                        ["shortcut", "key command", "hotkey"]),
+    "run_command": ("Logic-Befehl beim Namen ausführen", "Run a Logic command by name",
+                    ["Kurzbefehl", "Taste", "auslösen", "drücken"],
+                    ["shortcut", "key command", "trigger", "press"]),
+    "run_risky_command": ("Löschenden oder ersetzenden Logic-Befehl ausführen",
+                          "Run a Logic command that deletes or replaces",
+                          ["Kurzbefehl", "widerrufen", "Aufnahme"],
+                          ["shortcut", "key command", "undo", "record"]),
 }}
 OWN_LABELS = {"macos.notes": {
     "name": ("Ordnername", "folder name"),
@@ -321,7 +332,12 @@ OWN_LABELS = {"macos.notes": {
     "formatting": ("may_change nimmt den Verlust von Linkzielen, Nummerierung und Häkchen hin",
                    "may_change accepts losing link addresses, numbering and ticks"),
     "text": ("Text", "text"), "query": ("Suchtext", "search text"),
-    "folder": ("Ordner", "folder")}}
+    "folder": ("Ordner", "folder")},
+    "macos.logic.keys": {
+    "text": ("Teil des Befehlsnamens", "part of the command name"),
+    "project": ("Logic-Projekt", "Logic project"),
+    "area": ("Bereich aus der Suche", "area as found by the search"),
+    "command": ("Befehlsname aus der Suche", "command name as found by the search")}}
 BACKEND = {  # adapter: (how, German and English; app words; permissions)
     "macos.notes": ({"de": "über Apple Events", "en": "using Apple events"},
                     {"de": "Notizen", "en": "Notes"}, ["automation"]),
@@ -334,6 +350,9 @@ BACKEND = {  # adapter: (how, German and English; app words; permissions)
                     {"de": "Logic Pro", "en": "Logic Pro"}, []),
     "macos.logic.live": ({"de": "im offenen Projekt, über die Bedienungshilfen",
                           "en": "in the open project, through Accessibility"},
+                         {"de": "Logic Pro", "en": "Logic Pro"}, ["accessibility"]),
+    "macos.logic.keys": ({"de": "über die Kurzbefehle, die in Logic gerade eingestellt sind",
+                          "en": "by the key commands currently set in Logic"},
                          {"de": "Logic Pro", "en": "Logic Pro"}, ["accessibility"]),
 }
 # Names that mean something else in the open project than in the tools and file routes.

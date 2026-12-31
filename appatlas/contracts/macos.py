@@ -338,6 +338,18 @@ def _adapter(c, app, action, route):
                            lifetime="current_window_generation")
         after.append("reread_live_project_state")
         c["measurement"]["retest_on_change"].extend(["surface", "locale"])
+    elif adapter == "macos.logic.keys" and app == "com.apple.logic10":
+        inputs.formats(c, inputs.LOGIC_KEYS)
+        before.append("verify_accessibility_permission")
+        if op == "search_commands":
+            core.result(c, "list", "object", basis="current_key_assignments", scope="first_50_matches")
+        else:
+            before.extend(["bind_open_project_and_window", "resolve_command_name_to_one_unshared_key",
+                           "verify_focused_area"])
+            core.reference(c, "project", "project", "name", "session", "window",
+                           lifetime="current_window_generation")
+            after.append("compare_project_window_before_and_after")
+        c["measurement"]["retest_on_change"].extend(["surface", "locale", "keyboard_layout"])
     else:
         c["gaps"].append("adapter.semantics")
 

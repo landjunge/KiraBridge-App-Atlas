@@ -1,0 +1,115 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.logic10.keys",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.logic10",
+  "name": "Logic Pro (Kurzbefehle)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.2",
+    "build": "6644"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Kurzbefehlfenster von Logic Pro 12.2, deutsche Oberfläche; docs/LOGIC-KEYS.md"
+  ]
+ },
+ "actions": [
+  {
+   "id": "search_commands",
+   "title": "Logic-Befehle mit aktueller Taste suchen",
+   "effect": "read",
+   "capability": "command.search",
+   "params": {
+    "text": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "keys",
+     "kind": "adapter",
+     "adapter": "macos.logic.keys",
+     "operation": "search_commands",
+     "params": {
+      "text": "{text}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "run_command",
+   "title": "Logic-Befehl beim Namen ausführen",
+   "effect": "write",
+   "capability": "command.run",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "area": {
+     "type": "text"
+    },
+    "command": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "keys",
+     "kind": "adapter",
+     "adapter": "macos.logic.keys",
+     "operation": "run_command",
+     "params": {
+      "project": "{project}",
+      "area": "{area}",
+      "command": "{command}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "run_risky_command",
+   "title": "Löschenden oder ersetzenden Logic-Befehl ausführen",
+   "effect": "destructive",
+   "capability": "command.run_destructive",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "area": {
+     "type": "text"
+    },
+    "command": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "keys",
+     "kind": "adapter",
+     "adapter": "macos.logic.keys",
+     "operation": "run_risky_command",
+     "params": {
+      "project": "{project}",
+      "area": "{area}",
+      "command": "{command}"
+     }
+    }
+   ]
+  }
+ ]
+}
