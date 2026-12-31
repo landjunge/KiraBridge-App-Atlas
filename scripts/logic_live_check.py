@@ -524,13 +524,15 @@ def main(project, window, plugin, out, only="", prior=""):
             run_operation(name, {**here, "on": old})
             good = good and read("transport")["cycle"] is old
         else:  # set_playback, silent: the stereo output is muted for the run
-            index = strips_named("Stereo Out")[0][0]
-            master = {"project": project, "strip": index, "name": "Stereo Out",
-                      "control": "mute"}
-            was = strips_named("Stereo Out")[0][1]["mute"]
+            # Logic names the output channel after the template: "Stereo Out" or "Output".
+            outs = strips_named("Stereo Out") + strips_named("Output")
+            schema.need(len(outs) == 1, "ambiguous stereo output")
+            index, output = outs[0][0], outs[0][1]["name"]
+            master = {"project": project, "strip": index, "name": output, "control": "mute"}
+            was = outs[0][1]["mute"]
             schema.need(type(was) is bool, "unknown output mute state")
             muted = run_operation("set_strip", {**master, "value": 1})
-            schema.need(muted["accepted"] and strips_named("Stereo Out")[0][1]["mute"] is True,
+            schema.need(muted["accepted"] and strips_named(output)[0][1]["mute"] is True,
                         "output mute not confirmed")
             try:
                 refused = run_operation(name, {**absent, "playing": True})
