@@ -205,6 +205,38 @@ class TrialWindows(unittest.TestCase):
             children.return_value = ["sheet"]
             self.assertFalse(bot.windows_clear("app"))
 
+    def test_key_command_is_read_from_the_menu(self):
+        from appatlas import logic_tracks
+
+        tree = {"bar": ["file"], "file": ["m1"], "m1": ["save", "export", "drop", "plain"]}
+        data = {"file": {"AXTitle": "Ablage"},
+                "save": {"AXTitle": "Sichern", "AXMenuItemCmdChar": "S",
+                         "AXMenuItemCmdModifiers": 0.0},
+                "export": {"AXTitle": "Bounce", "AXMenuItemCmdChar": "B",
+                           "AXMenuItemCmdModifiers": 4.0},
+                "drop": {"AXTitle": "Löschen", "AXMenuItemCmdChar": "",
+                         "AXMenuItemCmdModifiers": 0.0},
+                "plain": {"AXTitle": "Editor", "AXMenuItemCmdChar": "E",
+                          "AXMenuItemCmdModifiers": 8.0}}
+        with patch.object(logic_tracks, "kids", side_effect=lambda e: tree.get(e, [])), \
+                patch.object(logic_tracks, "attr", side_effect=lambda e, k: (
+                    "bar" if k == "AXMenuBar" else data.get(e, {}).get(k))):
+            def keys(name):
+                return logic_tracks._shortcut("app", ("Ablage", name))
+            self.assertEqual(keys("Sichern"), (1, 0x100000))
+            self.assertEqual(keys("Bounce"), (11, 0x140000))
+            for name in ("Löschen", "Editor", "Fehlt"):
+                self.assertIsNone(keys(name))
+
+    def test_renamed_export_is_followed(self):
+        """Logic 12.2 finished a track export as "Atlas Ton_1.wav"."""
+        from appatlas import logic_render
+
+        seen = [set(), {"a.wav"}, {"a.wav"}, {"a.wav", "a_1.wav"}] + [{"a_1.wav"}] * 9
+        with patch("time.sleep"):
+            self.assertEqual(logic_render._settled(iter(seen).__next__), ["a_1.wav"])
+            self.assertEqual(logic_render._settled(set, 5), [])
+
     def test_dropped_or_empty_export_ends_the_wait(self):
         """Logic 12.2 left a WAV without audio and moved it to the Trash after 4 s."""
         import wave

@@ -45,6 +45,10 @@ def state(project):
     return reply["value"]["strips"]
 
 
+def unselected(tracks):
+    return [{k: v for k, v in t.items() if k != "focused"} for t in tracks]
+
+
 class TooLong(Exception):
     pass
 
@@ -423,7 +427,8 @@ def main(project, window, plugin, out, only="", prior=""):
             if good:
                 # A second undo could remove an unrelated edit. Require the exact baseline.
                 undo()
-                good = read("tracks")["tracks"] == rd["tracks"]
+                # The selection moves to the bounced track; everything else must be as before.
+                good = unselected(read("tracks")["tracks"]) == unselected(rd["tracks"])
         if name in ("export_track", "bounce_project"):
             schema.need(good, "uncertain audio export")
             good = audio_verified(reply["value"], document().parent)

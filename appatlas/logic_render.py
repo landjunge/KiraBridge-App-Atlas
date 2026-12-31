@@ -4,8 +4,8 @@ A file is written beside the project under the given name; an existing one is re
 A dialog this module did not expect is left open and reported in `dialogs`.
 """
 
+import ctypes
 import struct
-import threading
 import time
 
 from . import logic_live as live
@@ -36,17 +36,25 @@ def _windows(app):
     return [w for w in found if not _is_plugin_window(w) and _buttons(w)]
 
 
+def _parts(element, limit=12):
+    """Like walk, without the rows of file lists: a full folder takes minutes to read."""
+    yield element
+    if limit and attr(element, "AXRole") not in ("AXOutline", "AXTable", "AXBrowser", "AXList"):
+        for child in kids(element):
+            yield from _parts(child, limit - 1)
+
+
 def _buttons(window):
-    return {attr(e, "AXTitle"): e for e in walk(window, limit=12)
+    return {attr(e, "AXTitle"): e for e in _parts(window)
             if attr(e, "AXRole") == "AXButton" and attr(e, "AXTitle")}
 
 
 def _identified(window):
-    return {attr(e, "AXIdentifier"): e for e in walk(window, limit=12) if attr(e, "AXIdentifier")}
+    return {attr(e, "AXIdentifier"): e for e in _parts(window) if attr(e, "AXIdentifier")}
 
 
 def _describe(window):
-    texts = [attr(e, "AXValue") for e in walk(window, limit=8)
+    texts = [attr(e, "AXValue") for e in _parts(window, 8)
              if attr(e, "AXRole") == "AXStaticText"]
     return {"title": attr(window, "AXTitle") or "",
             "texts": [t for t in texts if isinstance(t, str) and t.strip()][:30],
@@ -90,6 +98,10 @@ def _is_save_panel(window):
 
 
 def _front(app, project):
+    for _ in range(20):  # a progress window after an import closes by itself
+        if not _windows(app):
+            break
+        time.sleep(0.5)
     if _windows(app):
         raise NothingWritten("another_dialog_is_open")
     _true(app, "AXFrontmost")
@@ -108,28 +120,53 @@ def _target(app, project, name, suffix):
     return target
 
 
-def _choose_folder(panel, name):
-    """Pick the folder from the panel's location popup (it lists recent folders)."""
-    popup = _identified(panel).get("where popup")
-    if popup is None or attr(popup, "AXValue") == name:
-        return popup is not None
-    threading.Thread(target=_press, args=(popup,), daemon=True).start()
-    time.sleep(2)
-    menus = [c for c in kids(popup) if attr(c, "AXRole") == "AXMenu"]
-    if not menus:
+def _type(app, code, flags=0):
+    """One key to the file panel, which runs in its own process: only while Logic is in front."""
+    if not attr(app, "AXFrontmost"):
+        raise live.LogicError("logic_not_in_front")
+    graphics = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+    graphics.CGEventCreateKeyboardEvent.restype = ctypes.c_void_p
+    graphics.CGEventCreateKeyboardEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint16,
+                                                    ctypes.c_bool]
+    graphics.CGEventSetFlags.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    graphics.CGEventPost.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
+    for down in (True, False):
+        event = graphics.CGEventCreateKeyboardEvent(None, code, down)
+        graphics.CGEventSetFlags(event, flags)
+        graphics.CGEventPost(0, event)
+        time.sleep(0.05)
+
+
+def _choose_folder(app, panel, folder):
+    """Go to the folder by its full path (Shift-Command-G). The location popup only lists
+    recent folders, and only by name."""
+    _type(app, 5, 0x120000)
+    field = None
+    for _ in range(20):
+        time.sleep(0.25)
+        field = _identified(panel).get("PathTextField")
+        if field is not None:
+            break
+    if field is None:
         return False
-    entries = [i for i in kids(menus[0]) if attr(i, "AXTitle") == name]
-    if entries:
-        _press(entries[0])
-    else:
-        live._ax.AXUIElementPerformAction(menus[0], _string("AXCancel"))
-    time.sleep(1.5)
-    return attr(_identified(panel).get("where popup"), "AXValue") == name
+    live._ax.AXUIElementSetAttributeValue(field, _string("AXValue"), _string(str(folder)))
+    time.sleep(0.8)
+    if attr(field, "AXValue") != str(folder):
+        _type(app, 53)
+        time.sleep(0.8)
+        return False
+    _type(app, 36)
+    for _ in range(20):
+        time.sleep(0.25)
+        parts = _identified(panel)
+        if "PathTextField" not in parts:
+            return attr(parts.get("where popup"), "AXValue") == folder.name
+    return False
 
 
 def _save_as(app, panel, target):
     """Name the file in the project's folder; the file itself is checked afterwards."""
-    if not _choose_folder(panel, target.parent.name):
+    if not _choose_folder(app, panel, target.parent):
         _press(_identified(panel)["CancelButton"])
         raise NothingWritten("save_folder_is_elsewhere")
     parts = _identified(panel)
@@ -235,6 +272,20 @@ def export_midi(project, name, apply=False):
     return _result(app, target, done, _midi_facts(target) if target.is_file() else {"valid": False})
 
 
+def _settled(found, seconds=60):
+    """The new files once their names stay the same for two seconds. Logic starts under
+    one name and may rename the file, for example with a running number."""
+    last, still = set(), 0
+    for _ in range(int(seconds / 0.5)):
+        time.sleep(0.5)
+        now = found()
+        still = still + 1 if now and now == last else 0
+        last = now
+        if still >= 4:
+            break
+    return sorted(last)
+
+
 def export_track(project, number, track, apply=False):
     """One track as Logic's own audio export into the project's folder. Logic names the
     file after the track and may add a running number, so the new file is looked for."""
@@ -258,19 +309,19 @@ def export_track(project, number, track, apply=False):
     panel = _wait_window(app, lambda w: "Exportieren" in _buttons(w))
     if panel is None:
         raise NothingWritten("export_dialog_did_not_open")
-    if not _choose_folder(panel, folder.name):
+    if not _choose_folder(app, panel, folder):
         _press(_buttons(panel)["Abbrechen"])
         raise NothingWritten("save_folder_is_elsewhere")
     _press(_buttons(panel)["Exportieren"])
-    for _ in range(120):
-        time.sleep(0.5)
-        if files() - before:
-            break
-    new = sorted(files() - before)
+    new = _settled(lambda: files() - before)
     if len(new) != 1:
         return {"folder": str(folder), "applied": True, "reached": False,
                 "dialogs": [_describe(w) for w in _windows(app)]}
     done = _wait_file(app, new[0])
+    if not done and not new[0].exists():  # renamed later than the settling time
+        later = _settled(lambda: files() - before, 10)
+        if len(later) == 1:
+            new, done = later, _wait_file(app, later[0])
     return _result(app, new[0], done, _facts(new[0]))
 
 
