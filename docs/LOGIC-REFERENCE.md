@@ -102,16 +102,38 @@ importiert, mit einem Robot-Hinweis ergänzt, sofort gefunden und als persönlic
 Version 000001 exportiert. Der Status blieb `tested_once`, farblich gelb.
 Die Belege liegen unter `out/native-reference/personal-native-proof.json`.
 
-## Exportabschluss, Befund vom 31.12.2026
+## Export und vollständige Abnahme vom 31.12.2026
 
-Der zweite Exportversuch wurde nicht umbenannt. Die gefundene Datei
-`Atlas Audio Test.wav` entstand am 30.12. um 22:18:04, enthielt keine Audiodaten
-und lag um 22:18:08 im Papierkorb. Der Adapter wartete danach auf den
-verschwundenen Pfad. `_wait_file` beendet das Warten jetzt nach 10 Sekunden ohne
-Datei oder nach 60 Sekunden mit leerer WAV-Datei. Eine WAV ohne Audiodaten gilt
-nicht mehr als vollständig. Warum Logic den Export verworfen hat, ist offen.
+**Ergebnis:** Alle 51 Live-Aktionen sind für Logic Pro 12.2 (Build 6644, deutsch,
+Intel) nativ belegt, jede mit einem Lauf: Wirkung, Ablehnung eines falschen Ziels,
+unveränderte Nachbarkanäle. Karte und Paket tragen Version 9. Die Abnahme lief in
+drei Teilen (26, 22 und 3 Aktionen) auf getrennten Kopien mit demselben Adapterstand.
 
-Die Änderung ändert den Fingerabdruck des Adapters. Die 48 vorhandenen
-Live-Belege gelten dafür nicht mehr und müssen nativ erneuert werden. Bis dahin
-schlagen vier Belegprüfungen der Testsuite erwartungsgemäß fehl. Der Stand liegt
-deshalb getrennt auf `fix/logic-export-wait-004`.
+**Warum der Export vom 30.12. hängen blieb:** Das Testsignal war reine Stille. Mit
+„Stille am Dateiende trimmen“ blieb eine WAV ohne Audiodaten übrig, die Logic nach
+vier Sekunden in den Papierkorb legte. Der Adapter wartete auf den verschwundenen
+Pfad. Mit einem hörbaren Ton gelingt der Export. `_wait_file` endet jetzt nach
+10 Sekunden ohne Datei oder 60 Sekunden mit leerer WAV-Datei.
+
+**Weitere Befunde und Änderungen:**
+
+* Logic benennt einen Export am Ende um, etwa in `Name_1.wav`. Der Adapter folgt der
+  neuen Datei, bis ihr Name stabil bleibt.
+* Zielordner werden mit ⇧⌘G über den vollen Pfad gewählt. Das Ortsmenü zeigt nur
+  zuletzt benutzte Ordner.
+* Menübefehle laufen über den Kurzbefehl, den das Menü gerade anzeigt, sonst über das
+  Menü. Eine geänderte Belegung wird dadurch berücksichtigt. Löschbefehle laufen immer
+  über das Menü. Nur beim Sichern, Schließen und Öffnen der Exportfenster folgt auf
+  eine wirkungslose Taste der Menüpunkt, damit nichts doppelt ausgeführt wird.
+* Beim Teilen einer Audioregion heißt der neue Teil `Name.1`. `split_region` nennt ihn
+  in `new_region`.
+* `export_midi` meldet ein Projekt ohne MIDI mit `project_has_no_midi`. Logic
+  hinterlässt dabei eine leere MIDI-Datei.
+
+**Grenze bei breiten Mixern:** Legt Logic einen Kanal außerhalb des sichtbaren Mixers
+an, liefern nicht gezeichnete Kanäle Platzhalter, etwa `80 27 4` als Namen. Der Adapter
+liest den Namen aus dem Namensfeld und die übrigen Werte aus dem Inspector. Steht der
+Kanal dort nicht, trägt er `not_drawn`. Bei einem neuen Aux kann der Eingang ohne diesen
+Hinweis fehlen. `receivers` ist dann leer, obwohl der Aux den Bus empfängt. Mixer aus-
+und einblenden sowie Rollen per Ereignis halfen nicht. Die Belege stammen aus einem
+Projekt, dessen Mixer vollständig sichtbar war.

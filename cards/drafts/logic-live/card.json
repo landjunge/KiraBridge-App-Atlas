@@ -1,7 +1,7 @@
 {
  "format": "kb-appcard/2",
  "id": "macos.com.apple.logic10.live",
- "version": 8,
+ "version": 9,
  "platform": "macos",
  "app": {
   "id": "com.apple.logic10",

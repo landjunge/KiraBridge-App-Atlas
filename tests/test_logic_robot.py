@@ -24,8 +24,7 @@ class LogicRobotTests(unittest.TestCase):
     def test_build(self):
         report = bot.build(ROOT, self.folder / "result")
         out = Path(report["out"])
-        self.assertEqual(report["cards"]["live"]["needs_trial"],
-                         ["export_track", "bounce_project", "bounce_track"])
+        self.assertEqual(report["cards"]["live"]["needs_trial"], [])
         for path in (out / "packages").glob("*.kbcard"):
             self.assertEqual(path.read_bytes(), (ROOT / "dist/macos" / path.name).read_bytes())
         self.assertEqual(len(json.loads((out / "packages/search/index.json").read_bytes())
