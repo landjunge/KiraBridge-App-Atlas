@@ -263,7 +263,7 @@ def export_midi(project, name, apply=False):
     if not apply:
         return {"target": str(target), "applied": False}
     _front(app, project)
-    _menu(app, MIDI)
+    _menu(app, MIDI, lambda: _windows(app))
     panel = _wait_window(app, _is_save_panel)
     if panel is None:
         raise NothingWritten("save_dialog_did_not_open")
@@ -305,7 +305,7 @@ def export_track(project, number, track, apply=False):
     before = files()
     _front(app, project)
     logic_tracks._focus(app, project, number, track)
-    _menu(app, TRACK)
+    _menu(app, TRACK, lambda: _windows(app))
     panel = _wait_window(app, lambda w: "Exportieren" in _buttons(w))
     if panel is None:
         raise NothingWritten("export_dialog_did_not_open")
@@ -353,7 +353,7 @@ def bounce_project(project, name, end_bar, apply=False):
     if not apply:
         return {"target": str(target), "applied": False}
     _front(app, project)
-    _menu(app, MIX)
+    _menu(app, MIX, lambda: _windows(app))
     dialog = _wait_window(app, lambda w: (attr(w, "AXTitle") or "").endswith("bouncen"))
     if dialog is None:
         raise NothingWritten("bounce_dialog_did_not_open")
@@ -392,7 +392,7 @@ def bounce_track(project, number, track, name, apply=False):
         return {"before": before, "applied": False}
     _front(app, project)
     logic_tracks._focus(app, project, number, track)
-    _menu(app, IN_PLACE)
+    _menu(app, IN_PLACE, lambda: _windows(app))
     dialog = _wait_window(app, lambda w: "OK" in _buttons(w) and any(
         attr(e, "AXTitle") == "Neue Spur" for e in walk(w, limit=8)))
     if dialog is None:

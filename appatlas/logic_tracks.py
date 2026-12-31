@@ -112,15 +112,36 @@ def _shortcut(app, path):
                         | (0x80000 if mods & 2 else 0) | (0x40000 if mods & 4 else 0))
 
 
-def _menu(app, path):
+def _in_front(app):
+    """A key sent while Logic is still coming to the front can get lost."""
+    for _ in range(10):
+        if attr(app, "AXFrontmost"):
+            time.sleep(0.4)
+            if attr(app, "AXFrontmost"):
+                return
+        _true(app, "AXFrontmost")
+        time.sleep(0.4)
+    raise NothingWritten("logic_not_in_front")
+
+
+def _menu(app, path, done=None):
     """Run one menu bar entry, by its key command where Logic shows one.
+
+    `done` tells whether the command took effect. Give it only where running the command
+    twice does no harm: without an effect after five seconds the menu entry is pressed.
     Logic only updates enabled states while the menu is open."""
     keys = _shortcut(app, path)
     if keys:
         from .logic_automation import _key
+        _in_front(app)
         _key(*keys)
-        time.sleep(1.5)
-        return
+        if done is None:
+            time.sleep(1.5)
+            return
+        for _ in range(20):
+            time.sleep(0.25)
+            if done():
+                return
     node = attr(app, "AXMenuBar")
     top = None
     for position, name in enumerate(path):

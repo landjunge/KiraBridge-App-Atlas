@@ -48,7 +48,7 @@ def save(project, apply=False):
     _true(app, "AXFrontmost")
     time.sleep(0.8)
     _true(_open_window(app, project), "AXMain")
-    _menu(app, ("Ablage", "Sichern"))
+    _menu(app, ("Ablage", "Sichern"), lambda: _stamp(path) != before)
     for _ in range(40):
         time.sleep(0.5)
         if _stamp(path) != before:
@@ -114,7 +114,8 @@ def close(project, apply=False):
         return result
     _true(app, "AXFrontmost")
     time.sleep(0.8)
-    _menu(app, ("Ablage", "Projekt schließen"))
+    _menu(app, ("Ablage", "Projekt schließen"), lambda: live.blocking(app) or not any(
+        t.startswith(title) for t in _titles(app)))
     for _ in range(30):
         time.sleep(0.5)
         if not any(t.startswith(title) for t in _titles(app)):

@@ -205,6 +205,20 @@ class TrialWindows(unittest.TestCase):
             children.return_value = ["sheet"]
             self.assertFalse(bot.windows_clear("app"))
 
+    def test_lost_key_falls_back_to_the_menu_only_when_it_can_be_checked(self):
+        from appatlas import logic_automation, logic_tracks
+
+        with patch.object(logic_tracks, "_shortcut", return_value=(1, 0x100000)), \
+                patch.object(logic_tracks, "_in_front"), patch("time.sleep"), \
+                patch.object(logic_automation, "_key") as key, \
+                patch.object(logic_tracks, "kids", return_value=[]), \
+                patch.object(logic_tracks, "attr", return_value=None):
+            logic_tracks._menu("app", ("Ablage", "Sichern"), lambda: True)
+            logic_tracks._menu("app", ("Spur", "Neu"))  # unchecked: never repeated
+            with self.assertRaisesRegex(logic_tracks.NothingWritten, "menu_entry"):
+                logic_tracks._menu("app", ("Ablage", "Sichern"), lambda: False)
+            self.assertEqual(key.call_count, 3)
+
     def test_channel_name_ignores_the_placeholder_label(self):
         data = {"out": {"AXDescription": "80 27 4"}, "bare": {"AXDescription": "Master"},
                 "field": {"AXDescription": "Name", "AXRole": "AXTextField", "AXValue": "Output"}}
