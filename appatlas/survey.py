@@ -273,13 +273,14 @@ def finish(platform, identity, rows, previous=None):
 
 
 def adapter_code(name):
-    from . import logic, logic_adapter, notes_adapter, photokit, safari_adapter, winapps
+    from . import logic, logic_adapter, logic_keys, notes_adapter, photokit, safari_adapter, winapps
     from .winapps import files
 
     for module in (winapps, files):
         if name in module.SCRIPTS:
             return module.fingerprint(name)
-    module = {"macos.logic": logic, "macos.logic.live": logic_adapter, "macos.notes": notes_adapter,
+    module = {"macos.logic": logic, "macos.logic.live": logic_adapter,
+              "macos.logic.keys": logic_keys, "macos.notes": notes_adapter,
               "macos.safari": safari_adapter, "macos.photos": photokit}.get(name)
     return module.fingerprint() if module else None
 

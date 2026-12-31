@@ -46,7 +46,7 @@ Die Ausführungsbibliothek [App Adapters](https://github.com/landjunge/KiraBridg
 
 ## Kartenkatalog nach Betriebssystem
 
-Die Pakete enthalten **163 macOS-Karten (1.166 Aktionen) und 4 Windows-Karten (23 Aktionen)**. Die Zahlen beziehen sich auf die Paketmanifeste. Die Abnahme über KiraBridge hängt von Programmversion und Gerät ab. Die neue native Windows-Abnahme steht aus. Die Symbole kennzeichnen Kartenarten. Die Pakete enthalten noch keine individuellen App-Logos.
+Die Pakete enthalten **164 macOS-Karten (1.172 Aktionen) und 4 Windows-Karten (23 Aktionen)**. Die Zahlen beziehen sich auf die Paketmanifeste. Die Abnahme über KiraBridge hängt von Programmversion und Gerät ab. Die neue native Windows-Abnahme steht aus. Die Symbole kennzeichnen Kartenarten. Die Pakete enthalten noch keine individuellen App-Logos.
 
 Für die zwölf Mail-Aktionen steht eine [erneute native Prüfung](docs/ROBOT.md) aus. Ihr Ausführungspfad hat sich seit der Aufzeichnung geändert.
 
@@ -55,7 +55,7 @@ Der [Abgleich des Kartenstandards](docs/CONTRACT-COVERAGE.md) umfasst 1.189 Desk
 Das [lernende Karten-Navi](docs/EVOLUTION.md#lernendes-karten-navi) verarbeitet ausdrücklich übergebene Erfahrungen. Wenn etwa die Suche gelingt und die Kategorieauswahl scheitert, bleibt die bestätigte Teilstrecke erhalten. Für die Lücke kann der Roboter eine Schablone zur Prüfung vorbereiten. Dafür braucht er passende Beobachtungen aus dem betroffenen Fenster oder der Webseite.
 
 <details>
-<summary>🍎 macOS – 163 Karten</summary>
+<summary>🍎 macOS – 164 Karten</summary>
 
 | Karte | Version | Aktionen | Paket |
 | --- | ---: | ---: | --- |
@@ -146,6 +146,7 @@ Das [lernende Karten-Navi](docs/EVOLUTION.md#lernendes-karten-navi) verarbeitet 
 | ▣ Keka | 1 | 2 | [Paket](dist/macos/macos.com.aone.keka-1.kbcard) |
 | ▣ KieselWesen | 1 | 1 | [Paket](dist/macos/macos.de.netzwerkpunkt.kieselwesen-1.kbcard) |
 | ▣ Lexikon | 2 | 1 | [Paket](dist/macos/macos.com.apple.dictionary-2.kbcard) |
+| ▣ Logic Pro (Kurzbefehle) | 1 | 3 | [Paket](dist/macos/macos.com.apple.logic10.keys-1.kbcard) |
 | ▣ Logic Pro (offenes Projekt) | 9 | 51 | [Paket](dist/macos/macos.com.apple.logic10.live-9.kbcard) |
 | ▣ Logic Pro (Projektdateien) | 2 | 7 | [Paket](dist/macos/macos.com.apple.logic10.project-2.kbcard) |
 | ▣ LyricsX | 1 | 1 | [Paket](dist/macos/macos.ddddxxx.lyricsx-1.kbcard) |

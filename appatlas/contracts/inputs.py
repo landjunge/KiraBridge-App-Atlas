@@ -10,6 +10,10 @@ LOGIC = {
     "output": "output_menu_label", "source": "input_menu_label",
     "title": "dialog_title", "button": "dialog_button_label", "file_name": "file_basename",
 }
+LOGIC_KEYS = {
+    "text": "part_of_a_logic_command_name", "area": "logic_command_area_heading",
+    "command": "logic_command_name",
+}
 TOOLS = {
     "automator-filter": {"term": "workflow_search_text"},
     "atlas-dictionary": {"word": "dictionary_headword"},
