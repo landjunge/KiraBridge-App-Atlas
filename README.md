@@ -22,6 +22,8 @@ On 30 December 2026 the MCP runs took **at least 58.74% less time in Finder** an
 
 [Timings, individual tasks and calculations](docs/benchmark-2026-12-30/README.md)
 
+An additional [live Kira MCP card benchmark](docs/benchmark-kira-mcp-2027-01-02/README.md) records selected RC118 calls, their separate round-trip/server/adapter timings, and partial or reply-only outcomes. It is an intermediate sample, not a release-wide acceptance or a general speed comparison.
+
 ## What is available today?
 
 - The shared core is platform-neutral; practical testing currently focuses on macOS. Windows and Linux remain development areas.

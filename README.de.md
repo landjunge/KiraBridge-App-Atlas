@@ -22,6 +22,8 @@ Am 30.12.2026 benötigte der MCP-Lauf im **Finder mindestens 58,74 % weniger Zei
 
 [Messwerte, Teilaufgaben und Berechnung](docs/benchmark-2026-12-30/README.de.md)
 
+Ein weiterer [Live-MCP-Kartenbenchmark von Kira](docs/benchmark-kira-mcp-2027-01-02/README.de.md) dokumentiert ausgewählte RC118-Aufrufe, getrennte MCP-/Server-/Adapterzeiten und teilweise oder nur per Antwort belegte Ergebnisse. Es ist eine Zwischenstichprobe, keine Abnahme der ganzen Veröffentlichung und kein allgemeiner Geschwindigkeitsvergleich.
+
 ## Was ist bereits verfügbar?
 
 - Der gemeinsame Kern ist plattformneutral; der Schwerpunkt der praktischen Tests liegt derzeit auf macOS. Windows und Linux sind weitere Entwicklungsbereiche.
